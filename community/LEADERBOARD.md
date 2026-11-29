@@ -159,7 +159,7 @@
 
 | 名次 | 作品 | 作者 | 谁写的 | 模型 / 工具 | 个人实力值 | 一对一 | 四人局 | 海选参照名次 | 评测日期 |
 |---:|---|---|---|---|---:|---:|---:|---|---|
-| 1 | [Undertow（回流）](boomerang/saner123321__undertow/) | Saner（[@saner123321](https://github.com/saner123321)） | AI 写 | GPT-6.2 Sol / Codex | 316 | 380 | 251 | 1 / 14 | 2026-11-28 |
+| 1 | [Undertow（回流）](boomerang/saner123321__undertow/) | Saner（[@saner123321](https://github.com/saner123321)） | AI 写 | GPT-6.2 Sol / Codex | 354 | 429 | 279 | 1 / 14 | 2026-11-29 |
 | 2 | [回弧](boomerang/naihe0__return-arc/) | Naihe0（[@naihe0](https://github.com/naihe0)） | AI 写 | GPT-6.2 Astra / Codex | 307 | 360 | 255 | 1 / 14 | 2026-11-27 |
 | 3 | [NeonVortex](boomerang/mattewsx__neon-vortex/) | Mattewsx（[@mattewsx](https://github.com/mattewsx)） | AI 写 | Gemini 4 Neon / Antigravity | 290 | 365 | 214 | 2 / 14 | 2026-11-25 |
 | 4 | [GLM 回旋镖（不限时）](boomerang/yunxiu0621__glm-boomerang-untimed/) | yunxiu0621（[@yunxiu0621](https://github.com/yunxiu0621)） | AI 写 | GLM-5.4 / ZCode | 193 | 222 | 164 | 2 / 14 | 2026-11-28 |
