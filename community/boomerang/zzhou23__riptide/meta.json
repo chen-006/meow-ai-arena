@@ -1,8 +1,8 @@
 {
-  "author": "小周子",
+  "author": "zzhou23",
   "github": "zzhou23",
   "name": "离岸流",
-  "description": "基于 Undertow：补强塌陷与坑边避险，四人局提防空手近战捡漏。",
+  "description": "基于 Undertow：坑边硬直时少信先手命中，提高踢击门槛，减少挥空后被反踢下坑。",
   "written_by": "ai",
   "model": "Opus 5.5",
   "tool": "Claude Code",
