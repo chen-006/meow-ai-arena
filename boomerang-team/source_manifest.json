@@ -510,12 +510,12 @@
       "bytes": 87459
     },
     "README.md": {
-      "sha256": "c36cdd788d3ea8d59c5dfb4196ebaa490366bd6c8f7396f5377840e2b24abadd",
-      "bytes": 13341
+      "sha256": "65b6b500704f731f9a7c67364d6bb7c1c5cb30b738239757006a1a77529e6644",
+      "bytes": 13641
     },
     "README_en.md": {
-      "sha256": "046c122f4f302c37509d26d54353fa042c3f47dbf03f75ec6515822d56ebd2ca",
-      "bytes": 4620
+      "sha256": "018e420270d3b4e9333e2ffddfe5b883b0c32593da15211f968bb471c6e19782",
+      "bytes": 4706
     },
     "renderer/maps/caldera.txt": {
       "sha256": "b3b2e326deddea0150089e10a4b266c14ea071bb615069a1c18d72410e77e634",
