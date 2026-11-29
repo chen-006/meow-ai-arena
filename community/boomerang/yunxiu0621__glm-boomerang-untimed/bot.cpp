@@ -23,8 +23,10 @@ constexpr i64 RET_LAT = 1100;   // 回程镖：离"镖 → 主人"这条道这�
 constexpr i64 RET_K = 10;       // 每近 1 毫米扣的分
 constexpr i64 EXP_R = 5400;      // 我手里没镖时，离拿着镖的自由身对手这么近就是靶子（这么近看见起手也躲不开）
 constexpr i64 HID_R = 7000;   // 对手藏在草丛里拿着镖：离他够得着的草格这么近就不进（镖飞 8 步以上，看见之后还来得及横跑）
-constexpr i64 HID_K = 12;    // 每近 1 毫米扣的分（走一步 250 毫米 = 3000 分，压过朝目标走的进度分）
+constexpr i64 HID_K = 20;    // 每近 1 毫米扣的分（走一步 250 毫米 = 3000 分，压过朝目标走的进度分）
 constexpr i64 EXP_K = 40;        // 每近 1 毫米扣多少分
+constexpr i64 ARM_R = 6000;      // 我也拿着镖时，离拿着镖的对手这么近（直线距离，没隔墙）他扔过来我躲不开（p104）
+constexpr i64 ARM_K = 0;        // 每近 1 毫米扣的分（p104）
 constexpr int RECALL_R = 7000;   // 召回时机：这么近有人马上能拿到镖就先等等（p81）
 constexpr int RECALL_T = 16;   // "马上" = 这么多步内拿到镖
 constexpr int RECALL_WAIT = 80; // 最多等多少步
@@ -44,6 +46,12 @@ constexpr i64 FF_R = 900;        // 队友离我的镖路不到这么远：不�
 constexpr int LIFE_NEAR = 0;       // 脚下这块地的余寿不到这么多步：往塌得晚的地上挪（0 = 不要）
 constexpr i64 COLL_K = 40;          // 余寿每多 1 步加的分
 constexpr i64 MARGIN = 0;          // 保守规则走不到安全格时，余量改成这么多再算一次
+constexpr int FLEE_LOOK = 200;     // 脚下这格这么多步内要塌：每步算到安全格的路（p103）
+constexpr int FLEE_SLACK = 40;    // 余量（剩的时间 − 要走的时间）不到这么多步就逃，不再和对手周旋（p103）
+constexpr i64 FLEE_K1 = 6000;      // 余量不到 FLEE_S1 步：朝安全格走的进度分按这个权重算（原来的 40）（p103）
+constexpr i64 FLEE_K2 = 30000;      // 余量不到 FLEE_S2 步：必死之前什么都盖得过（p103）
+constexpr int FLEE_S1 = 25;
+constexpr int FLEE_S2 = 10;
 constexpr int PASSIVE_T = 150;     // 对手这么多步没出手 / 挥砍 / 冲刺（而且站着不动）：不再和他保持距离，绕过去打
 constexpr int PROBE_T = 150;       // 对手这么多步没出手、而且一直站着：朝他扔一支试探，也不防他"可能出手"
 constexpr int LONG_R = 3500;          // 自由身的目标离我这么远以外不扔（他会躲，见 p77）
@@ -53,6 +61,7 @@ constexpr int PROBE_R0 = 8000;      // 从没出过手的站着的人：第一�
 constexpr int WALK_T = 8;         // 他连着这么多次观察朝同一个方向走、而且没镖：直着走的人，也不会躲（p83）
 constexpr int WALK_V = 40;         // 速度不到这么多算没在走
 constexpr int MELEE_SAFE_T = 6;      // 他这么多步内就能拿到镖时，位置不准的踢不出手（踢空了收势 5 步，p92）
+constexpr i64 PIT_KICK = 60000;        // 踢中后他滑进坑：必杀（p109）
 constexpr i64 KICK_BONUS = 15000;    // 直接起脚踢晕对手的加分（我空手时的近战是踢：他 12 步动不了）
 constexpr i64 PLAN_BONUS = 60000;     // "上前一步、下一步踢"踢晕对手的加分：只对硬直里的他用，位置是准的（p89）
 constexpr i64 STILL_PEN = 30000;     // 拿着镖的对手就在跟前："停"要是已经在某个威胁情景里会死，再多扣这么多（p84）
@@ -64,6 +73,8 @@ constexpr i64 PROBE_BONUS = 60000;  // 试探的加分
 constexpr i64 PIT_PEN = 500000;          // 所有走法在被动推演里都会死时：第一步本身就是掉坑 / 被砍的再扣这么多
 constexpr i64 STUN_ARMED = 70000;  // 推演里被踢晕、而他 10 步内能拿到镖：扣这么多
 constexpr i64 STUN_OPEN = 20000;   // 被踢晕、他一时拿不到镖
+constexpr int WAIT_W = 60;         // 情景 7（他空着手等我进身再踢）的权重（p114）
+constexpr int WAIT_R = 5200;        // 情景 7：我离他这么近才生成（p114）
 constexpr int CONT_K = 4;      // 评一个走法时，先假设照这个方向连走几步（真打起来每步都在重选方向，躲镖要靠这个才会一直躲）
 // 时间预算（微秒，墙钟）。裁判量的是 CPU，墙钟只会比它长，所以按墙钟卡是保守的；裁判的上限是 10 毫秒
 constexpr i64 T_MOV_END = 4200;  // 走法候选：过了这一刻不再加威胁情景
@@ -251,7 +262,7 @@ inline bool nav_dir(const Nav& nav, i64 x, i64 y, int steps, i64& dx, i64& dy) {
 // ------------------------------------------------------------------ 推演
 struct Scn {
     int who = -1;      // 发起威胁的对手；-1 = 无（被动情景）
-    int kind = 0;      // 1 镖已在飞（新镖或平移） 2 现在扔 3 现在近战 4 冲刺接近战 5 回程镖最坏情况 6 一能动就扔
+    int kind = 0;      // 1 镖已在飞（新镖或平移） 2 现在扔 3 现在近战 4 冲刺接近战 5 回程镖最坏情况 6 一能动就扔 7 等我进身再近战
     int delay = 0;     // 情景 6：她还有几步才能动
     i64 ax = 0, ay = 0;
     i64 px = 0, py = 0;
@@ -260,6 +271,7 @@ struct Scn {
     i64 left = 0;
     int launch = 0;
     bool newdart = false;
+    bool dashing = false;  // 冲刺接近战：他已经在冲了（脚本不再起冲，接着冲、够得着就出手）（p108）
     bool moved = false;  // 出手的人其实已经挪到了别处：推演前先把他放到 (mx,my)
     i64 mx = 0, my = 0;
     int w = 100;  // 权重（百分比）
@@ -275,6 +287,7 @@ struct Res {
     int pick = -1;         // 我的镖第几步回到手里（开局就在手里、或推演里没捡到就是 -1）
     i64 dmin = -1;         // 结束时我离最近的敌方镖（飞着 / 召回引导中）多远，没有就是 -1
     i64 opx[MAXP], opy[MAXP];  // 结束时各个对手的位置（不在场 / 看不出的为 -1）
+    int odst[MAXP];           // 结束时各个对手的镖的状态（-1 = 不知道）（p110）
 };
 
 struct Sim {
@@ -305,6 +318,11 @@ struct Sim {
         if (s.kind == 2 || s.kind == 6) {
             if (s.moved) put_at(g.p[s.who], s.mx, s.my);
             else g.p[s.who].unknown = 0;  // 推演里 unknown 的人不会出手：藏在草丛里的对手要按正常人处理
+            return;
+        }
+        if (s.kind == 4 && s.dashing) {  // 他已经在冲：冲刺方向按看到的速度（p108）
+            Player& P = g.p[s.who];
+            if (P.vx || P.vy) scale_to(P.vx, P.vy, 1000, P.ax, P.ay);
             return;
         }
         if (s.kind != 1) return;
@@ -361,8 +379,26 @@ struct Sim {
             }
             return a;
         }
+        if (s.kind == 7) {  // 等我进身：这一步起脚、下一步末判定。我下一步末的位置：冲刺中按冲刺速度再走一步（方向定死，很好猜），否则按现在的速度走一步
+            const Player& M = g.p[me];
+            if (P.st == S_FREE && M.alive && M.st != S_DEAD) {
+                i64 nx = M.x + M.vx, ny = M.y + M.vy;
+                if (M.st == S_DASH && M.timer > cf.dash_post + 1) {
+                    nx += rdiv(M.ax * cf.dash_v, 1000);
+                    ny += rdiv(M.ay * cf.dash_v, 1000);
+                }
+                const i64 reach = (g.d[s.who].st == D_HAND ? cf.slash_reach : cf.kick_reach) - 60;
+                const i64 kx = nx - (P.x + P.vx), ky = ny - (P.y + P.vy);
+                if (kx * kx + ky * ky <= ipow2(reach)) {
+                    a.act = A_MELEE;
+                    a.ax = nx - P.x;
+                    a.ay = ny - P.y;
+                }
+            }
+            return a;
+        }
         if (s.kind == 4) {
-            if (i == 0) {
+            if (i == 0 && !s.dashing) {
                 a.act = A_DASH;
                 a.ax = s.ax;
                 a.ay = s.ay;
@@ -370,7 +406,10 @@ struct Sim {
             }
             if (P.st == S_DASH && P.timer > cf.dash_post && P.timer <= cf.dash_t + cf.dash_post) {
                 const Player& M = g.p[me];
-                if (d2p(P, M) <= ipow2(1350)) {
+                // 这一步起脚、下一步末判定：他下一步还会顺着冲刺方向滑出去（还剩冲刺移动步就是 750），按那时的位置算够不够得着（p107）
+                const i64 extra = P.timer > cf.dash_post + 1 ? cf.dash_v : 0;
+                const i64 kx = P.x + rdiv(P.ax * extra, 1000) - (M.x + M.vx), ky = P.y + rdiv(P.ay * extra, 1000) - (M.y + M.vy);
+                if (kx * kx + ky * ky <= ipow2(cf.kick_reach - 60)) {
                     a.act = A_MELEE;
                     a.ax = M.x + M.vx - P.x;
                     a.ay = M.y + M.vy - P.y;
@@ -385,8 +424,12 @@ struct Sim {
         const Player& M = g.p[me];
         if (M.st != S_FREE) return mk_move(mvx, mvy);
         if (nav) {  // 默认走法：朝目标走，有镖飞来才躲
-            i64 nx = mvx, ny = mvy;
-            nav_dir(*nav, M.x, M.y, 4, nx, ny);
+            i64 nx = 0, ny = 0;
+            if (nav_dir(*nav, M.x, M.y, 4, nx, ny)) {
+                // pass
+            } else if (standable(*gi, M.x + rdiv(mvx * g.cf.run_v, 1000), M.y + rdiv(mvy * g.cf.run_v, 1000), g.t + 1)) {
+                nx = mvx; ny = mvy;  // 距离场在这儿没值：朝候选方向走一步站得住才走，站不住就停（p107：原来一直走，坑边就是自己走进坑）
+            }
             const Action a = mk_move(nx, ny);
             const Dart* danger = incoming(g);
             if (!danger) return a;
@@ -489,7 +532,7 @@ struct Sim {
     // 推演：第 0 步我用 a0，之后按 follow_act 躲镖 / 继续走；对手按情景脚本
     Res run(const Game& base, const Action& a0, i64 mvx, i64 mvy, int H, const Scn& s, int follow = 0) const {
         Res r;
-        for (int q = 0; q < MAXP; ++q) r.opx[q] = -1;
+        for (int q = 0; q < MAXP; ++q) { r.opx[q] = -1; r.odst[q] = -1; }
         Game g = base;
         if (s.who >= 0) g.p[s.who].unknown = 0;  // 藏在草丛里的对手：情景推演里按正常人处理
         prep(g, s);
@@ -524,9 +567,26 @@ struct Sim {
             if (opDead) r.oppd = i + 1;
             if (s.who >= 0 && g.p[s.who].alive && g.p[s.who].st == S_STUN) r.oppStun = 1;
             if (g.p[me].st == S_STUN) r.mystun = 1;
+            {   // 每一步都先记下结束位置（p112：原来在循环末尾才记，中途因为有人出局 / 早停而中断的那一步没记，留在 0）
+                r.x = g.p[me].x;
+                r.y = g.p[me].y;
+                r.dartst = int(g.d[me].st);
+                if (r.pick < 0 && base.d[me].st != D_HAND && g.d[me].st == D_HAND) r.pick = i + 1;
+                if (s.who >= 0) {
+                    r.ox = g.p[s.who].x;
+                    r.oy = g.p[s.who].y;
+                }
+            }
             // 近战 / 冲刺踢没踢中我：后面的和被动情景一样，不用再算；踢中了就接着看滑进不进坑
             if (s.kind == 3 && i >= 2 && !r.mystun) break;
             if (s.kind == 4 && i >= 8 && !r.mystun) break;
+            if (s.kind == 7 && !r.mystun && i >= 1) {  // 没在冲、不是朝他走、已经在够得着的地方外面：后面不会再挨这一脚
+                const Player& Mn = g.p[me];
+                const Player& Pn = g.p[s.who];
+                const bool rushing = Mn.st == S_DASH && Mn.timer > g.cf.dash_post;
+                const bool closing = Mn.vx * (Pn.x - Mn.x) + Mn.vy * (Pn.y - Mn.y) > 0;
+                if (!rushing && !closing && d2p(Mn, Pn) > ipow2(g.cf.kick_reach + 2 * g.cf.run_v)) break;
+            }
             if (meDead || opDead) break;
             // 情景里那把镖已经伤不到我了（落地 / 被接住 / 剩下的步数里飞不到我这儿）：后面的不用算
             if (s.who >= 0 && (s.kind == 1 || s.kind == 2 || s.kind == 5 || (s.kind == 6 && i > s.delay + 1)) && i + 1 < H) {
@@ -535,14 +595,6 @@ struct Sim {
                 if (i >= 2 && D.st == D_HAND) break;
                 const i64 reach = (H - 1 - i) * (950 + g.cf.run_v) + 800;
                 if (d2(D.x, D.y, g.p[me].x, g.p[me].y) > reach * reach) break;
-            }
-            r.x = g.p[me].x;
-            r.y = g.p[me].y;
-            r.dartst = int(g.d[me].st);
-            if (r.pick < 0 && base.d[me].st != D_HAND && g.d[me].st == D_HAND) r.pick = i + 1;
-            if (s.who >= 0) {
-                r.ox = g.p[s.who].x;
-                r.oy = g.p[s.who].y;
             }
         }
         // 结束时各人的位置、我离最近的敌方镖多远（死了也一样记：死得越晚、离镖越远越好）
@@ -553,6 +605,7 @@ struct Sim {
                 if (g.p[q].alive && !g.p[q].unknown) {
                     r.opx[q] = g.p[q].x;
                     r.opy[q] = g.p[q].y;
+                    r.odst[q] = int(g.d[q].st);
                 }
                 const Dart& Q = g.d[q];
                 if (q != me && g.p[q].alive && (Q.st == D_OUT || Q.st == D_BACK || Q.st == D_CALL || Q.st == D_RISE)) {
@@ -586,8 +639,10 @@ struct Bot {
     bool dashRisk = false;  // 目标能冲过来踢我（见 decide）
     bool stillPen = false;  // 拿着镖的对手就在跟前：别站着不动（见 decide、p84）
     i64 collK = 0;         // 大于 0：脚下这块地 LIFE_NEAR 步内要塌，往塌得晚的地上走（见 eval_passive）
+    i64 fleeK = 0;         // 大于 0：到安全格的时间很紧，朝安全格走的进度分另按这个权重加（见 eval_passive、p103）
     int life0 = 0;         // 我脚下这块地的余寿 = min(塌陷步 - 现在, LIFE_NEAR)
     bool armedFree[MAXP] = {};  // 这个对手拿着镖、马上能扔
+    bool pasvQ[MAXP] = {};     // 这个对手拿着镖但一直站着、很久没动手：不和他保持距离，贴上去打（p104）
     i64 soonR[MAXP] = {};      // 他还没拿到镖、但马上拿到：空手的我离他这么近就是靶子（0 = 不管）
     bool threwMove = false;  // 上一步我出了手：出手前这一步照当时的方向走（见 decide）
     i64 expK = 0;         // 大于 0：被动情景里离拿着镖的对手太近要扣分（见 decide）
@@ -612,7 +667,7 @@ struct Bot {
         if (seenT[k] < 0 || !seenP[k].alive) return false;
         const i64 dt = t - seenT[k];
         if (dt <= 20) return true;
-        return dt <= 60 && g.d[k].st == D_HAND;  // 藏了很久但镖还在手里：多半是在等我靠近
+        return g.d[k].st == D_HAND;  // 藏了很久但镖还在手里：多半是在等我靠近（蹲多久都防，p106）
     }
     bool usable(const Game& g, int k, i64 t) const { return !g.p[k].unknown || hiddenKnown(g, k, t); }
     // 回程镖从停稳起第 j 步末一共飞了多远（每步 150、230、310…最多 900）
@@ -810,6 +865,7 @@ struct Bot {
         if (s.kind == 6) return s.w + 15;
         if (s.kind == 3) return s.w >= 100 ? 160 : s.w;
         if (s.kind == 4) return s.w + 5;
+        if (s.kind == 7) return s.w + 3;
         return s.w;
     }
 
@@ -1070,11 +1126,21 @@ struct Bot {
                 sc.w = Dk.st == D_HAND ? 100 : 40;
                 out.push_back(sc);
             }
+            // 等我进身再出手（p114）：他自由身、我够近。我冲过去踢 / 砍的那一下还没到，他先起脚
+            if (P.st == S_FREE && !pasv && dd < ipow2(WAIT_R) && !wall_between(M0, P.x, P.y, M.x, M.y)) {
+                Scn sc;
+                sc.who = k;
+                sc.kind = 7;
+                sc.w = Dk.st == D_HAND ? 100 : WAIT_W;
+                out.push_back(sc);
+            }
             // 冲刺接近战
-            if (!pasv && P.st == S_FREE && P.cd == 0 && dd < ipow2(4600)) {
+            const bool toward = P.vx * (M.x - P.x) + P.vy * (M.y - P.y) > 0;  // 在冲、而且是大致朝我冲（p108）
+            if (!pasv && ((P.st == S_FREE && P.cd == 0) || (P.st == S_DASH && toward)) && dd < ipow2(5200)) {
                 Scn sc;
                 sc.who = k;
                 sc.kind = 4;
+                sc.dashing = P.st == S_DASH;
                 sc.ax = M.x - P.x;
                 sc.ay = M.y - P.y;
                 sc.w = Dk.st == D_HAND ? 80 : 30;
@@ -1206,7 +1272,15 @@ struct Bot {
         const int me = sim.me;
         Scn s2;
         s2.who = tgt;  // 被动情景也看着目标（记砍中 / 踢中）
-        const Res r = sim.run(g, mk_act(c.dx, c.dy, c.act, c.ax, c.ay), c.dx, c.dy, 7, s2, follow_mode(c));
+        int H = 7;  // 脚下这块地快塌了：算到塌之后（p111）
+        {
+            const i64 life = nav.lifeAt(g.p[me].x, g.p[me].y);
+            if (life < FALL_INF) {
+                const i64 rem = life - sim.t0;
+                if (rem < H + 10 && rem + 2 > H) H = int(rem + 2);
+            }
+        }
+        const Res r = sim.run(g, mk_act(c.dx, c.dy, c.act, c.ax, c.ay), c.dx, c.dy, H, s2, follow_mode(c));
         if (r.myd > 0) {  // 都会死的时候：死得晚一点、离镖远一点的那个走法好
             e.pdead = true;
             e.pfall = r.mycause == K_FALL || (r.myd == 1 && r.mycause != K_DART) ||
@@ -1216,7 +1290,7 @@ struct Bot {
             return;
         }
         const int f1 = nav.get(r.x, r.y);
-        e.sc += (f0 >= 0 && f1 >= 0) ? i64(f0 - f1) * 40 : 0;
+        e.sc += (f0 >= 0 && f1 >= 0) ? i64(f0 - f1) * (40 + fleeK) : 0;
         if (collK > 0) {  // 脚下这块地快塌了：推演结束时站的那块地塌得越晚越好（余寿 ≥ LIFE_NEAR 的都算一样）
             const int v1 = int(std::min<i64>(std::max<i64>(0, i64(nav.lifeAt(r.x, r.y)) - sim.t0), i64(LIFE_NEAR)));
             e.sc += i64(v1 - life0) * collK;
@@ -1226,6 +1300,7 @@ struct Bot {
             const Map& M0 = gi->M();
             for (int q = 0; q < g.n; ++q) {
                 if (q == me || !armedFree[q] || r.opx[q] < 0) continue;
+                if (r.dartst == D_HAND && r.odst[q] == D_GROUND) continue;  // 推演完我拿着镖、他的还躺在地上：是他该怕我（p110）
                 i64 dd = ilen(r.x - r.opx[q], r.y - r.opy[q]);
                 i64 rr = g.d[q].st == D_HAND ? EXP_R : soonR[q];
                 if (g.p[q].unknown) {  // 藏在草丛里的：他可能已经挪到离我近 hideReach 的地方，而且我看不见他起手
@@ -1233,6 +1308,15 @@ struct Bot {
                     rr = gi->cfg.range + 300;
                 }
                 if (dd < rr && !wall_between(M0, r.x, r.y, r.opx[q], r.opy[q])) e.sc -= (rr - dd) * expK;
+            }
+        }
+        if (g.d[me].st == D_HAND) {  // 我也拿着镖（p104）：离拿着镖 / 马上拿到镖、又不是"贴上去打"那种的对手 ARM_R 以内（直线距离，没隔墙）就是互相都躲不开的距离，往退
+            const Map& M0 = gi->M();
+            for (int q = 0; q < g.n; ++q) {
+                if (q == me || !armedFree[q] || pasvQ[q] || r.opx[q] < 0) continue;
+                i64 dd = ilen(r.x - r.opx[q], r.y - r.opy[q]);
+                const i64 rr = g.d[q].st == D_HAND ? ARM_R : std::min<i64>(soonR[q], ARM_R);
+                if (dd < rr && !wall_between(M0, r.x, r.y, r.opx[q], r.opy[q])) e.sc -= (rr - dd) * ARM_K;
             }
         }
         if (hidK > 0) {  // 对手藏在草丛里、手里有镖：镖飞过来之前我一直看不见他，太近了躲不开（按直线距离算，隔墙不算）
@@ -1271,7 +1355,8 @@ struct Bot {
         if (s.kind == 6) H = 11 + s.delay;
         else if (s.kind == 1 || s.kind == 2 || s.kind == 5) H = 11;
         else if (s.kind == 3) H = 14;  // 踢晕 12 步、滑出去 3 米：看会不会滑进坑（没踢中在 run 里早停）
-        else if (s.kind == 4) H = 17;
+        else if (s.kind == 4) H = 21;  // 踢中在第 6～7 步、滑行 12 步后的最后一步判落坑：至少要 19 步才看得到（p107）
+        else if (s.kind == 7) H = 21;  // 同上（p114）
         if (c.kind == 4) H = 14;
         const Res r = sim.run(g, mk_act(c.dx, c.dy, c.act, c.ax, c.ay), c.dx, c.dy, H, s, follow_mode(c));
         if (r.myd > 0) {
@@ -1444,19 +1529,26 @@ struct Bot {
         bool flee = false;
         bool dartReach = true;
         bool tgtPassive = false;  // 目标拿着镖但很久没动手、一直站着：贴上去打的那种
-        // 站的地方要塌了：走到安全处的时间比剩的时间还长才逃
-        if (myFall < FALL_INF && myFall - o.t < 160) {
+        fleeK = 0;      // 每步重新判断（第一版忘了复位：逃过一次之后整局都按 30000 的权重直线冲向目标，被当靶子打）
+        stillPen = false;  // 同样每步重新判断（原来一旦置真就再也不复位）
+        // 站的地方要塌了：每步算一次到安全格（永久地面 / 240 步内不塌）的路。余量不多就逃，不再和对手周旋（p103）
+        if (myFall < FALL_INF && myFall - o.t < FLEE_LOOK) {
             std::vector<int> srcs;
             for (int v = 0; v < int(nav.ok.size()); ++v)
                 if (nav.ok[v] && nav.fall[v] > o.t + 240) srcs.push_back(v);
-            nav.dijkstra(srcs, o.t, 4000);
+            nav.dijkstra(srcs, o.t, 6000);
             i64 fs = nav.get(M.x, M.y);
-            if (fs < 0 || (fs / 25) + 6 > myFall - o.t) flee = true;
             if (fs < 0) {  // 按保守规则走不到安全格：不留 8 步余量再算一次（到达时还没塌就行）
                 nav.mrg = MARGIN;
-                nav.dijkstra(srcs, o.t, 4000);
+                nav.dijkstra(srcs, o.t, 6000);
                 nav.mrg = 8;
                 fs = nav.get(M.x, M.y);
+            }
+            if (fs < 0 || (fs / 25) + FLEE_SLACK > myFall - o.t) flee = true;
+            if (fs >= 0) {
+                const i64 slack = (myFall - o.t) - fs / 25;  // 到了安全格之后还能剩几步
+                if (slack < FLEE_S2) fleeK = FLEE_K2;
+                else if (slack < FLEE_S1) fleeK = FLEE_K1;
             }
         }
         if (!flee) {
@@ -1552,20 +1644,24 @@ struct Bot {
         }
         // 我手里没镖、对手拿着镖马上能扔：离他 EXP_R 以内就是靶子（躲不开、也挡不了）
         expK = 0;
-        for (int k = 0; k < MAXP; ++k) armedFree[k] = false;
-        if (MD.st != D_HAND) {
+        for (int k = 0; k < MAXP; ++k) {
+            armedFree[k] = false;
+            pasvQ[k] = false;
+        }
+        {  // 不管我手里有没有镖都算（p104：我拿着镖时也要和他保持 ARM_R）
             for (int k = 0; k < o.n; ++k) {
                 const Player& P = g.p[k];
                 const bool soon = P.unknown || P.st == S_FREE || ((P.st == S_THROWN || P.st == S_SLASHED || P.st == S_KICKED) && P.timer <= 2);
                 armedFree[k] = k != me && P.alive && !is_mate(*gi, k) && g.d[k].st == D_HAND && soon;
                 soonR[k] = EXP_R;
+                pasvQ[k] = k != me && P.alive && !is_mate(*gi, k) && !P.unknown && !sniper[k] && stillN[k] >= STAND_T && o.t - agroT[k] >= PROBE_T;
                 // 他的镖不在手里、但 SOON_T 步内能拿到（回程 / 躺在脚边）：我现在站进 SOON_R 以内，等他拿到镖就来不及退出去
                 if (k != me && P.alive && !is_mate(*gi, k) && g.d[k].st != D_HAND && steps_to_armed(g, k) <= SOON_T) {
                     armedFree[k] = true;
                     soonR[k] = SOON_R;
                 }
             }
-            expK = EXP_K;
+            expK = MD.st != D_HAND ? EXP_K : 0;
         }
         const i64 f0 = nav.get(M.x, M.y);
         for (int k = 0; k < o.n; ++k)  // 试探的镖早该到了、他还活着：他会躲
@@ -1737,7 +1833,14 @@ struct Bot {
                 const Res rp = sim.run(g, mk_act(c.dx, c.dy, c.act, c.ax, c.ay), c.dx, c.dy, 3, st);
                 if ((rp.oppd > 0 || rp.oppStun > 0) && rp.myd < 0 && meleeSure(g, o, tgt, c)) {  // 换几种他可能的位置也都够得着（p90）
                     Eval e;
+                    i64 kickBonus = 0;
+                    if (rp.oppd <= 0 && MD.st != D_HAND) {  // 空手的近战是踢：接着看他滑出去落不落坑（p109）
+                        const Res rk = sim.run(g, mk_act(c.dx, c.dy, c.act, c.ax, c.ay), c.dx, c.dy, 15, st, 0);
+                        if (rk.oppd > 0 && rk.myd < 0) kickBonus = PIT_KICK;
+                    }
                     c.score = scen_score(g, c, scns, f0, tgt, e);
+                    if (e.dw > 0) kickBonus = 0;  // 这个走法本身会在某个威胁情景里死掉：加分不能盖过死亡
+                    c.score += kickBonus;
                     extra.push_back(c);
                 }
             }
@@ -1768,7 +1871,7 @@ struct Bot {
             // 挡镖：对飞来的对手的镖挥砍
             if (MD.st == D_HAND && !time_up(T_ACT_END)) {
                 for (const Scn& s : scns) {
-                    if (s.kind != 1 || s.newdart || s.ox || s.oy) continue;
+                    if (s.kind != 1 || s.newdart || s.who < 0) continue;  // 去程镖的情景带 ±250 的出手点偏差：都挡（原来把这些排除了，挡镖候选从不出现）
                     const Dart& D = g.d[s.who];
                     const i64 spd = dart_step_len(cf, D);
                     const i64 nx = D.x + rdiv(D.vx * spd, 1000), ny = D.y + rdiv(D.vy * spd, 1000);
@@ -1784,26 +1887,9 @@ struct Bot {
                     break;
                 }
             }
-            // 冲刺接近战：目标被锁住，或者手里没镖、够近
-            if (tgt >= 0 && M.cd == 0 && bestd <= ipow2(4300) && bestd > ipow2(1700) && !time_up(T_ACT_END)) {
-                const Player& T = g.p[tgt];
-                const bool locked = (T.st == S_SLASHED || T.st == S_RECALL || T.st == S_STUN || T.st == S_THROWN || T.st == S_KICKED) && T.timer >= 3;
-                if (locked || g.d[tgt].st != D_HAND) {
-                    Cand c = base;
-                    c.kind = 3;
-                    c.act = A_DASH;
-                    c.ax = T.x + T.vx * 2 - M.x;
-                    c.ay = T.y + T.vy * 2 - M.y;
-                    c.dx = 0;
-                    c.dy = 0;
-                    const Res rp = sim.run(g, mk_act(0, 0, c.act, c.ax, c.ay), 0, 0, 9, scns[0], 1);
-                    if (rp.oppd > 0 && rp.myd < 0) {
-                        Eval e;
-                        c.score = scen_score(g, c, scns, f0, tgt, e);
-                        extra.push_back(c);
-                    }
-                }
-            }
+            // 这里原来还有一个"冲刺接近战"候选（冲过去砍 / 踢）。推演不看着目标，它从来不出现；修好之后实测更差
+            // （踢空后硬直 5 步、贴脸被反踢进坑），整段删了，见说明第 6 节（p113）。
+
         }
         // 召回：镖在地上、周围没人、走过去很远
         if (freeNow && cf.recall && MD.st == D_GROUND && !time_up(T_ACT_END)) {
