@@ -1,0 +1,11 @@
+{
+  "author": "小周子",
+  "github": "zzhou23",
+  "name": "离岸流",
+  "description": "基于 Undertow：补强塌陷与坑边避险，四人局提防空手近战捡漏。",
+  "written_by": "ai",
+  "model": "Opus 5.5",
+  "tool": "Claude Code",
+  "based_on": "community/boomerang/saner123321__undertow（MIT）",
+  "license": "MIT"
+}
