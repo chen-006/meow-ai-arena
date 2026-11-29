@@ -7,7 +7,7 @@
     "workspace/bots/mid.exe": "0088ae09a750eb872a565a598798bbbd03a3ef7a7677e29bcf14ad89416678e1",
     "workspace/bots/strong.exe": "e1b6a977c37546ab110c2b29b2642a88b7892cc3fa42199c710c9b0d26aacbd5"
   },
-  "file_count": 496,
+  "file_count": 504,
   "files": {
     "analysis/data/00_六回合正式成绩.csv": {
       "sha256": "6f9ef903040e5421bdceb4cc62e84bb6507e84c6c1f8057a341a63d21e4aa61a",
@@ -1992,6 +1992,38 @@
     "workspace/默认布阵/piers/布阵.json": {
       "sha256": "6216c94114fdebae362837433845d345279d3dbe39d678036349ed85b14fa53a",
       "bytes": 248
+    },
+    "rank-ladder/analyze_matchups.py": {
+      "sha256": "43acdef8706d341b99039b611147e42abbc4db5f76f728de424c84c374a57b90",
+      "bytes": 7647
+    },
+    "rank-ladder/bt.py": {
+      "sha256": "97b846c6befbfae69426154da028429c7be73f58b20f54856a37431443befed5",
+      "bytes": 4955
+    },
+    "rank-ladder/ladder.py": {
+      "sha256": "9fe70e334c74370290563799f2e1c59e6f4257ca60e3463de3292ca3fbe20d46",
+      "bytes": 36207
+    },
+    "rank-ladder/pairing.py": {
+      "sha256": "bdd109fc45a3e18ffbc1a74110f9d29bf019a230394aa98f696ba4d794684614",
+      "bytes": 2311
+    },
+    "rank-ladder/README.md": {
+      "sha256": "3307fad7b691f7381b94699ab1f0ccab22c9101218e47bc6e3b6a10b531c72f3",
+      "bytes": 8680
+    },
+    "rank-ladder/simulate_pairing.py": {
+      "sha256": "a73f4bcfa0146c40595cb1882664b149a0ff7a1c87bb15ff9de01e76f497e7f8",
+      "bytes": 14077
+    },
+    "rank-ladder/data/pairs_20261128.json": {
+      "sha256": "cbffa6a0c9b7288495ecdd2101162f495f7d69d5472722d09eb8d4cb4c3fa4f2",
+      "bytes": 79979
+    },
+    "rank-ladder/data/sim_50_neighbors.json": {
+      "sha256": "29e4ad1d17682ef6e9c2e982c3dda25a19929a6a0e597bebf5c504044ca46950",
+      "bytes": 7264
     }
   }
 }

@@ -1,0 +1,7089 @@
+{
+"note": "现役版本之间的逐对战绩（玩家匿名），来自线上库 11-28 副本，清零重打前",
+"pairs": [
+{
+"a": "astra",
+"b": "P001",
+"wins_a": 19,
+"draws": 0,
+"losses_a": 23
+},
+{
+"a": "astra",
+"b": "P002",
+"wins_a": 80,
+"draws": 1,
+"losses_a": 83
+},
+{
+"a": "astra",
+"b": "P003",
+"wins_a": 8,
+"draws": 0,
+"losses_a": 12
+},
+{
+"a": "astra",
+"b": "P004",
+"wins_a": 20,
+"draws": 0,
+"losses_a": 38
+},
+{
+"a": "astra",
+"b": "P007",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 20
+},
+{
+"a": "astra",
+"b": "P009",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "astra",
+"b": "P011",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "astra",
+"b": "P013",
+"wins_a": 0,
+"draws": 1,
+"losses_a": 11
+},
+{
+"a": "astra",
+"b": "P014",
+"wins_a": 17,
+"draws": 1,
+"losses_a": 14
+},
+{
+"a": "astra",
+"b": "P015",
+"wins_a": 16,
+"draws": 0,
+"losses_a": 36
+},
+{
+"a": "astra",
+"b": "P016",
+"wins_a": 10,
+"draws": 3,
+"losses_a": 21
+},
+{
+"a": "astra",
+"b": "P017",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 38
+},
+{
+"a": "astra",
+"b": "P018",
+"wins_a": 40,
+"draws": 0,
+"losses_a": 10
+},
+{
+"a": "astra",
+"b": "P019",
+"wins_a": 33,
+"draws": 1,
+"losses_a": 8
+},
+{
+"a": "astra",
+"b": "P020",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "astra",
+"b": "P021",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "astra",
+"b": "P022",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "astra",
+"b": "P024",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "astra",
+"b": "P025",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "astra",
+"b": "P026",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "astra",
+"b": "P027",
+"wins_a": 29,
+"draws": 0,
+"losses_a": 33
+},
+{
+"a": "astra",
+"b": "P028",
+"wins_a": 15,
+"draws": 0,
+"losses_a": 37
+},
+{
+"a": "astra",
+"b": "P029",
+"wins_a": 45,
+"draws": 4,
+"losses_a": 133
+},
+{
+"a": "astra",
+"b": "P031",
+"wins_a": 8,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "astra",
+"b": "P032",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "astra",
+"b": "P033",
+"wins_a": 28,
+"draws": 3,
+"losses_a": 27
+},
+{
+"a": "astra",
+"b": "P034",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 64
+},
+{
+"a": "astra",
+"b": "P035",
+"wins_a": 9,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "astra",
+"b": "P036",
+"wins_a": 20,
+"draws": 3,
+"losses_a": 55
+},
+{
+"a": "astra",
+"b": "P037",
+"wins_a": 22,
+"draws": 0,
+"losses_a": 10
+},
+{
+"a": "astra",
+"b": "P038",
+"wins_a": 6,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "astra",
+"b": "P039",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 11
+},
+{
+"a": "astra",
+"b": "P040",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "astra",
+"b": "P041",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "astra-t",
+"b": "P001",
+"wins_a": 30,
+"draws": 0,
+"losses_a": 16
+},
+{
+"a": "astra-t",
+"b": "P002",
+"wins_a": 81,
+"draws": 0,
+"losses_a": 83
+},
+{
+"a": "astra-t",
+"b": "P003",
+"wins_a": 14,
+"draws": 1,
+"losses_a": 7
+},
+{
+"a": "astra-t",
+"b": "P004",
+"wins_a": 30,
+"draws": 0,
+"losses_a": 30
+},
+{
+"a": "astra-t",
+"b": "P005",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "astra-t",
+"b": "P007",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 22
+},
+{
+"a": "astra-t",
+"b": "P008",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "astra-t",
+"b": "P009",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "astra-t",
+"b": "P011",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "astra-t",
+"b": "P013",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 10
+},
+{
+"a": "astra-t",
+"b": "P014",
+"wins_a": 11,
+"draws": 0,
+"losses_a": 23
+},
+{
+"a": "astra-t",
+"b": "P015",
+"wins_a": 23,
+"draws": 0,
+"losses_a": 29
+},
+{
+"a": "astra-t",
+"b": "P016",
+"wins_a": 16,
+"draws": 1,
+"losses_a": 17
+},
+{
+"a": "astra-t",
+"b": "P017",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 39
+},
+{
+"a": "astra-t",
+"b": "P018",
+"wins_a": 41,
+"draws": 1,
+"losses_a": 8
+},
+{
+"a": "astra-t",
+"b": "P019",
+"wins_a": 31,
+"draws": 0,
+"losses_a": 13
+},
+{
+"a": "astra-t",
+"b": "P020",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 14
+},
+{
+"a": "astra-t",
+"b": "P021",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "astra-t",
+"b": "P022",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "astra-t",
+"b": "P023",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "astra-t",
+"b": "P024",
+"wins_a": 0,
+"draws": 1,
+"losses_a": 1
+},
+{
+"a": "astra-t",
+"b": "P025",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "astra-t",
+"b": "P026",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "astra-t",
+"b": "P027",
+"wins_a": 29,
+"draws": 0,
+"losses_a": 35
+},
+{
+"a": "astra-t",
+"b": "P028",
+"wins_a": 31,
+"draws": 0,
+"losses_a": 23
+},
+{
+"a": "astra-t",
+"b": "P029",
+"wins_a": 71,
+"draws": 2,
+"losses_a": 151
+},
+{
+"a": "astra-t",
+"b": "P031",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "astra-t",
+"b": "P032",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "astra-t",
+"b": "P033",
+"wins_a": 16,
+"draws": 0,
+"losses_a": 46
+},
+{
+"a": "astra-t",
+"b": "P034",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 62
+},
+{
+"a": "astra-t",
+"b": "P035",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "astra-t",
+"b": "P036",
+"wins_a": 17,
+"draws": 5,
+"losses_a": 56
+},
+{
+"a": "astra-t",
+"b": "P037",
+"wins_a": 7,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "astra-t",
+"b": "P038",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 11
+},
+{
+"a": "astra-t",
+"b": "P039",
+"wins_a": 7,
+"draws": 1,
+"losses_a": 10
+},
+{
+"a": "astra-t",
+"b": "P040",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 8
+},
+{
+"a": "astra-t",
+"b": "P041",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "carbon",
+"b": "P001",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "carbon",
+"b": "P002",
+"wins_a": 8,
+"draws": 0,
+"losses_a": 38
+},
+{
+"a": "carbon",
+"b": "P004",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "carbon",
+"b": "P006",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "carbon",
+"b": "P010",
+"wins_a": 13,
+"draws": 0,
+"losses_a": 9
+},
+{
+"a": "carbon",
+"b": "P013",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "carbon",
+"b": "P018",
+"wins_a": 66,
+"draws": 1,
+"losses_a": 93
+},
+{
+"a": "carbon",
+"b": "P019",
+"wins_a": 15,
+"draws": 1,
+"losses_a": 28
+},
+{
+"a": "carbon",
+"b": "P027",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "carbon",
+"b": "P028",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "carbon",
+"b": "P029",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 15
+},
+{
+"a": "carbon",
+"b": "P035",
+"wins_a": 48,
+"draws": 0,
+"losses_a": 44
+},
+{
+"a": "carbon",
+"b": "P037",
+"wins_a": 36,
+"draws": 1,
+"losses_a": 35
+},
+{
+"a": "carbon",
+"b": "P041",
+"wins_a": 28,
+"draws": 0,
+"losses_a": 28
+},
+{
+"a": "carbon-t",
+"b": "P001",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "carbon-t",
+"b": "P002",
+"wins_a": 12,
+"draws": 0,
+"losses_a": 68
+},
+{
+"a": "carbon-t",
+"b": "P004",
+"wins_a": 7,
+"draws": 1,
+"losses_a": 44
+},
+{
+"a": "carbon-t",
+"b": "P007",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "carbon-t",
+"b": "P010",
+"wins_a": 6,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "carbon-t",
+"b": "P014",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 11
+},
+{
+"a": "carbon-t",
+"b": "P016",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "carbon-t",
+"b": "P018",
+"wins_a": 70,
+"draws": 3,
+"losses_a": 65
+},
+{
+"a": "carbon-t",
+"b": "P019",
+"wins_a": 15,
+"draws": 0,
+"losses_a": 37
+},
+{
+"a": "carbon-t",
+"b": "P020",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "carbon-t",
+"b": "P027",
+"wins_a": 9,
+"draws": 0,
+"losses_a": 43
+},
+{
+"a": "carbon-t",
+"b": "P028",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "carbon-t",
+"b": "P029",
+"wins_a": 10,
+"draws": 0,
+"losses_a": 36
+},
+{
+"a": "carbon-t",
+"b": "P031",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "carbon-t",
+"b": "P033",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 8
+},
+{
+"a": "carbon-t",
+"b": "P035",
+"wins_a": 53,
+"draws": 1,
+"losses_a": 12
+},
+{
+"a": "carbon-t",
+"b": "P037",
+"wins_a": 55,
+"draws": 1,
+"losses_a": 28
+},
+{
+"a": "carbon-t",
+"b": "P040",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "carbon-t",
+"b": "P041",
+"wins_a": 36,
+"draws": 1,
+"losses_a": 17
+},
+{
+"a": "deepseek",
+"b": "P001",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "deepseek",
+"b": "P002",
+"wins_a": 0,
+"draws": 1,
+"losses_a": 23
+},
+{
+"a": "deepseek",
+"b": "P006",
+"wins_a": 119,
+"draws": 0,
+"losses_a": 31
+},
+{
+"a": "deepseek",
+"b": "P010",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "deepseek",
+"b": "P013",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "deepseek",
+"b": "P018",
+"wins_a": 25,
+"draws": 1,
+"losses_a": 58
+},
+{
+"a": "deepseek",
+"b": "P019",
+"wins_a": 15,
+"draws": 1,
+"losses_a": 26
+},
+{
+"a": "deepseek",
+"b": "P027",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "deepseek",
+"b": "P029",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "deepseek",
+"b": "P035",
+"wins_a": 49,
+"draws": 2,
+"losses_a": 49
+},
+{
+"a": "deepseek",
+"b": "P037",
+"wins_a": 32,
+"draws": 0,
+"losses_a": 40
+},
+{
+"a": "deepseek",
+"b": "P038",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "deepseek",
+"b": "P041",
+"wins_a": 29,
+"draws": 0,
+"losses_a": 25
+},
+{
+"a": "deepseek-t",
+"b": "P001",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "deepseek-t",
+"b": "P002",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 24
+},
+{
+"a": "deepseek-t",
+"b": "P003",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "deepseek-t",
+"b": "P006",
+"wins_a": 109,
+"draws": 0,
+"losses_a": 41
+},
+{
+"a": "deepseek-t",
+"b": "P010",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "deepseek-t",
+"b": "P017",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "deepseek-t",
+"b": "P018",
+"wins_a": 26,
+"draws": 1,
+"losses_a": 73
+},
+{
+"a": "deepseek-t",
+"b": "P019",
+"wins_a": 8,
+"draws": 0,
+"losses_a": 36
+},
+{
+"a": "deepseek-t",
+"b": "P020",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "deepseek-t",
+"b": "P028",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "deepseek-t",
+"b": "P029",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "deepseek-t",
+"b": "P034",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "deepseek-t",
+"b": "P035",
+"wins_a": 30,
+"draws": 3,
+"losses_a": 39
+},
+{
+"a": "deepseek-t",
+"b": "P037",
+"wins_a": 18,
+"draws": 0,
+"losses_a": 36
+},
+{
+"a": "deepseek-t",
+"b": "P038",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "deepseek-t",
+"b": "P041",
+"wins_a": 32,
+"draws": 1,
+"losses_a": 31
+},
+{
+"a": "doubao",
+"b": "P006",
+"wins_a": 72,
+"draws": 1,
+"losses_a": 79
+},
+{
+"a": "doubao",
+"b": "P018",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "doubao",
+"b": "P027",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "doubao",
+"b": "P035",
+"wins_a": 4,
+"draws": 1,
+"losses_a": 23
+},
+{
+"a": "doubao",
+"b": "P037",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "doubao",
+"b": "P041",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 22
+},
+{
+"a": "fable",
+"b": "P001",
+"wins_a": 0,
+"draws": 1,
+"losses_a": 17
+},
+{
+"a": "fable",
+"b": "P002",
+"wins_a": 16,
+"draws": 2,
+"losses_a": 62
+},
+{
+"a": "fable",
+"b": "P004",
+"wins_a": 13,
+"draws": 0,
+"losses_a": 39
+},
+{
+"a": "fable",
+"b": "P007",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "fable",
+"b": "P010",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "fable",
+"b": "P011",
+"wins_a": 0,
+"draws": 1,
+"losses_a": 1
+},
+{
+"a": "fable",
+"b": "P013",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "fable",
+"b": "P014",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 17
+},
+{
+"a": "fable",
+"b": "P015",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "fable",
+"b": "P016",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "fable",
+"b": "P018",
+"wins_a": 61,
+"draws": 2,
+"losses_a": 69
+},
+{
+"a": "fable",
+"b": "P019",
+"wins_a": 37,
+"draws": 1,
+"losses_a": 18
+},
+{
+"a": "fable",
+"b": "P020",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "fable",
+"b": "P027",
+"wins_a": 14,
+"draws": 0,
+"losses_a": 38
+},
+{
+"a": "fable",
+"b": "P028",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "fable",
+"b": "P029",
+"wins_a": 9,
+"draws": 0,
+"losses_a": 33
+},
+{
+"a": "fable",
+"b": "P031",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "fable",
+"b": "P033",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 30
+},
+{
+"a": "fable",
+"b": "P034",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "fable",
+"b": "P035",
+"wins_a": 36,
+"draws": 0,
+"losses_a": 10
+},
+{
+"a": "fable",
+"b": "P036",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "fable",
+"b": "P037",
+"wins_a": 38,
+"draws": 0,
+"losses_a": 40
+},
+{
+"a": "fable",
+"b": "P040",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "fable",
+"b": "P041",
+"wins_a": 35,
+"draws": 0,
+"losses_a": 19
+},
+{
+"a": "fable-t",
+"b": "P001",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 8
+},
+{
+"a": "fable-t",
+"b": "P002",
+"wins_a": 11,
+"draws": 2,
+"losses_a": 89
+},
+{
+"a": "fable-t",
+"b": "P004",
+"wins_a": 9,
+"draws": 0,
+"losses_a": 41
+},
+{
+"a": "fable-t",
+"b": "P006",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "fable-t",
+"b": "P007",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "fable-t",
+"b": "P010",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "fable-t",
+"b": "P014",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "fable-t",
+"b": "P016",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 17
+},
+{
+"a": "fable-t",
+"b": "P017",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "fable-t",
+"b": "P018",
+"wins_a": 64,
+"draws": 4,
+"losses_a": 62
+},
+{
+"a": "fable-t",
+"b": "P019",
+"wins_a": 27,
+"draws": 0,
+"losses_a": 23
+},
+{
+"a": "fable-t",
+"b": "P020",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "fable-t",
+"b": "P027",
+"wins_a": 9,
+"draws": 0,
+"losses_a": 41
+},
+{
+"a": "fable-t",
+"b": "P028",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "fable-t",
+"b": "P029",
+"wins_a": 10,
+"draws": 0,
+"losses_a": 34
+},
+{
+"a": "fable-t",
+"b": "P031",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "fable-t",
+"b": "P033",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 7
+},
+{
+"a": "fable-t",
+"b": "P034",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "fable-t",
+"b": "P035",
+"wins_a": 43,
+"draws": 0,
+"losses_a": 13
+},
+{
+"a": "fable-t",
+"b": "P037",
+"wins_a": 46,
+"draws": 1,
+"losses_a": 37
+},
+{
+"a": "fable-t",
+"b": "P039",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "fable-t",
+"b": "P041",
+"wins_a": 31,
+"draws": 2,
+"losses_a": 21
+},
+{
+"a": "glm",
+"b": "P001",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "glm",
+"b": "P002",
+"wins_a": 9,
+"draws": 0,
+"losses_a": 33
+},
+{
+"a": "glm",
+"b": "P004",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "glm",
+"b": "P006",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "glm",
+"b": "P010",
+"wins_a": 6,
+"draws": 0,
+"losses_a": 12
+},
+{
+"a": "glm",
+"b": "P014",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "glm",
+"b": "P016",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "glm",
+"b": "P017",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "glm",
+"b": "P018",
+"wins_a": 66,
+"draws": 2,
+"losses_a": 74
+},
+{
+"a": "glm",
+"b": "P019",
+"wins_a": 16,
+"draws": 0,
+"losses_a": 26
+},
+{
+"a": "glm",
+"b": "P020",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "glm",
+"b": "P027",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 10
+},
+{
+"a": "glm",
+"b": "P028",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "glm",
+"b": "P029",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "glm",
+"b": "P034",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "glm",
+"b": "P035",
+"wins_a": 53,
+"draws": 0,
+"losses_a": 35
+},
+{
+"a": "glm",
+"b": "P037",
+"wins_a": 37,
+"draws": 1,
+"losses_a": 36
+},
+{
+"a": "glm",
+"b": "P040",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "glm",
+"b": "P041",
+"wins_a": 36,
+"draws": 1,
+"losses_a": 17
+},
+{
+"a": "glm-t",
+"b": "P001",
+"wins_a": 5,
+"draws": 2,
+"losses_a": 23
+},
+{
+"a": "glm-t",
+"b": "P002",
+"wins_a": 20,
+"draws": 1,
+"losses_a": 53
+},
+{
+"a": "glm-t",
+"b": "P003",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "glm-t",
+"b": "P004",
+"wins_a": 10,
+"draws": 0,
+"losses_a": 42
+},
+{
+"a": "glm-t",
+"b": "P006",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "glm-t",
+"b": "P007",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "glm-t",
+"b": "P010",
+"wins_a": 1,
+"draws": 1,
+"losses_a": 0
+},
+{
+"a": "glm-t",
+"b": "P013",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "glm-t",
+"b": "P014",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 13
+},
+{
+"a": "glm-t",
+"b": "P015",
+"wins_a": 4,
+"draws": 1,
+"losses_a": 21
+},
+{
+"a": "glm-t",
+"b": "P016",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 18
+},
+{
+"a": "glm-t",
+"b": "P017",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "glm-t",
+"b": "P018",
+"wins_a": 82,
+"draws": 1,
+"losses_a": 57
+},
+{
+"a": "glm-t",
+"b": "P019",
+"wins_a": 19,
+"draws": 1,
+"losses_a": 38
+},
+{
+"a": "glm-t",
+"b": "P020",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "glm-t",
+"b": "P027",
+"wins_a": 10,
+"draws": 0,
+"losses_a": 42
+},
+{
+"a": "glm-t",
+"b": "P028",
+"wins_a": 3,
+"draws": 3,
+"losses_a": 18
+},
+{
+"a": "glm-t",
+"b": "P029",
+"wins_a": 12,
+"draws": 2,
+"losses_a": 22
+},
+{
+"a": "glm-t",
+"b": "P031",
+"wins_a": 2,
+"draws": 1,
+"losses_a": 5
+},
+{
+"a": "glm-t",
+"b": "P032",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "glm-t",
+"b": "P033",
+"wins_a": 8,
+"draws": 0,
+"losses_a": 28
+},
+{
+"a": "glm-t",
+"b": "P034",
+"wins_a": 7,
+"draws": 0,
+"losses_a": 29
+},
+{
+"a": "glm-t",
+"b": "P035",
+"wins_a": 48,
+"draws": 1,
+"losses_a": 7
+},
+{
+"a": "glm-t",
+"b": "P036",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "glm-t",
+"b": "P037",
+"wins_a": 53,
+"draws": 0,
+"losses_a": 23
+},
+{
+"a": "glm-t",
+"b": "P038",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 7
+},
+{
+"a": "glm-t",
+"b": "P040",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "glm-t",
+"b": "P041",
+"wins_a": 33,
+"draws": 0,
+"losses_a": 21
+},
+{
+"a": "grok",
+"b": "P001",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "grok",
+"b": "P002",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 27
+},
+{
+"a": "grok",
+"b": "P004",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "grok",
+"b": "P006",
+"wins_a": 97,
+"draws": 0,
+"losses_a": 39
+},
+{
+"a": "grok",
+"b": "P010",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 8
+},
+{
+"a": "grok",
+"b": "P014",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "grok",
+"b": "P018",
+"wins_a": 50,
+"draws": 3,
+"losses_a": 61
+},
+{
+"a": "grok",
+"b": "P019",
+"wins_a": 10,
+"draws": 0,
+"losses_a": 32
+},
+{
+"a": "grok",
+"b": "P027",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "grok",
+"b": "P029",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 10
+},
+{
+"a": "grok",
+"b": "P035",
+"wins_a": 62,
+"draws": 3,
+"losses_a": 49
+},
+{
+"a": "grok",
+"b": "P037",
+"wins_a": 27,
+"draws": 0,
+"losses_a": 49
+},
+{
+"a": "grok",
+"b": "P038",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "grok",
+"b": "P041",
+"wins_a": 25,
+"draws": 0,
+"losses_a": 29
+},
+{
+"a": "grok-t",
+"b": "P001",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "grok-t",
+"b": "P002",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 25
+},
+{
+"a": "grok-t",
+"b": "P006",
+"wins_a": 103,
+"draws": 0,
+"losses_a": 35
+},
+{
+"a": "grok-t",
+"b": "P010",
+"wins_a": 7,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "grok-t",
+"b": "P014",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "grok-t",
+"b": "P015",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "grok-t",
+"b": "P016",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "grok-t",
+"b": "P018",
+"wins_a": 49,
+"draws": 2,
+"losses_a": 75
+},
+{
+"a": "grok-t",
+"b": "P019",
+"wins_a": 17,
+"draws": 0,
+"losses_a": 25
+},
+{
+"a": "grok-t",
+"b": "P020",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "grok-t",
+"b": "P027",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "grok-t",
+"b": "P029",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "grok-t",
+"b": "P035",
+"wins_a": 34,
+"draws": 0,
+"losses_a": 30
+},
+{
+"a": "grok-t",
+"b": "P037",
+"wins_a": 37,
+"draws": 0,
+"losses_a": 43
+},
+{
+"a": "grok-t",
+"b": "P038",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "grok-t",
+"b": "P039",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "grok-t",
+"b": "P041",
+"wins_a": 35,
+"draws": 0,
+"losses_a": 21
+},
+{
+"a": "hydrogen",
+"b": "P001",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 7
+},
+{
+"a": "hydrogen",
+"b": "P002",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 47
+},
+{
+"a": "hydrogen",
+"b": "P003",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "hydrogen",
+"b": "P004",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "hydrogen",
+"b": "P006",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "hydrogen",
+"b": "P010",
+"wins_a": 9,
+"draws": 1,
+"losses_a": 8
+},
+{
+"a": "hydrogen",
+"b": "P013",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "hydrogen",
+"b": "P015",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "hydrogen",
+"b": "P016",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "hydrogen",
+"b": "P018",
+"wins_a": 49,
+"draws": 1,
+"losses_a": 92
+},
+{
+"a": "hydrogen",
+"b": "P019",
+"wins_a": 21,
+"draws": 0,
+"losses_a": 23
+},
+{
+"a": "hydrogen",
+"b": "P020",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "hydrogen",
+"b": "P027",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "hydrogen",
+"b": "P029",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 27
+},
+{
+"a": "hydrogen",
+"b": "P035",
+"wins_a": 39,
+"draws": 1,
+"losses_a": 38
+},
+{
+"a": "hydrogen",
+"b": "P037",
+"wins_a": 55,
+"draws": 0,
+"losses_a": 47
+},
+{
+"a": "hydrogen",
+"b": "P038",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "hydrogen",
+"b": "P041",
+"wins_a": 42,
+"draws": 0,
+"losses_a": 12
+},
+{
+"a": "hydrogen-t",
+"b": "P001",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "hydrogen-t",
+"b": "P002",
+"wins_a": 8,
+"draws": 0,
+"losses_a": 40
+},
+{
+"a": "hydrogen-t",
+"b": "P006",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "hydrogen-t",
+"b": "P010",
+"wins_a": 8,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "hydrogen-t",
+"b": "P013",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "hydrogen-t",
+"b": "P016",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "hydrogen-t",
+"b": "P018",
+"wins_a": 35,
+"draws": 3,
+"losses_a": 80
+},
+{
+"a": "hydrogen-t",
+"b": "P019",
+"wins_a": 12,
+"draws": 1,
+"losses_a": 29
+},
+{
+"a": "hydrogen-t",
+"b": "P027",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "hydrogen-t",
+"b": "P028",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "hydrogen-t",
+"b": "P029",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "hydrogen-t",
+"b": "P035",
+"wins_a": 42,
+"draws": 6,
+"losses_a": 46
+},
+{
+"a": "hydrogen-t",
+"b": "P037",
+"wins_a": 29,
+"draws": 0,
+"losses_a": 59
+},
+{
+"a": "hydrogen-t",
+"b": "P039",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "hydrogen-t",
+"b": "P041",
+"wins_a": 36,
+"draws": 1,
+"losses_a": 17
+},
+{
+"a": "kimi",
+"b": "P002",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 7
+},
+{
+"a": "kimi",
+"b": "P006",
+"wins_a": 96,
+"draws": 0,
+"losses_a": 56
+},
+{
+"a": "kimi",
+"b": "P010",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "kimi",
+"b": "P018",
+"wins_a": 9,
+"draws": 0,
+"losses_a": 53
+},
+{
+"a": "kimi",
+"b": "P019",
+"wins_a": 10,
+"draws": 0,
+"losses_a": 32
+},
+{
+"a": "kimi",
+"b": "P025",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "kimi",
+"b": "P027",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "kimi",
+"b": "P028",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "kimi",
+"b": "P029",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "kimi",
+"b": "P035",
+"wins_a": 24,
+"draws": 1,
+"losses_a": 55
+},
+{
+"a": "kimi",
+"b": "P037",
+"wins_a": 17,
+"draws": 1,
+"losses_a": 34
+},
+{
+"a": "kimi",
+"b": "P038",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "kimi",
+"b": "P041",
+"wins_a": 30,
+"draws": 1,
+"losses_a": 27
+},
+{
+"a": "kimi-t",
+"b": "P001",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "kimi-t",
+"b": "P002",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "kimi-t",
+"b": "P006",
+"wins_a": 107,
+"draws": 2,
+"losses_a": 43
+},
+{
+"a": "kimi-t",
+"b": "P014",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "kimi-t",
+"b": "P016",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "kimi-t",
+"b": "P018",
+"wins_a": 13,
+"draws": 0,
+"losses_a": 49
+},
+{
+"a": "kimi-t",
+"b": "P019",
+"wins_a": 3,
+"draws": 1,
+"losses_a": 30
+},
+{
+"a": "kimi-t",
+"b": "P027",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "kimi-t",
+"b": "P029",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "kimi-t",
+"b": "P035",
+"wins_a": 21,
+"draws": 1,
+"losses_a": 72
+},
+{
+"a": "kimi-t",
+"b": "P037",
+"wins_a": 16,
+"draws": 0,
+"losses_a": 24
+},
+{
+"a": "kimi-t",
+"b": "P041",
+"wins_a": 24,
+"draws": 0,
+"losses_a": 30
+},
+{
+"a": "mid",
+"b": "P006",
+"wins_a": 63,
+"draws": 0,
+"losses_a": 115
+},
+{
+"a": "mid",
+"b": "P035",
+"wins_a": 11,
+"draws": 0,
+"losses_a": 25
+},
+{
+"a": "mid",
+"b": "P036",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "mid",
+"b": "P037",
+"wins_a": 1,
+"draws": 2,
+"losses_a": 1
+},
+{
+"a": "mid",
+"b": "P038",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "mid",
+"b": "P041",
+"wins_a": 6,
+"draws": 1,
+"losses_a": 27
+},
+{
+"a": "mimo",
+"b": "P006",
+"wins_a": 95,
+"draws": 0,
+"losses_a": 73
+},
+{
+"a": "mimo",
+"b": "P018",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "mimo",
+"b": "P019",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "mimo",
+"b": "P035",
+"wins_a": 10,
+"draws": 0,
+"losses_a": 34
+},
+{
+"a": "mimo",
+"b": "P037",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 12
+},
+{
+"a": "mimo",
+"b": "P038",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "mimo",
+"b": "P041",
+"wins_a": 14,
+"draws": 0,
+"losses_a": 40
+},
+{
+"a": "opus",
+"b": "P001",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "opus",
+"b": "P002",
+"wins_a": 12,
+"draws": 0,
+"losses_a": 46
+},
+{
+"a": "opus",
+"b": "P003",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "opus",
+"b": "P007",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "opus",
+"b": "P010",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "opus",
+"b": "P013",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "opus",
+"b": "P014",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "opus",
+"b": "P016",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "opus",
+"b": "P018",
+"wins_a": 72,
+"draws": 0,
+"losses_a": 64
+},
+{
+"a": "opus",
+"b": "P019",
+"wins_a": 20,
+"draws": 0,
+"losses_a": 28
+},
+{
+"a": "opus",
+"b": "P027",
+"wins_a": 12,
+"draws": 1,
+"losses_a": 33
+},
+{
+"a": "opus",
+"b": "P028",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "opus",
+"b": "P029",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 39
+},
+{
+"a": "opus",
+"b": "P031",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "opus",
+"b": "P033",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "opus",
+"b": "P035",
+"wins_a": 41,
+"draws": 0,
+"losses_a": 19
+},
+{
+"a": "opus",
+"b": "P037",
+"wins_a": 29,
+"draws": 1,
+"losses_a": 56
+},
+{
+"a": "opus",
+"b": "P038",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "opus",
+"b": "P040",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "opus",
+"b": "P041",
+"wins_a": 36,
+"draws": 1,
+"losses_a": 17
+},
+{
+"a": "opus-t",
+"b": "P001",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 7
+},
+{
+"a": "opus-t",
+"b": "P002",
+"wins_a": 12,
+"draws": 0,
+"losses_a": 58
+},
+{
+"a": "opus-t",
+"b": "P004",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 17
+},
+{
+"a": "opus-t",
+"b": "P010",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "opus-t",
+"b": "P014",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "opus-t",
+"b": "P016",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "opus-t",
+"b": "P018",
+"wins_a": 73,
+"draws": 1,
+"losses_a": 70
+},
+{
+"a": "opus-t",
+"b": "P019",
+"wins_a": 25,
+"draws": 1,
+"losses_a": 24
+},
+{
+"a": "opus-t",
+"b": "P020",
+"wins_a": 5,
+"draws": 1,
+"losses_a": 6
+},
+{
+"a": "opus-t",
+"b": "P027",
+"wins_a": 9,
+"draws": 0,
+"losses_a": 41
+},
+{
+"a": "opus-t",
+"b": "P028",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 8
+},
+{
+"a": "opus-t",
+"b": "P029",
+"wins_a": 6,
+"draws": 0,
+"losses_a": 32
+},
+{
+"a": "opus-t",
+"b": "P030",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "opus-t",
+"b": "P031",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "opus-t",
+"b": "P033",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 7
+},
+{
+"a": "opus-t",
+"b": "P035",
+"wins_a": 42,
+"draws": 1,
+"losses_a": 21
+},
+{
+"a": "opus-t",
+"b": "P037",
+"wins_a": 24,
+"draws": 1,
+"losses_a": 59
+},
+{
+"a": "opus-t",
+"b": "P040",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "opus-t",
+"b": "P041",
+"wins_a": 36,
+"draws": 2,
+"losses_a": 16
+},
+{
+"a": "qwen",
+"b": "P002",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "qwen",
+"b": "P006",
+"wins_a": 92,
+"draws": 3,
+"losses_a": 55
+},
+{
+"a": "qwen",
+"b": "P007",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "qwen",
+"b": "P018",
+"wins_a": 14,
+"draws": 1,
+"losses_a": 39
+},
+{
+"a": "qwen",
+"b": "P019",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 11
+},
+{
+"a": "qwen",
+"b": "P020",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "qwen",
+"b": "P027",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "qwen",
+"b": "P033",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "qwen",
+"b": "P035",
+"wins_a": 45,
+"draws": 2,
+"losses_a": 57
+},
+{
+"a": "qwen",
+"b": "P037",
+"wins_a": 8,
+"draws": 0,
+"losses_a": 34
+},
+{
+"a": "qwen",
+"b": "P041",
+"wins_a": 31,
+"draws": 3,
+"losses_a": 20
+},
+{
+"a": "sol",
+"b": "P001",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "sol",
+"b": "P002",
+"wins_a": 14,
+"draws": 1,
+"losses_a": 55
+},
+{
+"a": "sol",
+"b": "P004",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "sol",
+"b": "P007",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "sol",
+"b": "P010",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "sol",
+"b": "P013",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "sol",
+"b": "P014",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "sol",
+"b": "P016",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "sol",
+"b": "P018",
+"wins_a": 65,
+"draws": 0,
+"losses_a": 61
+},
+{
+"a": "sol",
+"b": "P019",
+"wins_a": 25,
+"draws": 0,
+"losses_a": 25
+},
+{
+"a": "sol",
+"b": "P020",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "sol",
+"b": "P027",
+"wins_a": 13,
+"draws": 0,
+"losses_a": 39
+},
+{
+"a": "sol",
+"b": "P028",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "sol",
+"b": "P029",
+"wins_a": 7,
+"draws": 0,
+"losses_a": 11
+},
+{
+"a": "sol",
+"b": "P031",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "sol",
+"b": "P033",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 7
+},
+{
+"a": "sol",
+"b": "P034",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "sol",
+"b": "P035",
+"wins_a": 40,
+"draws": 2,
+"losses_a": 38
+},
+{
+"a": "sol",
+"b": "P037",
+"wins_a": 40,
+"draws": 0,
+"losses_a": 54
+},
+{
+"a": "sol",
+"b": "P038",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "sol",
+"b": "P040",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "sol",
+"b": "P041",
+"wins_a": 40,
+"draws": 1,
+"losses_a": 13
+},
+{
+"a": "sol-t",
+"b": "P001",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 13
+},
+{
+"a": "sol-t",
+"b": "P002",
+"wins_a": 11,
+"draws": 1,
+"losses_a": 72
+},
+{
+"a": "sol-t",
+"b": "P003",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "sol-t",
+"b": "P004",
+"wins_a": 12,
+"draws": 0,
+"losses_a": 40
+},
+{
+"a": "sol-t",
+"b": "P006",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "sol-t",
+"b": "P007",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "sol-t",
+"b": "P010",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "sol-t",
+"b": "P011",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "sol-t",
+"b": "P013",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "sol-t",
+"b": "P014",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 16
+},
+{
+"a": "sol-t",
+"b": "P016",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "sol-t",
+"b": "P017",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "sol-t",
+"b": "P018",
+"wins_a": 86,
+"draws": 1,
+"losses_a": 63
+},
+{
+"a": "sol-t",
+"b": "P019",
+"wins_a": 22,
+"draws": 0,
+"losses_a": 36
+},
+{
+"a": "sol-t",
+"b": "P020",
+"wins_a": 1,
+"draws": 1,
+"losses_a": 4
+},
+{
+"a": "sol-t",
+"b": "P021",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "sol-t",
+"b": "P027",
+"wins_a": 15,
+"draws": 0,
+"losses_a": 35
+},
+{
+"a": "sol-t",
+"b": "P028",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "sol-t",
+"b": "P029",
+"wins_a": 9,
+"draws": 0,
+"losses_a": 35
+},
+{
+"a": "sol-t",
+"b": "P031",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "sol-t",
+"b": "P033",
+"wins_a": 8,
+"draws": 0,
+"losses_a": 26
+},
+{
+"a": "sol-t",
+"b": "P035",
+"wins_a": 32,
+"draws": 0,
+"losses_a": 20
+},
+{
+"a": "sol-t",
+"b": "P036",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "sol-t",
+"b": "P037",
+"wins_a": 26,
+"draws": 0,
+"losses_a": 54
+},
+{
+"a": "sol-t",
+"b": "P041",
+"wins_a": 39,
+"draws": 0,
+"losses_a": 15
+},
+{
+"a": "strong",
+"b": "P002",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 26
+},
+{
+"a": "strong",
+"b": "P006",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "strong",
+"b": "P007",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "strong",
+"b": "P010",
+"wins_a": 7,
+"draws": 0,
+"losses_a": 7
+},
+{
+"a": "strong",
+"b": "P014",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "strong",
+"b": "P016",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "strong",
+"b": "P018",
+"wins_a": 37,
+"draws": 1,
+"losses_a": 86
+},
+{
+"a": "strong",
+"b": "P019",
+"wins_a": 19,
+"draws": 0,
+"losses_a": 25
+},
+{
+"a": "strong",
+"b": "P020",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "strong",
+"b": "P025",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "strong",
+"b": "P027",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "strong",
+"b": "P028",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "strong",
+"b": "P029",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 16
+},
+{
+"a": "strong",
+"b": "P035",
+"wins_a": 38,
+"draws": 0,
+"losses_a": 52
+},
+{
+"a": "strong",
+"b": "P037",
+"wins_a": 39,
+"draws": 1,
+"losses_a": 52
+},
+{
+"a": "strong",
+"b": "P038",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "strong",
+"b": "P039",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "strong",
+"b": "P040",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "strong",
+"b": "P041",
+"wins_a": 34,
+"draws": 1,
+"losses_a": 19
+},
+{
+"a": "weak",
+"b": "P006",
+"wins_a": 46,
+"draws": 3,
+"losses_a": 97
+},
+{
+"a": "weak",
+"b": "P035",
+"wins_a": 9,
+"draws": 2,
+"losses_a": 15
+},
+{
+"a": "weak",
+"b": "P041",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 20
+},
+{
+"a": "P001",
+"b": "P002",
+"wins_a": 56,
+"draws": 1,
+"losses_a": 71
+},
+{
+"a": "P001",
+"b": "P003",
+"wins_a": 55,
+"draws": 16,
+"losses_a": 67
+},
+{
+"a": "P001",
+"b": "P004",
+"wins_a": 73,
+"draws": 9,
+"losses_a": 50
+},
+{
+"a": "P001",
+"b": "P005",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P001",
+"b": "P007",
+"wins_a": 59,
+"draws": 1,
+"losses_a": 44
+},
+{
+"a": "P001",
+"b": "P008",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P001",
+"b": "P009",
+"wins_a": 41,
+"draws": 0,
+"losses_a": 41
+},
+{
+"a": "P001",
+"b": "P010",
+"wins_a": 20,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "P001",
+"b": "P011",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P001",
+"b": "P012",
+"wins_a": 11,
+"draws": 8,
+"losses_a": 33
+},
+{
+"a": "P001",
+"b": "P013",
+"wins_a": 44,
+"draws": 19,
+"losses_a": 71
+},
+{
+"a": "P001",
+"b": "P014",
+"wins_a": 52,
+"draws": 2,
+"losses_a": 80
+},
+{
+"a": "P001",
+"b": "P015",
+"wins_a": 30,
+"draws": 8,
+"losses_a": 36
+},
+{
+"a": "P001",
+"b": "P016",
+"wins_a": 50,
+"draws": 16,
+"losses_a": 64
+},
+{
+"a": "P001",
+"b": "P017",
+"wins_a": 15,
+"draws": 7,
+"losses_a": 28
+},
+{
+"a": "P001",
+"b": "P018",
+"wins_a": 14,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P001",
+"b": "P019",
+"wins_a": 56,
+"draws": 0,
+"losses_a": 18
+},
+{
+"a": "P001",
+"b": "P020",
+"wins_a": 11,
+"draws": 2,
+"losses_a": 35
+},
+{
+"a": "P001",
+"b": "P021",
+"wins_a": 12,
+"draws": 1,
+"losses_a": 23
+},
+{
+"a": "P001",
+"b": "P024",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 7
+},
+{
+"a": "P001",
+"b": "P025",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "P001",
+"b": "P026",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P001",
+"b": "P027",
+"wins_a": 66,
+"draws": 5,
+"losses_a": 75
+},
+{
+"a": "P001",
+"b": "P028",
+"wins_a": 40,
+"draws": 22,
+"losses_a": 76
+},
+{
+"a": "P001",
+"b": "P029",
+"wins_a": 42,
+"draws": 20,
+"losses_a": 62
+},
+{
+"a": "P001",
+"b": "P030",
+"wins_a": 20,
+"draws": 0,
+"losses_a": 24
+},
+{
+"a": "P001",
+"b": "P031",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P001",
+"b": "P032",
+"wins_a": 11,
+"draws": 2,
+"losses_a": 11
+},
+{
+"a": "P001",
+"b": "P033",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P001",
+"b": "P034",
+"wins_a": 66,
+"draws": 1,
+"losses_a": 61
+},
+{
+"a": "P001",
+"b": "P035",
+"wins_a": 15,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P001",
+"b": "P036",
+"wins_a": 22,
+"draws": 15,
+"losses_a": 41
+},
+{
+"a": "P001",
+"b": "P037",
+"wins_a": 101,
+"draws": 2,
+"losses_a": 19
+},
+{
+"a": "P001",
+"b": "P038",
+"wins_a": 55,
+"draws": 10,
+"losses_a": 61
+},
+{
+"a": "P001",
+"b": "P039",
+"wins_a": 44,
+"draws": 10,
+"losses_a": 56
+},
+{
+"a": "P001",
+"b": "P040",
+"wins_a": 19,
+"draws": 0,
+"losses_a": 17
+},
+{
+"a": "P001",
+"b": "P041",
+"wins_a": 23,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "P002",
+"b": "P003",
+"wins_a": 64,
+"draws": 5,
+"losses_a": 57
+},
+{
+"a": "P002",
+"b": "P004",
+"wins_a": 62,
+"draws": 1,
+"losses_a": 77
+},
+{
+"a": "P002",
+"b": "P005",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P002",
+"b": "P007",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 17
+},
+{
+"a": "P002",
+"b": "P009",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "P002",
+"b": "P010",
+"wins_a": 62,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "P002",
+"b": "P011",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P002",
+"b": "P012",
+"wins_a": 1,
+"draws": 4,
+"losses_a": 27
+},
+{
+"a": "P002",
+"b": "P013",
+"wins_a": 35,
+"draws": 2,
+"losses_a": 87
+},
+{
+"a": "P002",
+"b": "P014",
+"wins_a": 69,
+"draws": 0,
+"losses_a": 69
+},
+{
+"a": "P002",
+"b": "P015",
+"wins_a": 15,
+"draws": 2,
+"losses_a": 35
+},
+{
+"a": "P002",
+"b": "P016",
+"wins_a": 39,
+"draws": 6,
+"losses_a": 69
+},
+{
+"a": "P002",
+"b": "P017",
+"wins_a": 23,
+"draws": 3,
+"losses_a": 30
+},
+{
+"a": "P002",
+"b": "P018",
+"wins_a": 86,
+"draws": 0,
+"losses_a": 8
+},
+{
+"a": "P002",
+"b": "P019",
+"wins_a": 160,
+"draws": 3,
+"losses_a": 43
+},
+{
+"a": "P002",
+"b": "P020",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 21
+},
+{
+"a": "P002",
+"b": "P021",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 9
+},
+{
+"a": "P002",
+"b": "P024",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P002",
+"b": "P025",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "P002",
+"b": "P027",
+"wins_a": 78,
+"draws": 0,
+"losses_a": 76
+},
+{
+"a": "P002",
+"b": "P028",
+"wins_a": 43,
+"draws": 3,
+"losses_a": 80
+},
+{
+"a": "P002",
+"b": "P029",
+"wins_a": 38,
+"draws": 3,
+"losses_a": 113
+},
+{
+"a": "P002",
+"b": "P030",
+"wins_a": 10,
+"draws": 0,
+"losses_a": 18
+},
+{
+"a": "P002",
+"b": "P031",
+"wins_a": 6,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "P002",
+"b": "P032",
+"wins_a": 19,
+"draws": 0,
+"losses_a": 15
+},
+{
+"a": "P002",
+"b": "P033",
+"wins_a": 5,
+"draws": 1,
+"losses_a": 8
+},
+{
+"a": "P002",
+"b": "P034",
+"wins_a": 58,
+"draws": 1,
+"losses_a": 47
+},
+{
+"a": "P002",
+"b": "P035",
+"wins_a": 3,
+"draws": 1,
+"losses_a": 0
+},
+{
+"a": "P002",
+"b": "P036",
+"wins_a": 17,
+"draws": 8,
+"losses_a": 53
+},
+{
+"a": "P002",
+"b": "P037",
+"wins_a": 29,
+"draws": 0,
+"losses_a": 9
+},
+{
+"a": "P002",
+"b": "P038",
+"wins_a": 34,
+"draws": 6,
+"losses_a": 44
+},
+{
+"a": "P002",
+"b": "P039",
+"wins_a": 28,
+"draws": 3,
+"losses_a": 51
+},
+{
+"a": "P002",
+"b": "P040",
+"wins_a": 9,
+"draws": 0,
+"losses_a": 31
+},
+{
+"a": "P002",
+"b": "P041",
+"wins_a": 24,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P003",
+"b": "P004",
+"wins_a": 82,
+"draws": 10,
+"losses_a": 34
+},
+{
+"a": "P003",
+"b": "P007",
+"wins_a": 53,
+"draws": 2,
+"losses_a": 23
+},
+{
+"a": "P003",
+"b": "P009",
+"wins_a": 28,
+"draws": 2,
+"losses_a": 32
+},
+{
+"a": "P003",
+"b": "P010",
+"wins_a": 9,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P003",
+"b": "P011",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "P003",
+"b": "P012",
+"wins_a": 4,
+"draws": 2,
+"losses_a": 8
+},
+{
+"a": "P003",
+"b": "P013",
+"wins_a": 72,
+"draws": 16,
+"losses_a": 42
+},
+{
+"a": "P003",
+"b": "P014",
+"wins_a": 59,
+"draws": 4,
+"losses_a": 69
+},
+{
+"a": "P003",
+"b": "P015",
+"wins_a": 29,
+"draws": 8,
+"losses_a": 55
+},
+{
+"a": "P003",
+"b": "P016",
+"wins_a": 49,
+"draws": 21,
+"losses_a": 58
+},
+{
+"a": "P003",
+"b": "P017",
+"wins_a": 17,
+"draws": 2,
+"losses_a": 21
+},
+{
+"a": "P003",
+"b": "P018",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P003",
+"b": "P019",
+"wins_a": 14,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "P003",
+"b": "P020",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 10
+},
+{
+"a": "P003",
+"b": "P021",
+"wins_a": 12,
+"draws": 5,
+"losses_a": 21
+},
+{
+"a": "P003",
+"b": "P024",
+"wins_a": 1,
+"draws": 1,
+"losses_a": 2
+},
+{
+"a": "P003",
+"b": "P025",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "P003",
+"b": "P027",
+"wins_a": 76,
+"draws": 4,
+"losses_a": 64
+},
+{
+"a": "P003",
+"b": "P028",
+"wins_a": 82,
+"draws": 11,
+"losses_a": 45
+},
+{
+"a": "P003",
+"b": "P029",
+"wins_a": 50,
+"draws": 15,
+"losses_a": 57
+},
+{
+"a": "P003",
+"b": "P030",
+"wins_a": 8,
+"draws": 0,
+"losses_a": 24
+},
+{
+"a": "P003",
+"b": "P032",
+"wins_a": 10,
+"draws": 0,
+"losses_a": 16
+},
+{
+"a": "P003",
+"b": "P033",
+"wins_a": 13,
+"draws": 2,
+"losses_a": 9
+},
+{
+"a": "P003",
+"b": "P034",
+"wins_a": 53,
+"draws": 3,
+"losses_a": 60
+},
+{
+"a": "P003",
+"b": "P036",
+"wins_a": 18,
+"draws": 22,
+"losses_a": 38
+},
+{
+"a": "P003",
+"b": "P037",
+"wins_a": 54,
+"draws": 0,
+"losses_a": 18
+},
+{
+"a": "P003",
+"b": "P038",
+"wins_a": 54,
+"draws": 17,
+"losses_a": 53
+},
+{
+"a": "P003",
+"b": "P039",
+"wins_a": 29,
+"draws": 10,
+"losses_a": 45
+},
+{
+"a": "P003",
+"b": "P041",
+"wins_a": 22,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "P004",
+"b": "P005",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "P004",
+"b": "P007",
+"wins_a": 6,
+"draws": 1,
+"losses_a": 15
+},
+{
+"a": "P004",
+"b": "P009",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 23
+},
+{
+"a": "P004",
+"b": "P010",
+"wins_a": 62,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "P004",
+"b": "P012",
+"wins_a": 9,
+"draws": 1,
+"losses_a": 44
+},
+{
+"a": "P004",
+"b": "P013",
+"wins_a": 40,
+"draws": 27,
+"losses_a": 59
+},
+{
+"a": "P004",
+"b": "P014",
+"wins_a": 84,
+"draws": 2,
+"losses_a": 56
+},
+{
+"a": "P004",
+"b": "P016",
+"wins_a": 42,
+"draws": 12,
+"losses_a": 68
+},
+{
+"a": "P004",
+"b": "P017",
+"wins_a": 15,
+"draws": 2,
+"losses_a": 53
+},
+{
+"a": "P004",
+"b": "P018",
+"wins_a": 48,
+"draws": 0,
+"losses_a": 14
+},
+{
+"a": "P004",
+"b": "P019",
+"wins_a": 173,
+"draws": 0,
+"losses_a": 33
+},
+{
+"a": "P004",
+"b": "P020",
+"wins_a": 14,
+"draws": 1,
+"losses_a": 39
+},
+{
+"a": "P004",
+"b": "P021",
+"wins_a": 16,
+"draws": 7,
+"losses_a": 29
+},
+{
+"a": "P004",
+"b": "P027",
+"wins_a": 89,
+"draws": 4,
+"losses_a": 61
+},
+{
+"a": "P004",
+"b": "P028",
+"wins_a": 41,
+"draws": 30,
+"losses_a": 57
+},
+{
+"a": "P004",
+"b": "P029",
+"wins_a": 22,
+"draws": 3,
+"losses_a": 45
+},
+{
+"a": "P004",
+"b": "P030",
+"wins_a": 30,
+"draws": 1,
+"losses_a": 31
+},
+{
+"a": "P004",
+"b": "P031",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P004",
+"b": "P032",
+"wins_a": 7,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "P004",
+"b": "P033",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P004",
+"b": "P034",
+"wins_a": 52,
+"draws": 2,
+"losses_a": 68
+},
+{
+"a": "P004",
+"b": "P035",
+"wins_a": 24,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P004",
+"b": "P036",
+"wins_a": 6,
+"draws": 8,
+"losses_a": 44
+},
+{
+"a": "P004",
+"b": "P037",
+"wins_a": 35,
+"draws": 1,
+"losses_a": 8
+},
+{
+"a": "P004",
+"b": "P038",
+"wins_a": 48,
+"draws": 10,
+"losses_a": 58
+},
+{
+"a": "P004",
+"b": "P039",
+"wins_a": 40,
+"draws": 10,
+"losses_a": 74
+},
+{
+"a": "P004",
+"b": "P040",
+"wins_a": 9,
+"draws": 4,
+"losses_a": 41
+},
+{
+"a": "P004",
+"b": "P041",
+"wins_a": 24,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P005",
+"b": "P007",
+"wins_a": 13,
+"draws": 1,
+"losses_a": 12
+},
+{
+"a": "P005",
+"b": "P008",
+"wins_a": 2,
+"draws": 1,
+"losses_a": 1
+},
+{
+"a": "P005",
+"b": "P009",
+"wins_a": 16,
+"draws": 1,
+"losses_a": 5
+},
+{
+"a": "P005",
+"b": "P012",
+"wins_a": 32,
+"draws": 10,
+"losses_a": 28
+},
+{
+"a": "P005",
+"b": "P014",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 9
+},
+{
+"a": "P005",
+"b": "P015",
+"wins_a": 36,
+"draws": 11,
+"losses_a": 27
+},
+{
+"a": "P005",
+"b": "P016",
+"wins_a": 14,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P005",
+"b": "P017",
+"wins_a": 27,
+"draws": 8,
+"losses_a": 33
+},
+{
+"a": "P005",
+"b": "P020",
+"wins_a": 30,
+"draws": 7,
+"losses_a": 25
+},
+{
+"a": "P005",
+"b": "P021",
+"wins_a": 16,
+"draws": 6,
+"losses_a": 20
+},
+{
+"a": "P005",
+"b": "P022",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P005",
+"b": "P023",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "P005",
+"b": "P025",
+"wins_a": 7,
+"draws": 0,
+"losses_a": 9
+},
+{
+"a": "P005",
+"b": "P026",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "P005",
+"b": "P027",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P005",
+"b": "P028",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P005",
+"b": "P029",
+"wins_a": 16,
+"draws": 6,
+"losses_a": 14
+},
+{
+"a": "P005",
+"b": "P030",
+"wins_a": 21,
+"draws": 2,
+"losses_a": 33
+},
+{
+"a": "P005",
+"b": "P034",
+"wins_a": 9,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "P005",
+"b": "P036",
+"wins_a": 51,
+"draws": 18,
+"losses_a": 41
+},
+{
+"a": "P005",
+"b": "P038",
+"wins_a": 16,
+"draws": 2,
+"losses_a": 6
+},
+{
+"a": "P005",
+"b": "P040",
+"wins_a": 29,
+"draws": 7,
+"losses_a": 14
+},
+{
+"a": "P006",
+"b": "P010",
+"wins_a": 9,
+"draws": 0,
+"losses_a": 65
+},
+{
+"a": "P006",
+"b": "P018",
+"wins_a": 6,
+"draws": 0,
+"losses_a": 68
+},
+{
+"a": "P006",
+"b": "P019",
+"wins_a": 6,
+"draws": 1,
+"losses_a": 67
+},
+{
+"a": "P006",
+"b": "P034",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P006",
+"b": "P035",
+"wins_a": 171,
+"draws": 1,
+"losses_a": 386
+},
+{
+"a": "P006",
+"b": "P037",
+"wins_a": 16,
+"draws": 0,
+"losses_a": 58
+},
+{
+"a": "P006",
+"b": "P041",
+"wins_a": 378,
+"draws": 5,
+"losses_a": 701
+},
+{
+"a": "P007",
+"b": "P008",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P007",
+"b": "P009",
+"wins_a": 55,
+"draws": 0,
+"losses_a": 29
+},
+{
+"a": "P007",
+"b": "P010",
+"wins_a": 6,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P007",
+"b": "P011",
+"wins_a": 6,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "P007",
+"b": "P012",
+"wins_a": 27,
+"draws": 0,
+"losses_a": 35
+},
+{
+"a": "P007",
+"b": "P013",
+"wins_a": 56,
+"draws": 1,
+"losses_a": 25
+},
+{
+"a": "P007",
+"b": "P014",
+"wins_a": 42,
+"draws": 1,
+"losses_a": 13
+},
+{
+"a": "P007",
+"b": "P015",
+"wins_a": 42,
+"draws": 0,
+"losses_a": 72
+},
+{
+"a": "P007",
+"b": "P016",
+"wins_a": 49,
+"draws": 2,
+"losses_a": 65
+},
+{
+"a": "P007",
+"b": "P017",
+"wins_a": 36,
+"draws": 0,
+"losses_a": 36
+},
+{
+"a": "P007",
+"b": "P018",
+"wins_a": 6,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P007",
+"b": "P019",
+"wins_a": 12,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "P007",
+"b": "P020",
+"wins_a": 15,
+"draws": 1,
+"losses_a": 6
+},
+{
+"a": "P007",
+"b": "P021",
+"wins_a": 16,
+"draws": 4,
+"losses_a": 54
+},
+{
+"a": "P007",
+"b": "P022",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P007",
+"b": "P023",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P007",
+"b": "P024",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P007",
+"b": "P025",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P007",
+"b": "P026",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P007",
+"b": "P027",
+"wins_a": 16,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "P007",
+"b": "P028",
+"wins_a": 63,
+"draws": 3,
+"losses_a": 50
+},
+{
+"a": "P007",
+"b": "P029",
+"wins_a": 39,
+"draws": 0,
+"losses_a": 59
+},
+{
+"a": "P007",
+"b": "P030",
+"wins_a": 19,
+"draws": 1,
+"losses_a": 18
+},
+{
+"a": "P007",
+"b": "P034",
+"wins_a": 69,
+"draws": 0,
+"losses_a": 49
+},
+{
+"a": "P007",
+"b": "P035",
+"wins_a": 7,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P007",
+"b": "P036",
+"wins_a": 27,
+"draws": 0,
+"losses_a": 51
+},
+{
+"a": "P007",
+"b": "P037",
+"wins_a": 7,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P007",
+"b": "P038",
+"wins_a": 44,
+"draws": 0,
+"losses_a": 52
+},
+{
+"a": "P007",
+"b": "P039",
+"wins_a": 54,
+"draws": 0,
+"losses_a": 24
+},
+{
+"a": "P007",
+"b": "P040",
+"wins_a": 41,
+"draws": 0,
+"losses_a": 29
+},
+{
+"a": "P007",
+"b": "P041",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P008",
+"b": "P009",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P008",
+"b": "P012",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "P008",
+"b": "P015",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P008",
+"b": "P017",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P008",
+"b": "P020",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P008",
+"b": "P021",
+"wins_a": 0,
+"draws": 2,
+"losses_a": 0
+},
+{
+"a": "P008",
+"b": "P023",
+"wins_a": 6,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "P008",
+"b": "P025",
+"wins_a": 0,
+"draws": 2,
+"losses_a": 0
+},
+{
+"a": "P008",
+"b": "P026",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P008",
+"b": "P029",
+"wins_a": 1,
+"draws": 1,
+"losses_a": 0
+},
+{
+"a": "P008",
+"b": "P030",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "P008",
+"b": "P036",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P008",
+"b": "P038",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P008",
+"b": "P040",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P009",
+"b": "P011",
+"wins_a": 6,
+"draws": 1,
+"losses_a": 3
+},
+{
+"a": "P009",
+"b": "P012",
+"wins_a": 15,
+"draws": 1,
+"losses_a": 30
+},
+{
+"a": "P009",
+"b": "P013",
+"wins_a": 41,
+"draws": 3,
+"losses_a": 34
+},
+{
+"a": "P009",
+"b": "P014",
+"wins_a": 17,
+"draws": 0,
+"losses_a": 9
+},
+{
+"a": "P009",
+"b": "P015",
+"wins_a": 54,
+"draws": 4,
+"losses_a": 56
+},
+{
+"a": "P009",
+"b": "P016",
+"wins_a": 36,
+"draws": 2,
+"losses_a": 70
+},
+{
+"a": "P009",
+"b": "P017",
+"wins_a": 26,
+"draws": 1,
+"losses_a": 41
+},
+{
+"a": "P009",
+"b": "P018",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P009",
+"b": "P019",
+"wins_a": 15,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P009",
+"b": "P021",
+"wins_a": 33,
+"draws": 1,
+"losses_a": 40
+},
+{
+"a": "P009",
+"b": "P022",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P009",
+"b": "P023",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P009",
+"b": "P025",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P009",
+"b": "P027",
+"wins_a": 6,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P009",
+"b": "P028",
+"wins_a": 57,
+"draws": 1,
+"losses_a": 40
+},
+{
+"a": "P009",
+"b": "P029",
+"wins_a": 58,
+"draws": 0,
+"losses_a": 36
+},
+{
+"a": "P009",
+"b": "P030",
+"wins_a": 13,
+"draws": 0,
+"losses_a": 15
+},
+{
+"a": "P009",
+"b": "P034",
+"wins_a": 69,
+"draws": 0,
+"losses_a": 41
+},
+{
+"a": "P009",
+"b": "P036",
+"wins_a": 32,
+"draws": 1,
+"losses_a": 43
+},
+{
+"a": "P009",
+"b": "P038",
+"wins_a": 50,
+"draws": 2,
+"losses_a": 42
+},
+{
+"a": "P009",
+"b": "P039",
+"wins_a": 39,
+"draws": 2,
+"losses_a": 31
+},
+{
+"a": "P009",
+"b": "P040",
+"wins_a": 39,
+"draws": 1,
+"losses_a": 22
+},
+{
+"a": "P010",
+"b": "P014",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 24
+},
+{
+"a": "P010",
+"b": "P015",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 19
+},
+{
+"a": "P010",
+"b": "P016",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 13
+},
+{
+"a": "P010",
+"b": "P017",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 16
+},
+{
+"a": "P010",
+"b": "P018",
+"wins_a": 143,
+"draws": 2,
+"losses_a": 183
+},
+{
+"a": "P010",
+"b": "P019",
+"wins_a": 17,
+"draws": 0,
+"losses_a": 25
+},
+{
+"a": "P010",
+"b": "P021",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P010",
+"b": "P025",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P010",
+"b": "P027",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 30
+},
+{
+"a": "P010",
+"b": "P028",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 24
+},
+{
+"a": "P010",
+"b": "P029",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P010",
+"b": "P032",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P010",
+"b": "P033",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 22
+},
+{
+"a": "P010",
+"b": "P034",
+"wins_a": 8,
+"draws": 0,
+"losses_a": 22
+},
+{
+"a": "P010",
+"b": "P035",
+"wins_a": 311,
+"draws": 7,
+"losses_a": 210
+},
+{
+"a": "P010",
+"b": "P036",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 34
+},
+{
+"a": "P010",
+"b": "P037",
+"wins_a": 164,
+"draws": 2,
+"losses_a": 164
+},
+{
+"a": "P010",
+"b": "P039",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "P010",
+"b": "P041",
+"wins_a": 386,
+"draws": 4,
+"losses_a": 146
+},
+{
+"a": "P011",
+"b": "P013",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P011",
+"b": "P014",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P011",
+"b": "P015",
+"wins_a": 7,
+"draws": 4,
+"losses_a": 3
+},
+{
+"a": "P011",
+"b": "P016",
+"wins_a": 3,
+"draws": 1,
+"losses_a": 4
+},
+{
+"a": "P011",
+"b": "P021",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P011",
+"b": "P024",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P011",
+"b": "P027",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P011",
+"b": "P028",
+"wins_a": 3,
+"draws": 2,
+"losses_a": 7
+},
+{
+"a": "P011",
+"b": "P029",
+"wins_a": 3,
+"draws": 2,
+"losses_a": 5
+},
+{
+"a": "P011",
+"b": "P034",
+"wins_a": 4,
+"draws": 1,
+"losses_a": 3
+},
+{
+"a": "P011",
+"b": "P036",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P011",
+"b": "P038",
+"wins_a": 2,
+"draws": 1,
+"losses_a": 1
+},
+{
+"a": "P011",
+"b": "P039",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P011",
+"b": "P040",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P012",
+"b": "P014",
+"wins_a": 16,
+"draws": 0,
+"losses_a": 10
+},
+{
+"a": "P012",
+"b": "P015",
+"wins_a": 54,
+"draws": 12,
+"losses_a": 34
+},
+{
+"a": "P012",
+"b": "P016",
+"wins_a": 26,
+"draws": 3,
+"losses_a": 5
+},
+{
+"a": "P012",
+"b": "P017",
+"wins_a": 63,
+"draws": 22,
+"losses_a": 73
+},
+{
+"a": "P012",
+"b": "P019",
+"wins_a": 17,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "P012",
+"b": "P020",
+"wins_a": 73,
+"draws": 20,
+"losses_a": 87
+},
+{
+"a": "P012",
+"b": "P021",
+"wins_a": 58,
+"draws": 20,
+"losses_a": 56
+},
+{
+"a": "P012",
+"b": "P022",
+"wins_a": 1,
+"draws": 1,
+"losses_a": 0
+},
+{
+"a": "P012",
+"b": "P023",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 8
+},
+{
+"a": "P012",
+"b": "P025",
+"wins_a": 7,
+"draws": 1,
+"losses_a": 6
+},
+{
+"a": "P012",
+"b": "P026",
+"wins_a": 9,
+"draws": 1,
+"losses_a": 12
+},
+{
+"a": "P012",
+"b": "P027",
+"wins_a": 40,
+"draws": 3,
+"losses_a": 27
+},
+{
+"a": "P012",
+"b": "P028",
+"wins_a": 36,
+"draws": 2,
+"losses_a": 16
+},
+{
+"a": "P012",
+"b": "P029",
+"wins_a": 36,
+"draws": 12,
+"losses_a": 36
+},
+{
+"a": "P012",
+"b": "P030",
+"wins_a": 68,
+"draws": 2,
+"losses_a": 100
+},
+{
+"a": "P012",
+"b": "P034",
+"wins_a": 34,
+"draws": 2,
+"losses_a": 28
+},
+{
+"a": "P012",
+"b": "P036",
+"wins_a": 77,
+"draws": 26,
+"losses_a": 37
+},
+{
+"a": "P012",
+"b": "P038",
+"wins_a": 32,
+"draws": 7,
+"losses_a": 15
+},
+{
+"a": "P012",
+"b": "P039",
+"wins_a": 10,
+"draws": 2,
+"losses_a": 2
+},
+{
+"a": "P012",
+"b": "P040",
+"wins_a": 92,
+"draws": 22,
+"losses_a": 40
+},
+{
+"a": "P013",
+"b": "P014",
+"wins_a": 70,
+"draws": 5,
+"losses_a": 53
+},
+{
+"a": "P013",
+"b": "P015",
+"wins_a": 26,
+"draws": 12,
+"losses_a": 68
+},
+{
+"a": "P013",
+"b": "P016",
+"wins_a": 49,
+"draws": 22,
+"losses_a": 61
+},
+{
+"a": "P013",
+"b": "P017",
+"wins_a": 13,
+"draws": 2,
+"losses_a": 25
+},
+{
+"a": "P013",
+"b": "P018",
+"wins_a": 38,
+"draws": 3,
+"losses_a": 5
+},
+{
+"a": "P013",
+"b": "P019",
+"wins_a": 17,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "P013",
+"b": "P020",
+"wins_a": 8,
+"draws": 1,
+"losses_a": 19
+},
+{
+"a": "P013",
+"b": "P021",
+"wins_a": 36,
+"draws": 18,
+"losses_a": 44
+},
+{
+"a": "P013",
+"b": "P024",
+"wins_a": 0,
+"draws": 2,
+"losses_a": 4
+},
+{
+"a": "P013",
+"b": "P025",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "P013",
+"b": "P026",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "P013",
+"b": "P027",
+"wins_a": 86,
+"draws": 5,
+"losses_a": 47
+},
+{
+"a": "P013",
+"b": "P028",
+"wins_a": 62,
+"draws": 25,
+"losses_a": 51
+},
+{
+"a": "P013",
+"b": "P029",
+"wins_a": 36,
+"draws": 23,
+"losses_a": 67
+},
+{
+"a": "P013",
+"b": "P030",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 9
+},
+{
+"a": "P013",
+"b": "P032",
+"wins_a": 5,
+"draws": 1,
+"losses_a": 2
+},
+{
+"a": "P013",
+"b": "P033",
+"wins_a": 5,
+"draws": 2,
+"losses_a": 5
+},
+{
+"a": "P013",
+"b": "P034",
+"wins_a": 56,
+"draws": 4,
+"losses_a": 60
+},
+{
+"a": "P013",
+"b": "P036",
+"wins_a": 23,
+"draws": 13,
+"losses_a": 54
+},
+{
+"a": "P013",
+"b": "P037",
+"wins_a": 58,
+"draws": 1,
+"losses_a": 9
+},
+{
+"a": "P013",
+"b": "P038",
+"wins_a": 52,
+"draws": 23,
+"losses_a": 55
+},
+{
+"a": "P013",
+"b": "P039",
+"wins_a": 35,
+"draws": 17,
+"losses_a": 38
+},
+{
+"a": "P013",
+"b": "P040",
+"wins_a": 5,
+"draws": 1,
+"losses_a": 4
+},
+{
+"a": "P013",
+"b": "P041",
+"wins_a": 24,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P014",
+"b": "P015",
+"wins_a": 16,
+"draws": 2,
+"losses_a": 34
+},
+{
+"a": "P014",
+"b": "P016",
+"wins_a": 46,
+"draws": 3,
+"losses_a": 73
+},
+{
+"a": "P014",
+"b": "P017",
+"wins_a": 25,
+"draws": 2,
+"losses_a": 37
+},
+{
+"a": "P014",
+"b": "P018",
+"wins_a": 12,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P014",
+"b": "P019",
+"wins_a": 153,
+"draws": 1,
+"losses_a": 52
+},
+{
+"a": "P014",
+"b": "P020",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 25
+},
+{
+"a": "P014",
+"b": "P021",
+"wins_a": 8,
+"draws": 3,
+"losses_a": 7
+},
+{
+"a": "P014",
+"b": "P024",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "P014",
+"b": "P025",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "P014",
+"b": "P027",
+"wins_a": 88,
+"draws": 2,
+"losses_a": 64
+},
+{
+"a": "P014",
+"b": "P028",
+"wins_a": 53,
+"draws": 4,
+"losses_a": 73
+},
+{
+"a": "P014",
+"b": "P029",
+"wins_a": 31,
+"draws": 1,
+"losses_a": 80
+},
+{
+"a": "P014",
+"b": "P030",
+"wins_a": 6,
+"draws": 0,
+"losses_a": 26
+},
+{
+"a": "P014",
+"b": "P031",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "P014",
+"b": "P032",
+"wins_a": 9,
+"draws": 1,
+"losses_a": 16
+},
+{
+"a": "P014",
+"b": "P033",
+"wins_a": 5,
+"draws": 1,
+"losses_a": 0
+},
+{
+"a": "P014",
+"b": "P034",
+"wins_a": 48,
+"draws": 0,
+"losses_a": 72
+},
+{
+"a": "P014",
+"b": "P035",
+"wins_a": 6,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P014",
+"b": "P036",
+"wins_a": 17,
+"draws": 6,
+"losses_a": 53
+},
+{
+"a": "P014",
+"b": "P037",
+"wins_a": 47,
+"draws": 0,
+"losses_a": 9
+},
+{
+"a": "P014",
+"b": "P038",
+"wins_a": 39,
+"draws": 2,
+"losses_a": 75
+},
+{
+"a": "P014",
+"b": "P039",
+"wins_a": 36,
+"draws": 6,
+"losses_a": 64
+},
+{
+"a": "P014",
+"b": "P040",
+"wins_a": 1,
+"draws": 1,
+"losses_a": 16
+},
+{
+"a": "P014",
+"b": "P041",
+"wins_a": 26,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P015",
+"b": "P016",
+"wins_a": 55,
+"draws": 14,
+"losses_a": 49
+},
+{
+"a": "P015",
+"b": "P017",
+"wins_a": 61,
+"draws": 9,
+"losses_a": 38
+},
+{
+"a": "P015",
+"b": "P018",
+"wins_a": 23,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P015",
+"b": "P019",
+"wins_a": 25,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "P015",
+"b": "P020",
+"wins_a": 22,
+"draws": 0,
+"losses_a": 44
+},
+{
+"a": "P015",
+"b": "P021",
+"wins_a": 48,
+"draws": 11,
+"losses_a": 55
+},
+{
+"a": "P015",
+"b": "P022",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P015",
+"b": "P023",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P015",
+"b": "P024",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P015",
+"b": "P025",
+"wins_a": 6,
+"draws": 2,
+"losses_a": 2
+},
+{
+"a": "P015",
+"b": "P026",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P015",
+"b": "P027",
+"wins_a": 59,
+"draws": 0,
+"losses_a": 19
+},
+{
+"a": "P015",
+"b": "P028",
+"wins_a": 70,
+"draws": 11,
+"losses_a": 35
+},
+{
+"a": "P015",
+"b": "P029",
+"wins_a": 52,
+"draws": 13,
+"losses_a": 47
+},
+{
+"a": "P015",
+"b": "P030",
+"wins_a": 44,
+"draws": 1,
+"losses_a": 57
+},
+{
+"a": "P015",
+"b": "P034",
+"wins_a": 63,
+"draws": 9,
+"losses_a": 46
+},
+{
+"a": "P015",
+"b": "P035",
+"wins_a": 20,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "P015",
+"b": "P036",
+"wins_a": 44,
+"draws": 16,
+"losses_a": 54
+},
+{
+"a": "P015",
+"b": "P037",
+"wins_a": 21,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "P015",
+"b": "P038",
+"wins_a": 52,
+"draws": 11,
+"losses_a": 45
+},
+{
+"a": "P015",
+"b": "P039",
+"wins_a": 41,
+"draws": 16,
+"losses_a": 43
+},
+{
+"a": "P015",
+"b": "P040",
+"wins_a": 37,
+"draws": 10,
+"losses_a": 59
+},
+{
+"a": "P016",
+"b": "P017",
+"wins_a": 38,
+"draws": 15,
+"losses_a": 61
+},
+{
+"a": "P016",
+"b": "P018",
+"wins_a": 56,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "P016",
+"b": "P019",
+"wins_a": 51,
+"draws": 0,
+"losses_a": 7
+},
+{
+"a": "P016",
+"b": "P020",
+"wins_a": 6,
+"draws": 3,
+"losses_a": 25
+},
+{
+"a": "P016",
+"b": "P021",
+"wins_a": 53,
+"draws": 15,
+"losses_a": 46
+},
+{
+"a": "P016",
+"b": "P022",
+"wins_a": 0,
+"draws": 2,
+"losses_a": 0
+},
+{
+"a": "P016",
+"b": "P024",
+"wins_a": 7,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "P016",
+"b": "P025",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 9
+},
+{
+"a": "P016",
+"b": "P026",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P016",
+"b": "P027",
+"wins_a": 46,
+"draws": 5,
+"losses_a": 27
+},
+{
+"a": "P016",
+"b": "P028",
+"wins_a": 58,
+"draws": 20,
+"losses_a": 56
+},
+{
+"a": "P016",
+"b": "P029",
+"wins_a": 50,
+"draws": 25,
+"losses_a": 57
+},
+{
+"a": "P016",
+"b": "P030",
+"wins_a": 18,
+"draws": 0,
+"losses_a": 16
+},
+{
+"a": "P016",
+"b": "P032",
+"wins_a": 7,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P016",
+"b": "P034",
+"wins_a": 65,
+"draws": 10,
+"losses_a": 53
+},
+{
+"a": "P016",
+"b": "P035",
+"wins_a": 12,
+"draws": 2,
+"losses_a": 0
+},
+{
+"a": "P016",
+"b": "P036",
+"wins_a": 45,
+"draws": 17,
+"losses_a": 52
+},
+{
+"a": "P016",
+"b": "P037",
+"wins_a": 18,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P016",
+"b": "P038",
+"wins_a": 39,
+"draws": 7,
+"losses_a": 88
+},
+{
+"a": "P016",
+"b": "P039",
+"wins_a": 55,
+"draws": 22,
+"losses_a": 45
+},
+{
+"a": "P016",
+"b": "P040",
+"wins_a": 47,
+"draws": 15,
+"losses_a": 64
+},
+{
+"a": "P016",
+"b": "P041",
+"wins_a": 26,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P017",
+"b": "P018",
+"wins_a": 14,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "P017",
+"b": "P019",
+"wins_a": 17,
+"draws": 1,
+"losses_a": 2
+},
+{
+"a": "P017",
+"b": "P020",
+"wins_a": 42,
+"draws": 13,
+"losses_a": 99
+},
+{
+"a": "P017",
+"b": "P021",
+"wins_a": 70,
+"draws": 20,
+"losses_a": 54
+},
+{
+"a": "P017",
+"b": "P022",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P017",
+"b": "P023",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "P017",
+"b": "P024",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P017",
+"b": "P025",
+"wins_a": 10,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "P017",
+"b": "P026",
+"wins_a": 7,
+"draws": 2,
+"losses_a": 9
+},
+{
+"a": "P017",
+"b": "P027",
+"wins_a": 41,
+"draws": 0,
+"losses_a": 19
+},
+{
+"a": "P017",
+"b": "P028",
+"wins_a": 24,
+"draws": 9,
+"losses_a": 19
+},
+{
+"a": "P017",
+"b": "P029",
+"wins_a": 51,
+"draws": 15,
+"losses_a": 42
+},
+{
+"a": "P017",
+"b": "P030",
+"wins_a": 64,
+"draws": 2,
+"losses_a": 84
+},
+{
+"a": "P017",
+"b": "P034",
+"wins_a": 47,
+"draws": 6,
+"losses_a": 39
+},
+{
+"a": "P017",
+"b": "P036",
+"wins_a": 73,
+"draws": 25,
+"losses_a": 56
+},
+{
+"a": "P017",
+"b": "P037",
+"wins_a": 16,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P017",
+"b": "P038",
+"wins_a": 63,
+"draws": 10,
+"losses_a": 33
+},
+{
+"a": "P017",
+"b": "P039",
+"wins_a": 11,
+"draws": 1,
+"losses_a": 4
+},
+{
+"a": "P017",
+"b": "P040",
+"wins_a": 69,
+"draws": 17,
+"losses_a": 74
+},
+{
+"a": "P018",
+"b": "P019",
+"wins_a": 117,
+"draws": 2,
+"losses_a": 159
+},
+{
+"a": "P018",
+"b": "P021",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P018",
+"b": "P024",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P018",
+"b": "P025",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P018",
+"b": "P027",
+"wins_a": 28,
+"draws": 2,
+"losses_a": 222
+},
+{
+"a": "P018",
+"b": "P028",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 19
+},
+{
+"a": "P018",
+"b": "P029",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 9
+},
+{
+"a": "P018",
+"b": "P031",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 7
+},
+{
+"a": "P018",
+"b": "P032",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 14
+},
+{
+"a": "P018",
+"b": "P033",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P018",
+"b": "P034",
+"wins_a": 8,
+"draws": 1,
+"losses_a": 51
+},
+{
+"a": "P018",
+"b": "P035",
+"wins_a": 8,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P018",
+"b": "P036",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 32
+},
+{
+"a": "P018",
+"b": "P037",
+"wins_a": 197,
+"draws": 0,
+"losses_a": 135
+},
+{
+"a": "P018",
+"b": "P038",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 32
+},
+{
+"a": "P018",
+"b": "P039",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 16
+},
+{
+"a": "P018",
+"b": "P040",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P018",
+"b": "P041",
+"wins_a": 45,
+"draws": 0,
+"losses_a": 9
+},
+{
+"a": "P019",
+"b": "P020",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 15
+},
+{
+"a": "P019",
+"b": "P021",
+"wins_a": 3,
+"draws": 1,
+"losses_a": 16
+},
+{
+"a": "P019",
+"b": "P025",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P019",
+"b": "P027",
+"wins_a": 49,
+"draws": 2,
+"losses_a": 155
+},
+{
+"a": "P019",
+"b": "P028",
+"wins_a": 12,
+"draws": 0,
+"losses_a": 46
+},
+{
+"a": "P019",
+"b": "P029",
+"wins_a": 11,
+"draws": 0,
+"losses_a": 49
+},
+{
+"a": "P019",
+"b": "P030",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 17
+},
+{
+"a": "P019",
+"b": "P031",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "P019",
+"b": "P032",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "P019",
+"b": "P034",
+"wins_a": 7,
+"draws": 0,
+"losses_a": 27
+},
+{
+"a": "P019",
+"b": "P035",
+"wins_a": 40,
+"draws": 1,
+"losses_a": 17
+},
+{
+"a": "P019",
+"b": "P036",
+"wins_a": 6,
+"draws": 0,
+"losses_a": 30
+},
+{
+"a": "P019",
+"b": "P037",
+"wins_a": 208,
+"draws": 0,
+"losses_a": 104
+},
+{
+"a": "P019",
+"b": "P038",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 35
+},
+{
+"a": "P019",
+"b": "P039",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "P019",
+"b": "P040",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 17
+},
+{
+"a": "P019",
+"b": "P041",
+"wins_a": 115,
+"draws": 3,
+"losses_a": 36
+},
+{
+"a": "P020",
+"b": "P021",
+"wins_a": 87,
+"draws": 10,
+"losses_a": 39
+},
+{
+"a": "P020",
+"b": "P023",
+"wins_a": 7,
+"draws": 0,
+"losses_a": 11
+},
+{
+"a": "P020",
+"b": "P025",
+"wins_a": 7,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "P020",
+"b": "P026",
+"wins_a": 13,
+"draws": 2,
+"losses_a": 9
+},
+{
+"a": "P020",
+"b": "P027",
+"wins_a": 45,
+"draws": 0,
+"losses_a": 15
+},
+{
+"a": "P020",
+"b": "P028",
+"wins_a": 28,
+"draws": 1,
+"losses_a": 31
+},
+{
+"a": "P020",
+"b": "P029",
+"wins_a": 10,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P020",
+"b": "P030",
+"wins_a": 84,
+"draws": 0,
+"losses_a": 118
+},
+{
+"a": "P020",
+"b": "P032",
+"wins_a": 6,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P020",
+"b": "P034",
+"wins_a": 50,
+"draws": 0,
+"losses_a": 16
+},
+{
+"a": "P020",
+"b": "P036",
+"wins_a": 83,
+"draws": 9,
+"losses_a": 48
+},
+{
+"a": "P020",
+"b": "P037",
+"wins_a": 3,
+"draws": 1,
+"losses_a": 0
+},
+{
+"a": "P020",
+"b": "P038",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P020",
+"b": "P039",
+"wins_a": 13,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P020",
+"b": "P040",
+"wins_a": 102,
+"draws": 10,
+"losses_a": 38
+},
+{
+"a": "P021",
+"b": "P022",
+"wins_a": 1,
+"draws": 1,
+"losses_a": 2
+},
+{
+"a": "P021",
+"b": "P023",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "P021",
+"b": "P024",
+"wins_a": 6,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "P021",
+"b": "P025",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "P021",
+"b": "P026",
+"wins_a": 3,
+"draws": 1,
+"losses_a": 4
+},
+{
+"a": "P021",
+"b": "P027",
+"wins_a": 41,
+"draws": 8,
+"losses_a": 19
+},
+{
+"a": "P021",
+"b": "P028",
+"wins_a": 44,
+"draws": 11,
+"losses_a": 35
+},
+{
+"a": "P021",
+"b": "P029",
+"wins_a": 54,
+"draws": 17,
+"losses_a": 37
+},
+{
+"a": "P021",
+"b": "P030",
+"wins_a": 50,
+"draws": 1,
+"losses_a": 81
+},
+{
+"a": "P021",
+"b": "P034",
+"wins_a": 62,
+"draws": 7,
+"losses_a": 43
+},
+{
+"a": "P021",
+"b": "P035",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P021",
+"b": "P036",
+"wins_a": 74,
+"draws": 25,
+"losses_a": 57
+},
+{
+"a": "P021",
+"b": "P037",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P021",
+"b": "P038",
+"wins_a": 51,
+"draws": 12,
+"losses_a": 39
+},
+{
+"a": "P021",
+"b": "P039",
+"wins_a": 33,
+"draws": 6,
+"losses_a": 27
+},
+{
+"a": "P021",
+"b": "P040",
+"wins_a": 81,
+"draws": 16,
+"losses_a": 59
+},
+{
+"a": "P022",
+"b": "P029",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P022",
+"b": "P030",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P022",
+"b": "P036",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P022",
+"b": "P040",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P023",
+"b": "P025",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P023",
+"b": "P026",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P023",
+"b": "P029",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P023",
+"b": "P030",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 7
+},
+{
+"a": "P023",
+"b": "P036",
+"wins_a": 8,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P023",
+"b": "P040",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P024",
+"b": "P027",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P024",
+"b": "P028",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P024",
+"b": "P029",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "P024",
+"b": "P034",
+"wins_a": 3,
+"draws": 2,
+"losses_a": 3
+},
+{
+"a": "P024",
+"b": "P036",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P024",
+"b": "P038",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "P024",
+"b": "P039",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P024",
+"b": "P040",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P025",
+"b": "P026",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "P025",
+"b": "P027",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P025",
+"b": "P028",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "P025",
+"b": "P029",
+"wins_a": 10,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P025",
+"b": "P030",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "P025",
+"b": "P036",
+"wins_a": 4,
+"draws": 2,
+"losses_a": 6
+},
+{
+"a": "P025",
+"b": "P037",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P025",
+"b": "P038",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "P025",
+"b": "P040",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 9
+},
+{
+"a": "P026",
+"b": "P028",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P026",
+"b": "P029",
+"wins_a": 9,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "P026",
+"b": "P030",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 15
+},
+{
+"a": "P026",
+"b": "P036",
+"wins_a": 4,
+"draws": 1,
+"losses_a": 1
+},
+{
+"a": "P026",
+"b": "P038",
+"wins_a": 6,
+"draws": 2,
+"losses_a": 2
+},
+{
+"a": "P026",
+"b": "P040",
+"wins_a": 7,
+"draws": 2,
+"losses_a": 5
+},
+{
+"a": "P027",
+"b": "P028",
+"wins_a": 54,
+"draws": 3,
+"losses_a": 87
+},
+{
+"a": "P027",
+"b": "P029",
+"wins_a": 15,
+"draws": 1,
+"losses_a": 36
+},
+{
+"a": "P027",
+"b": "P030",
+"wins_a": 22,
+"draws": 0,
+"losses_a": 46
+},
+{
+"a": "P027",
+"b": "P031",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P027",
+"b": "P032",
+"wins_a": 11,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "P027",
+"b": "P033",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P027",
+"b": "P034",
+"wins_a": 55,
+"draws": 1,
+"losses_a": 58
+},
+{
+"a": "P027",
+"b": "P035",
+"wins_a": 23,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P027",
+"b": "P036",
+"wins_a": 19,
+"draws": 6,
+"losses_a": 45
+},
+{
+"a": "P027",
+"b": "P037",
+"wins_a": 37,
+"draws": 0,
+"losses_a": 13
+},
+{
+"a": "P027",
+"b": "P038",
+"wins_a": 23,
+"draws": 2,
+"losses_a": 27
+},
+{
+"a": "P027",
+"b": "P039",
+"wins_a": 40,
+"draws": 6,
+"losses_a": 68
+},
+{
+"a": "P027",
+"b": "P040",
+"wins_a": 7,
+"draws": 6,
+"losses_a": 43
+},
+{
+"a": "P027",
+"b": "P041",
+"wins_a": 24,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P028",
+"b": "P029",
+"wins_a": 39,
+"draws": 18,
+"losses_a": 71
+},
+{
+"a": "P028",
+"b": "P030",
+"wins_a": 21,
+"draws": 0,
+"losses_a": 39
+},
+{
+"a": "P028",
+"b": "P032",
+"wins_a": 12,
+"draws": 2,
+"losses_a": 12
+},
+{
+"a": "P028",
+"b": "P034",
+"wins_a": 67,
+"draws": 3,
+"losses_a": 60
+},
+{
+"a": "P028",
+"b": "P035",
+"wins_a": 19,
+"draws": 2,
+"losses_a": 3
+},
+{
+"a": "P028",
+"b": "P036",
+"wins_a": 14,
+"draws": 13,
+"losses_a": 57
+},
+{
+"a": "P028",
+"b": "P037",
+"wins_a": 87,
+"draws": 1,
+"losses_a": 22
+},
+{
+"a": "P028",
+"b": "P038",
+"wins_a": 61,
+"draws": 11,
+"losses_a": 58
+},
+{
+"a": "P028",
+"b": "P039",
+"wins_a": 56,
+"draws": 10,
+"losses_a": 56
+},
+{
+"a": "P028",
+"b": "P040",
+"wins_a": 21,
+"draws": 4,
+"losses_a": 27
+},
+{
+"a": "P028",
+"b": "P041",
+"wins_a": 24,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P029",
+"b": "P030",
+"wins_a": 20,
+"draws": 0,
+"losses_a": 30
+},
+{
+"a": "P029",
+"b": "P031",
+"wins_a": 1,
+"draws": 0,
+"losses_a": 1
+},
+{
+"a": "P029",
+"b": "P033",
+"wins_a": 11,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "P029",
+"b": "P034",
+"wins_a": 58,
+"draws": 5,
+"losses_a": 53
+},
+{
+"a": "P029",
+"b": "P035",
+"wins_a": 14,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P029",
+"b": "P036",
+"wins_a": 51,
+"draws": 16,
+"losses_a": 39
+},
+{
+"a": "P029",
+"b": "P037",
+"wins_a": 11,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "P029",
+"b": "P038",
+"wins_a": 59,
+"draws": 24,
+"losses_a": 55
+},
+{
+"a": "P029",
+"b": "P039",
+"wins_a": 49,
+"draws": 11,
+"losses_a": 26
+},
+{
+"a": "P029",
+"b": "P040",
+"wins_a": 52,
+"draws": 16,
+"losses_a": 62
+},
+{
+"a": "P030",
+"b": "P034",
+"wins_a": 45,
+"draws": 1,
+"losses_a": 20
+},
+{
+"a": "P030",
+"b": "P036",
+"wins_a": 84,
+"draws": 0,
+"losses_a": 52
+},
+{
+"a": "P030",
+"b": "P038",
+"wins_a": 11,
+"draws": 1,
+"losses_a": 2
+},
+{
+"a": "P030",
+"b": "P039",
+"wins_a": 7,
+"draws": 0,
+"losses_a": 9
+},
+{
+"a": "P030",
+"b": "P040",
+"wins_a": 83,
+"draws": 1,
+"losses_a": 60
+},
+{
+"a": "P031",
+"b": "P033",
+"wins_a": 22,
+"draws": 0,
+"losses_a": 14
+},
+{
+"a": "P031",
+"b": "P037",
+"wins_a": 9,
+"draws": 0,
+"losses_a": 3
+},
+{
+"a": "P031",
+"b": "P038",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P032",
+"b": "P034",
+"wins_a": 2,
+"draws": 1,
+"losses_a": 1
+},
+{
+"a": "P032",
+"b": "P037",
+"wins_a": 1,
+"draws": 1,
+"losses_a": 2
+},
+{
+"a": "P032",
+"b": "P038",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P032",
+"b": "P039",
+"wins_a": 4,
+"draws": 0,
+"losses_a": 4
+},
+{
+"a": "P033",
+"b": "P038",
+"wins_a": 3,
+"draws": 0,
+"losses_a": 7
+},
+{
+"a": "P033",
+"b": "P041",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P034",
+"b": "P035",
+"wins_a": 25,
+"draws": 0,
+"losses_a": 5
+},
+{
+"a": "P034",
+"b": "P036",
+"wins_a": 44,
+"draws": 6,
+"losses_a": 62
+},
+{
+"a": "P034",
+"b": "P037",
+"wins_a": 36,
+"draws": 2,
+"losses_a": 4
+},
+{
+"a": "P034",
+"b": "P038",
+"wins_a": 54,
+"draws": 3,
+"losses_a": 63
+},
+{
+"a": "P034",
+"b": "P039",
+"wins_a": 56,
+"draws": 8,
+"losses_a": 58
+},
+{
+"a": "P034",
+"b": "P040",
+"wins_a": 45,
+"draws": 6,
+"losses_a": 59
+},
+{
+"a": "P034",
+"b": "P041",
+"wins_a": 2,
+"draws": 0,
+"losses_a": 0
+},
+{
+"a": "P035",
+"b": "P037",
+"wins_a": 121,
+"draws": 1,
+"losses_a": 242
+},
+{
+"a": "P035",
+"b": "P038",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P035",
+"b": "P039",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 6
+},
+{
+"a": "P035",
+"b": "P041",
+"wins_a": 179,
+"draws": 10,
+"losses_a": 123
+},
+{
+"a": "P036",
+"b": "P037",
+"wins_a": 28,
+"draws": 0,
+"losses_a": 8
+},
+{
+"a": "P036",
+"b": "P038",
+"wins_a": 41,
+"draws": 15,
+"losses_a": 38
+},
+{
+"a": "P036",
+"b": "P039",
+"wins_a": 36,
+"draws": 13,
+"losses_a": 21
+},
+{
+"a": "P036",
+"b": "P040",
+"wins_a": 68,
+"draws": 23,
+"losses_a": 67
+},
+{
+"a": "P037",
+"b": "P039",
+"wins_a": 5,
+"draws": 0,
+"losses_a": 23
+},
+{
+"a": "P037",
+"b": "P040",
+"wins_a": 0,
+"draws": 0,
+"losses_a": 2
+},
+{
+"a": "P037",
+"b": "P041",
+"wins_a": 35,
+"draws": 2,
+"losses_a": 19
+},
+{
+"a": "P038",
+"b": "P039",
+"wins_a": 51,
+"draws": 6,
+"losses_a": 33
+},
+{
+"a": "P038",
+"b": "P040",
+"wins_a": 68,
+"draws": 14,
+"losses_a": 48
+},
+{
+"a": "P038",
+"b": "P041",
+"wins_a": 22,
+"draws": 1,
+"losses_a": 1
+},
+{
+"a": "P039",
+"b": "P040",
+"wins_a": 10,
+"draws": 2,
+"losses_a": 18
+},
+{
+"a": "P039",
+"b": "P041",
+"wins_a": 6,
+"draws": 0,
+"losses_a": 0
+}
+]
+}
