@@ -24,6 +24,13 @@ using namespace dart;
 #ifndef WHIFF_DEFEAT_TRUST
 #define WHIFF_DEFEAT_TRUST 0.70
 #endif
+// Kick commitment: fixed cost of starting a kick, and the distance band (mm) over which contact fades.
+#ifndef KICK_COST
+#define KICK_COST 5.5
+#endif
+#ifndef KICK_PAD
+#define KICK_PAD 120.
+#endif
 using std::array;
 using std::vector;
 
@@ -1447,7 +1454,9 @@ struct TacticalPolicy {
                     strength+=(15+6*late)*pitBehind(b.point(),delta,now+hit);
                     if(b.st==S_DASH || b.st==S_RECALL || b.st==S_SLASHED || b.st==S_KICKED) strength+=2.2;
                 }
-                score+=strength*sat((reach+220-d)/440)*e.model[m].w;
+                // Kicks whiff often against good dodgers; only count near-certain contact.
+                const double pad=armed?220.:KICK_PAD;
+                score+=strength*sat((reach+pad-d)/(2*pad))*e.model[m].w;
             }
             result+=score*(e.enemy?e.confidence:-1.8);
         }
@@ -1511,7 +1520,7 @@ struct TacticalPolicy {
         if(strike) {
             melee=meleeValue(path,strikeAim,hit,armed);
             double discount=1/(1+0.085*std::max(0,r.follow));
-            value+=discount*melee-(armed?4.1:3.7);
+            value+=discount*melee-(armed?4.1:KICK_COST);
         }
         if(r.action==A_THROW) {
             double need=n==2?0.29:enemies>1?0.235:0.27;
