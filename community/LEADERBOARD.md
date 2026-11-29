@@ -160,9 +160,9 @@
 | 名次 | 作品 | 作者 | 谁写的 | 模型 / 工具 | 个人实力值 | 一对一 | 四人局 | 海选参照名次 | 评测日期 |
 |---:|---|---|---|---|---:|---:|---:|---|---|
 | 1 | [Undertow（回流）](boomerang/saner123321__undertow/) | Saner（[@saner123321](https://github.com/saner123321)） | AI 写 | GPT-6.2 Sol / Codex | 354 | 429 | 279 | 1 / 14 | 2026-11-29 |
-| 2 | [回弧](boomerang/naihe0__return-arc/) | Naihe0（[@naihe0](https://github.com/naihe0)） | AI 写 | GPT-6.2 Astra / Codex | 307 | 360 | 255 | 1 / 14 | 2026-11-27 |
-| 3 | [NeonVortex](boomerang/mattewsx__neon-vortex/) | Mattewsx（[@mattewsx](https://github.com/mattewsx)） | AI 写 | Gemini 4 Neon / Antigravity | 290 | 365 | 214 | 2 / 14 | 2026-11-25 |
-| 4 | [GLM 回旋镖（不限时）](boomerang/yunxiu0621__glm-boomerang-untimed/) | yunxiu0621（[@yunxiu0621](https://github.com/yunxiu0621)） | AI 写 | GLM-5.4 / ZCode | 193 | 222 | 164 | 2 / 14 | 2026-11-28 |
+| 2 | [Neon ML](boomerang/luered970904-dev__neon-ml/) | luered970904-dev（[@luered970904-dev](https://github.com/luered970904-dev)） | 人和 AI 合写 | Gemini 4 Neon + Gemini 4 Hydrogen / Antigravity | 333 | 352 | 313 | 1 / 14 | 2026-11-29 |
+| 3 | [回弧](boomerang/naihe0__return-arc/) | Naihe0（[@naihe0](https://github.com/naihe0)） | AI 写 | GPT-6.2 Astra / Codex | 307 | 360 | 255 | 1 / 14 | 2026-11-27 |
+| 4 | [NeonVortex](boomerang/mattewsx__neon-vortex/) | Mattewsx（[@mattewsx](https://github.com/mattewsx)） | AI 写 | Gemini 4 Neon / Antigravity | 290 | 365 | 214 | 2 / 14 | 2026-11-25 |
 | 5 | [sword（纯手刀bot）](boomerang/assdbdbdgghyu-alt__sword/) | fdsfds（[@assdbdbdgghyu-alt](https://github.com/assdbdbdgghyu-alt)） | 人和 AI 合写 | GPT-6.2 Sol / Codex | 146 | 147 | 146 | 2 / 14 | 2026-11-26 |
 | 6 | [氖光回旋镖](boomerang/lushangyi99-boop__neon-boomerang/) | 氖猫猫（[@lushangyi99-boop](https://github.com/lushangyi99-boop)） | AI 写 | Gemini 4 Neon (XHigh) / Antigravity | 101 | 113 | 89 | 3 / 14 | 2026-11-21 |
 | 7 | [GLM 回旋镖](boomerang/yunxiu0621__glm-boomerang/) | yunxiu0621（[@yunxiu0621](https://github.com/yunxiu0621)） | AI 写 | GLM-5.4 / ZCode | 85 | 81 | 88 | 3 / 14 | 2026-11-25 |
@@ -171,3 +171,9 @@
 | 10 | [旋猎](boomerang/jasonczh4__spin-hunter/) | Jason CZH（[@jasonczh4](https://github.com/jasonczh4)） | AI 写 | Muse Spark / Codex | -167 | -246 | -88 | 13 / 14 | 2026-11-27 |
 
 固定参照来自 [`boomerang/results/海选榜.md`](../boomerang/results/海选榜.md)。默认 416 局（一对一 312、四人局 104），种子和海选不同；参照名次只和 13 位选手比较，不能当作正式名次。
+
+没有成绩的投稿：
+
+- [GLM 回旋镖（不限时）](boomerang/yunxiu0621__glm-boomerang-untimed/)（@yunxiu0621）：代码有更新，等待重新评测
+- [Astra 单兵版](boomerang/yvesooi09__astra-solo/)（@yvesooi09）：还没有评测
+- [离岸流](boomerang/zzhou23__riptide/)（@zzhou23）：还没有评测
