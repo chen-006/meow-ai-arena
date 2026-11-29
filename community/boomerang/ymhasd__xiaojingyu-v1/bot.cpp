@@ -165,7 +165,9 @@ struct Bot {
         }
 
         // 4) 投掷：近距离、预判、射线无队友
-        if (md.st == D_HAND && tgt >= 0 && tdist >= 1200 && tdist <= 4200) {
+        i64 tlo = (o.mode == M_ELIM) ? 2800 : 1200;
+        i64 thi = (o.mode == M_ELIM) ? 4600 : 4200;
+        if (md.st == D_HAND && tgt >= 0 && tdist >= tlo && tdist <= thi) {
             const Player& tp = o.p[tgt];
             i64 flight = tdist / 700 + 3;
             i64 lead = flight + 4;
@@ -258,6 +260,7 @@ struct Bot {
 };
 
 DART_MAIN(Bot)
+
 
 
 
