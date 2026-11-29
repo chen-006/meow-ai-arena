@@ -1,0 +1,11 @@
+{
+  "author": "劉冠宏",
+  "github": "luered970904-dev",
+  "name": "Neon ML",
+  "description": "基于 GPT-6.2 Astra（MIT）的混合强化学习架构：263 万帧蒸馏神经对手预测器（NOP）、185 万步 NNUE 双模态价值网络、1v1 对手视角推演与 4P 防夹击策略。",
+  "written_by": "human+ai",
+  "model": "Gemini 4 Neon + Gemini 4 Hydrogen",
+  "tool": "Antigravity",
+  "based_on": "boomerang/bots/gpt-6.2-astra/player.cpp",
+  "license": "MIT"
+}
