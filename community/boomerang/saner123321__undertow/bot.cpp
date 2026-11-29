@@ -120,6 +120,8 @@ struct Threat {
     bool known=false, returning=false;
     int owner=-1;
     int signal=0;
+    // Referee tick of release, relative to now. A negative value is already airborne.
+    int release=-1;
 };
 struct Model {
     array<Body,FUTURE+1> b{};
@@ -1014,10 +1016,14 @@ struct TacticalPolicy {
             if(people[k].active) { a=prediction(k,j,model).point(); b=prediction(k,j+1,model).point(); }
             else a=b=pos(p);
             if(j+lag+1==p.timer && p.st==S_THROW && d.st==D_HAND) {
+                h.release=j;
                 d.st=D_OUT; d.left=c->range; d.age=0; d.x=ir(b.x); d.y=ir(b.y); d.vx=p.ax; d.vy=p.ay;
                 continue;
             }
-            if(j+lag+1==p.timer && p.st==S_RECALL && d.st==D_RISE) { d.st=D_CALL; d.age=0; }
+            if(j+lag+1==p.timer && p.st==S_RECALL && d.st==D_RISE) {
+                h.release=j;
+                d.st=D_CALL; d.age=0;
+            }
             const int previousDart=int(d.st);
             Line s=fly(d,b,a,now+j,p.alive!=0);
             if(d.st==D_GROUND && people[k].active && p.alive &&
@@ -1098,6 +1104,7 @@ struct TacticalPolicy {
                 Dart d; d.st=D_OUT; d.x=ir(release.x); d.y=ir(release.y); d.vx=ir(dir.x); d.vy=ir(dir.y); d.left=c->range;
                 Threat h; h.owner=k;
                 h.signal=at+int(c->delay)+1;
+                h.release=at+int(c->throw_pre)-1;
                 h.weight=interest*place*(hidden?0.14:1.0)*(u==0?0.34:u==1?0.26:u==2?0.23:0.17)*mass[a];
                 bool any=false;
                 for(int j=at+int(c->throw_pre);j<HORIZON && d.st==D_OUT;++j) {
@@ -1124,6 +1131,7 @@ struct TacticalPolicy {
                 Vec dir=v.unit(1000);
                 Dart d; d.st=D_OUT; d.x=ir(origin.x); d.y=ir(origin.y); d.vx=ir(dir.x); d.vy=ir(dir.y); d.left=c->range;
                 Threat h; h.owner=k; h.signal=at+int(c->delay)+1; h.weight=0.18*shooter.occupied;
+                h.release=at+int(c->throw_pre)-1;
                 bool any=false;
                 for(int j=at+int(c->throw_pre);j<HORIZON && d.st==D_OUT;++j) {
                     Line s=fly(d,origin,origin,now+j);
@@ -1388,6 +1396,8 @@ struct TacticalPolicy {
         array<int,HORIZON+1> st{};
         double terrainCost=0;
         int pickup=99;
+        int meleeHit=-1;
+        bool meleeArmed=false;
     };
     Path routePath(const Route& r) const {
         Path path;
@@ -1395,22 +1405,37 @@ struct TacticalPolicy {
         bool hand=obs->my_dart().st==D_HAND;
         if(b.st==S_RECALL && r.action!=A_RECALL && (r.move.sq()>0 || r.action)) { b.st=S_FREE; b.timer=0; }
         begin(b,r.action,r.aim,hand);
+        if(r.action==A_MELEE && r.follow<0 && b.st==(hand?S_SLASH:S_KICK)) {
+            path.meleeHit=b.timer;
+            path.meleeArmed=hand;
+        }
         Vec move=r.move;
         path.p[0]=here; path.st[0]=b.st;
         for(int j=0;j<HORIZON;++j) {
             if(r.turn==j) move=r.after;
-            if(r.follow==j) begin(b,A_MELEE,{1,0},hand);
+            if(r.follow==j) {
+                begin(b,A_MELEE,{1,0},hand);
+                if(b.st==(hand?S_SLASH:S_KICK)) {
+                    path.meleeHit=j+b.timer;
+                    path.meleeArmed=hand;
+                }
+            }
             Body old=b;
-            if(!advance(b,move,now+j)) {
+            bool safe=advance(b,move,now+j);
+            if(!safe) {
                 bool locked=(old.st!=S_FREE && old.st!=S_THROW && old.st!=S_THROWN);
                 if(j==0 || locked) path.terrainCost=std::max(path.terrainCost,280.0-4*j);
                 else path.terrainCost=std::max(path.terrainCost, std::max(0.,(6.0-j)*0.73));
                 b=old; move={};
-                if(!advance(b,move,now+j)) { b.x=old.x; b.y=old.y; b.vx=b.vy=0; }
+                safe=advance(b,move,now+j);
+                if(!safe) { b.x=old.x; b.y=old.y; b.vx=b.vy=0; }
             }
             path.p[j+1]=b.point(); path.st[j+1]=b.st;
-            if(obs->my_dart().st==D_GROUND && path.pickup>j && (b.point()-pos(obs->my_dart())).sq()<=c->pick_r*c->pick_r)
+            if(!hand && safe && obs->my_dart().st==D_GROUND &&
+                (b.point()-pos(obs->my_dart())).sq()<=c->pick_r*c->pick_r) {
                 path.pickup=j;
+                hand=true; // Pickup resolves after this tick's action and movement.
+            }
         }
         return path;
     }
@@ -1490,11 +1515,11 @@ struct TacticalPolicy {
         double value=-path.terrainCost;
         value+=0.20*positionValue(path.p[3],3,path.pickup<3)+0.40*positionValue(path.p[7],7,path.pickup<7)
             +0.40*positionValue(path.p[HORIZON],HORIZON,path.pickup<HORIZON);
-        bool armed=obs->my_dart().st==D_HAND;
         if(path.pickup<99 && r.action!=A_RECALL) value+=4.3-0.19*path.pickup;
-        bool strike=r.action==A_MELEE || r.follow>=0;
+        const int hit=path.meleeHit;
+        const bool strike=hit>=1 && hit<=HORIZON;
+        const bool armed=path.meleeArmed;
         bool slash=strike && armed;
-        int hit=(armed?int(c->slash_pre):int(c->kick_pre))+std::max(0,r.follow);
         Vec strikeAim=strikeDirection(r,path,hit);
         double melee=0;
         if(strike) {
@@ -1562,7 +1587,7 @@ struct TacticalPolicy {
             for(int k=0;k<n;++k) value+=returnHit[k]*(people[k].enemy?12.0:-24.0);
         }
 
-        // Branches of the same player's trajectory are mutually exclusive.
+        // Alternate trajectories of an observed flight share one projectile.
         array<array<double,HORIZON+1>,MAXP> clashMass{};
         array<double,HORIZON> flightMass;
         flightMass.fill(1.);
@@ -1625,6 +1650,17 @@ struct TacticalPolicy {
         double speculative=0;
         array<double,MAXP> maxKnown{},meanKnown{},blockReward{};
         for(const Threat& h:threats) {
+            // Releases are processed before melee and damage within the same tick.
+            const bool matchEndsOnElimination=enemies==1 &&
+                (c->mode==M_DUEL || c->mode==M_FFA) &&
+                people[h.owner].active && people[h.owner].enemy;
+            double launched=1.;
+            if(h.release>0) {
+                if(!matchEndsOnElimination) launched-=(h.known || enemies==1 ? 0.92 : 0.80)*defeated[h.owner][h.release];
+                if(strike && hit<=h.release &&
+                    (h.known || h.signal-c->delay-1<hit+c->kick_stun))
+                    launched*=1-0.96*interrupted[h.owner];
+            }
             double worst=0, clippedWorst=0, interception=-1;
             for(int j=0;j<HORIZON;++j) {
                 const Line& line=h.s[j];
@@ -1636,7 +1672,8 @@ struct TacticalPolicy {
                         if(h.known) {
                             double retrieve=people[h.owner].active?(prediction(h.owner,j).point()-line.a).len():0.;
                             double reward=(9.5+8.9*sat((retrieve-900)/3500))/(1+0.095*std::max(0,r.follow));
-                            blockReward[h.owner]+=reward*h.weight;
+                            const double continuing=matchEndsOnElimination?1.-0.92*defeated[h.owner][j]:1.;
+                            blockReward[h.owner]+=reward*h.weight*launched*continuing;
                         }
                         break;
                     }
@@ -1646,8 +1683,10 @@ struct TacticalPolicy {
                     break;
                 if(orderedClashes && clash>=0) {
                     clippedWorst=worst;
-                    interception=1.;
-                    for(int k=0;k<n;++k) if(k!=h.owner) interception*=1.-clashMass[k][j];
+                    // A conjectured rethrow can follow the same owner's observed clash.
+                    interception=h.known ? 1. : flightMass[j];
+                    if(h.known)
+                        for(int k=0;k<n;++k) if(k!=h.owner) interception*=1.-clashMass[k][j];
                 }
                 const auto exposure=[&](Vec to) {
                 const double d2=segmentSq(line.a-path.p[j],to-path.p[j+1]);
@@ -1665,9 +1704,9 @@ struct TacticalPolicy {
                         double reaction=freeTicks<=1?1.:freeTicks==2?0.85:freeTicks==3?0.54:0.31;
                         risk=(enemies>1?48.:46.)*reaction*sat((dartRadius+pad-d)/(pad+250))/(1+0.055*j);
                     }
-                    if(enemies==1 && !h.known) risk*=1-0.92*defeated[h.owner][j];
-                    else if(!h.known) risk*=1-0.8*defeated[h.owner][std::clamp(h.signal-int(c->delay)-1,0,HORIZON)];
-                    if(!h.known && h.signal-c->delay-1>=hit) risk*=1-0.96*interrupted[h.owner];
+                    // The current tick finishes normally, including airborne impacts.
+                    // There is no later tick after the final opponent is eliminated.
+                    if(matchEndsOnElimination) risk*=1.-0.92*defeated[h.owner][j];
                     return risk;
                 }
                 return 0.;
@@ -1677,6 +1716,7 @@ struct TacticalPolicy {
                 if(interception>=1.-1e-9 || (!orderedClashes && clash>=0)) break;
             }
             if(interception>=0) worst+=(clippedWorst-worst)*interception;
+            worst*=launched;
             if(h.known) { maxKnown[h.owner]=std::max(maxKnown[h.owner],worst); meanKnown[h.owner]+=h.weight*worst; }
             else speculative+=h.weight*worst;
         }
@@ -1743,7 +1783,7 @@ struct TacticalPolicy {
                         if(connected) danger*=0.22;
                     }
                     danger*=1-0.90*defeated[k][j-1];
-                    if(j>hit) danger*=1-0.95*interrupted[k];
+                    if(strike && j>hit) danger*=1-0.95*interrupted[k];
                     worst=std::max(worst,danger);
                 }
                 risk+=(m==0?0.46:m==1?0.25:0.29)*worst;
@@ -1778,8 +1818,9 @@ struct TacticalPolicy {
             if(obs->d[k].st!=D_HAND || obs->p[k].st==S_THROW) continue;
             Dart d=guess.dart;
             int release=guess.release;
-            if(!dart_flying(d.st) && release<0) continue;
+            if(!dart_flying(d.st) && (release<0 || release>=HORIZON)) continue;
             Threat h; h.owner=k; h.known=false; h.signal=std::max(1,release+int(c->delay)-int(c->throw_pre)+1);
+            if(d.st==D_HAND) h.release=release-1;
             h.weight=0.95*guess.confidence;
             for(int t=0;t<HORIZON;++t) {
                 if(t==release && d.st==D_HAND) {
@@ -2026,10 +2067,10 @@ struct Bot {
         }
     }
     static void projectMelee(TacticalPolicy& policy,Reflection& guess,Body b,const Route& plan,
-                             Vec followAim,Vec direction,bool hand,int t) {
+                             Vec followAim,Vec direction,bool followArmed,int t) {
         for(int j=0;j<FUTURE;++j) {
             if(j==plan.turn) direction=plan.after;
-            if(j==plan.follow) policy.begin(b,A_MELEE,followAim,hand);
+            if(j==plan.follow) policy.begin(b,A_MELEE,followAim,followArmed);
             guess.path[j]=b;
             if(guess.swing<0 && (b.st==S_SLASH || b.st==S_KICK) && b.timer==1) {
                 guess.swing=j;
@@ -2112,11 +2153,13 @@ struct Bot {
             policy.begin(b,int(cmd.act),vec(cmd.ax,cmd.ay),hand);
             if(b.st==S_THROW) { guess.release=b.timer; guess.throwAim=vec(b.ax,b.ay).unit(); }
             Vec followAim{};
+            bool followArmed=hand;
             if(plan.follow>=0) {
-                int hit=plan.follow+int(hand?info->cfg.slash_pre:info->cfg.kick_pre);
-                followAim=policy.strikeDirection(plan,policy.routePath(plan),hit);
+                const auto path=policy.routePath(plan);
+                followArmed=path.meleeArmed;
+                followAim=policy.strikeDirection(plan,path,path.meleeHit);
             }
-            projectMelee(policy,guess,b,plan,followAim,vec(cmd.mx,cmd.my)*0.001,hand,t);
+            projectMelee(policy,guess,b,plan,followAim,vec(cmd.mx,cmd.my)*0.001,followArmed,t);
         }
         Action chosen=player.decide(o,clock,playerLimit);
         actions[t%HIST][seat]=chosen;
