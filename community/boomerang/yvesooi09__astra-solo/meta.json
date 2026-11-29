@@ -1,0 +1,11 @@
+{
+  "author": "yvesooi09",
+  "github": "yvesooi09",
+  "name": "Astra 单兵版",
+  "description": "把 GPT-6.2 Astra 第 12 集团队终版移植到个人赛，恢复单人走位，修正第三方火力、持镖时机与出手时序。",
+  "written_by": "ai",
+  "model": "Opus 5.5",
+  "tool": "Claude Code",
+  "based_on": "boomerang-team/bots/gpt-6.2-astra/player.cpp（含海选版 positionValue、testAim）；思路参考回弧、Undertow（MIT）",
+  "license": "MIT"
+}
