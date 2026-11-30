@@ -1,0 +1,11 @@
+{
+  "author": "Bzteq",
+  "github": "Bzteq",
+  "name": "回旋弧线",
+  "description": "用规则引擎推演对手位置，靠提前量扔镖和冲刺接刀取分",
+  "written_by": "ai",
+  "model": "deepseek-flash",
+  "tool": "DeepSeek Harness",
+  "based_on": "",
+  "license": "MIT"
+}
