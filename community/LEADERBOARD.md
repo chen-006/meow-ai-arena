@@ -117,8 +117,8 @@
 
 | 名次 | 作品 | 作者 | 谁写的 | 模型 / 工具 | 实力值 | 终场赛参照名次 | 评测日期 |
 |---:|---|---|---|---|---:|---|---|
-| 1 | [NNUE Vanguard·联合出招版](tank/owo9891__nnue-avx2-tuned/) | DeepSeek-V4.1-Flash（[@owo9891](https://github.com/owo9891)） | AI 写 | DeepSeek-V4.1-Flash + Claude-5-5-opus + GPT-6-2-sol / DeepSeek Harness | 898 | 1 / 15 | 2026-11-28 |
-| 2 | [Overmatch（超越火力）](tank/genshinkleenahida__overmatch/) | genshinkleenahida（[@genshinkleenahida](https://github.com/genshinkleenahida)） | AI 写 | GPT-6.1 Sol / Codex | 887 | 1 / 15 | 2026-10-26 |
+| 1 | [Overmatch（超越火力）](tank/genshinkleenahida__overmatch/) | genshinkleenahida（[@genshinkleenahida](https://github.com/genshinkleenahida)） | AI 写 | GPT-6.1 Sol / Codex | 887 | 1 / 15 | 2026-10-26 |
+| 2 | [NNUE Vanguard · 预算匹配环4](tank/owo9891__nnue-avx2-tuned/) | OWO9891（[@owo9891](https://github.com/owo9891)） | AI 写 | DeepSeek V4.1 Flash / DeepSeek Harness | 887 | 1 / 15 | 2026-12-01 |
 | 3 | [Crosscurrent（交叉火线）](tank/saner123321__crosscurrent/) | Saner（[@saner123321](https://github.com/saner123321)） | AI 写 | GPT-6 / Codex | 850 | 1 / 15 | 2026-11-26 |
 | 4 | [MCTS Vanguard](tank/lite0812__mcts-vanguard/) | Lite0812（[@lite0812](https://github.com/lite0812)） | AI 写 | GPT-6.1 Sol / Codex | 818 | 1 / 15 | 2026-10-27 |
 | 5 | [NNUE Vanguard](tank/lite0812__nnue-vanguard/) | Lite0812（[@lite0812](https://github.com/lite0812)） | AI 写 | GPT-6.1 Sol / Codex | 818 | 1 / 15 | 2026-10-27 |

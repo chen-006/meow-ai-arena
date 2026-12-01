@@ -1,5 +1,5 @@
 {
- "commit": "e75fe88c3dd3edcb4b255587d63e42da1cc842d4",
+ "commit": "6bdd843a6c94b6b8c3bd55369d8c020dd8674fa2",
  "detail": {
   "budget": {
    "budget_kind": "cpu",
@@ -71,11 +71,11 @@
   "opponents": [
    {
     "display": "GPT-6 Astra",
-    "draws": 1,
+    "draws": 0,
     "losses": 0,
     "name": "Astra",
     "rating": 506.9454874458487,
-    "wins": 19
+    "wins": 20
    },
    {
     "display": "GPT-6.1 Sol Ultrafast（Codex CLI）",
@@ -112,10 +112,10 @@
    {
     "display": "Muse Wonder Full",
     "draws": 0,
-    "losses": 0,
+    "losses": 1,
     "name": "Muse",
     "rating": 55.491122284551025,
-    "wins": 20
+    "wins": 19
    },
    {
     "display": "小米 MiMo V2.6 Pro",
@@ -205,17 +205,17 @@
  "env": {
   "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
   "cpus": 4,
-  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
   "python": "3.12.3"
  },
  "episode": "tank",
  "errors": [],
  "files": {
-  "bot.cpp": "ad3888f9ae35e220c692efd8835661544ec6835edd5b1f2ae3ad6b05ed92caf9"
+  "bot.cpp": "7f0a73815245e0cbd53d25835142ed423441ece4c5351797281a81c501cddd5d"
  },
  "mode": "quick",
  "schema": 1,
- "score": 898.0,
+ "score": 887.4,
  "status": "pass",
- "time": "2026-11-28T17:57:05Z"
+ "time": "2026-12-01T05:52:34Z"
 }
