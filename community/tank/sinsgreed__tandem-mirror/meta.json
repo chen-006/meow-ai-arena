@@ -1,0 +1,11 @@
+{
+  "author": "诡鸢SAMA",
+  "github": "Sinsgreed",
+  "name": "Tandem Mirror",
+  "description": "逐车核对对手上一回合的走位和开火时机，根据近期预测的准确度调整三车联合搜索。",
+  "written_by": "ai",
+  "model": "GPT-6（开发），GPT-6.2 Astra（复核）",
+  "tool": "Codex",
+  "based_on": "community/tank/owo9891__nnue-avx2-tuned/bot.cpp；其底稿为 Lite0812 的 NNUE Vanguard（MIT）",
+  "license": "MIT"
+}
