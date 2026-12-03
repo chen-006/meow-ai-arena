@@ -214,16 +214,18 @@ def main() -> None:
 
     t0 = time.time()
     all_names = PLAYERS_11 + EP8_TEAMS + REFS
-    off_games = load_jsonl_any(RESULTS / 'games.jsonl.gz')
+    # 反事实 27 项实验基于 MiniMax M4 补赛前的 11 席 / 20 方正式循环（13,552 局 + 第 8 集 2,904 局 = 16,456 局）
+    off_games = [r for r in load_jsonl_any(RESULTS / 'games.jsonl.gz') if 'minimax' not in (r['A'], r['B'])]
     ep8_rows = load_ep8_games()
     assert len(off_games) == 13552 and sum(is_faulty(r) for r in off_games) == 0
     assert len(ep8_rows) == 2904
 
     off_fit = compute_board_with_samples(off_games + ep8_rows, all_names, PLAYERS_11, boot=args.boot, seed=0)
-    official_json = json.loads((RESULTS / '榜单.json').read_text(encoding='utf-8'))
-    max_diff = max(abs(off_fit['ratings'][n]['rating'] - official_json['ratings'][n]['rating']) for n in all_names)
-    print(f'官方 16,456 局基线核对通过：最大点估计差 = {max_diff:.2e}（boot={args.boot}，耗时 {time.time()-t0:.1f}s）')
-    assert max_diff < 1e-6
+    saved_cf = json.loads((ROOT / 'analysis' / 'data' / '补算_反事实终版.json').read_text(encoding='utf-8'))
+    saved_by_name = {x['name']: x['rating'] for x in saved_cf['official_board_11']}
+    max_diff = max(abs(round(off_fit['ratings'][n]['rating'], 2) - saved_by_name[n]) for n in PLAYERS_11)
+    print(f'补赛前 16,456 局反事实基线核对通过：最大点估计差 = {max_diff:.2e}（boot={args.boot}，耗时 {time.time()-t0:.1f}s）')
+    assert max_diff <= 0.01
 
     if args.check_base or not args.cf_dir:
         if not args.check_base:

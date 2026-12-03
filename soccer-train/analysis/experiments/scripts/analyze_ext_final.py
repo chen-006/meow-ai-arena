@@ -248,16 +248,31 @@ def rank_subset(rows, all_names, sub_names, anchor='ref-baseline', boot=1000, se
     return ratings, order, place, dd, nboot
 
 
+def compute_pre_m4_official(off_all_rows: list[dict]) -> dict[str, float]:
+    """外卷终版实验基于 MiniMax M4 补赛前的 20 方 16,456 局拟合；直接由逐局数据重算以防榜单更新后失配。"""
+    pre_names = EXAMINEE_PLAYERS_11 + ['ep8-team4', 'ep8-team3', 'ep8-team5', 'ep8-team6', 'ep8-team1', 'ep8-team2',
+                                       'ref-baseline', 'ref-midfield', 'ref-sparring']
+    bt_rows = [
+        dict(
+            map=r['k'], a=r['A'], b=r['B'],
+            score=1.0 if r['score'][0] > r['score'][1] else 0.5 if r['score'][0] == r['score'][1] else 0.0,
+        )
+        for r in off_all_rows
+    ]
+    by_map = bt.tally(bt_rows)
+    return bt.fit(bt.merge(by_map, list(by_map)), pre_names, 'ref-baseline', virtual=1.0)
+
+
 def verify_summary() -> None:
     """在干净克隆中直接验算正式榜方差拆分与外卷终版相关性汇总。"""
-    off_board = json.loads((RESULTS / '榜单.json').read_text(encoding='utf-8'))
-    off_ratings = {k: v['rating'] for k, v in off_board['ratings'].items()}
-    off_all_rows = load_jsonl_any(RESULTS / 'games.jsonl.gz') + load_ep8_games()
+    off_ep13_pre = [r for r in load_jsonl_any(RESULTS / 'games.jsonl.gz') if 'minimax' not in (r['A'], r['B'])]
+    off_all_rows = off_ep13_pre + load_ep8_games()
+    off_ratings = compute_pre_m4_official(off_all_rows)
     off_pair_stats = aggregate_pairwise(off_all_rows)
     saved = json.loads((DATA / '补算_外卷终版.json').read_text(encoding='utf-8'))
 
-    # 1. Verify official-league variance decomposition blocks
-    off_names_20 = list(off_board['ratings'].keys())
+    # 1. Verify official-league variance decomposition blocks (pre-M4 20-entrant baseline)
+    off_names_20 = list(off_ratings.keys())
     checks = {
         'official_trained_8': variance_decomposition(make_undirected_pairs(TRAINED_8, TRAINED_8, off_pair_stats), off_ratings),
         'official_11_players': variance_decomposition(make_undirected_pairs(EXAMINEE_PLAYERS_11, EXAMINEE_PLAYERS_11, off_pair_stats), off_ratings),

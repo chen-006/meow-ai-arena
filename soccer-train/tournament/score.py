@@ -1,14 +1,14 @@
 """一条命令从公开的逐局结果复现第 13 期《训练 AI 踢足球》正式榜与快照进化曲线。
 
 用法（在 soccer-train/ 目录下运行，仅需 Python 3.9+ 标准库）：
-    python tournament/score.py              重算 16,456 局联合 Bradley–Terry 榜并与 results/榜单.json 逐项核对
+    python tournament/score.py              重算 18,216 局联合 Bradley–Terry 榜并与 results/榜单.json 逐项核对
     python tournament/score.py --no-evo     跳过快照进化曲线核对
-    python tournament/score.py --write-matrix  另由终版逐局数据导出 20×20 results/对阵矩阵.csv
+    python tournament/score.py --write-matrix  另由终版逐局数据导出 21×21 results/对阵矩阵.csv
 
 数据来源：
-  - results/games.jsonl.gz                   本期新打 13,552 局（0 故障）
+  - results/games.jsonl.gz                   本期新打 15,312 局（0 故障，含 MiniMax M4 补赛 1,760 局）
   - ../soccer/results/final/results.json.gz  复用第 8 集终场赛 2,904 局（6 队互打及对三档陪练，不重复打包）
-  - results/evo_games.jsonl.gz               8 位训练选手 82 份快照 + 交卷版进化评估（4,320 局）
+  - results/evo_games.jsonl.gz               前 8 位训练选手 82 份快照 + 交卷版进化评估（4,320 局，按补赛前 20 方锚点核对）
 """
 from __future__ import annotations
 
@@ -46,11 +46,13 @@ REFS = {
 EVO_OPPS = ['ref-baseline', 'ref-midfield', 'ref-sparring', 'ep8-team6', 'ep8-team1', 'ep8-team2']
 PLAYERS = [
     'astra', 'deepseek', 'doubao', 'glm', 'kimi', 'neon', 'opus', 'qwen',
-    'ctl-astra', 'ctl-deepseek', 'ctl-neon',
+    'ctl-astra', 'ctl-deepseek', 'ctl-neon', 'minimax',
 ]
 
 
 def label_of(name: str) -> str:
+    if name == 'minimax':
+        return 'MiniMax M4'
     if name.startswith('ctl-'):
         return f'{name[4:]}（手写对照）'
     if name in EP8_TEAMS:
@@ -146,15 +148,30 @@ def write_matrix(rows: list[dict], ratings: dict[str, dict], out_path: Path) -> 
                     ww, dd, ll, gf, ga = rec(rows, a, lambda o, b=b: o == b)
                     line.append(f'{ww}/{dd}/{ll} ({gf}:{ga})' if ww + dd + ll else '—')
             w.writerow(line)
-    print(f'已写出 20×20 终版对阵矩阵：{out_path}')
+    print(f'已写出 {len(all_names)}×{len(all_names)} 终版对阵矩阵：{out_path}')
 
 
-def verify_evolution(ratings: dict[str, dict]) -> list[str]:
+def verify_evolution(rows: list[dict]) -> list[str]:
     evo_gz = RESULTS / 'evo_games.jsonl.gz'
     evo_csv = RESULTS / '进化.csv'
     if not evo_gz.is_file() or not evo_csv.is_file():
         return []
-    ref_r = {r: ratings[r]['rating'] for r in EVO_OPPS}
+    # 进化.csv 固定基于 M4 补赛前 16,456 局（20 方）的 6 个参照锚点拟合；
+    # MiniMax M4 自身 9 锚点快照进化曲线收录于 analysis/data/曲线_MiniMax.json。
+    pre_names = [n for n in PLAYERS if n != 'minimax'] + list(EP8_TEAMS) + list(REFS)
+    pre_bt_rows = [
+        dict(
+            map=r['k'],
+            a=r['A'],
+            b=r['B'],
+            score=1.0 if r['score'][0] > r['score'][1] else 0.5 if r['score'][0] == r['score'][1] else 0.0,
+        )
+        for r in rows
+        if 'minimax' not in (r['A'], r['B'])
+    ]
+    pre_by_map = bt.tally(pre_bt_rows)
+    pre_point = bt.fit(bt.merge(pre_by_map, list(pre_by_map)), pre_names, 'ref-baseline')
+    ref_r = {r: pre_point[r] for r in EVO_OPPS}
     agg: dict[tuple[str, str], list[tuple[str, float]]] = {}
     game_count = 0
     with gzip.open(evo_gz, 'rt', encoding='utf-8') as f:
@@ -275,7 +292,7 @@ def main() -> None:
                 mismatches.append(f'{n}.rating 点估计不一致')
 
     if not args.no_evo:
-        mismatches.extend(verify_evolution(ratings))
+        mismatches.extend(verify_evolution(rows))
 
     elapsed = time.perf_counter() - t0
     if mismatches:
@@ -283,7 +300,7 @@ def main() -> None:
         for m in mismatches[:20]:
             print('  -', m, file=sys.stderr)
         sys.exit(1)
-    print(f'核对通过：全部 20 方 Bradley–Terry 实力值（{nboot} 次种子整块重抽样）、11 席名次/并列分组、战绩及快照进化曲线与 results/ 存档逐项完全一致（耗时 {elapsed:.2f} 秒）。')
+    print(f'核对通过：全部 {len(all_names)} 方 Bradley–Terry 实力值（{nboot} 次种子整块重抽样）、{len(PLAYERS)} 席名次/并列分组、战绩及快照进化曲线与 results/ 存档逐项完全一致（耗时 {elapsed:.2f} 秒）。')
 
 
 if __name__ == '__main__':

@@ -23,13 +23,13 @@
 | 10 | 纸上谈兵 | [`battle/`](battle/) | 9 个模型在 90 分钟里买兵布阵、写指挥程序，刚体物理里开打：5 关闯关比谁花得少 + 1v1 和四人混战盲摆对打，945 局 | GPT-6.2 Sol | [`tournament/`](battle/tournament/README.md) | [ep10](https://arena.meowllm.top/ep10/) |
 | 11 | 回旋镖大作战（OA 争霸·上） | [`boomerang/`](boomerang/) | 13 个模型在 75 分钟里写回旋镖乱斗的 bot，一对一 + 四人混战共 32,904 局；之后两位队长拍卖组队 | GPT-6.2 Astra | [`tournament/`](boomerang/tournament/README.md) | — |
 | 12 | 回旋镖团队赛（OA 争霸·下） | [`boomerang-team/`](boomerang-team/) | 两支 5 人队 120 分钟团队开发后代码冻结，在歼灭、占点、刺王三图打 6 回合布阵与战术博弈（10,600 局 + 6 张 3×3 赛后矩阵 54,000 局） | Astra 队（5.5 : 0.5） | [`tournament/`](boomerang-team/tournament/README.md) | — |
-| 13 | 训练 AI 踢足球 | [`soccer-train/`](soccer-train/) | 8 个模型各自独占 Google Cloud TPU v5e-1，在 150 分钟内训练 2v2 足球 AI 并把权重塞进 ≤ 262,144 字符的单文件 C++ 源码（另设 3 席手写对照、联合第 8 集 6 队与三档陪练共 16,456 局） | GPT-6.2 Astra（训练版，+1692） | [`tournament/`](soccer-train/tournament/README.md) | — |
+| 13 | 训练 AI 踢足球 | [`soccer-train/`](soccer-train/) | 9 个模型各自独占 Google Cloud TPU v5e-1，在 150 分钟内训练 2v2 足球 AI 并把权重塞进 ≤ 262,144 字符的单文件 C++ 源码（另设 3 席手写对照、联合第 8 集 6 队与三档陪练共 18,216 局） | GPT-6.2 Astra（训练版，+1703） | [`tournament/`](soccer-train/tournament/README.md) | — |
 
 第 7 集两场合计的“区王”是阶跃 Step 5 preview（两场各按名次给 10～1 分相加，见 [`tron/README.md`](tron/README.md) 文末）。
 
 每集 README 的开头都写着这一集是什么、目录里有什么、怎么复现榜单。视频在 B 站搜“AI 算法对抗大赛”；网页版（[arena.meowllm.top](https://arena.meowllm.top/)）不用装任何东西，可以在浏览器里看回放、和 AI 写的 bot 对打。
 
-参赛模型包括 Claude（Opus、Sonnet、Fable、Haiku）、GPT（Astra、Sol）、DeepSeek、Qwen、Kimi、GLM、MiMo、豆包、Gemini、Grok、Muse、Mistral、LongCat、阶跃、盘古、混元、文心、dots、Mercury 等，每集略有不同。完整排名见各集 README。
+参赛模型包括 Claude（Opus、Sonnet、Fable、Haiku）、GPT（Astra、Sol）、DeepSeek、Qwen、Kimi、GLM、MiniMax、MiMo、豆包、Gemini、Grok、Muse、Mistral、LongCat、阶跃、盘古、混元、文心、dots、Mercury 等，每集略有不同。完整排名见各集 README。
 
 仓库顶层的其他目录：
 

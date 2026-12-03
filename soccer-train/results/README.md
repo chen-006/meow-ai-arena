@@ -6,10 +6,10 @@
 
 | 文件 | 内容 |
 |---|---|
-| [`榜单.md`](榜单.md)、[`榜单.json`](榜单.json) | 正式榜（11 位参赛席位：8 位训练 AI + 3 位手写对照；以及 20 方全量 Bradley–Terry 实力值、95% 区间与并列分组）。GLM-5.4 与豆包 Seed Evolving 为 2026-12-02 正式重赛终版 |
-| [`games.jsonl.gz`](games.jsonl.gz) | 本期新打 **13,552 局**（0 故障）逐局结果（每 pair 44 个随机种子 × 左右换边 = 88 局）。联合第 8 集 [`../../soccer/results/final/results.json.gz`](../../soccer/results/final/results.json.gz) 复用的 2,904 局共 **16,456 局**，运行 `python tournament/score.py` 可完整复现并核对 `榜单.json` |
-| [`对阵矩阵.csv`](对阵矩阵.csv) | 20 方两两 88 局完整胜/平/负与进失球矩阵（由终版 16,456 局逐局结果直接生成） |
-| [`编译检查.md`](编译检查.md) | 全部 11 席交卷源码与 82 份 TPU 训练快照的正式编译检查记录（100% 通过） |
-| [`evo_games.jsonl.gz`](evo_games.jsonl.gz) | 8 位训练选手 82 份快照 + 交卷版对 6 个参照对手的进化评估逐局结果（每节点 48 局） |
-| [`进化.csv`](进化.csv)、[`进化曲线.md`](进化曲线.md)、[`进化曲线.png`](进化曲线.png) | 赛后评估脚本生成的快照进化表与折线图（由 `tournament/score.py` 同步校验） |
-| [`训练曲线_终版.csv`](训练曲线_终版.csv) | 全部 11 席（8 位训练含重赛 GLM/豆包 + 3 位手写对照）在 9 梯度强对手统一终版 BT 尺子下的完整进化曲线数据（共 116 个节点，每节点 72 局 / 交卷跳过自身 64 局） |
+| [`榜单.md`](榜单.md)、[`榜单.json`](榜单.json) | 正式榜（12 位参赛席位：9 位训练 AI + 3 位手写对照；以及 21 方全量 Bradley–Terry 实力值、95% 区间与并列分组）。GLM-5.4 与豆包 Seed Evolving 为 2026-12-02 正式重赛终版，MiniMax M4 为 2026-12-03 同条件补赛终版（文末附加入 M4 前后原有 20 方 BT 变化表） |
+| [`games.jsonl.gz`](games.jsonl.gz) | 本期新打 **15,312 局**（0 故障，含 MiniMax M4 补赛 1,760 局）逐局结果（每 pair 44 个随机种子 × 左右换边 = 88 局）。联合第 8 集 [`../../soccer/results/final/results.json.gz`](../../soccer/results/final/results.json.gz) 复用的 2,904 局共 **18,216 局**，运行 `python tournament/score.py` 可完整复现并核对 `榜单.json` |
+| [`对阵矩阵.csv`](对阵矩阵.csv) | 21 方两两 88 局完整胜/平/负与进失球矩阵（由终版 18,216 局逐局结果直接生成） |
+| [`编译检查.md`](编译检查.md) | 全部 12 席交卷源码与 97 份 TPU 训练快照（前 8 位 82 份 + MiniMax M4 15 份）的正式编译检查记录（100% 通过） |
+| [`evo_games.jsonl.gz`](evo_games.jsonl.gz) | 前 8 位训练选手 82 份快照 + 交卷版对 6 个参照对手的进化评估逐局结果（每节点 48 局，按补赛前 20 方锚点拟合） |
+| [`进化.csv`](进化.csv)、[`进化曲线.md`](进化曲线.md)、[`进化曲线.png`](进化曲线.png) | 赛后评估脚本生成的前 8 位训练选手快照进化表与折线图（由 `tournament/score.py` 同步校验） |
+| [`训练曲线_终版.csv`](训练曲线_终版.csv) | 前 11 席（8 位训练含重赛 GLM/豆包 + 3 位手写对照）在 9 梯度强对手统一终版 BT 尺子下的完整进化曲线数据（共 116 个节点，每节点 72 局 / 交卷跳过自身 64 局）；MiniMax M4 全部 15 份快照 + 交卷版的同口径 9 锚点曲线见 [`../analysis/data/曲线_MiniMax.json`](../analysis/data/曲线_MiniMax.json) |

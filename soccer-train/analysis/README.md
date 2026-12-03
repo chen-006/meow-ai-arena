@@ -8,9 +8,10 @@
 
 | 路径 | 内容 |
 |---|---|
-| [`数据总汇.md`](数据总汇.md) | 统一终版口径数据总账（8 位训练 AI 主表、3 位手写对照附表、第 8 集 6 队跨届标尺、单项荣誉榜、历史曲线与效率分析） |
+| [`数据总汇.md`](数据总汇.md) | 前 11 席统一终版口径数据总账（8 位训练 AI 主表、3 位手写对照附表、第 8 集 6 队跨届标尺、单项荣誉榜、历史曲线与效率分析；补赛第 9 位 MiniMax M4 见 [`补充_MiniMax横向.md`](补充_MiniMax横向.md)） |
 | [`横向主题分析.md`](横向主题分析.md) | 十一大横向深度专题（陪练过拟合与趋同吸引子、读题与自知之明、最后一公里决策、外卷盲测、训练 vs 手写三极分叉、跨届对比、移植实验、一份程序两个人协同、两两克制、同一时刻对比、足球转播级技术统计） |
-| [`花费表.md`](花费表.md) | 11 席 API 折算费用、Token 统计与 TPU 机时成本表（仅含公开单价口径数字） |
-| [`profiles/`](profiles/) | 9 份逐席深度技术解析：8 位训练选手（[`astra.md`](profiles/astra.md)、[`opus.md`](profiles/opus.md)、[`neon.md`](profiles/neon.md)、[`qwen.md`](profiles/qwen.md)、[`deepseek.md`](profiles/deepseek.md)、[`kimi.md`](profiles/kimi.md)、[`glm.md`](profiles/glm.md)、[`doubao.md`](profiles/doubao.md)）+ 3 位手写对照合篇（[`control.md`](profiles/control.md)） |
+| [`补充_MiniMax横向.md`](补充_MiniMax横向.md) | 第 9 位训练选手 MiniMax M4（12-03 同条件补赛）嵌入全局坐标系与各横向专题的补录报告（含加入 M4 后全榜重拟合变化、跨季三元环、陪练探针、物种 ③ 分工归类与效率对照） |
+| [`花费表.md`](花费表.md) | 全部 12 席（9 位训练 + 3 位手写对照）API 折算费用、Token 统计与 TPU 机时成本表（仅含公开单价口径数字；MiniMax M4 按公开按量单价估算） |
+| [`profiles/`](profiles/) | 逐席深度技术解析：9 位训练选手（[`astra.md`](profiles/astra.md)、[`opus.md`](profiles/opus.md)、[`neon.md`](profiles/neon.md)、[`qwen.md`](profiles/qwen.md)、[`minimax.md`](profiles/minimax.md) 附 [`minimax_讲述.md`](profiles/minimax_讲述.md) 与 [`minimax_解剖.md`](profiles/minimax_解剖.md)、[`deepseek.md`](profiles/deepseek.md)、[`kimi.md`](profiles/kimi.md)、[`glm.md`](profiles/glm.md)、[`doubao.md`](profiles/doubao.md)）+ 3 位手写对照合篇（[`control.md`](profiles/control.md)） |
 | [`experiments/`](experiments/README.md) | 4 份 0 故障控制变量专题实验终版报告（反事实与消融、外卷盲测、移植公平性、跨届公平对比），附 27 份精简源码/移植 diff 补丁（`patches/`）与 6 个脱敏复现/统计脚本（`scripts/`） |
-| [`data/`](data/) | 脱敏结构化数据表（`整合_总表.csv` / `.json`、7 份专题实验结果 JSON）与 9 张定稿分析图表 PNG |
+| [`data/`](data/) | 脱敏结构化数据表（`整合_总表.csv` / `.json`、7 份专题实验结果 JSON、`曲线_MiniMax.json` 9 锚点进化与消融数据）与 9 张定稿分析图表 PNG |

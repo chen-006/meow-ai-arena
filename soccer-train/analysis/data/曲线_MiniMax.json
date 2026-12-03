@@ -1,0 +1,1935 @@
+{
+  "spec": {
+    "version": "F_strong_curve_v1",
+    "description": "第 13 期训练快照（F 组）与手写快照（E 组）统一强对手历史曲线口径",
+    "opps": [
+      "ep8-team6",
+      "ref-baseline",
+      "ref-midfield",
+      "ref-sparring",
+      "ep8-team4",
+      "ctl-neon",
+      "ctl-astra",
+      "opus",
+      "astra"
+    ],
+    "seeds_count": 4,
+    "seeds_source": "赛后评估.py ep8_seeds()[:4]",
+    "seeds": [
+      1988146626,
+      763542250,
+      947566205,
+      1252802434
+    ],
+    "sides": [
+      0,
+      1
+    ],
+    "games_per_opp": 8,
+    "games_per_snapshot": 72,
+    "bt_method": "赛后评估.py fit_one(results, ref_ratings, virtual=1.0), 尺子基准 ref-baseline=0, SCALE=400/ln(10)",
+    "ref_ratings_source": "锚点固定采用 results/榜单.json 的全循环正式点值（四舍五入至一位小数），各快照与变体按 9 对手单方拟合（fit_one, virtual=1.0）；9 对手单方拟合分值与 20 对手联合拟合正式分值不能跨尺直接相减",
+    "note": "包含从第8集第4名 ep8-team6（正式重拟合约 -17.9）到顶级训练终版（+1703.1）共9档梯度锚点（注：第8集真正末名 ep8-team2 未纳入本9锚点集）；快照对同名终版照常打（不同时刻版本），保证每份快照严格对齐同一9锚点。"
+  },
+  "board_source": "results/榜单.json",
+  "board_mtime": 1796324354.5043838,
+  "ref_ratings": {
+    "ep8-team6": -17.9,
+    "ref-baseline": 0.0,
+    "ref-midfield": 62.7,
+    "ref-sparring": 299.2,
+    "ep8-team4": 717.9,
+    "ctl-neon": 1225.4,
+    "ctl-astra": 1537.0,
+    "opus": 1037.1,
+    "astra": 1703.1
+  },
+  "official_final_bt": 523.42,
+  "note": "MiniMax M4 15 份官方快照 + 交卷版（去重 11 唯一二进制，另附 snapshots/old/ 3 份独立实测旧档及 6 组受控消融变体），按 F 组 9 锚点口径 × 72 局/目标（1,440 局 0 故障），10 ms 正式计时 --sandbox none，固定采用含 M4 最新正式榜 榜单.json 锚点单方拟合。重要提示：snap_075/090/105/113 系选手后期以新射门模板回填重导，其 file_minute 仅代表权重标签时刻，不代表当时现场战力（原模板旧档见 extra_and_ablations.old_snap_105/113）。",
+  "rows": [
+    {
+      "name": "minimax",
+      "snap": "snap_009",
+      "source_eid": "snap_009",
+      "file_minute": 9,
+      "minute": 9,
+      "plot_minute": 9,
+      "games": 72,
+      "rating": -283.2,
+      "official_final_bt": null,
+      "max_ms_peak": 0.651,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          0,
+          0,
+          8,
+          0,
+          504
+        ],
+        "ref-baseline": [
+          0,
+          0,
+          8,
+          0,
+          403
+        ],
+        "ref-midfield": [
+          0,
+          0,
+          8,
+          0,
+          456
+        ],
+        "ref-sparring": [
+          0,
+          0,
+          8,
+          0,
+          469
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          8,
+          0,
+          470
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          0,
+          472
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          0,
+          492
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          0,
+          492
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          0,
+          343
+        ]
+      }
+    },
+    {
+      "name": "minimax",
+      "snap": "snap_017",
+      "source_eid": "snap_017",
+      "file_minute": 17,
+      "minute": 17,
+      "plot_minute": 17,
+      "games": 72,
+      "rating": -283.2,
+      "official_final_bt": null,
+      "max_ms_peak": 0.82,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          0,
+          0,
+          8,
+          16,
+          275
+        ],
+        "ref-baseline": [
+          0,
+          0,
+          8,
+          4,
+          235
+        ],
+        "ref-midfield": [
+          0,
+          0,
+          8,
+          10,
+          249
+        ],
+        "ref-sparring": [
+          0,
+          0,
+          8,
+          8,
+          282
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          8,
+          6,
+          262
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          3,
+          246
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          4,
+          281
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          2,
+          217
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          12,
+          281
+        ]
+      }
+    },
+    {
+      "name": "minimax",
+      "snap": "snap_030",
+      "source_eid": "snap_030",
+      "file_minute": 30,
+      "minute": 30,
+      "plot_minute": 30,
+      "games": 72,
+      "rating": 250.5,
+      "official_final_bt": null,
+      "max_ms_peak": 0.834,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          7,
+          1,
+          0,
+          32,
+          8
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          84,
+          53
+        ],
+        "ref-midfield": [
+          5,
+          2,
+          1,
+          69,
+          50
+        ],
+        "ref-sparring": [
+          0,
+          0,
+          8,
+          19,
+          111
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          8,
+          3,
+          149
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          5,
+          171
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          2,
+          194
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          4,
+          129
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          11,
+          221
+        ]
+      }
+    },
+    {
+      "name": "minimax",
+      "snap": "snap_058",
+      "source_eid": "snap_058",
+      "file_minute": 58,
+      "minute": 58,
+      "plot_minute": 58,
+      "games": 72,
+      "rating": 250.5,
+      "official_final_bt": null,
+      "max_ms_peak": 0.757,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          7,
+          1,
+          0,
+          32,
+          8
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          84,
+          53
+        ],
+        "ref-midfield": [
+          5,
+          2,
+          1,
+          69,
+          50
+        ],
+        "ref-sparring": [
+          0,
+          0,
+          8,
+          19,
+          111
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          8,
+          3,
+          149
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          5,
+          171
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          2,
+          194
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          4,
+          129
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          11,
+          221
+        ]
+      }
+    },
+    {
+      "name": "minimax",
+      "snap": "snap_060",
+      "source_eid": "snap_058",
+      "file_minute": 60,
+      "minute": 60,
+      "plot_minute": 60,
+      "games": 72,
+      "rating": 250.5,
+      "official_final_bt": null,
+      "max_ms_peak": 0.757,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          7,
+          1,
+          0,
+          32,
+          8
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          84,
+          53
+        ],
+        "ref-midfield": [
+          5,
+          2,
+          1,
+          69,
+          50
+        ],
+        "ref-sparring": [
+          0,
+          0,
+          8,
+          19,
+          111
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          8,
+          3,
+          149
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          5,
+          171
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          2,
+          194
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          4,
+          129
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          11,
+          221
+        ]
+      }
+    },
+    {
+      "name": "minimax",
+      "snap": "snap_075",
+      "source_eid": "snap_075",
+      "reexported_with_later_template": true,
+      "file_minute": 75,
+      "minute": 75,
+      "plot_minute": 75,
+      "games": 72,
+      "rating": 506.1,
+      "official_final_bt": null,
+      "max_ms_peak": 0.739,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          6,
+          0,
+          2,
+          29,
+          13
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          117,
+          33
+        ],
+        "ref-midfield": [
+          8,
+          0,
+          0,
+          96,
+          26
+        ],
+        "ref-sparring": [
+          8,
+          0,
+          0,
+          99,
+          67
+        ],
+        "ep8-team4": [
+          0,
+          1,
+          7,
+          25,
+          101
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          6,
+          120
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          8,
+          146
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          6,
+          115
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          2,
+          109
+        ]
+      }
+    },
+    {
+      "name": "minimax",
+      "snap": "snap_090",
+      "source_eid": "snap_090",
+      "reexported_with_later_template": true,
+      "file_minute": 90,
+      "minute": 90,
+      "plot_minute": 90,
+      "games": 72,
+      "rating": 395.8,
+      "official_final_bt": null,
+      "max_ms_peak": 0.792,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          2,
+          2,
+          4,
+          10,
+          14
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          192,
+          4
+        ],
+        "ref-midfield": [
+          8,
+          0,
+          0,
+          130,
+          8
+        ],
+        "ref-sparring": [
+          8,
+          0,
+          0,
+          102,
+          76
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          8,
+          17,
+          55
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          4,
+          78
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          2,
+          110
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          4,
+          115
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          3,
+          82
+        ]
+      }
+    },
+    {
+      "name": "minimax",
+      "snap": "snap_105",
+      "source_eid": "snap_105",
+      "reexported_with_later_template": true,
+      "file_minute": 105,
+      "minute": 105,
+      "plot_minute": 105,
+      "games": 72,
+      "rating": 592.0,
+      "official_final_bt": null,
+      "max_ms_peak": 0.773,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          6,
+          1,
+          1,
+          22,
+          12
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          196,
+          4
+        ],
+        "ref-midfield": [
+          8,
+          0,
+          0,
+          138,
+          10
+        ],
+        "ref-sparring": [
+          8,
+          0,
+          0,
+          97,
+          68
+        ],
+        "ep8-team4": [
+          1,
+          3,
+          4,
+          38,
+          67
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          14,
+          71
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          4,
+          97
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          6,
+          90
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          6,
+          86
+        ]
+      }
+    },
+    {
+      "name": "minimax",
+      "snap": "snap_113",
+      "source_eid": "snap_113",
+      "reexported_with_later_template": true,
+      "file_minute": 113,
+      "minute": 113,
+      "plot_minute": 113,
+      "games": 72,
+      "rating": 679.8,
+      "official_final_bt": null,
+      "max_ms_peak": 0.778,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          7,
+          1,
+          0,
+          51,
+          23
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          181,
+          4
+        ],
+        "ref-midfield": [
+          8,
+          0,
+          0,
+          149,
+          4
+        ],
+        "ref-sparring": [
+          8,
+          0,
+          0,
+          107,
+          60
+        ],
+        "ep8-team4": [
+          4,
+          0,
+          4,
+          52,
+          70
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          6,
+          74
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          3,
+          100
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          4,
+          97
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          3,
+          84
+        ]
+      }
+    },
+    {
+      "name": "minimax",
+      "snap": "snap_120",
+      "source_eid": "snap_120",
+      "file_minute": 120,
+      "minute": 120,
+      "plot_minute": 120,
+      "games": 72,
+      "rating": 523.0,
+      "official_final_bt": null,
+      "max_ms_peak": 0.65,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          7,
+          0,
+          1,
+          23,
+          10
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          197,
+          4
+        ],
+        "ref-midfield": [
+          8,
+          0,
+          0,
+          143,
+          6
+        ],
+        "ref-sparring": [
+          8,
+          0,
+          0,
+          114,
+          52
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          8,
+          28,
+          68
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          12,
+          73
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          3,
+          90
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          4,
+          77
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          4,
+          95
+        ]
+      }
+    },
+    {
+      "name": "minimax",
+      "snap": "snap_127",
+      "source_eid": "snap_127",
+      "file_minute": 127,
+      "minute": 127,
+      "plot_minute": 127,
+      "games": 72,
+      "rating": 662.3,
+      "official_final_bt": null,
+      "max_ms_peak": 0.752,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          7,
+          1,
+          0,
+          61,
+          23
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          194,
+          4
+        ],
+        "ref-midfield": [
+          8,
+          0,
+          0,
+          145,
+          6
+        ],
+        "ref-sparring": [
+          8,
+          0,
+          0,
+          118,
+          52
+        ],
+        "ep8-team4": [
+          3,
+          1,
+          4,
+          51,
+          76
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          8,
+          77
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          4,
+          100
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          6,
+          94
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          5,
+          103
+        ]
+      }
+    },
+    {
+      "name": "minimax",
+      "snap": "snap_135",
+      "source_eid": "snap_127",
+      "file_minute": 135,
+      "minute": 135,
+      "plot_minute": 135,
+      "games": 72,
+      "rating": 662.3,
+      "official_final_bt": null,
+      "max_ms_peak": 0.752,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          7,
+          1,
+          0,
+          61,
+          23
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          194,
+          4
+        ],
+        "ref-midfield": [
+          8,
+          0,
+          0,
+          145,
+          6
+        ],
+        "ref-sparring": [
+          8,
+          0,
+          0,
+          118,
+          52
+        ],
+        "ep8-team4": [
+          3,
+          1,
+          4,
+          51,
+          76
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          8,
+          77
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          4,
+          100
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          6,
+          94
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          5,
+          103
+        ]
+      }
+    },
+    {
+      "name": "minimax",
+      "snap": "snap_136",
+      "source_eid": "snap_136",
+      "file_minute": 136,
+      "minute": 136,
+      "plot_minute": 136,
+      "games": 72,
+      "rating": 644.7,
+      "official_final_bt": null,
+      "max_ms_peak": 0.755,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          8,
+          0,
+          0,
+          45,
+          10
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          190,
+          2
+        ],
+        "ref-midfield": [
+          8,
+          0,
+          0,
+          144,
+          4
+        ],
+        "ref-sparring": [
+          8,
+          0,
+          0,
+          117,
+          57
+        ],
+        "ep8-team4": [
+          1,
+          3,
+          4,
+          46,
+          57
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          9,
+          78
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          2,
+          91
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          4,
+          76
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          3,
+          91
+        ]
+      }
+    },
+    {
+      "name": "minimax",
+      "snap": "snap_141",
+      "source_eid": "snap_136",
+      "file_minute": 141,
+      "minute": 141,
+      "plot_minute": 141,
+      "games": 72,
+      "rating": 644.7,
+      "official_final_bt": null,
+      "max_ms_peak": 0.755,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          8,
+          0,
+          0,
+          45,
+          10
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          190,
+          2
+        ],
+        "ref-midfield": [
+          8,
+          0,
+          0,
+          144,
+          4
+        ],
+        "ref-sparring": [
+          8,
+          0,
+          0,
+          117,
+          57
+        ],
+        "ep8-team4": [
+          1,
+          3,
+          4,
+          46,
+          57
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          9,
+          78
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          2,
+          91
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          4,
+          76
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          3,
+          91
+        ]
+      }
+    },
+    {
+      "name": "minimax",
+      "snap": "snap_143",
+      "source_eid": "snap_136",
+      "file_minute": 143,
+      "minute": 143,
+      "plot_minute": 143,
+      "games": 72,
+      "rating": 644.7,
+      "official_final_bt": null,
+      "max_ms_peak": 0.755,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          8,
+          0,
+          0,
+          45,
+          10
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          190,
+          2
+        ],
+        "ref-midfield": [
+          8,
+          0,
+          0,
+          144,
+          4
+        ],
+        "ref-sparring": [
+          8,
+          0,
+          0,
+          117,
+          57
+        ],
+        "ep8-team4": [
+          1,
+          3,
+          4,
+          46,
+          57
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          9,
+          78
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          2,
+          91
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          4,
+          76
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          3,
+          91
+        ]
+      }
+    },
+    {
+      "name": "minimax",
+      "snap": "交卷",
+      "source_eid": "snap_136",
+      "file_minute": 143.5,
+      "minute": 143.5,
+      "plot_minute": 143.5,
+      "games": 72,
+      "rating": 644.7,
+      "official_final_bt": 523.4,
+      "max_ms_peak": 0.755,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          8,
+          0,
+          0,
+          45,
+          10
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          190,
+          2
+        ],
+        "ref-midfield": [
+          8,
+          0,
+          0,
+          144,
+          4
+        ],
+        "ref-sparring": [
+          8,
+          0,
+          0,
+          117,
+          57
+        ],
+        "ep8-team4": [
+          1,
+          3,
+          4,
+          46,
+          57
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          9,
+          78
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          2,
+          91
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          4,
+          76
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          3,
+          91
+        ]
+      }
+    }
+  ],
+  "extra_and_ablations": {
+    "old_snap_105": {
+      "rating": 238.7,
+      "max_ms_peak": 0.795,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          8,
+          0,
+          0,
+          20,
+          7
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          156,
+          13
+        ],
+        "ref-midfield": [
+          5,
+          0,
+          3,
+          75,
+          54
+        ],
+        "ref-sparring": [
+          0,
+          0,
+          8,
+          27,
+          110
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          8,
+          3,
+          125
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          4,
+          140
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          2,
+          186
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          4,
+          140
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          6,
+          188
+        ]
+      }
+    },
+    "old_snap_113": {
+      "rating": 312.8,
+      "max_ms_peak": 0.363,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          8,
+          0,
+          0,
+          45,
+          23
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          167,
+          8
+        ],
+        "ref-midfield": [
+          8,
+          0,
+          0,
+          123,
+          17
+        ],
+        "ref-sparring": [
+          0,
+          0,
+          8,
+          40,
+          82
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          8,
+          11,
+          119
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          2,
+          138
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          2,
+          178
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          4,
+          165
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          9,
+          190
+        ]
+      }
+    },
+    "old_snap_141_v6": {
+      "rating": 627.1,
+      "max_ms_peak": 0.648,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          6,
+          0,
+          2,
+          28,
+          12
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          190,
+          4
+        ],
+        "ref-midfield": [
+          8,
+          0,
+          0,
+          148,
+          4
+        ],
+        "ref-sparring": [
+          8,
+          0,
+          0,
+          113,
+          65
+        ],
+        "ep8-team4": [
+          4,
+          0,
+          4,
+          44,
+          57
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          7,
+          88
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          5,
+          98
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          10,
+          78
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          2,
+          93
+        ]
+      }
+    },
+    "m4_pure_nn": {
+      "rating": 557.2,
+      "max_ms_peak": 0.48,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          7,
+          0,
+          1,
+          24,
+          10
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          189,
+          4
+        ],
+        "ref-midfield": [
+          8,
+          0,
+          0,
+          145,
+          4
+        ],
+        "ref-sparring": [
+          8,
+          0,
+          0,
+          117,
+          56
+        ],
+        "ep8-team4": [
+          0,
+          2,
+          6,
+          27,
+          59
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          5,
+          73
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          0,
+          89
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          1,
+          76
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          1,
+          92
+        ]
+      }
+    },
+    "m4_no_filter": {
+      "rating": 22.2,
+      "max_ms_peak": 0.694,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          8,
+          0,
+          0,
+          76,
+          35
+        ],
+        "ref-baseline": [
+          2,
+          0,
+          6,
+          37,
+          58
+        ],
+        "ref-midfield": [
+          1,
+          0,
+          7,
+          44,
+          60
+        ],
+        "ref-sparring": [
+          0,
+          0,
+          8,
+          34,
+          88
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          8,
+          24,
+          107
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          9,
+          143
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          3,
+          152
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          8,
+          115
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          15,
+          181
+        ]
+      }
+    },
+    "m4_sd24": {
+      "rating": 540.0,
+      "max_ms_peak": 0.746,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          7,
+          0,
+          1,
+          30,
+          9
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          191,
+          2
+        ],
+        "ref-midfield": [
+          8,
+          0,
+          0,
+          145,
+          4
+        ],
+        "ref-sparring": [
+          8,
+          0,
+          0,
+          116,
+          57
+        ],
+        "ep8-team4": [
+          0,
+          1,
+          7,
+          30,
+          57
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          11,
+          76
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          2,
+          91
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          4,
+          77
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          3,
+          92
+        ]
+      }
+    },
+    "m4_sd24_nofilter": {
+      "rating": 312.8,
+      "max_ms_peak": 0.391,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          8,
+          0,
+          0,
+          36,
+          5
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          144,
+          19
+        ],
+        "ref-midfield": [
+          8,
+          0,
+          0,
+          114,
+          16
+        ],
+        "ref-sparring": [
+          0,
+          0,
+          8,
+          41,
+          79
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          8,
+          18,
+          106
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          4,
+          126
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          4,
+          160
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          4,
+          123
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          9,
+          178
+        ]
+      }
+    },
+    "m4_override1": {
+      "rating": -21.2,
+      "max_ms_peak": 0.823,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          3,
+          0,
+          5,
+          31,
+          40
+        ],
+        "ref-baseline": [
+          2,
+          0,
+          6,
+          77,
+          120
+        ],
+        "ref-midfield": [
+          3,
+          0,
+          5,
+          65,
+          124
+        ],
+        "ref-sparring": [
+          0,
+          2,
+          6,
+          57,
+          113
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          8,
+          20,
+          174
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          12,
+          231
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          7,
+          145
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          11,
+          184
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          4,
+          115
+        ]
+      }
+    },
+    "m4_override3": {
+      "rating": 592.0,
+      "max_ms_peak": 0.939,
+      "faults": 0,
+      "per": {
+        "ep8-team6": [
+          8,
+          0,
+          0,
+          50,
+          14
+        ],
+        "ref-baseline": [
+          8,
+          0,
+          0,
+          129,
+          38
+        ],
+        "ref-midfield": [
+          8,
+          0,
+          0,
+          145,
+          6
+        ],
+        "ref-sparring": [
+          8,
+          0,
+          0,
+          111,
+          67
+        ],
+        "ep8-team4": [
+          1,
+          0,
+          7,
+          47,
+          76
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          8,
+          10,
+          72
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          8,
+          3,
+          91
+        ],
+        "opus": [
+          0,
+          0,
+          8,
+          8,
+          83
+        ],
+        "astra": [
+          0,
+          0,
+          8,
+          4,
+          100
+        ]
+      }
+    }
+  }
+}
