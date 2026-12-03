@@ -17,6 +17,8 @@ This document records the exact models, agent harnesses, reasoning efforts, clou
 
 ## 2. Contestant Roster (Times in PST, UTC−8)
 
+"Used" = seal time − start time − refunded time (compensation, idle time before a callback); seats with compensation or callbacks also show the adjusted start.
+
 ### Training Group (8 Entries)
 
 | Seat | Model | Tool | Effort | Batch | Start (PST) | Seal (PST) | Used | Finish | Incidents / Callbacks |
@@ -24,10 +26,10 @@ This document records the exact models, agent harnesses, reasoning efforts, clou
 | `astra` | GPT-6.2 Astra | Codex CLI | `max` | Batch 1 | 2026-12-01 09:34:17 | 12:04:19 | 150.0 min | Time limit | None |
 | `neon` | Gemini 4 Neon | Antigravity CLI (`agy`) | `xhigh` | Batch 1 | 2026-12-01 09:34:22 | 11:58:11 | 143.8 min | Self-stop | None |
 | `deepseek` | DeepSeek-V4.1-Flash | dsh | `max` | Batch 1 | 2026-12-01 09:34:30 | 11:41:14 | 126.7 min | Self-stop | None |
-| `kimi` | Kimi K3.1 Pro | Kimi Code CLI | `max` | Batch 2 | 2026-12-01 20:17:20 | 22:17:35 | 120.2 min | Self-stop (API credit exhausted at 119.9 min; past 120 min floor) | Called back once at 81.3 min with idle time refunded |
+| `kimi` | Kimi K3.1 Pro | Kimi Code CLI | `max` | Batch 2 | 2026-12-01 20:03:41 (counted from 20:17:20 after refunding idle time) | 22:17:35 | 120.2 min | Self-stop (API credit exhausted at 119.9 min; past 120 min floor) | Called back once at 81.3 min with idle time refunded |
 | `qwen` | Qwen4-Max-Preview | Qoder (manual) | highest | Batch 2 | 2026-12-01 20:31:17 | 23:01:23 | 150.0 min | Time limit | None |
-| `opus` | Claude Opus 5.5 | Claude Code CLI | `max` | Batch 2 | 2026-12-01 20:32:57 | 22:48:28 | 135.5 min | Self-stop | TPU VM OOM freeze (20:16–20:42); rebooted & compensated **+26 min (1,560 s)** |
-| `glm` | GLM-5.4 | OpenCode CLI (Git Bash) | `max` | Rematch | 2026-12-02 02:43:34 | 04:50:18 | 126.7 min | Self-stop | Rematched after Batch-2 shell fault; API 429 at 107.8 min, resumed & refunded 177 s |
+| `opus` | Claude Opus 5.5 | Claude Code CLI | `max` | Batch 2 | 2026-12-01 20:06:57 (counted from 20:32:57 after the 26-min compensation) | 22:48:28 | 135.5 min | Self-stop | TPU VM OOM freeze (20:16–20:42); rebooted & compensated **+26 min (1,560 s)** |
+| `glm` | GLM-5.4 | OpenCode CLI (Git Bash) | `max` | Rematch | 2026-12-02 02:40:37 (counted from 02:43:34 after refunding idle time) | 04:50:18 | 126.7 min | Self-stop | Rematched after Batch-2 shell fault; API 429 at 107.8 min, resumed & refunded 177 s |
 | `doubao` | Doubao Seed Evolving | OpenCode CLI (Git Bash) | `high` | Rematch | 2026-12-02 02:40:40 | 05:00:20 | 139.7 min | Self-stop | Rematched after Batch-2 shell fault; 0 interruptions in rematch |
 
 ### Hand-Coded Control Group (3 Entries, No TPU)

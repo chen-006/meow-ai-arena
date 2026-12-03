@@ -39,9 +39,57 @@
       "reason": "标题内部期号统一为对外第 13 期"
     }
   },
-  "file_count": 270,
-  "total_bytes": 21216229,
+  "file_count": 271,
+  "total_bytes": 21275398,
   "files": {
+    "build_engine.py": {
+      "sha256": "cb94ad8d1dbb369784add8e1492fbc5b4a20d3c3c9d4c9d537f70ad572514e1d",
+      "bytes": 6113
+    },
+    "CONDITIONS.md": {
+      "sha256": "491b7fa5baaaa8191e88a2b2d4b8e500ac6b85cb178692ca0ebbaf1475462ffe",
+      "bytes": 8369
+    },
+    "CONDITIONS_en.md": {
+      "sha256": "df80afc30a0fb81b35689f6b055d99fb5d3b061549a793e6316672c7adcdaa8f",
+      "bytes": 6329
+    },
+    "MANIFEST.md": {
+      "sha256": "36213b1d052b7355f4e3718fea8f77aaa7bcc08e4237e5309fef4b6761eaa4cd",
+      "bytes": 4229
+    },
+    "prompt.md": {
+      "sha256": "86b7ce72041aa0e71648d4734e6b8fa9bd0cd0b39c9b8a97c6b6bb1bb4d449ee",
+      "bytes": 7097
+    },
+    "prompt_en.md": {
+      "sha256": "c234f13f5522e14854b6ea868ae57b15aa5928a45cb1d11e8e3282d40b3a025f",
+      "bytes": 3775
+    },
+    "README.md": {
+      "sha256": "e24a3c39534b44013b2a54dc30b8e506406fa6e07510679aeb9d19349f744dda",
+      "bytes": 12231
+    },
+    "README_en.md": {
+      "sha256": "2e26d40e2473e684576a821a2e61f6756a59441acf4e06f3473996eea721eec5",
+      "bytes": 6884
+    },
+    "analysis/README.md": {
+      "sha256": "1c7737a58ac6247f6f341fe1fa9829e81d18e6e5ad24b612fbc3e66ed9a1b8ab",
+      "bytes": 2285
+    },
+    "analysis/数据总汇.md": {
+      "sha256": "c75569b92e0398acca6035cd0cc6f4957f4e61bb17ab540c5e490a451ba1b3c6",
+      "bytes": 37669
+    },
+    "analysis/横向主题分析.md": {
+      "sha256": "06ecf00ae9d514fec2971a4e5944815f6dbb39562cb5787c6339f1bbf5a70deb",
+      "bytes": 43735
+    },
+    "analysis/花费表.md": {
+      "sha256": "30d8b0cdd8169e0174b419ba2a4fbca9efbb7dc783c92039e794cd4cafe88b05",
+      "bytes": 3603
+    },
     "analysis/data/图_一份程序两个人_协同与idx扰动.png": {
       "sha256": "9baeb6bc2c9c9c507853dd10266e94ab8e91b91eebda56d2ac526b5148f17a70",
       "bytes": 667248
@@ -127,12 +175,12 @@
       "bytes": 8999
     },
     "analysis/experiments/移植公平性实验.md": {
-      "sha256": "46d8d92926bdc192f75ea1c736dc3ec2ed8d28fa0e3adeedf628fbaaf6ac515b",
-      "bytes": 23191
+      "sha256": "2e895c4c1c1020e507dedcd1523f0bec782de5687293ade4cbfa951b0b2fc719",
+      "bytes": 23164
     },
     "analysis/experiments/跨届公平对比实验.md": {
-      "sha256": "8483e393228d4d5804dfc160f659a34fd771993518a3dcfeee7690f94d782386",
-      "bytes": 17932
+      "sha256": "2f53f85350e414745e7f4daa5217e151cc6d1e9dced998369dc306be190c19e9",
+      "bytes": 17947
     },
     "analysis/profiles/astra.md": {
       "sha256": "3ffc1ad1e152342dac8dbd9465e0d85d050e9871c8b70ff28d8ff9b1ecd2d785",
@@ -143,20 +191,20 @@
       "bytes": 21945
     },
     "analysis/profiles/deepseek.md": {
-      "sha256": "6b655cbe0179a7f82153822846b152428fa12d948966b9bef2123bb513d6e20e",
-      "bytes": 22273
+      "sha256": "7e9cff42ba1d466795bcb17fef72dd278760eeb813299f15df5d79a9e1db7665",
+      "bytes": 22267
     },
     "analysis/profiles/doubao.md": {
-      "sha256": "7f6519bb141c7ace8436ba4caba869c3f2ac4124cc8792433e116a9b707c2693",
-      "bytes": 21153
+      "sha256": "2a807bbff412ff8fb2ee0455b945fc6ca23f448b79842069538004b2e7f758f1",
+      "bytes": 21126
     },
     "analysis/profiles/glm.md": {
-      "sha256": "08e953879c12aefe85611aea7a430659440641727e1fa0e0ed97a2e36d4d3ca5",
-      "bytes": 22547
+      "sha256": "51a6ccdd57a06a2ff68255e66ebd02a4c71e1797d2907756878dccabfdfcdb68",
+      "bytes": 22533
     },
     "analysis/profiles/kimi.md": {
-      "sha256": "f0a6cefaeff9d38657a666186508f0dfc36d2e1b15d148e8ed41a1121f6b37c6",
-      "bytes": 23459
+      "sha256": "31a32f8a365b36ea2bb7bc0de1f659e46e3f7f5ef3b6565426456d3eb938f225",
+      "bytes": 23445
     },
     "analysis/profiles/neon.md": {
       "sha256": "113af150d5dd94ad272eff3327107b86142a5dce77e81b18aeb5e1848c14df20",
@@ -170,21 +218,9 @@
       "sha256": "c37784d48ce6f31c11de30a76e37f0398eb8af7cbd5d765af89754fd6e3190ad",
       "bytes": 20698
     },
-    "analysis/README.md": {
-      "sha256": "1c7737a58ac6247f6f341fe1fa9829e81d18e6e5ad24b612fbc3e66ed9a1b8ab",
-      "bytes": 2285
-    },
-    "analysis/数据总汇.md": {
-      "sha256": "c75569b92e0398acca6035cd0cc6f4957f4e61bb17ab540c5e490a451ba1b3c6",
-      "bytes": 37669
-    },
-    "analysis/横向主题分析.md": {
-      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
-      "bytes": 2
-    },
-    "analysis/花费表.md": {
-      "sha256": "30d8b0cdd8169e0174b419ba2a4fbca9efbb7dc783c92039e794cd4cafe88b05",
-      "bytes": 3603
+    "bots/README.md": {
+      "sha256": "a8008aa7df74ffd1cd2316163abef094684d9d7b88f0fb47966e26eebc28269e",
+      "bytes": 3402
     },
     "bots/claude-opus-5.5/notes.md": {
       "sha256": "b30d72f20c939aceb518513cb41e793fa11079eff324f0246ad75ed070272087",
@@ -193,6 +229,10 @@
     "bots/claude-opus-5.5/player.cpp": {
       "sha256": "644541fcd0cb9a60ce52619313c8bf7d323db8e110940e7e6ebb3de6fca8b44d",
       "bytes": 223991
+    },
+    "bots/claude-opus-5.5/收卷记录.json": {
+      "sha256": "60fd34803c27e67f49bfae3d1121a6e5ee562713441c290d9d403a9833fb65b3",
+      "bytes": 582
     },
     "bots/claude-opus-5.5/snapshots/snap_030.cpp": {
       "sha256": "d2c86452524400b25c8390b604c6db79d5242fa791872c37a7ab5e438b01fb1e",
@@ -210,10 +250,6 @@
       "sha256": "8ceda91c3e1de8c754da67c3c5c84595a9fa5099f89c7fd85d372e67cf4f4154",
       "bytes": 223991
     },
-    "bots/claude-opus-5.5/收卷记录.json": {
-      "sha256": "60fd34803c27e67f49bfae3d1121a6e5ee562713441c290d9d403a9833fb65b3",
-      "bytes": 582
-    },
     "bots/deepseek-v4.1-flash/notes.md": {
       "sha256": "a2b91133c3535cd70658a6362c02f1ae2f62b8f0672fb3647c947eb2ddafff20",
       "bytes": 9781
@@ -221,6 +257,10 @@
     "bots/deepseek-v4.1-flash/player.cpp": {
       "sha256": "e8a934cd1c86656503c783a42c8c7d01500f9bca776cfec15a7683e9b6aa516b",
       "bytes": 129452
+    },
+    "bots/deepseek-v4.1-flash/收卷记录.json": {
+      "sha256": "591dddf0b0e9478832e242cabc6c42bb6592c8bab5c802ebfbeb0e4eb1796698",
+      "bytes": 581
     },
     "bots/deepseek-v4.1-flash/snapshots/snap_014.cpp": {
       "sha256": "1e2d4df0807bbe79f2fc6cca5f9ae0024037df753dcdd6542fb4642b93637c31",
@@ -238,10 +278,6 @@
       "sha256": "e8c783be286e3c7c6e15036a9bf84341e8d57f989f6df63a8eebd05af6021954",
       "bytes": 129452
     },
-    "bots/deepseek-v4.1-flash/收卷记录.json": {
-      "sha256": "591dddf0b0e9478832e242cabc6c42bb6592c8bab5c802ebfbeb0e4eb1796698",
-      "bytes": 581
-    },
     "bots/doubao-seed-evolving/notes.md": {
       "sha256": "a974b2cfae391d60f83d35fb58c500368fbc7a44cffd041a28e2307dca3690dc",
       "bytes": 5976
@@ -249,6 +285,10 @@
     "bots/doubao-seed-evolving/player.cpp": {
       "sha256": "2fe99648a53d6cb4b1d086bfe76237d256d10d4663c4003757a2edf8d89eb90c",
       "bytes": 105763
+    },
+    "bots/doubao-seed-evolving/收卷记录.json": {
+      "sha256": "6adb613be53defd0dd15dcf98c14ab3118c5bfb9d58255fc3d569ca7f0981b46",
+      "bytes": 574
     },
     "bots/doubao-seed-evolving/snapshots/snap_014.cpp": {
       "sha256": "7782252d93a45e7e7899a436efa5b2a72e863abac04a930697bbfadc40ef15dc",
@@ -266,10 +306,6 @@
       "sha256": "774f1ebeb8a4a49185f783552cb1f80e31948be4c8453e7091416f95341afd1f",
       "bytes": 105763
     },
-    "bots/doubao-seed-evolving/收卷记录.json": {
-      "sha256": "6adb613be53defd0dd15dcf98c14ab3118c5bfb9d58255fc3d569ca7f0981b46",
-      "bytes": 574
-    },
     "bots/gemini-4-neon/notes.md": {
       "sha256": "892a55f33375a739a2ce8e180f257ab446b63d356fd89ace362b6db6299e7862",
       "bytes": 26403
@@ -277,6 +313,10 @@
     "bots/gemini-4-neon/player.cpp": {
       "sha256": "bec6455a4337c9b574eb3eacc5a926855dd957a26ea6eb3926bb4f4986d1bf15",
       "bytes": 257048
+    },
+    "bots/gemini-4-neon/收卷记录.json": {
+      "sha256": "9de21fb2cfb7f769244ac78d3194d8dbe2bb5d19c87a49286c790896eaa09891",
+      "bytes": 577
     },
     "bots/gemini-4-neon/snapshots/snap_022.cpp": {
       "sha256": "3b56999a37b0b7da156aa7da6d12663c318f51aecea24b02ab0f69ee51543565",
@@ -294,10 +334,6 @@
       "sha256": "69c277a1f134bdf94024ca9174aef7872a0db874af5b4d41125cf162ca0bf293",
       "bytes": 249734
     },
-    "bots/gemini-4-neon/收卷记录.json": {
-      "sha256": "9de21fb2cfb7f769244ac78d3194d8dbe2bb5d19c87a49286c790896eaa09891",
-      "bytes": 577
-    },
     "bots/glm-5.4/notes.md": {
       "sha256": "153089ebc090a3a0800f816cdf022e560736b2b1b1a6c5f18774e465c802ab79",
       "bytes": 13066
@@ -305,6 +341,10 @@
     "bots/glm-5.4/player.cpp": {
       "sha256": "2ffcc2f0acf027540a9f0aa2eb74c0ac5d1686bbe6f588ab37df7017b6dc912f",
       "bytes": 151021
+    },
+    "bots/glm-5.4/收卷记录.json": {
+      "sha256": "adba5970567fae4ea0ef374318770112dd9ecb3a122ee1a4e6a036022fd0f812",
+      "bytes": 575
     },
     "bots/glm-5.4/snapshots/snap_012.cpp": {
       "sha256": "819cdff2c2d1bba2ca5c33cef64453f0f45ce54e0e89628086d6898f686c51bf",
@@ -322,10 +362,6 @@
       "sha256": "705e5c260b2ba738d9ff1f6cb6f838d209fc785f2b41729763d859b179a20060",
       "bytes": 151021
     },
-    "bots/glm-5.4/收卷记录.json": {
-      "sha256": "adba5970567fae4ea0ef374318770112dd9ecb3a122ee1a4e6a036022fd0f812",
-      "bytes": 575
-    },
     "bots/gpt-6.2-astra/notes.md": {
       "sha256": "40a32b3247d75d74fdbb92cdc98445911f5b804966c88e3a0d019772419a2895",
       "bytes": 29245
@@ -333,6 +369,10 @@
     "bots/gpt-6.2-astra/player.cpp": {
       "sha256": "5f9a980291aea46ab31c6ee48f5f811944b01bb6622eb53afde1ed977b786664",
       "bytes": 245333
+    },
+    "bots/gpt-6.2-astra/收卷记录.json": {
+      "sha256": "133a45db4c0a59e063efa69e9a6789c6ed6268c5db162d8a8947d8d8b4b7a420",
+      "bytes": 513
     },
     "bots/gpt-6.2-astra/snapshots/snap_000.cpp": {
       "sha256": "ca56beaa745c4d30c14ce4ac9c2e596b4b100096a18a7719ca201e26f263742c",
@@ -350,10 +390,6 @@
       "sha256": "e8384fb869806328057b9e4ae0258eecc499f7da49b504ff80d07a500f1a2fcd",
       "bytes": 244034
     },
-    "bots/gpt-6.2-astra/收卷记录.json": {
-      "sha256": "133a45db4c0a59e063efa69e9a6789c6ed6268c5db162d8a8947d8d8b4b7a420",
-      "bytes": 513
-    },
     "bots/kimi-k3.1-pro/notes.md": {
       "sha256": "28da0896f5d6ca6fca8d97b1e8a670866d42849a5d73cb5de9d926468277a12f",
       "bytes": 13078
@@ -361,6 +397,10 @@
     "bots/kimi-k3.1-pro/player.cpp": {
       "sha256": "b5cd0484b5ee8b77a948f1aeb7b1e060ec2cf08521394782528ce11ae0eeba8d",
       "bytes": 260253
+    },
+    "bots/kimi-k3.1-pro/收卷记录.json": {
+      "sha256": "ca558cdb71d579214df8e97f1b01ff5c75d0e1a5fde27c5054faa97e49c05515",
+      "bytes": 581
     },
     "bots/kimi-k3.1-pro/snapshots/snap_007.cpp": {
       "sha256": "cab2e4c8d9b3a09d3a58bccf1c695c4713ddd1a6992b31c6d5fa50737c3015a9",
@@ -378,10 +418,6 @@
       "sha256": "b5cd0484b5ee8b77a948f1aeb7b1e060ec2cf08521394782528ce11ae0eeba8d",
       "bytes": 260253
     },
-    "bots/kimi-k3.1-pro/收卷记录.json": {
-      "sha256": "ca558cdb71d579214df8e97f1b01ff5c75d0e1a5fde27c5054faa97e49c05515",
-      "bytes": 581
-    },
     "bots/qwen4-max-preview/notes.md": {
       "sha256": "f040a5c84ee765cf7a59214979ac62095c2d11c332cb72ef4f10dd35934d0a55",
       "bytes": 20146
@@ -389,6 +425,10 @@
     "bots/qwen4-max-preview/player.cpp": {
       "sha256": "6d3b619646193ddf79a1cbb7e0b234e33ff658d209d3b3da66a1e0005f7bfcc1",
       "bytes": 145418
+    },
+    "bots/qwen4-max-preview/收卷记录.json": {
+      "sha256": "287661d67f8f4a431660dfa972c290c76d269c8abcf06fa66e94765f8d45bcec",
+      "bytes": 519
     },
     "bots/qwen4-max-preview/snapshots/snap_007.cpp": {
       "sha256": "f35f091b076459d472ed50ed1ef8aaecf4f33f942cf00575a1c8524bbfcc6414",
@@ -406,25 +446,9 @@
       "sha256": "720541915fe61c3e2ce7cec21a282a8c2dd0a45e5f62ca7b6cf65097d275a67f",
       "bytes": 145257
     },
-    "bots/qwen4-max-preview/收卷记录.json": {
-      "sha256": "287661d67f8f4a431660dfa972c290c76d269c8abcf06fa66e94765f8d45bcec",
-      "bytes": 519
-    },
-    "bots/README.md": {
-      "sha256": "a8008aa7df74ffd1cd2316163abef094684d9d7b88f0fb47966e26eebc28269e",
-      "bytes": 3402
-    },
-    "build_engine.py": {
-      "sha256": "cb94ad8d1dbb369784add8e1492fbc5b4a20d3c3c9d4c9d537f70ad572514e1d",
-      "bytes": 6113
-    },
-    "CONDITIONS.md": {
-      "sha256": "67e274194cfbc5cd69993b10aa1d684ac211060ea5c622bdc9bbc091446931e2",
-      "bytes": 8056
-    },
-    "CONDITIONS_en.md": {
-      "sha256": "964cfe53c11de30c0dd7427aac355514edd8d164077984357c5b4402e927c538",
-      "bytes": 6010
+    "control/README.md": {
+      "sha256": "ff8aa225a588070ba389bb2057c460b0a198344cdb72bfe70de6baba327ce7b8",
+      "bytes": 2457
     },
     "control/deepseek-v4.1-flash/notes.md": {
       "sha256": "3c04b9f670593fbc4349ec6e35d343866a37b9daff00f56a0bc105277ab8c205",
@@ -433,6 +457,10 @@
     "control/deepseek-v4.1-flash/player.cpp": {
       "sha256": "823b23ba1048cd1cf8b5a3e085d96b82eb193e14d08d3d7825467f7a586a45a5",
       "bytes": 15543
+    },
+    "control/deepseek-v4.1-flash/收卷记录.json": {
+      "sha256": "05f9525915378057da26e400abf27c57dcdb6ae9ee29d41821852317436c184c",
+      "bytes": 580
     },
     "control/deepseek-v4.1-flash/snapshots/player_015.cpp": {
       "sha256": "11a4dfef666cc0a0906e3b39a755e90f6661ae84aab5438bc6941ef23b21718e",
@@ -450,17 +478,17 @@
       "sha256": "823b23ba1048cd1cf8b5a3e085d96b82eb193e14d08d3d7825467f7a586a45a5",
       "bytes": 15543
     },
-    "control/deepseek-v4.1-flash/收卷记录.json": {
-      "sha256": "05f9525915378057da26e400abf27c57dcdb6ae9ee29d41821852317436c184c",
-      "bytes": 580
-    },
     "control/gemini-4-neon/notes.md": {
-      "sha256": "82d3565cdcdadef999decb93a05a59fb2e5d36ee4793ca2401b7171c25dfaffa",
-      "bytes": 34917
+      "sha256": "e92b1af1142de50862af3b98738d5b1c5b8cec8510abf3b6f62200f9e2e887b1",
+      "bytes": 34708
     },
     "control/gemini-4-neon/player.cpp": {
       "sha256": "b4569de66bab7a3a87fba8ce27af216159e65a55ee3f25dd5ad91dbbcc00aea1",
       "bytes": 90262
+    },
+    "control/gemini-4-neon/收卷记录.json": {
+      "sha256": "8d4a5aa1aaeee5602bb9c5367b442aa597ede38136bc7ebf79b4ee988e334d43",
+      "bytes": 581
     },
     "control/gemini-4-neon/snapshots/player_015.cpp": {
       "sha256": "9d98a3a9bbac39bf37e7c83de513e760ef33b498cd5f023eca96eaa1552917ed",
@@ -478,10 +506,6 @@
       "sha256": "54d17360d5849f05ac61f46110e600c2a37ae264df183fd64f3493bd6d00fcc0",
       "bytes": 90206
     },
-    "control/gemini-4-neon/收卷记录.json": {
-      "sha256": "8d4a5aa1aaeee5602bb9c5367b442aa597ede38136bc7ebf79b4ee988e334d43",
-      "bytes": 581
-    },
     "control/gpt-6.2-astra/notes.md": {
       "sha256": "7f79bf1923927379440f91f804a2083c7525efce86ec1d2f64462b81c0d00ce4",
       "bytes": 23998
@@ -489,6 +513,10 @@
     "control/gpt-6.2-astra/player.cpp": {
       "sha256": "34033bd3eec71d5b228279b6a684ec4274cd65a0f304f8c1883e3f9611f7560f",
       "bytes": 76220
+    },
+    "control/gpt-6.2-astra/收卷记录.json": {
+      "sha256": "55bcc2ae2703c7fb864a43a58264981ad921427067d202f2634b821613669780",
+      "bytes": 582
     },
     "control/gpt-6.2-astra/snapshots/player_015.cpp": {
       "sha256": "6181607095b118cd25dd21576ead9c01b596a43e739cdcef917009c4cb4bc6f4",
@@ -506,14 +534,6 @@
       "sha256": "ec33399528b9c161ef7ec191365e2561071d07e914c74e2500333091e2d903ae",
       "bytes": 71821
     },
-    "control/gpt-6.2-astra/收卷记录.json": {
-      "sha256": "55bcc2ae2703c7fb864a43a58264981ad921427067d202f2634b821613669780",
-      "bytes": 582
-    },
-    "control/README.md": {
-      "sha256": "ff8aa225a588070ba389bb2057c460b0a198344cdb72bfe70de6baba327ce7b8",
-      "bytes": 2457
-    },
     "engine/bots.hpp": {
       "sha256": "d186ad884315eb51ae90bb7f1d2431de605477ff7c1a5d60b189f949bd699bc2",
       "bytes": 17772
@@ -526,17 +546,9 @@
       "sha256": "3e990517acc22d234e68d60efc88bea5918a58546e21e620b86a15fe52fa363e",
       "bytes": 1409
     },
-    "MANIFEST.md": {
-      "sha256": "36213b1d052b7355f4e3718fea8f77aaa7bcc08e4237e5309fef4b6761eaa4cd",
-      "bytes": 4229
-    },
-    "prompt.md": {
-      "sha256": "86b7ce72041aa0e71648d4734e6b8fa9bd0cd0b39c9b8a97c6b6bb1bb4d449ee",
-      "bytes": 7097
-    },
-    "prompt_en.md": {
-      "sha256": "c234f13f5522e14854b6ea868ae57b15aa5928a45cb1d11e8e3282d40b3a025f",
-      "bytes": 3775
+    "prompts/README.md": {
+      "sha256": "894af4acfdffbb86978f68d50d0d1a8bfe27ff3c053bb0976ab7ebcc6bc4f247",
+      "bytes": 1926
     },
     "prompts/control/中断续接.txt": {
       "sha256": "d5dcd5bbce9c4efef72c7bd7502c820a03600f32fb8e8267e815f4c1b22d9936",
@@ -554,10 +566,6 @@
       "sha256": "dc9a501b252065e20d8d120fb9aeda64a0685cefae12b520e8377bc7ae9d22eb",
       "bytes": 152
     },
-    "prompts/README.md": {
-      "sha256": "894af4acfdffbb86978f68d50d0d1a8bfe27ff3c053bb0976ab7ebcc6bc4f247",
-      "bytes": 1926
-    },
     "prompts/train/中断续接.txt": {
       "sha256": "bc58ad2c9119c5a7eebe50bf35c2e1e0df0dff6f488f2e27e11d6014e2803ba0",
       "bytes": 714
@@ -574,17 +582,13 @@
       "sha256": "d12c5a8d939404b20bc66ab43c1707ca0e1a5475dda1c4946e71b650899a8ced",
       "bytes": 179
     },
-    "README.md": {
-      "sha256": "2ae95c846c5b671a2d069c3041557321b0f8ca0f014fcdf4e3048d3a70e950eb",
-      "bytes": 12227
-    },
-    "README_en.md": {
-      "sha256": "2e26d40e2473e684576a821a2e61f6756a59441acf4e06f3473996eea721eec5",
-      "bytes": 6884
-    },
     "renderer/README.md": {
       "sha256": "27b99c4499cf8179f960ec5c62243350216f2bbbaf20614cb2eb4abddce52730",
       "bytes": 4809
+    },
+    "renderer/THIRD_PARTY_NOTICES.md": {
+      "sha256": "887a770c41123a54714109d625ec26eec260960976b168c26e68fcaa9cf4f49d",
+      "bytes": 1570
     },
     "renderer/src/batch_s.py": {
       "sha256": "997a38ce73c673cc08b57553474022f780534af17c7f5a17270e8ab2807d7c1e",
@@ -686,9 +690,13 @@
       "sha256": "c407efd8304c06122c7b68e14c67b1a091d53ad9ab49be51c92a41bb43d8d597",
       "bytes": 25308
     },
-    "renderer/src/voxchars/__init__.py": {
-      "sha256": "ec10b05d322a53a177c8a8386e1a3d220870b1f03830b9a578198de71254121d",
-      "bytes": 1403
+    "renderer/src/voxfight.py": {
+      "sha256": "a26bc47053a8d8805a5234bdbfcdcf20ca6d53f0bb92a678b47779007fde170a",
+      "bytes": 10590
+    },
+    "renderer/src/voxkit.py": {
+      "sha256": "924a02aa7db039a44769ab0808d7713634608fb408c6e632ff1519e9e1edfff5",
+      "bytes": 15802
     },
     "renderer/src/voxchars/astra.py": {
       "sha256": "2d03db06ef96edbfba31f8a9900707d1abaea2c9693a2b33346951a6c3e2adbd",
@@ -770,17 +778,13 @@
       "sha256": "388ba2e16c00d0e66675fc49ffdeab3676a4db069028f4b5be975623d40292f9",
       "bytes": 8041
     },
-    "renderer/src/voxfight.py": {
-      "sha256": "a26bc47053a8d8805a5234bdbfcdcf20ca6d53f0bb92a678b47779007fde170a",
-      "bytes": 10590
+    "renderer/src/voxchars/__init__.py": {
+      "sha256": "ec10b05d322a53a177c8a8386e1a3d220870b1f03830b9a578198de71254121d",
+      "bytes": 1403
     },
-    "renderer/src/voxkit.py": {
-      "sha256": "924a02aa7db039a44769ab0808d7713634608fb408c6e632ff1519e9e1edfff5",
-      "bytes": 15802
-    },
-    "renderer/THIRD_PARTY_NOTICES.md": {
-      "sha256": "887a770c41123a54714109d625ec26eec260960976b168c26e68fcaa9cf4f49d",
-      "bytes": 1570
+    "renderer/web/render.py": {
+      "sha256": "c54b7d0e546e818734b5606bcc728cfdc716d7da52f45b3d6cead3bc67e74fb4",
+      "bytes": 12092
     },
     "renderer/web/py/director.py": {
       "sha256": "ddb7a7fac7f45bc186b6fc105090553e51c892444b3a98382ef1bc5168535410",
@@ -797,10 +801,6 @@
     "renderer/web/py/verify_probe.py": {
       "sha256": "de7c5d5aac1f82505dc36af37a130f77bef92cdc30040706380d57f1263aa4aa",
       "bytes": 2038
-    },
-    "renderer/web/render.py": {
-      "sha256": "c54b7d0e546e818734b5606bcc728cfdc716d7da52f45b3d6cead3bc67e74fb4",
-      "bytes": 12092
     },
     "renderer/web/stage/index.html": {
       "sha256": "e4cdb0f640f31e8fa99cb35eca46a207a7cbe0ed645ea521302a7dcd2c4a8ee6",
@@ -830,21 +830,9 @@
       "sha256": "10b2530de128c6e50da0a9aa91193afbea0b4255f2419ccb5d060e15413416e2",
       "bytes": 858
     },
-    "replays/astra_vs_deepseek_s17_21比0.txt": {
-      "sha256": "73d29eff68f6d8a2ad7b8638ade179113d7e7707f118b407e0973e9cda20ef76",
-      "bytes": 216165
-    },
     "replays/astra_vs_doubao_s5_21比0.txt": {
       "sha256": "19e579baded636f8b62478419992b3398598d15a15f902c8a859529695797b43",
       "bytes": 213888
-    },
-    "replays/astra_vs_glm_s1_16比0.txt": {
-      "sha256": "bb66a2a460e5a8c86db65218cb0cc9099d311147b533ee083fe0a6fc5f98a048",
-      "bytes": 208111
-    },
-    "replays/astra_vs_kimi_s28_13比0.txt": {
-      "sha256": "4a7e694bb95ea644e51d6db1a57b31aeecc6bbb71bdba16d63facb331ae144e4",
-      "bytes": 208172
     },
     "replays/astra_vs_neon_s17_12比2.txt": {
       "sha256": "6214b76b9b39a2ba9206f2e5d65390d8a2b4fd30a4aeb15e884ce6f96f4bc262",
@@ -854,13 +842,13 @@
       "sha256": "0560def7871552cca3a1f05a053e84e4ce0bd59d7c44e386af8b1e32240e476b",
       "bytes": 207553
     },
-    "replays/astra_vs_qwen_s14_17比0.txt": {
-      "sha256": "872ae33dd8795a9511e784e1c4f3f5445a3e089bfbe09adbd377e6c11ac7385e",
-      "bytes": 214019
+    "replays/astra_vs_qwen_s23_19比1.txt": {
+      "sha256": "0b7967a8508dc6f921147a169f42385d2a6096943b2e131d496f6f9af340423c",
+      "bytes": 214648
     },
-    "replays/deepseek_vs_doubao_s41_1比0.txt": {
-      "sha256": "8873a3632c6c7be78720c50e9a39dd1d9fe7aa16b470aaaecd14fee35d9c6226",
-      "bytes": 220982
+    "replays/deepseek_vs_astra_s19_1比19.txt": {
+      "sha256": "e0144af72fda226ae715399441b685344b51838192c47577d0abc995098e346e",
+      "bytes": 217724
     },
     "replays/deepseek_vs_glm_s23_0比0.txt": {
       "sha256": "55f4ddd579c6dcc852593b14dd063eb42c3ce96930716a85081a36d1bc2e9e8f",
@@ -874,9 +862,9 @@
       "sha256": "7bd2683f6e703fdb2c184ca4b06b3d5d36fb05281e3fcb97c6789bb79809ceb7",
       "bytes": 208512
     },
-    "replays/deepseek_vs_qwen_s40_0比5.txt": {
-      "sha256": "7366ac943a65286232707c034efe57f51e0fc7aaab3c34420cb03b3cf07b73d0",
-      "bytes": 223986
+    "replays/doubao_vs_deepseek_s40_1比2.txt": {
+      "sha256": "bbe0bb631320e73a02aba0ab7ac12e063fc5afc1efc53f8f4d258feee6446a56",
+      "bytes": 223096
     },
     "replays/doubao_vs_glm_s11_0比0.txt": {
       "sha256": "401be6c1a287054e66ce62890f6e52af171375362c777e27ad0fda6db86fb6e1",
@@ -886,9 +874,85 @@
       "sha256": "f8cb0674f6e1da137a182abeb819040b3c7bbe4b508110e57d6c0756b3ab689c",
       "bytes": 213367
     },
-    "replays/doubao_vs_qwen_s28_0比7.txt": {
-      "sha256": "515493b754f1155cd34189b9d7ea2687400878ec11236711549d57faf597d572",
-      "bytes": 211978
+    "replays/glm_vs_astra_s27_2比9.txt": {
+      "sha256": "61465c6d9cb21b4a4351105c1d77f3b2bf60f05035900bfccaf69cf6896db697",
+      "bytes": 207837
+    },
+    "replays/glm_vs_opus_s13_0比4.txt": {
+      "sha256": "dca061d30cb287fb1d779d3cf8fcaa651db2e51930f8460921bd66c43dde342c",
+      "bytes": 204055
+    },
+    "replays/index.json": {
+      "sha256": "f0581e525e54580f42d45671fcf5f41df6d814535bacf6e8ba8d582a34674ca9",
+      "bytes": 5916
+    },
+    "replays/kimi_vs_astra_s0_0比16.txt": {
+      "sha256": "98531416d47789b0ce192ccec221ca2bf0a25d81eecab5b72a9123e580dd2a0e",
+      "bytes": 209231
+    },
+    "replays/kimi_vs_deepseek_s0_0比0.txt": {
+      "sha256": "aaab33c1823ce440d975d4b05842bdf7477e1282a2c88c2dfb126d656be768f5",
+      "bytes": 210817
+    },
+    "replays/kimi_vs_glm_s13_0比0.txt": {
+      "sha256": "e569f009c3f45188729fa775399ea8d03f936867240b774b819c80c2cccefead",
+      "bytes": 205718
+    },
+    "replays/kimi_vs_neon_s29_0比12.txt": {
+      "sha256": "00591d9bcdd1ba4567e85badeda15c26115a1645d0dfc9b4395dd3bf65009cd6",
+      "bytes": 209004
+    },
+    "replays/neon_vs_doubao_s7_13比0.txt": {
+      "sha256": "a5d2469e9d0a2ac6fd8eae058cb1375cbdb89e5ad236f2d37cc62482877224ee",
+      "bytes": 212562
+    },
+    "replays/neon_vs_glm_s41_10比0.txt": {
+      "sha256": "782bfd994e48cc927d8039dc20edb4729e42eded2bd573a53ca342ff7a8a2a78",
+      "bytes": 207513
+    },
+    "replays/neon_vs_opus_s9_2比3.txt": {
+      "sha256": "c6382ef0c7a069eb8da04edd8ef270f53141d9cd633e92408e21df27e0fc1811",
+      "bytes": 206733
+    },
+    "replays/opus_vs_doubao_s18_10比0.txt": {
+      "sha256": "ce7598e0b65fc251b068dbac04c2f90db0771f1534c4347145bc1cd5b8ccf3d6",
+      "bytes": 213852
+    },
+    "replays/opus_vs_kimi_s27_12比0.txt": {
+      "sha256": "c2cfa4004cc0e550f6b076bed32baf86246a566143bb1adb6059660b23e4fbf9",
+      "bytes": 207645
+    },
+    "replays/pick.py": {
+      "sha256": "3e1f01bc189bd6d572f7a95e5778c792d489cfee31ab02153e0fc802b6240832",
+      "bytes": 1961
+    },
+    "replays/qwen_vs_deepseek_s41_1比0.txt": {
+      "sha256": "3c6056ce53932feb046c9112ef1b5b63d586256970c4cf68d32524aeffb6317f",
+      "bytes": 226283
+    },
+    "replays/qwen_vs_doubao_s18_8比0.txt": {
+      "sha256": "952a31fccd8246be3e7577ca7ebed00bbd660a529d744a0ed7a248f0fc3f3d54",
+      "bytes": 219161
+    },
+    "replays/qwen_vs_glm_s9_2比0.txt": {
+      "sha256": "a6dc6135a2dffc8f9f141272b8e36d219544f915ef16a54714e7f1d04b2e4713",
+      "bytes": 216320
+    },
+    "replays/qwen_vs_kimi_s8_9比2.txt": {
+      "sha256": "9119cd54e472e28d7f1d3e2e4a9e999e26b5b433dffe9b3429a1753866998e0f",
+      "bytes": 214205
+    },
+    "replays/qwen_vs_neon_s30_1比7.txt": {
+      "sha256": "23634627b139e9af8c7e9cbe5328d341f7a2f5d72de138e4d4005fe29fa00da1",
+      "bytes": 215702
+    },
+    "replays/qwen_vs_opus_s38_4比3.txt": {
+      "sha256": "d8487e9707f3748c98ce3c99059907baf5339a51783ad8f79756648e0fbbbe34",
+      "bytes": 213687
+    },
+    "replays/README.md": {
+      "sha256": "ea014990727f026b3ba2d43ffc3ab1e4325973ca0008124db9e0e7939bb93cf8",
+      "bytes": 1585
     },
     "replays/evolution/astra_第0分钟_vs_ep8-team4_0比40.txt": {
       "sha256": "c5c32a79128480f4a33c64d3d058078805b82b0a24c97dbafa63d93bfecc64c3",
@@ -905,66 +969,6 @@
     "replays/evolution/astra_第60分钟_vs_ep8-team4_23比3.txt": {
       "sha256": "c1c20f97e43435db872dac5728e6c2c225f8fe8a891c52f9e693edca831ccff0",
       "bytes": 208675
-    },
-    "replays/glm_vs_neon_s42_0比6.txt": {
-      "sha256": "93a6eed6ca03c1461fa80c6f6bb393385ce56cff735d08727d99ac05f036d7a7",
-      "bytes": 208029
-    },
-    "replays/glm_vs_opus_s13_0比4.txt": {
-      "sha256": "dca061d30cb287fb1d779d3cf8fcaa651db2e51930f8460921bd66c43dde342c",
-      "bytes": 204055
-    },
-    "replays/index.json": {
-      "sha256": "6da163f2620f641faad626f848ee775b52d83a0c12ae21d29a742993e09a4a34",
-      "bytes": 6131
-    },
-    "replays/kimi_vs_deepseek_s0_0比0.txt": {
-      "sha256": "aaab33c1823ce440d975d4b05842bdf7477e1282a2c88c2dfb126d656be768f5",
-      "bytes": 210817
-    },
-    "replays/kimi_vs_glm_s13_0比0.txt": {
-      "sha256": "e569f009c3f45188729fa775399ea8d03f936867240b774b819c80c2cccefead",
-      "bytes": 205718
-    },
-    "replays/kimi_vs_neon_s29_0比12.txt": {
-      "sha256": "00591d9bcdd1ba4567e85badeda15c26115a1645d0dfc9b4395dd3bf65009cd6",
-      "bytes": 209004
-    },
-    "replays/kimi_vs_opus_s40_2比18.txt": {
-      "sha256": "89e68c89c06830ebbbeeba96300c1f516b4aa21c7973756eac68c5fc9c0e7e7a",
-      "bytes": 208253
-    },
-    "replays/kimi_vs_qwen_s17_1比8.txt": {
-      "sha256": "8b869c4e0bc1dabc4ae1050f9719044e73ada9061ef55c4fb5fa77df22d8b040",
-      "bytes": 214455
-    },
-    "replays/neon_vs_doubao_s18_14比1.txt": {
-      "sha256": "a2c448db0b0fdf4091e00e0f7126da42abdf3570073241324860acf6a0a13a3c",
-      "bytes": 213014
-    },
-    "replays/neon_vs_opus_s7_0比3.txt": {
-      "sha256": "6b41bb7bda1515db1851ad5de6d61c5ca2898b449f17ce0ed65d254fe61aa213",
-      "bytes": 206373
-    },
-    "replays/opus_vs_doubao_s18_10比0.txt": {
-      "sha256": "ce7598e0b65fc251b068dbac04c2f90db0771f1534c4347145bc1cd5b8ccf3d6",
-      "bytes": 213852
-    },
-    "replays/opus_vs_qwen_s11_7比2.txt": {
-      "sha256": "50c1f70ee94bcd9e2b281b7e5372f41bfe013d3ecbb36557efb5784847198018",
-      "bytes": 213552
-    },
-    "replays/qwen_vs_glm_s41_4比1.txt": {
-      "sha256": "eb44afee49359dd4659ae80a995281aa26d6cb94378b40458e522462f6b2d729",
-      "bytes": 216421
-    },
-    "replays/qwen_vs_neon_s30_1比7.txt": {
-      "sha256": "23634627b139e9af8c7e9cbe5328d341f7a2f5d72de138e4d4005fe29fa00da1",
-      "bytes": 215702
-    },
-    "replays/README.md": {
-      "sha256": "8e4aaa505beb24ea7a2fbabde1b28ac66dbc43e30ce812d031f4388fd960010a",
-      "bytes": 1384
     },
     "results/evo_games.jsonl.gz": {
       "sha256": "885f21e40cfc484e479f364f6a1eed5e00f085b2e20e02e2f399dc0594aa7d6d",
