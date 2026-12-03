@@ -1,0 +1,11 @@
+--- a/bots/glm-5.4/player.cpp
++++ b/glm_final_no_sure.cpp
+@@ -455,7 +455,7 @@
+         int mv = 0;
+         for (int i = 1; i < MY_NMOVE; ++i)
+             if (z[i] > z[mv]) mv = i;
+-        if (kk > 0) {
++        if (false && kk > 0) {
+             // 必进球检查：策略选的踢法若不是"球在路上碰不到任何人且直接进门"，就在同一方向 ±6° 内找一记必进的
+             int gs = -1;
+             if (!sure_goal(c, o, kx, ky, gs)) {

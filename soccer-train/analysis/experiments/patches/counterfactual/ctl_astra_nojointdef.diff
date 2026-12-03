@@ -1,0 +1,11 @@
+--- a/control/gpt-6.2-astra/player.cpp
++++ b/ctl_astra_nojointdef.cpp
+@@ -1832,7 +1832,7 @@
+     if(shooter<0 && it[opp].t==0) {
+         V pair[2];
+         pair[idx]=move; pair[idx^1]=positional_move(idx^1);
+-        defend_release(opp,chaser,pair);
++        // ablated defend_release
+         move=pair[idx];
+     }
+     if(idx==shooter) move=plannedRun;

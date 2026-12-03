@@ -1,0 +1,11 @@
+--- a/bots/gemini-4-neon/player.cpp
++++ b/neon_pol_m1s.cpp
+@@ -233,7 +233,7 @@
+ constexpr int N_KPOW = 8;
+ constexpr int N_LOGITS = N_MMAG + N_MDIR + N_MFINE + N_KDIR + N_KFINE + N_KPOW;  // 126
+ constexpr int USE_YFLIP_AVG = 1;
+-constexpr int SEARCH_MODE = 2;
++constexpr int SEARCH_MODE = 1;
+ constexpr int USE_SAVE_VERIFIER = 1;
+ constexpr float PRIOR_BETA = 0.30f;
+ static float SV[31];

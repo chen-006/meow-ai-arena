@@ -1,0 +1,441 @@
+--- a/bots/gemini-4-neon/player.cpp
++++ b/donor_neon.cpp
+@@ -1,12 +1,53 @@
++#pragma once
+ #include <algorithm>
+ #include <cmath>
+ #include <cstdint>
+ #include <cstdio>
+ #include <cstring>
+-#include <iostream>
+ #include <string>
+ #include <vector>
+-#include "soccer.hpp"
++#include "../soccer.hpp"
++
++#ifndef H_SIMD_UTIL_GUARD
++#define H_SIMD_UTIL_GUARD
++#include <immintrin.h>
++namespace simd_util {
++__attribute__((target("avx2,fma"),noinline))
++static float dot_avx2(const float* a, const float* b, int n) {
++    __m256 acc0 = _mm256_setzero_ps();
++    __m256 acc1 = _mm256_setzero_ps();
++    int i = 0;
++    for (; i + 16 <= n; i += 16) {
++        acc0 = _mm256_fmadd_ps(_mm256_loadu_ps(a + i), _mm256_loadu_ps(b + i), acc0);
++        acc1 = _mm256_fmadd_ps(_mm256_loadu_ps(a + i + 8), _mm256_loadu_ps(b + i + 8), acc1);
++    }
++    acc0 = _mm256_add_ps(acc0, acc1);
++    for (; i + 8 <= n; i += 8) {
++        acc0 = _mm256_fmadd_ps(_mm256_loadu_ps(a + i), _mm256_loadu_ps(b + i), acc0);
++    }
++    alignas(32) float tmp[8];
++    _mm256_store_ps(tmp, acc0);
++    float s = tmp[0] + tmp[1] + tmp[2] + tmp[3] + tmp[4] + tmp[5] + tmp[6] + tmp[7];
++    for (; i < n; ++i) s += a[i] * b[i];
++    return s;
++}
++struct TanhLUT {
++    float y[2049];
++    TanhLUT() { for (int i = 0; i <= 2048; ++i) y[i] = std::tanh((i - 1024) / 128.f); }
++};
++static inline float fast_tanh(float v) {
++    static const TanhLUT t;
++    float a = v * 128.f + 1024.f;
++    if (a <= 0.f) return -1.f;
++    if (a >= 2047.999f) return 1.f;
++    int i = int(a);
++    return t.y[i] + (a - i) * (t.y[i + 1] - t.y[i]);
++}
++}  // namespace simd_util
++#endif
++
++
++namespace bot_neon {
+ // ---- 自动生成的权重区（骨架/pack_tensors.py；需要 <cstdint> <cstring> <cstdio> <cmath> <vector>） ----
+ namespace weights {
+ struct Tensor {
+@@ -472,9 +513,7 @@
+ }
+ static inline void matvec_add(const float* W, const float* B, const float* x, float* y, int rows, int cols, bool accum) {
+ for (int r = 0; r < rows; ++r) {
+-const float* row = W + size_t(r) * cols;
+-float s = B[r];
+-for (int c = 0; c < cols; ++c) s += row[c] * x[c];
++float s = B[r] + simd_util::dot_avx2(W + size_t(r) * cols, x, cols);
+ if (accum) y[r] += s; else y[r] = s;
+ }
+ }
+@@ -863,39 +902,335 @@
+ if (best_k < 999) { ax = best_ax; ay = best_ay; }
+ }
+ }  // namespace agent
+-int main() {
+-std::ios::sync_with_stdio(false);
+-std::cin.tie(nullptr);
+-std::string magic;
+-long long ver;
+-if (!(std::cin >> magic >> ver)) return 0;
+-soccer::Config c;
+-long long msg_max, idx, step_ms, first_ms;
+-std::cin >> c.w >> c.h >> c.goal >> c.chamfer >> c.rp >> c.rb >> c.acc_max >> c.pf_n >> c.pf_d >> c.bf_n >> c.bf_d >>
+-c.kick_max >> c.kick_reach >> c.kick_cooldown >> c.e_wall_n >> c.e_wall_d >> c.e_ball_n >> c.e_ball_d >> c.e_pp_n >>
+-c.e_pp_d >> c.steps >> c.stall >> msg_max >> idx >> step_ms >> first_ms;
+-c.msg_max = msg_max;
+-agent::init_tables();
+-weights::init();
+-agent::NET.init();
+-agent::VAL.init();
+-soccer::Obs o;
+-o.idx = int(idx);
+-float feat[agent::OBS_DIM];
+-float logits[agent::N_LOGITS];
+-char buf[96];
+-while (std::cin >> o.t >> o.left >> o.my_score >> o.opp_score >> o.mate_msg >> o.bx >> o.by >> o.bvx >> o.bvy) {
+-for (auto& p : o.pl) std::cin >> p.x >> p.y >> p.vx >> p.vy >> p.cd;
+-agent::extract_features(c, o, feat);
+-agent::forward_sym(feat, logits);
+-soccer::Action a = agent::decode_greedy(c, o, logits);
+-long long dx_k = o.bx - o.pl[0].x, dy_k = o.by - o.pl[0].y;
+-bool ck = (o.pl[0].cd == 0) && (dx_k * dx_k + dy_k * dy_k <= c.kick_reach * c.kick_reach);
+-if (ck) agent::refine_kick(c, o, logits, a.ax, a.ay, a.kx, a.ky);
+-else agent::verify_goalie_save(c, o, a.ax, a.ay);
+-std::snprintf(buf, sizeof buf, "%lld %lld %lld %lld 0\n", a.ax, a.ay, a.kx, a.ky);
+-std::fputs(buf, stdout);
+-std::fflush(stdout);
+-}
+-return 0;
+-}
++
++static void init_once() {
++    static bool done = false;
++    if (done) return;
++    done = true;
++    agent::init_tables();
++    weights::init();
++    agent::NET.init();
++    agent::VAL.init();
++}
++
++static inline float eval_val(const soccer::Config& c, const soccer::Obs& o, bool use_sym = true) {
++    init_once();
++    float feat[agent::OBS_DIM];
++    agent::extract_features(c, o, feat);
++    return use_sym ? agent::VAL.forward_sym(feat) : agent::VAL.forward(feat);
++}
++
++static inline soccer::Action infer(const soccer::Config& c, const soccer::Obs& o,
++                                   bool use_sym, bool use_refine, bool use_save,
++                                   double out_top5_ax[5] = nullptr, double out_top5_ay[5] = nullptr) {
++    init_once();
++    float feat[agent::OBS_DIM], logits[agent::N_LOGITS];
++    agent::extract_features(c, o, feat);
++    if (use_sym) agent::forward_sym(feat, logits);
++    else agent::NET.forward(feat, logits);
++    soccer::Action a = agent::decode_greedy(c, o, logits);
++    if (out_top5_ax && out_top5_ay) {
++        int mmag = agent::argmax_slice(logits, agent::N_MMAG);
++        int mfine = agent::argmax_slice(logits + agent::N_MMAG + agent::N_MDIR, agent::N_MFINE);
++        int ord[agent::N_MDIR];
++        for (int i = 0; i < agent::N_MDIR; ++i) ord[i] = i;
++        const float* md = logits + agent::N_MMAG;
++        std::partial_sort(ord, ord + 5, ord + agent::N_MDIR, [&](int x, int y) { return md[x] > md[y]; });
++        for (int i = 0; i < 5; ++i) {
++            out_top5_ax[i] = double(agent::MOVE_TBL[mmag][ord[i]][mfine][0]);
++            out_top5_ay[i] = double(agent::MOVE_TBL[mmag][ord[i]][mfine][1]);
++        }
++    }
++    long long dx_k = o.bx - o.pl[0].x, dy_k = o.by - o.pl[0].y;
++    bool ck = (o.pl[0].cd == 0) && (dx_k * dx_k + dy_k * dy_k <= c.kick_reach * c.kick_reach);
++    if (ck && use_refine) agent::refine_kick(c, o, logits, a.ax, a.ay, a.kx, a.ky);
++    if (!ck && use_save) agent::verify_goalie_save(c, o, a.ax, a.ay);
++    return a;
++}
++
++static inline void apply_neon_search_on_action(const soccer::Config& c, const soccer::Obs& o, soccer::Action& a) {
++    init_once();
++    float feat[agent::OBS_DIM], logits[agent::N_LOGITS];
++    agent::extract_features(c, o, feat);
++    agent::forward_sym(feat, logits);
++    long long dx_k = o.bx - o.pl[0].x, dy_k = o.by - o.pl[0].y;
++    bool ck = (o.pl[0].cd == 0) && (dx_k * dx_k + dy_k * dy_k <= c.kick_reach * c.kick_reach);
++    if (ck) agent::refine_kick(c, o, logits, a.ax, a.ay, a.kx, a.ky);
++    else agent::verify_goalie_save(c, o, a.ax, a.ay);
++}
++
++
++// ---- LOSSLESS OPTIMIZED NEON MOVE-ONLY (exact same math + optional fast SiLU, official -O2 + target avx2,fma) ----
++static std::vector<float> IN_WT, B0_WT, B1_WT, B2_WT, HEAD_MT;
++static bool OPT_READY = false;
++
++struct SiluLUT {
++    float y[4097];
++    SiluLUT() {
++        for (int i = 0; i <= 4096; ++i) {
++            float v = (i - 2048) / 128.f;
++            y[i] = v / (1.0f + std::exp(-v));
++        }
++    }
++};
++static inline float fast_silu(float v) {
++    static const SiluLUT t;
++    if (v <= -16.f) return 0.f;
++    if (v >= 16.f) return v;
++    float a = v * 128.f + 2048.f;
++    int i = int(a);
++    return t.y[i] + (a - i) * (t.y[i + 1] - t.y[i]);
++}
++
++template<int I, int O> __attribute__((target("avx2,fma"),noinline))
++static void tiled_affine_add(const float* x, const float* wt, const float* b, float* y, bool accum) {
++    if (!accum) std::memcpy(y, b, sizeof(float) * O);
++    else for (int j = 0; j < O; ++j) y[j] += b[j];
++    int j = 0;
++    for (; j + 32 <= O; j += 32) {
++        __m256 a0 = _mm256_loadu_ps(y + j), a1 = _mm256_loadu_ps(y + j + 8);
++        __m256 a2 = _mm256_loadu_ps(y + j + 16), a3 = _mm256_loadu_ps(y + j + 24);
++        const float* row = wt + j;
++        for (int i = 0; i < I; ++i, row += O) {
++            __m256 z = _mm256_set1_ps(x[i]);
++            a0 = _mm256_fmadd_ps(z, _mm256_loadu_ps(row), a0);
++            a1 = _mm256_fmadd_ps(z, _mm256_loadu_ps(row + 8), a1);
++            a2 = _mm256_fmadd_ps(z, _mm256_loadu_ps(row + 16), a2);
++            a3 = _mm256_fmadd_ps(z, _mm256_loadu_ps(row + 24), a3);
++        }
++        _mm256_storeu_ps(y + j, a0); _mm256_storeu_ps(y + j + 8, a1);
++        _mm256_storeu_ps(y + j + 16, a2); _mm256_storeu_ps(y + j + 24, a3);
++    }
++    for (; j + 8 <= O; j += 8) {
++        __m256 a0 = _mm256_loadu_ps(y + j);
++        const float* row = wt + j;
++        for (int i = 0; i < I; ++i, row += O)
++            a0 = _mm256_fmadd_ps(_mm256_set1_ps(x[i]), _mm256_loadu_ps(row), a0);
++        _mm256_storeu_ps(y + j, a0);
++    }
++    for (; j < O; ++j) {
++        float s = y[j];
++        for (int i = 0; i < I; ++i) s += x[i] * wt[i * O + j];
++        y[j] = s;
++    }
++}
++
++static inline void ln_silu_fast(const float* x, const float* g, const float* b, float* out, int n, bool use_lut) {
++    float mean = 0.0f;
++    for (int i = 0; i < n; ++i) mean += x[i];
++    mean /= float(n);
++    float var = 0.0f;
++    for (int i = 0; i < n; ++i) { float d = x[i] - mean; var += d * d; }
++    float inv = 1.0f / std::sqrt(var / float(n) + 1e-5f);
++    if (use_lut) {
++        for (int i = 0; i < n; ++i) out[i] = fast_silu((x[i] - mean) * inv * g[i] + b[i]);
++    } else {
++        for (int i = 0; i < n; ++i) {
++            float v = (x[i] - mean) * inv * g[i] + b[i];
++            out[i] = v / (1.0f + std::exp(-v));
++        }
++    }
++}
++
++static void init_opt() {
++    init_once();
++    if (OPT_READY) return;
++    OPT_READY = true;
++    auto transpose = [](const float* w, int out_rows, int cols, std::vector<float>& dst) {
++        dst.resize(size_t(cols) * out_rows);
++        for (int r = 0; r < out_rows; ++r)
++            for (int c = 0; c < cols; ++c)
++                dst[size_t(c) * out_rows + r] = w[size_t(r) * cols + c];
++    };
++    transpose(agent::NET.in_w, 192, 144, IN_WT);
++    transpose(agent::NET.blocks[0].w, 192, 192, B0_WT);
++    transpose(agent::NET.blocks[1].w, 192, 192, B1_WT);
++    transpose(agent::NET.blocks[2].w, 192, 192, B2_WT);
++    // Only 40 move logits (N_MMAG=5 + N_MDIR=32 + N_MFINE=3), skip 86 kick logits!
++    transpose(agent::NET.head_w, 40, 192, HEAD_MT);
++}
++
++static void extract_features_fast(const soccer::Config& cfg, const soccer::Obs& o, float* f) {
++    static soccer::Wall walls[8];
++    static int nw = -1;
++    if (nw < 0) nw = soccer::make_walls(cfg, walls);
++    const soccer::i64 gy0 = cfg.gy0(), gy1 = cfg.gy1();
++    float tx[31], ty[31];
++    soccer::i64 x = o.bx, y = o.by, vx = o.bvx, vy = o.bvy;
++    tx[0] = float(x); ty[0] = float(y);
++    int gdir = 0, gstep = 0, b15 = 0;
++    for (int step = 1; step <= 30; ++step) {
++        if (gdir == 0 && (vx != 0 || vy != 0)) {
++            x += vx; y += vy;
++            if (gy0 <= y && y <= gy1 && (x < 0 || x > cfg.w)) {
++                gdir = (x > cfg.w) ? 1 : -1; gstep = step; vx = vy = 0;
++            } else {
++                unsigned hit = soccer::wall_collide(walls, nw, gy0, gy1, true, cfg.rb,
++                    cfg.e_wall_n, cfg.e_wall_d, x, y, vx, vy);
++                if (hit && step <= 15) b15 = 1;
++                vx = soccer::tdiv(vx * cfg.bf_n, cfg.bf_d);
++                vy = soccer::tdiv(vy * cfg.bf_n, cfg.bf_d);
++            }
++        }
++        tx[step] = float(x); ty[step] = float(y);
++    }
++    float bx = float(o.bx), by = float(o.by), bvx = float(o.bvx), bvy = float(o.bvy);
++    float px[4], py[4], pvx[4], pvy[4], pcd[4];
++    float d2_o0 = (float(o.pl[2].x) - bx) * (float(o.pl[2].x) - bx) + (float(o.pl[2].y) - by) * (float(o.pl[2].y) - by);
++    float d2_o1 = (float(o.pl[3].x) - bx) * (float(o.pl[3].x) - bx) + (float(o.pl[3].y) - by) * (float(o.pl[3].y) - by);
++    bool swap_opp = (d2_o1 < d2_o0) || (d2_o1 == d2_o0 && o.pl[3].x < o.pl[2].x);
++    int order[4] = {0, 1, swap_opp ? 3 : 2, swap_opp ? 2 : 3};
++    for (int i = 0; i < 4; ++i) {
++        const auto& p = o.pl[order[i]];
++        px[i] = float(p.x); py[i] = float(p.y); pvx[i] = float(p.vx); pvy[i] = float(p.vy); pcd[i] = float(p.cd);
++    }
++    int tti_i[4] = {31, 31, 31, 31};
++    for (int i = 0; i < 4; ++i)
++        for (int k = 0; k <= 30; ++k) {
++            float dx = tx[k] - (px[i] + pvx[i] * agent::SV[k]);
++            float dy = ty[k] - (py[i] + pvy[i] * agent::SV[k]);
++            float thr = agent::RA[k] + 480.0f;
++            if (dx * dx + dy * dy + 1e-4f <= thr * thr) { tti_i[i] = k; break; }
++        }
++    float tti_f[4];
++    for (int i = 0; i < 4; ++i) tti_f[i] = float(tti_i[i]) / 30.0f;
++    int k_me = tti_i[0] < 30 ? tti_i[0] : 30;
++    int k_ma = tti_i[1] < 30 ? tti_i[1] : 30;
++    int k_oa = tti_i[2] < 30 ? tti_i[2] : 30;
++    float ix_me = tx[k_me], iy_me = ty[k_me], ix_ma = tx[k_ma], iy_ma = ty[k_ma], ix_oa = tx[k_oa], iy_oa = ty[k_oa];
++    float ddx_me = ix_me - (px[0] + pvx[0] * agent::SV[k_me]), ddy_me = iy_me - (py[0] + pvy[0] * agent::SV[k_me]);
++    float dd_me = std::sqrt(ddx_me * ddx_me + ddy_me * ddy_me + 1.0f);
++    int idx_f = 0;
++    f[idx_f++] = (bx - 6000.0f) / 6000.0f; f[idx_f++] = (by - 4000.0f) / 4000.0f;
++    f[idx_f++] = bvx / 800.0f; f[idx_f++] = bvy / 800.0f;
++    f[idx_f++] = std::sqrt(bvx * bvx + bvy * bvy + 1e-4f) / 800.0f;
++    f[idx_f++] = (o.bx == 6000 && o.bvx == 0 && o.bvy == 0) ? 1.0f : 0.0f;
++    static const int ks[6] = {3, 6, 10, 16, 24, 30};
++    for (int m = 0; m < 6; ++m) { f[idx_f++] = (tx[ks[m]] - 6000.0f) / 6000.0f; f[idx_f++] = (ty[ks[m]] - 4000.0f) / 4000.0f; }
++    f[idx_f++] = float(gdir);
++    f[idx_f++] = gstep > 0 ? (31.0f - float(gstep)) / 30.0f : 0.0f;
++    f[idx_f++] = float(b15);
++    long long mdxi = o.bx - o.pl[0].x, mdyi = o.by - o.pl[0].y;
++    bool can_kick_me = (mdxi * mdxi + mdyi * mdyi <= 250000LL) && (o.pl[0].cd == 0);
++    for (int i = 0; i < 4; ++i) {
++        float dx = bx - px[i], dy = by - py[i];
++        float d = std::sqrt(dx * dx + dy * dy + 1e-4f);
++        float ux = dx / (d + 1.0f), uy = dy / (d + 1.0f);
++        float ck = (i == 0) ? (can_kick_me ? 1.0f : 0.0f)
++            : ((dx * dx + dy * dy <= 250000.5f && pcd[i] < 0.5f) ? 1.0f : 0.0f);
++        f[idx_f++] = (px[i] - 6000.0f) / 6000.0f; f[idx_f++] = (py[i] - 4000.0f) / 4000.0f;
++        f[idx_f++] = pvx[i] / 400.0f; f[idx_f++] = pvy[i] / 400.0f; f[idx_f++] = pcd[i] / 5.0f;
++        f[idx_f++] = dx / 6000.0f; f[idx_f++] = dy / 4000.0f; f[idx_f++] = d / 6000.0f;
++        f[idx_f++] = ux; f[idx_f++] = uy;
++        f[idx_f++] = ((pvx[i] - bvx) * ux + (pvy[i] - bvy) * uy) / 800.0f;
++        f[idx_f++] = ck; f[idx_f++] = tti_f[i];
++    }
++    float min_tti_opp = tti_f[2] < tti_f[3] ? tti_f[2] : tti_f[3];
++    float min_tti_my = tti_f[0] < tti_f[1] ? tti_f[0] : tti_f[1];
++    f[idx_f++] = (ix_me - px[0]) / 6000.0f; f[idx_f++] = (iy_me - py[0]) / 4000.0f;
++    f[idx_f++] = ddx_me / dd_me; f[idx_f++] = ddy_me / dd_me;
++    f[idx_f++] = (ix_ma - px[1]) / 6000.0f; f[idx_f++] = (iy_ma - py[1]) / 4000.0f;
++    f[idx_f++] = (ix_ma - 6000.0f) / 6000.0f; f[idx_f++] = (iy_ma - 4000.0f) / 4000.0f;
++    f[idx_f++] = tti_f[0] - tti_f[1]; f[idx_f++] = tti_f[0] - min_tti_opp;
++    f[idx_f++] = tti_f[1] - min_tti_opp; f[idx_f++] = min_tti_my - min_tti_opp;
++    f[idx_f++] = swap_opp ? 0.0f : 1.0f;
++    for (int j = 1; j <= 3; ++j) {
++        float dx = px[j] - px[0], dy = py[j] - py[0];
++        f[idx_f++] = dx / 6000.0f; f[idx_f++] = dy / 4000.0f; f[idx_f++] = std::sqrt(dx * dx + dy * dy + 1e-4f) / 6000.0f;
++    }
++    float ogx = 12000.0f - bx, ogy = 4000.0f - by, ogd = std::sqrt(ogx * ogx + ogy * ogy + 1.0f);
++    float mgx = -bx, mgy = 4000.0f - by, mgd = std::sqrt(mgx * mgx + mgy * mgy + 1.0f);
++    f[idx_f++] = ogd / 12000.0f; f[idx_f++] = ogx / ogd; f[idx_f++] = ogy / ogd;
++    f[idx_f++] = mgd / 12000.0f; f[idx_f++] = mgx / mgd; f[idx_f++] = mgy / mgd;
++    f[idx_f++] = agent::ray_openness(bx, by, 12000.0f, 3200.0f, px[2], py[2], px[3], py[3]);
++    f[idx_f++] = agent::ray_openness(bx, by, 12000.0f, 4000.0f, px[2], py[2], px[3], py[3]);
++    f[idx_f++] = agent::ray_openness(bx, by, 12000.0f, 4800.0f, px[2], py[2], px[3], py[3]);
++    f[idx_f++] = agent::ray_openness(bx, by, 0.0f, 3200.0f, px[0], py[0], px[1], py[1]);
++    f[idx_f++] = agent::ray_openness(bx, by, 0.0f, 4000.0f, px[0], py[0], px[1], py[1]);
++    f[idx_f++] = agent::ray_openness(bx, by, 0.0f, 4800.0f, px[0], py[0], px[1], py[1]);
++    f[idx_f++] = agent::ray_openness(bx, by, px[1], py[1], px[2], py[2], px[3], py[3]);
++    f[idx_f++] = agent::clampf((bx - px[0]) / 1000.0f, -1.0f, 1.0f);
++    f[idx_f++] = std::sqrt(px[0] * px[0] + (py[0] - 4000.0f) * (py[0] - 4000.0f) + 1.0f) / 12000.0f;
++    f[idx_f++] = std::sqrt(px[1] * px[1] + (py[1] - 4000.0f) * (py[1] - 4000.0f) + 1.0f) / 12000.0f;
++    f[idx_f++] = o.idx == 0 ? 1.0f : 0.0f; f[idx_f++] = o.idx == 1 ? 1.0f : 0.0f;
++    f[idx_f++] = agent::clampf(float(o.my_score - o.opp_score), -5.0f, 5.0f) / 5.0f;
++    f[idx_f++] = o.my_score > o.opp_score ? 1.0f : 0.0f;
++    f[idx_f++] = o.my_score < o.opp_score ? 1.0f : 0.0f;
++    f[idx_f++] = float(o.left) / 1200.0f;
++    f[idx_f++] = agent::clampf(float(o.left) / 120.0f, 0.0f, 1.0f);
++    float tbx = 12000.0f - bx, tby = -4662.5f - by, tbd = std::sqrt(tbx * tbx + tby * tby + 1.0f);
++    float bbx = 12000.0f - bx, bby = 12662.5f - by, bbd = std::sqrt(bbx * bbx + bby * bby + 1.0f);
++    float bpt_tx = bx + agent::clampf((by - 150.0f) / (by + 4662.5f + 1.0f), 0.0f, 1.0f) * (12000.0f - bx);
++    float bpt_bx = bx + agent::clampf((7850.0f - by) / (12662.5f - by + 1.0f), 0.0f, 1.0f) * (12000.0f - bx);
++    f[idx_f++] = tbx / tbd; f[idx_f++] = tby / tbd; f[idx_f++] = bbx / bbd; f[idx_f++] = bby / bbd;
++    f[idx_f++] = agent::ray_openness(bx, by, bpt_tx, 150.0f, px[2], py[2], px[3], py[3]);
++    f[idx_f++] = agent::ray_openness(bx, by, bpt_bx, 7850.0f, px[2], py[2], px[3], py[3]);
++    f[idx_f++] = agent::clampf(std::min(std::min(px[0], 12000.0f - px[0]), std::min(py[0], 8000.0f - py[0])) / 2000.0f, 0.0f, 1.0f);
++    f[idx_f++] = agent::clampf(std::min(std::min(bx, 12000.0f - bx), std::min(by, 8000.0f - by)) / 2000.0f, 0.0f, 1.0f);
++    f[idx_f++] = std::sqrt(pvx[0] * pvx[0] + pvy[0] * pvy[0] + 1e-4f) / 400.0f;
++    f[idx_f++] = std::sqrt(pvx[1] * pvx[1] + pvy[1] * pvy[1] + 1e-4f) / 400.0f;
++    int fk_my = 31, fk_opp = 31;
++    for (int k = 0; k <= 30; ++k) {
++        if (fk_my == 31 && tx[k] < 600.0f) fk_my = k;
++        if (fk_opp == 31 && tx[k] > 11400.0f) fk_opp = k;
++    }
++    bool will_my = (fk_my <= 30), will_opp = (fk_opp <= 30);
++    float cy_my = ty[will_my ? fk_my : 30], cy_opp = ty[will_opp ? fk_opp : 30];
++    f[idx_f++] = (ix_oa - 6000.0f) / 6000.0f; f[idx_f++] = (iy_oa - 4000.0f) / 4000.0f;
++    f[idx_f++] = (ix_oa - px[0]) / 6000.0f; f[idx_f++] = (iy_oa - py[0]) / 4000.0f;
++    f[idx_f++] = will_my ? 1.0f : 0.0f; f[idx_f++] = will_my ? (cy_my - 4000.0f) / 4000.0f : 0.0f;
++    f[idx_f++] = will_opp ? 1.0f : 0.0f; f[idx_f++] = will_opp ? (cy_opp - 4000.0f) / 4000.0f : 0.0f;
++    f[idx_f++] = agent::ray_openness(px[2], py[2], 0.0f, 4000.0f, px[0], py[0], px[1], py[1]);
++    f[idx_f++] = agent::ray_openness(px[3], py[3], 0.0f, 4000.0f, px[0], py[0], px[1], py[1]);
++    f[idx_f++] = agent::ray_openness(px[1], py[1], 12000.0f, 4000.0f, px[2], py[2], px[3], py[3]);
++    f[idx_f++] = agent::ray_openness(px[0], py[0], 12000.0f, 4000.0f, px[2], py[2], px[3], py[3]);
++    f[idx_f++] = std::sqrt(pvx[2] * pvx[2] + pvy[2] * pvy[2] + 1e-4f) / 400.0f;
++    f[idx_f++] = std::sqrt(pvx[3] * pvx[3] + pvy[3] * pvy[3] + 1e-4f) / 400.0f;
++    f[idx_f++] = will_my ? agent::clampf((cy_my - py[0]) / 2000.0f, -1.0f, 1.0f) : 0.0f;
++    f[idx_f++] = agent::clampf((bx - px[1]) / 1000.0f, -1.0f, 1.0f);
++}
++
++static inline void forward_move_opt(const float* feat, float* out40, bool use_lut) {
++    float h[192], z[192];
++    tiled_affine_add<144, 192>(feat, IN_WT.data(), agent::NET.in_b, h, false);
++    ln_silu_fast(h, agent::NET.blocks[0].ln_g, agent::NET.blocks[0].ln_b, z, 192, use_lut);
++    tiled_affine_add<192, 192>(z, B0_WT.data(), agent::NET.blocks[0].b, h, true);
++    ln_silu_fast(h, agent::NET.blocks[1].ln_g, agent::NET.blocks[1].ln_b, z, 192, use_lut);
++    tiled_affine_add<192, 192>(z, B1_WT.data(), agent::NET.blocks[1].b, h, true);
++    ln_silu_fast(h, agent::NET.blocks[2].ln_g, agent::NET.blocks[2].ln_b, z, 192, use_lut);
++    tiled_affine_add<192, 192>(z, B2_WT.data(), agent::NET.blocks[2].b, h, true);
++    ln_silu_fast(h, agent::NET.out_ln_g, agent::NET.out_ln_b, z, 192, use_lut);
++    tiled_affine_add<192, 40>(z, HEAD_MT.data(), agent::NET.head_b, out40, false);
++}
++
++static inline void infer_move_opt(const soccer::Config& c, const soccer::Obs& o, bool use_lut,
++                                  long long& ax, long long& ay,
++                                  double out_top5_ax[5] = nullptr, double out_top5_ay[5] = nullptr,
++                                  int64_t* feat_ns_acc = nullptr, int64_t* nn_ns_acc = nullptr) {
++    init_opt();
++    float feat[agent::OBS_DIM], logits[40];
++    int64_t t0 = feat_ns_acc ? std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count() : 0;
++    extract_features_fast(c, o, feat);
++    int64_t t1 = (feat_ns_acc || nn_ns_acc) ? std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count() : 0;
++    forward_move_opt(feat, logits, use_lut);
++    int mmag = agent::argmax_slice(logits, agent::N_MMAG);
++    int mdir = agent::argmax_slice(logits + agent::N_MMAG, agent::N_MDIR);
++    int mfine = agent::argmax_slice(logits + agent::N_MMAG + agent::N_MDIR, agent::N_MFINE);
++    ax = agent::MOVE_TBL[mmag][mdir][mfine][0];
++    ay = agent::MOVE_TBL[mmag][mdir][mfine][1];
++    if (out_top5_ax && out_top5_ay) {
++        int ord[agent::N_MDIR];
++        for (int i = 0; i < agent::N_MDIR; ++i) ord[i] = i;
++        const float* md = logits + agent::N_MMAG;
++        std::partial_sort(ord, ord + 5, ord + agent::N_MDIR, [&](int x, int y) { return md[x] > md[y]; });
++        for (int i = 0; i < 5; ++i) {
++            out_top5_ax[i] = double(agent::MOVE_TBL[mmag][ord[i]][mfine][0]);
++            out_top5_ay[i] = double(agent::MOVE_TBL[mmag][ord[i]][mfine][1]);
++        }
++    }
++    int64_t t2 = nn_ns_acc ? std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count() : 0;
++    if (feat_ns_acc) *feat_ns_acc += (t1 - t0);
++    if (nn_ns_acc) *nn_ns_acc += (t2 - t1);
++}
++
++}  // namespace bot_neon

@@ -1,0 +1,26 @@
+--- a/bots/qwen4-max-preview/player.cpp
++++ b/qwen_72x90.cpp
+@@ -339,8 +339,8 @@
+ 
+ #define REFINE_RF 0.2
+ #define REFINE_W_NN 0.0
+-#define REFINE_NDIR 36
+-#define REFINE_HORIZON 60
++#define REFINE_NDIR 72
++#define REFINE_HORIZON 90
+ #define REFINE_PASS_BONUS 20000.0
+ #define REFINE_BLOCKPEN 85000.0
+ // 踢球精修：够得着且冷却为 0 时，枚举踢球方向/力度，用 soccer::predict_ball 精确模拟球路，
+@@ -349,10 +349,10 @@
+ #define REFINE_W_NN 0.0f
+ #endif
+ #ifndef REFINE_NDIR
+-#define REFINE_NDIR 36
++#define REFINE_NDIR 72
+ #endif
+ #ifndef REFINE_HORIZON
+-#define REFINE_HORIZON 60
++#define REFINE_HORIZON 90
+ #endif
+ #ifndef REFINE_RF
+ #define REFINE_RF 0.20f

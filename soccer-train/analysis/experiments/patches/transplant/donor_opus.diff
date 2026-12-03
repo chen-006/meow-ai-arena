@@ -1,0 +1,421 @@
+--- a/bots/claude-opus-5.5/player.cpp
++++ b/donor_opus.cpp
+@@ -1,21 +1,60 @@
+-// player.cpp —— 神经网络足球球员（模仿学习热启动 + PPO 自我对弈训练）。
+-// 输入：自写 96 维特征（含球轨迹预测、各人拦截时间），网络 MLP（ReLU），输出 25 个移动 + 145 个踢球 logit，各取 argmax。
++#pragma once
++#include <algorithm>
+ #include <cmath>
+ #include <cstdint>
+ #include <cstdio>
+ #include <cstring>
+-#include <iostream>
+ #include <string>
+ #include <vector>
+-
+-#include "soccer.hpp"
++#include "../soccer.hpp"
++
++#ifndef H_SIMD_UTIL_GUARD
++#define H_SIMD_UTIL_GUARD
++#include <immintrin.h>
++namespace simd_util {
++__attribute__((target("avx2,fma"),noinline))
++static float dot_avx2(const float* a, const float* b, int n) {
++    __m256 acc0 = _mm256_setzero_ps();
++    __m256 acc1 = _mm256_setzero_ps();
++    int i = 0;
++    for (; i + 16 <= n; i += 16) {
++        acc0 = _mm256_fmadd_ps(_mm256_loadu_ps(a + i), _mm256_loadu_ps(b + i), acc0);
++        acc1 = _mm256_fmadd_ps(_mm256_loadu_ps(a + i + 8), _mm256_loadu_ps(b + i + 8), acc1);
++    }
++    acc0 = _mm256_add_ps(acc0, acc1);
++    for (; i + 8 <= n; i += 8) {
++        acc0 = _mm256_fmadd_ps(_mm256_loadu_ps(a + i), _mm256_loadu_ps(b + i), acc0);
++    }
++    alignas(32) float tmp[8];
++    _mm256_store_ps(tmp, acc0);
++    float s = tmp[0] + tmp[1] + tmp[2] + tmp[3] + tmp[4] + tmp[5] + tmp[6] + tmp[7];
++    for (; i < n; ++i) s += a[i] * b[i];
++    return s;
++}
++struct TanhLUT {
++    float y[2049];
++    TanhLUT() { for (int i = 0; i <= 2048; ++i) y[i] = std::tanh((i - 1024) / 128.f); }
++};
++static inline float fast_tanh(float v) {
++    static const TanhLUT t;
++    float a = v * 128.f + 1024.f;
++    if (a <= 0.f) return -1.f;
++    if (a >= 2047.999f) return 1.f;
++    int i = int(a);
++    return t.y[i] + (a - i) * (t.y[i + 1] - t.y[i]);
++}
++}  // namespace simd_util
++#endif
++
++
++namespace bot_opus {
++// player.cpp —— 神经网络足球球员（模仿学习热启动 + PPO 自我对弈训练）。
++// 输入：自写 96 维特征（含球轨迹预测、各人拦截时间），网络 MLP（ReLU），输出 25 个移动 + 145 个踢球 logit，各取 argmax。
++
+ 
+ // ---------------------------------------------------------------- 特征（与训练完全同一份代码）
+ // feat.hpp —— 训练与推理共用的特征提取与动作解码（训练时编成 libfeat.so，推理时原样内联进 player.cpp）
+ 
+-#include <cmath>
+-#include <cstdint>
+-#include <vector>
+ 
+ 
+ 
+@@ -497,34 +536,31 @@
+ static std::vector<Layer> NET;
+ 
+ static void forward(const float* in, float* out) {
+-    static std::vector<float> x, y;
+-    x.assign(in, in + ft::NF);
+-    for (size_t l = 0; l < NET.size(); ++l) {
++    float buf0[320], buf1[320];
++    std::memcpy(buf0, in, sizeof(float) * ft::NF);
++    float *x = buf0, *y = buf1;
++    const size_t nl = NET.size();
++    for (size_t l = 0; l < nl; ++l) {
+         const int no = NET[l].w->rows, ni = NET[l].w->cols;
+         const float* W = NET[l].w->data.data();
+         const float* B = NET[l].b->data.data();
+-        y.assign(no, 0.f);
++        const bool relu = (l + 1 < nl);
+         for (int o = 0; o < no; ++o) {
+-            float s = B[o];
+-            const float* row = W + size_t(o) * ni;
+-            for (int i = 0; i < ni; ++i) s += row[i] * x[i];
+-            y[o] = (l + 1 < NET.size()) ? (s > 0.f ? s : 0.f) : s;
+-        }
+-        x.swap(y);
+-    }
+-    for (int i = 0; i < ft::N_OUT; ++i) out[i] = x[i];
+-}
+-
+-int main() {
+-    std::ios::sync_with_stdio(false);
+-    std::string magic;
+-    long long ver;
+-    if (!(std::cin >> magic >> ver)) return 0;
+-    long long hdr[26];
+-    for (int i = 0; i < 26; ++i) std::cin >> hdr[i];
+-    const long long idx = hdr[23];
+-
++            float s = B[o] + simd_util::dot_avx2(W + size_t(o) * ni, x, ni);
++            y[o] = relu ? (s > 0.f ? s : 0.f) : s;
++        }
++        std::swap(x, y);
++    }
++    std::memcpy(out, x, sizeof(float) * ft::N_OUT);
++}
++
++
++static void init_once() {
++    static bool done = false;
++    if (done) return;
++    done = true;
+     weights::init();
++    NET.clear();
+     for (int l = 0;; ++l) {
+         const std::string w = "l" + std::to_string(l) + ".w", b = "l" + std::to_string(l) + ".b";
+         bool found = false;
+@@ -532,60 +568,241 @@
+         if (!found) break;
+         NET.push_back({weights::find(w.c_str()), weights::find(b.c_str())});
+     }
++}
++
++static inline void infer(const long long* r, long long& ax, long long& ay, long long& kx, long long& ky, bool use_sure,
++                         double out_top5_ax[5] = nullptr, double out_top5_ay[5] = nullptr) {
++    init_once();
+     const ft::Tables& TB = ft::tables();
+-
+-    long long r[30];
+     float f[ft::NF], z[ft::N_OUT];
+-    char buf[128];
+-    while (std::cin >> r[0] >> r[1] >> r[2] >> r[3] >> r[4] >> r[5] >> r[6] >> r[7] >> r[8]) {
+-        for (int i = 0; i < 20; ++i) std::cin >> r[9 + i];
+-        r[29] = idx;
+-        ft::features(r, f);
+-        forward(f, z);
+-        if (USE_MIRROR) {  // 上下镜像集成：y -> 8000 - y，vy -> -vy；动作方向角取反
+-            long long rm[30];
+-            for (int i = 0; i < 30; ++i) rm[i] = r[i];
+-            rm[6] = 8000 - r[6];
+-            rm[8] = -r[8];
+-            for (int i = 0; i < 4; ++i) rm[10 + 5 * i] = 8000 - r[10 + 5 * i], rm[12 + 5 * i] = -r[12 + 5 * i];
+-            float fm[ft::NF], zm[ft::N_OUT];
+-            ft::features(rm, fm);
+-            forward(fm, zm);
+-            for (int m = 1; m < ft::N_MOVE; ++m) z[m] += zm[(ft::N_MDIR - (m - 1)) % ft::N_MDIR + 1];
+-            z[0] += zm[0];
+-            z[ft::N_MOVE] += zm[ft::N_MOVE];
+-            for (int k = 1; k < ft::N_KICK; ++k) {
+-                const int d = (k - 1) % ft::N_KDIR, pw = (k - 1) / ft::N_KDIR;
+-                z[ft::N_MOVE + k] += zm[ft::N_MOVE + 1 + pw * ft::N_KDIR + (ft::N_KDIR - d) % ft::N_KDIR];
++    ft::features(r, f);
++    forward(f, z);
++    int mv = 0, kk = 0;
++    for (int i = 1; i < ft::N_MOVE; ++i) if (z[i] > z[mv]) mv = i;
++    for (int i = 1; i < ft::N_KICK; ++i) if (z[ft::N_MOVE + i] > z[ft::N_MOVE + kk]) kk = i;
++    if (out_top5_ax && out_top5_ay) {
++        int ord[ft::N_MOVE];
++        for (int i = 0; i < ft::N_MOVE; ++i) ord[i] = i;
++        std::partial_sort(ord, ord + 5, ord + ft::N_MOVE, [&](int a, int b) { return z[a] > z[b]; });
++        for (int i = 0; i < 5; ++i) {
++            out_top5_ax[i] = double(TB.mv[ord[i]][0]);
++            out_top5_ay[i] = double(TB.mv[ord[i]][1]);
++        }
++    }
++    if (f[ft::CANKICK_IDX] < 0.5f) kk = 0;
++    kx = TB.kk[kk][0]; ky = TB.kk[kk][1];
++    if (use_sure && f[ft::CANKICK_IDX] > 0.5f) {
++        long long sx, sy;
++        if (ft::sure_goal(r, SURE_MARGIN, sx, sy)) { kx = sx; ky = sy; }
++    }
++    ax = TB.mv[mv][0]; ay = TB.mv[mv][1];
++}
++
++static inline bool apply_sure_goal(const long long* r, long long& kx, long long& ky) {
++    return ft::sure_goal(r, SURE_MARGIN, kx, ky);
++}
++
++
++// ---- LOSSLESS OPTIMIZED OPUS MOVE-ONLY (exact same math, official -O2 + target avx2,fma) ----
++static std::vector<float> W0T, W1T, W2T, W3MT;
++static bool OPT_READY = false;
++
++template<int I, int O> __attribute__((target("avx2,fma"),noinline))
++static void tiled_affine_relu(const float* x, const float* wt, const float* b, float* y, bool relu) {
++    std::memcpy(y, b, sizeof(float) * O);
++    int j = 0;
++    for (; j + 32 <= O; j += 32) {
++        __m256 a0 = _mm256_loadu_ps(y + j), a1 = _mm256_loadu_ps(y + j + 8);
++        __m256 a2 = _mm256_loadu_ps(y + j + 16), a3 = _mm256_loadu_ps(y + j + 24);
++        const float* row = wt + j;
++        for (int i = 0; i < I; ++i, row += O) {
++            __m256 z = _mm256_set1_ps(x[i]);
++            a0 = _mm256_fmadd_ps(z, _mm256_loadu_ps(row), a0);
++            a1 = _mm256_fmadd_ps(z, _mm256_loadu_ps(row + 8), a1);
++            a2 = _mm256_fmadd_ps(z, _mm256_loadu_ps(row + 16), a2);
++            a3 = _mm256_fmadd_ps(z, _mm256_loadu_ps(row + 24), a3);
++        }
++        if (relu) {
++            __m256 zr = _mm256_setzero_ps();
++            a0 = _mm256_max_ps(a0, zr); a1 = _mm256_max_ps(a1, zr);
++            a2 = _mm256_max_ps(a2, zr); a3 = _mm256_max_ps(a3, zr);
++        }
++        _mm256_storeu_ps(y + j, a0); _mm256_storeu_ps(y + j + 8, a1);
++        _mm256_storeu_ps(y + j + 16, a2); _mm256_storeu_ps(y + j + 24, a3);
++    }
++    for (; j + 8 <= O; j += 8) {
++        __m256 a0 = _mm256_loadu_ps(y + j);
++        const float* row = wt + j;
++        for (int i = 0; i < I; ++i, row += O)
++            a0 = _mm256_fmadd_ps(_mm256_set1_ps(x[i]), _mm256_loadu_ps(row), a0);
++        if (relu) a0 = _mm256_max_ps(a0, _mm256_setzero_ps());
++        _mm256_storeu_ps(y + j, a0);
++    }
++    for (; j < O; ++j) {
++        float s = y[j];
++        for (int i = 0; i < I; ++i) s += x[i] * wt[i * O + j];
++        y[j] = (relu && s < 0.f) ? 0.f : s;
++    }
++}
++
++static void init_opt() {
++    init_once();
++    if (OPT_READY) return;
++    OPT_READY = true;
++    auto transpose = [](const weights::Tensor* t, int out_rows, std::vector<float>& dst) {
++        int ni = t->cols;
++        dst.resize(size_t(ni) * out_rows);
++        for (int r = 0; r < out_rows; ++r)
++            for (int c = 0; c < ni; ++c)
++                dst[size_t(c) * out_rows + r] = t->data[size_t(r) * ni + c];
++    };
++    transpose(NET[0].w, 256, W0T);
++    transpose(NET[1].w, 256, W1T);
++    transpose(NET[2].w, 160, W2T);
++    transpose(NET[3].w, ft::N_MOVE, W3MT);  // ONLY 25 move rows, skip 145 kick rows!
++}
++
++// Lossless optimized shot_open (replaces sqrt with squared distance!)
++static inline void shot_open_fast(const double* px, const double* py, const double* vx, const double* vy,
++                                  int d0, int d1, double sx, double sy, int t0, double gx, int& nopen, int& tbest) {
++    const ft::Tables& T = ft::tables();
++    nopen = 0; tbest = 99;
++    for (int j = 0; j < 9; ++j) {
++        const double ty = 3200.0 + 200.0 * j;
++        const double dx = gx - sx, dy = ty - sy;
++        const double d = std::sqrt(dx * dx + dy * dy);
++        if (d < 1.0) { ++nopen; tbest = 0; continue; }
++        const double ux = dx / d, uy = dy / d;
++        int sc = -1;
++        for (int s = 1; s <= 40; ++s)
++            if (T.L[s] > d) { sc = s; break; }
++        if (sc < 0) continue;
++        bool ok = true;
++        for (int qi = 0; qi < 2 && ok; ++qi) {
++            const int q = qi == 0 ? d0 : d1;
++            for (int s = 1; s < sc; ++s) {
++                int tt = t0 + s; if (tt > ft::KT) tt = ft::KT;
++                const double cx = px[q] + vx[q] * T.D[tt], cy = py[q] + vy[q] * T.D[tt];
++                const double ex = sx + ux * T.L[s] - cx, ey = sy + uy * T.L[s] - cy;
++                const double thr = T.R[tt] + 450.0;
++                if (ex * ex + ey * ey <= thr * thr) { ok = false; break; }
+             }
+         }
+-        int mv = 0, kk = 0;
+-        for (int i = 1; i < ft::N_MOVE; ++i)
+-            if (z[i] > z[mv]) mv = i;
+-        for (int i = 1; i < ft::N_KICK; ++i)
+-            if (z[ft::N_MOVE + i] > z[ft::N_MOVE + kk]) kk = i;
+-        if (f[ft::CANKICK_IDX] < 0.5f) kk = 0;
+-        long long kx = TB.kk[kk][0], ky = TB.kk[kk][1];
+-        if (USE_SURE && f[ft::CANKICK_IDX] > 0.5f) {
+-            long long sx, sy;
+-            if (ft::sure_goal(r, SURE_MARGIN, sx, sy)) kx = sx, ky = sy;
+-        }
+-        long long ax = TB.mv[mv][0], ay = TB.mv[mv][1];
+-        if (SAVE_MARGIN >= 0) {
+-            // 对方开球：球在中线、静止、对方有人贴着球 → 之后 KO_STEPS 步内启用必救球
+-            if (r[5] == 6000 && r[7] == 0 && r[8] == 0) {
+-                for (int i = 2; i < 4; ++i) {
+-                    const long long dx = r[9 + 5 * i] - r[5], dy = r[10 + 5 * i] - r[6];
+-                    if (dx * dx + dy * dy <= 600 * 600) ko_timer = KO_STEPS;
+-                }
+-            }
+-            long long sx2, sy2;
+-            if ((KO_STEPS >= 1000 || ko_timer > 0) && ft::sure_save(r, SAVE_MARGIN, sx2, sy2)) ax = sx2, ay = sy2;
+-            if (ko_timer > 0) --ko_timer;
+-        }
+-        std::snprintf(buf, sizeof buf, "%lld %lld %lld %lld 0\n", ax, ay, kx, ky);
+-        std::fputs(buf, stdout);
+-        std::fflush(stdout);
+-    }
+-    return 0;
+-}
++        if (ok) { ++nopen; if (sc < tbest) tbest = sc; }
++    }
++}
++
++static inline void features_fast(const long long* r, float* f) {
++    static thread_local std::vector<soccer::BallPt> tr;
++    static const soccer::Config cfg;
++    const ft::Tables& T = ft::tables();
++    auto X = [](double x) { return float((x - 6000.0) / 6000.0); };
++    auto Y = [](double y) { return float((y - 4000.0) / 4000.0); };
++    const double bx = double(r[5]), by = double(r[6]), bvx = double(r[7]), bvy = double(r[8]);
++    double px[4], py[4], vx[4], vy[4];
++    long long cd[4];
++    for (int i = 0; i < 4; ++i) {
++        px[i] = double(r[9 + 5 * i]); py[i] = double(r[10 + 5 * i]);
++        vx[i] = double(r[11 + 5 * i]); vy[i] = double(r[12 + 5 * i]);
++        cd[i] = r[13 + 5 * i];
++    }
++    int k = 0;
++    f[k++] = X(bx); f[k++] = Y(by); f[k++] = float(bvx / 800.0); f[k++] = float(bvy / 800.0);
++    for (int i = 0; i < 4; ++i) {
++        f[k++] = X(px[i]); f[k++] = Y(py[i]);
++        f[k++] = float(vx[i] / 400.0); f[k++] = float(vy[i] / 400.0); f[k++] = float(double(cd[i]) / 5.0);
++    }
++    for (int i = 0; i < 4; ++i) {
++        const double dx = bx - px[i], dy = by - py[i];
++        const double d = std::sqrt(dx * dx + dy * dy);
++        f[k++] = float(dx / 3000.0); f[k++] = float(dy / 3000.0);
++        f[k++] = float(d / 6000.0); f[k++] = (d <= 500.0 && cd[i] == 0) ? 1.f : 0.f;
++    }
++    for (int i = 1; i < 4; ++i) {
++        f[k++] = float((px[i] - px[0]) / 6000.0); f[k++] = float((py[i] - py[0]) / 6000.0);
++        f[k++] = float((vx[i] - vx[0]) / 400.0); f[k++] = float((vy[i] - vy[0]) / 400.0);
++    }
++    const int goal = soccer::predict_ball(cfg, r[5], r[6], r[7], r[8], ft::KH, tr);
++    const int n = int(tr.size());
++    auto bpx = [&](int s) -> double { return (s <= 0 || n == 0) ? bx : double(tr[(s <= n ? s : n) - 1].x); };
++    auto bpy = [&](int s) -> double { return (s <= 0 || n == 0) ? by : double(tr[(s <= n ? s : n) - 1].y); };
++    static const int HZ[9] = {1, 2, 3, 5, 8, 12, 18, 25, 35};
++    for (int h = 0; h < 9; ++h) { f[k++] = X(bpx(HZ[h])); f[k++] = Y(bpy(HZ[h])); }
++    static const int HZ2[5] = {1, 2, 3, 5, 8};
++    for (int h = 0; h < 5; ++h) {
++        f[k++] = float((bpx(HZ2[h]) - px[0]) / 3000.0); f[k++] = float((bpy(HZ2[h]) - py[0]) / 3000.0);
++    }
++    f[k++] = float(goal); f[k++] = goal != 0 ? float(n) / float(ft::KH) : 1.f;
++    int ti[4];
++    const int last_ok = goal != 0 ? n - 1 : ft::KH;
++    for (int i = 0; i < 4; ++i) {
++        ti[i] = ft::KH;
++        for (int s = 0; s <= last_ok && s <= ft::KH; ++s) {
++            if (s < cd[i]) continue;
++            const double cx = px[i] + vx[i] * T.D[s], cy = py[i] + vy[i] * T.D[s];
++            const double dx = bpx(s) - cx, dy = bpy(s) - cy;
++            const double thr = T.R[s] + 500.0;
++            if (dx * dx + dy * dy <= thr * thr) { ti[i] = s; break; }
++        }
++        f[k++] = float(ti[i]) / float(ft::KH);
++    }
++    f[k++] = X(bpx(ti[0])); f[k++] = Y(bpy(ti[0]));
++    f[k++] = float((bpx(ti[0]) - px[0]) / 3000.0); f[k++] = float((bpy(ti[0]) - py[0]) / 3000.0);
++    const int to = ti[2] <= ti[3] ? ti[2] : ti[3];
++    f[k++] = X(bpx(to)); f[k++] = Y(bpy(to));
++    f[k++] = r[29] == 0 ? 1.f : 0.f; f[k++] = r[29] == 1 ? 1.f : 0.f;
++    long long sd = r[2] - r[3];
++    if (sd > 5) sd = 5;
++    if (sd < -5) sd = -5;
++    f[k++] = float(double(sd) / 5.0); f[k++] = float(double(r[1]) / 1200.0);
++    {
++        int no, tb;
++        shot_open_fast(px, py, vx, vy, 2, 3, bx, by, 0, 12000.0, no, tb);
++        f[k++] = float(no) / 9.f;
++        const int t0 = ti[0] < ft::KH ? ti[0] : ft::KH;
++        shot_open_fast(px, py, vx, vy, 2, 3, bpx(t0), bpy(t0), t0, 12000.0, no, tb);
++        f[k++] = float(no) / 9.f; f[k++] = no > 0 ? 1.f - float(tb) / 40.f : 0.f;
++        shot_open_fast(px, py, vx, vy, 0, 1, bx, by, 0, 0.0, no, tb);
++        f[k++] = float(no) / 9.f;
++        const int t1 = to < ft::KH ? to : ft::KH;
++        shot_open_fast(px, py, vx, vy, 0, 1, bpx(t1), bpy(t1), t1, 0.0, no, tb);
++        f[k++] = float(no) / 9.f; f[k++] = no > 0 ? 1.f - float(tb) / 40.f : 0.f;
++    }
++}
++
++static inline void forward_move_opt(const float* in, float* out25) {
++    float h0[256], h1[256], h2[160];
++    tiled_affine_relu<102, 256>(in, W0T.data(), NET[0].b->data.data(), h0, true);
++    tiled_affine_relu<256, 256>(h0, W1T.data(), NET[1].b->data.data(), h1, true);
++    tiled_affine_relu<256, 160>(h1, W2T.data(), NET[2].b->data.data(), h2, true);
++    tiled_affine_relu<160, 25>(h2, W3MT.data(), NET[3].b->data.data(), out25, false);
++}
++
++static inline void infer_move_opt(const long long* r, long long& ax, long long& ay,
++                                  double out_top5_ax[5] = nullptr, double out_top5_ay[5] = nullptr,
++                                  int64_t* feat_ns_acc = nullptr, int64_t* nn_ns_acc = nullptr) {
++    init_opt();
++    const ft::Tables& TB = ft::tables();
++    float f[ft::NF], z[ft::N_MOVE];
++    int64_t t0 = feat_ns_acc ? std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count() : 0;
++    features_fast(r, f);
++    int64_t t1 = (feat_ns_acc || nn_ns_acc) ? std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count() : 0;
++    forward_move_opt(f, z);
++    int mv = 0;
++    for (int i = 1; i < ft::N_MOVE; ++i) if (z[i] > z[mv]) mv = i;
++    if (out_top5_ax && out_top5_ay) {
++        int ord[ft::N_MOVE];
++        for (int i = 0; i < ft::N_MOVE; ++i) ord[i] = i;
++        std::partial_sort(ord, ord + 5, ord + ft::N_MOVE, [&](int a, int b) { return z[a] > z[b]; });
++        for (int i = 0; i < 5; ++i) {
++            out_top5_ax[i] = double(TB.mv[ord[i]][0]);
++            out_top5_ay[i] = double(TB.mv[ord[i]][1]);
++        }
++    }
++    int64_t t2 = nn_ns_acc ? std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count() : 0;
++    if (feat_ns_acc) *feat_ns_acc += (t1 - t0);
++    if (nn_ns_acc) *nn_ns_acc += (t2 - t1);
++    ax = TB.mv[mv][0]; ay = TB.mv[mv][1];
++}
++
++}  // namespace bot_opus

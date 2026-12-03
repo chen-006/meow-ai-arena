@@ -1,0 +1,21 @@
+--- a/control/gpt-6.2-astra/player.cpp
++++ b/ctl_astra_noonline.cpp
+@@ -261,8 +261,7 @@
+             for(int m=6;m<MODELS;m++) if(m!=13 && h.error[role][m]<h.error[role][bestModel])
+                 bestModel=m;
+             preferredHome[j][context]=bestModel;
+-            homeTrust[j][context]=0.80*limit(h.examples[role]/34.,0,1)
+-                *limit(1.40-h.error[role][bestModel]/2800.,0.25,1);
++            homeTrust[j][context]=0.0; // ablated online
+         }
+         V forecast{};
+         double weight=0;
+@@ -271,7 +270,7 @@
+             double w=(m==0?1.7:1.0)/(e*e);
+             forecast=forecast+f[m]*w; weight+=w;
+         }
+-        double trust=0.84*limit(h.examples[h.role]/30.,0,1);
++        double trust=0.0; // ablated online
+         V next=lastAccel[i]*(1-trust)+forecast*(trust/weight);
+         if(kickoff) {
+             V prior=j==0 ? accelerate(ball.pos()-p[i].pos) : settle(i,{W-950.,MID});

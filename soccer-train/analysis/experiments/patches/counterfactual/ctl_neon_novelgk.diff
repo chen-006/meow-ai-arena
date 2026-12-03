@@ -1,0 +1,11 @@
+--- a/control/gemini-4-neon/player.cpp
++++ b/ctl_neon_novelgk.cpp
+@@ -1349,7 +1349,7 @@
+ 
+         K.steer_arrive(gk, gk_x, gk_y, out_ax, out_ay);
+ 
+-        if (opp_threat && t_until_shot <= 6 && tx < 7200.0) {
++        if (false && opp_threat && t_until_shot <= 6 && tx < 7200.0) {
+             int h = std::max(1, t_until_shot);
+             double best_act_sc = -1e18;
+             i64 best_a_x = out_ax, best_a_y = out_ay;

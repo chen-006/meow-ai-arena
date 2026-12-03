@@ -1,0 +1,18 @@
+--- a/control/deepseek-v4.1-flash/player.cpp
++++ b/ctl_ds_exp10.cpp
+@@ -341,14 +341,7 @@
+             ll dirx = gdx * 1000 / gdl, diry = gdy * 1000 / gdl;
+             ll dot = (p.x - w.b.x) * dirx + (p.y - w.b.y) * diry;
+             bool close = d2(p.x, p.y, w.b.x, w.b.y) < 900LL * 900;
+-            int kp = (w.o[0].x > w.o[1].x) ? 0 : 1;
+-            int fw = 1 - kp;
+-            bool keeper_has = (d2(w.o[kp].x, w.o[kp].y, w.b.x, w.b.y) < 1200LL * 1200);
+-            bool veryclose = d2(p.x, p.y, w.b.x, w.b.y) < 450LL * 450;
+-            if (keeper_has && !veryclose) {
+-                tx = w.o[fw].x + 200;
+-                ty = w.o[fw].y;
+-            } else if (close && bspeed < 260) {
++            if (close && bspeed < 260) {
+                 if (dot < -500) {
+                     tx = w.b.x + dirx / 3;
+                     ty = w.b.y + diry / 3;

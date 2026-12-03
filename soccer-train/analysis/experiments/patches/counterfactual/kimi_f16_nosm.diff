@@ -1,0 +1,20 @@
+--- a/bots/kimi-k3.1-pro/player.cpp
++++ b/kimi_f16_nosm.cpp
+@@ -370,7 +370,7 @@
+         if (1) {
+             int ml = (md + 31) % 32, mr = (md + 1) % 32;
+             double wl = std::exp(z[ml] - z[md]), wr = std::exp(z[mr] - z[md]);
+-            ma = (md + 1.0 * (wr - wl) / (1.0 + wl + wr)) * 2.0 * PI / 32.0;
++            ma = (md + 0.0 * (wr - wl) / (1.0 + wl + wr)) * 2.0 * PI / 32.0;
+         }
+         long long ax = mag < 1.0 ? 0 : std::llround(mag * std::cos(ma));
+         long long ay = mag < 1.0 ? 0 : std::llround(mag * std::sin(ma));
+@@ -381,7 +381,7 @@
+             int kd = argmax(z + 34, 64), kp = argmax(z + 98, 3);
+             int kl = (kd + 63) % 64, kr = (kd + 1) % 64;
+             double wl = std::exp(z[34 + kl] - z[34 + kd]), wr = std::exp(z[34 + kr] - z[34 + kd]);
+-            double ka = (kd + 1.0 * (wr - wl) / (1.0 + wl + wr)) * 2.0 * PI / 64.0;
++            double ka = (kd + 0.0 * (wr - wl) / (1.0 + wl + wr)) * 2.0 * PI / 64.0;
+             kx = std::llround(powers[kp] * std::cos(ka));
+             ky = std::llround(powers[kp] * std::sin(ka));
+         }

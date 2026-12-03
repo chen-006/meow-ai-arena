@@ -15,7 +15,7 @@
 | `results/` | 正式榜（`榜单.md`/`榜单.json`）、13,552 局 `games.jsonl.gz`、20×20 `对阵矩阵.csv`、编译检查、`evo_games.jsonl.gz`、快照进化表/图与 11 席终版训练曲线 | `榜单.md` 标题统一为对外“第 13 期”；逐局数据 gzip 压缩 |
 | `tournament/` | 比赛原版 `bt.py` 与一键复算核对脚本 `score.py` | `bt.py` 原样；`score.py` 直接复用 `../soccer/results/final/results.json.gz` |
 | `replays/` | 32 局代表性回放（28 局训练 8 席全对阵覆盖 + 4 局开场进化）与 `index.json` | 逐字节原样 |
-| `analysis/` | 脱敏定稿分析稿（数据总汇、十一大横向专题、9 份逐席技术解析、花费表、4 份 0 故障专题实验）、8 份结构化 JSON/CSV 与 9 张高清图表 | 经 GPT 核对修订；清理了编导写稿指示、原始会话引用、心声原文摘录与本机绝对路径 |
+| `analysis/` | 脱敏定稿分析稿（数据总汇、十一大横向专题、9 份逐席技术解析、花费表、4 份 0 故障专题实验）、27 份实验变体/移植 diff 补丁与 6 个脱敏复现/统计脚本（`experiments/patches/`、`scripts/`）、8 份结构化 JSON/CSV 与 9 张高清图表 | 经 GPT 核对修订；清理了编导写稿指示、原始会话引用、心声原文摘录与本机绝对路径 |
 | `renderer/` | 3D 体素足球渲染器（`src/` Blender 管线 + `web/` three.js 管线 + 贴图 + 自制踢球音效） | 本机绝对路径改为环境变量与相对路径；头像复用 `../boomerang/renderer/assets/avatars/`；Mixkit 音效缺省优雅跳过 |
 | `CONDITIONS.md`、`CONDITIONS_en.md` | 比赛条件、TPU 规格与全部中断/补时/重赛/事故记录 | 开源新增 |
 | `source_manifest.json` | 全部收录关键文件及比赛原件二进制 SHA-256 清单 | 开源新增 |

@@ -1,0 +1,17 @@
+--- a/bots/gpt-6.2-astra/player.cpp
++++ b/astra_pure_nn.cpp
+@@ -1267,10 +1267,10 @@
+     match_left=int(r[1]);match_margin=int(r[2]-r[3]);
+     State s; s.load(r); s.setup();
+     V mv=s.move(policy(s));
+-    if(!s.kick)mv=coordinated_move(s,mv);
+-    V k=s.kick?searched_kick(s):V{0,0};
+-    bool mk=s.pl[1].cd==0 && (s.pl[1].p-s.ball.pos()).dot(s.pl[1].p-s.ball.pos())<=250000;
+-    if((s.kick && true) || (!s.kick && mk)) {
++    // [CF] pure 2-NN (movement PPO + kick NN, 0 search)
++    V k=s.kick?best_kick(s).kick:V{0,0};
++    bool mk=false;
++    if(false) {
+         V known=k;
+         if(!s.kick) {
+             State mate=s;std::swap(mate.pl[0],mate.pl[1]);mate.idx^=1;mate.setup();

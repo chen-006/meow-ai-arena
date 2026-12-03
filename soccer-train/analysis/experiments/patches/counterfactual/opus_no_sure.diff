@@ -1,0 +1,11 @@
+--- a/bots/claude-opus-5.5/player.cpp
++++ b/opus_no_sure.cpp
+@@ -488,7 +488,7 @@
+ 
+ 
+ static const double SURE_MARGIN = 450.0;
+-static const bool USE_SURE = true;
++static const bool USE_SURE = false;
+ static const bool USE_MIRROR = false;
+ static const double SAVE_MARGIN = -1.0;
+ static const int KO_STEPS = 20;

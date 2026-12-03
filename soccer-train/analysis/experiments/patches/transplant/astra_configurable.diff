@@ -1,0 +1,498 @@
+--- a/bots/gpt-6.2-astra/player.cpp
++++ b/astra_configurable.cpp
+@@ -10,7 +10,53 @@
+ #include <cstring>
+ #include <vector>
+ 
++
++#include <chrono>
+ namespace pitch {
++struct SearchCfg {
++    int kick_cands = 5;
++    int kick_len = 13;
++    int kick_move_stride = 3;
++    int reply_budget = 2;
++    int follow_top = 2;
++    int follow_alts = 1;
++    int follow_len = 8;
++    bool use_coord_move = true;
++    int tape_len = 8;
++    int tape_stride = 2;
++    int max_move_cands = 16;
++    int coord_fine = 3;
++    bool use_after_release = true;
++    int max_ar_cands = 13;
++    bool use_mate_sim = true;
++    bool skip_dead_tactics = false;
++    bool coord_extra_branch = true;
++};
++static SearchCfg SCFG;
++
++struct ProfAccum {
++    bool enabled = false;
++    int64_t move_feat_ns = 0;
++    int64_t move_nn_ns = 0;
++    int64_t shot_ns = 0;
++    int64_t field_ns = 0;
++    int64_t astra_tactics_ns = 0;
++    int64_t total_ns = 0;
++    int move_calls = 0;
++    int kick_calls = 0;
++    int est_calls = 0;
++    int step_calls = 0;
++    void reset() {
++        move_feat_ns = move_nn_ns = shot_ns = field_ns = astra_tactics_ns = total_ns = 0;
++        move_calls = kick_calls = est_calls = step_calls = 0;
++    }
++};
++static ProfAccum PROF;
++
++inline int64_t now_ns() {
++    return std::chrono::duration_cast<std::chrono::nanoseconds>(
++        std::chrono::steady_clock::now().time_since_epoch()).count();
++}
+ #if defined(__GNUC__) && (defined(__x86_64__) || defined(__i386__))
+ template<int I,int O> __attribute__((target("avx2,fma"),noinline))
+ void vec_add(const float* x,const float* w,float* y){
+@@ -294,8 +340,12 @@
+         if(first) base=chase;
+         else if(ours.eta<opp.eta-.8 && ours.eta<race[1].eta+3 && ours.p.x<4200) base=chase;
+         else base=guard;
+-        if(detail>=1)tactics(teammate);
+-        if(detail>=2)attack_tactics();
++        if(detail>=1 || detail>=2) {
++            int64_t _tc0 = PROF.enabled ? now_ns() : 0;
++            if(detail>=1)tactics(teammate);
++            if(detail>=2)attack_tactics();
++            if(PROF.enabled) PROF.astra_tactics_ns += (now_ns() - _tc0);
++        }
+     }
+     V move(int a) const {
+         if(a>=M) {
+@@ -782,7 +832,19 @@
+ }
+ 
+ struct Shortlist {Shot items[512];int n=0;};
+-Shot best_kick(const State& s,Shortlist* list=nullptr) {
++
++struct TransplantHooks {
++    V (*move_fn)(const State& s, V* out5, int* out_n) = nullptr;
++    Shot (*kick_fn)(const State& s, Shortlist* list) = nullptr;
++    double (*est_fn)(const soccer::Game& g, int mask, bool movement) = nullptr;
++};
++static TransplantHooks HOOKS;
++
++inline V hook_move(const State& s, V* out5 = nullptr, int* out_n = nullptr);
++inline Shot hook_best_kick(const State& s, Shortlist* list = nullptr);
++inline double hook_estimate(const soccer::Game& g, int mask, bool movement = false);
++
++Shot orig_best_kick(const State& s,Shortlist* list=nullptr) {
+     static const ShotNetwork net;
+     float state[F],prefix[QH1];s.features(state);std::copy(net.b1,net.b1+QH1,prefix);
+     addlayer<QSTATE,QH1>(state,net.w1,prefix);
+@@ -829,6 +891,16 @@
+     flush();
+     return best;
+ }
++inline Shot best_kick(const State& s, Shortlist* list=nullptr) {
++    if (PROF.enabled) {
++        PROF.kick_calls++;
++        int64_t t0 = now_ns();
++        Shot res = HOOKS.kick_fn ? HOOKS.kick_fn(s, list) : orig_best_kick(s, list);
++        PROF.shot_ns += now_ns() - t0;
++        return res;
++    }
++    return HOOKS.kick_fn ? HOOKS.kick_fn(s, list) : orig_best_kick(s, list);
++}
+ 
+ 
+ constexpr int WIDTH=224, OUTPUT=36;
+@@ -859,7 +931,10 @@
+ inline int brain(const State& s,double* value,int* offers=nullptr) {
+     static const Network net;
+     float x[F],h1[WIDTH],h2[WIDTH],p[OUTPUT];
++    int64_t _bf0 = PROF.enabled ? now_ns() : 0;
+     s.features(x);
++    int64_t _bf1 = PROF.enabled ? now_ns() : 0;
++    if (PROF.enabled && !value) PROF.move_feat_ns += (_bf1 - _bf0);
+     dense<F,WIDTH>(x,net.w1,net.b1,h1);
+     for(float& v:h1) v=fast_activation(v);
+     dense<WIDTH,WIDTH>(h1,net.w2,net.b2,h2);
+@@ -881,9 +956,25 @@
+         std::partial_sort(order,order+5,order+OUTPUT,[&](int a,int b){return p[a]>p[b];});
+         for(int i=0;i<5;i++)offers[i]=encode_move(order[i]);
+     }
+-    return encode_move(best);
++    int _res = encode_move(best);
++    if (PROF.enabled && !value) PROF.move_nn_ns += (now_ns() - _bf1);
++    return _res;
+ }
+ inline int policy(const State& s) {return brain(s,nullptr);}
++
++inline V hook_move(const State& s, V* out5, int* out_n) {
++    if (PROF.enabled) PROF.move_calls++;
++    if (HOOKS.move_fn) return HOOKS.move_fn(s, out5, out_n);
++    if (out5 && out_n) {
++        int offers[5];
++        int best = brain(s, nullptr, offers);
++        for (int i = 0; i < 5; i++) out5[i] = s.move(offers[i]);
++        *out_n = 5;
++        return s.move(best);
++    }
++    return s.move(policy(s));
++}
++
+ 
+ 
+ struct Leaf {double value;bool shot,goal;int time;};
+@@ -933,8 +1024,8 @@
+                 }else std::copy(base.centers[who],base.centers[who]+H+1,s.centers[j]);
+             }
+         }
+-        s.controls(2,(p&1)?&players[p^1]:nullptr);
+-        V mv=hunt&&p>=2?s.chase:s.move(policy(s));
++        s.controls((HOOKS.move_fn && SCFG.skip_dead_tactics)?0:2,(p&1)?&players[p^1]:nullptr);
++        V mv=hunt&&p>=2?s.chase:hook_move(s);
+         a[p].ax=std::lround(mv.x);a[p].ay=s.flip*std::lround(mv.y);
+         a[p].kx=a[p].ky=0;
+         if(kick&&s.kick && !(silent&(1<<p))) {
+@@ -962,7 +1053,7 @@
+     dense<VH1,VH2>(a,net.w2,net.b2,b);for(float& v:b)v=std::max(0.f,v);
+     dense<VH2,6>(b,net.w3,net.b3,o);
+ }
+-double estimate(const soccer::Game& g,int mask,bool movement=false) {
++double orig_estimate(const soccer::Game& g,int mask,bool movement=false) {
+     const double blend=movement?1.0:0.82;
+     float out[2][6];double val[2]={0,0};
+     State vantage[2];State& base=vantage[0];
+@@ -995,17 +1086,27 @@
+     field=(1-short_weight)*field+short_weight*diff[0]-risk*((1-short_weight)*mass[1]+short_weight*mass[0]);
+     return blend*field+(1.-blend)*clip((val[0]-val[1])*.5,-1,1);
+ }
++inline double estimate(const soccer::Game& g, int mask, bool movement=false) {
++    if (PROF.enabled) {
++        PROF.est_calls++;
++        int64_t t0 = now_ns();
++        double res = HOOKS.est_fn ? HOOKS.est_fn(g, mask, movement) : orig_estimate(g, mask, movement);
++        PROF.field_ns += (now_ns() - t0);
++        return res;
++    }
++    return HOOKS.est_fn ? HOOKS.est_fn(g, mask, movement) : orig_estimate(g, mask, movement);
++}
+ Leaf continue_shot(soccer::Game g,const soccer::Action* first,int idx,V k,int length,bool hunt,soccer::Game* at=nullptr) {
+     soccer::Action a[4];
+     for(int p=0;p<4;p++) a[p]=first[p];
+     a[idx].kx=std::lround(k.x);a[idx].ky=std::lround(k.y);
+     for(int t=1;t<=length;t++) {
+-        int goal=g.step(a);
++        if(PROF.enabled) PROF.step_calls++; int goal=g.step(a);
+         if(goal>=0)return {goal_utility(goal,int(g.t-60)),false,true,t};
+         if(g.t-60>=match_left)return {0,false,false,t};
+         int mask=eligible(g);
+         if(mask || t==length) {if(at)*at=g;return {estimate(g,mask),bool(mask),false,t};}
+-        if((t-1)%3==0)model_moves(g,a,false,hunt);
++        if((t-1)%SCFG.kick_move_stride==0)model_moves(g,a,false,hunt);
+         else for(auto& act:a)act.kx=act.ky=0;
+     }
+     return {0,false,false,length};
+@@ -1016,7 +1117,7 @@
+     soccer::Action a[4];model_moves(g,a,false,false);
+     int principal=-1,side=-1;Shot shots[3];int ns=0;
+     for(int p=0;p<4;p++) if(mask&(1<<p)) {
+-        int64_t r[30];game_raw(g,p,r);State st;st.load(r);st.setup();
++        int64_t r[30];game_raw(g,p,r);State st;st.load(r);st.setup((HOOKS.move_fn && SCFG.skip_dead_tactics)?0:2);
+         Shortlist ls;Shot greedy;
+         if(reply_budget>0){--reply_budget;greedy=best_kick(st,&ls);}
+         else{greedy=hand_kick(st);greedy.value=clip(greedy.value*.5,-1,1);}
+@@ -1046,15 +1147,17 @@
+ }
+ 
+ V searched_kick(const State& s) {
+-    reply_budget=2;
++    reply_budget=SCFG.reply_budget;
+     Shortlist list;
+     Shot start=best_kick(s,&list);
++    if(SCFG.kick_cands<=0) return start.kick;
+     std::sort(list.items,list.items+list.n,[](const Shot& a,const Shot& b){return a.value>b.value;});
+     soccer::Game g=game_from(s);soccer::Action first[4];
+     model_moves(g,first,true,false,1<<s.idx);
+-    soccer::Game ends[5];Leaf leaves[5];double ranks[5];
+-    Shot picked[5];int count=0;double best=-1e9;V answer=start.kick;
+-    for(int i=0;i<list.n && count<5;i++) {
++    soccer::Game ends[16];Leaf leaves[16];double ranks[16];
++    Shot picked[16];int count=0;double best=-1e9;V answer=start.kick;
++    int kcap=std::min(SCFG.kick_cands, 16);
++    for(int i=0;i<list.n && count<kcap;i++) {
+         Shot candidate=list.items[i];bool similar=false;
+         for(int j=0;j<count;j++) {
+             V diff=candidate.kick-picked[j].kick;
+@@ -1062,18 +1165,20 @@
+         }
+         if(similar)continue;
+         picked[count++]=candidate;
+-        Leaf leaf=continue_shot(g,first,s.idx,candidate.kick,13,false,&ends[count-1]);
++        Leaf leaf=continue_shot(g,first,s.idx,candidate.kick,SCFG.kick_len,false,&ends[count-1]);
+         leaves[count-1]=leaf;
+         double roll=leaf.value*(1.-.005*leaf.time);
+         double score=(1.-0.66)*candidate.value+0.66*roll;
+         ranks[count-1]=score;
+     }
+-    int order[5];for(int i=0;i<count;i++)order[i]=i;
++    int order[16];for(int i=0;i<count;i++)order[i]=i;
+     std::sort(order,order+count,[&](int i,int j){return ranks[i]>ranks[j];});
+-    for(int j=0;j<std::min(count,2);j++) {
++    int ftop=std::min(count, SCFG.follow_top);
++    if(ftop<=0) return count>0 ? picked[order[0]].kick : start.kick;
++    for(int j=0;j<ftop;j++) {
+         int i=order[j];double sc=ranks[i];const Leaf& leaf=leaves[i];
+-        if(leaf.shot && !leaf.goal){
+-            double w=follow_control(ends[i],eligible(ends[i]),1,8);
++        if(leaf.shot && !leaf.goal && SCFG.reply_budget>0){
++            double w=follow_control(ends[i],eligible(ends[i]),SCFG.follow_alts,SCFG.follow_len);
+             sc+=0.42900000000000005*(1.-.005*leaf.time)*(w-leaf.value);
+         }
+         if(sc>best){best=sc;answer=picked[i].kick;}
+@@ -1081,16 +1186,18 @@
+     return answer;
+ }
+ struct MoveCase {
+-    soccer::Action tape[8][4];
++    soccer::Action tape[12][4];
+     double probability;
+     int rival=-1;V response{},origin{};
+ };
+ void action_tape(const soccer::Game& start,const soccer::Action initial[4],MoveCase& row){
+     soccer::Game g=start;bool frozen=false,played=false;int pending=-1;
+     row.rival=-1;
+-    for(int t=0;t<8;t++){
++    int tl=std::min(SCFG.tape_len, 12);
++    for(int t=0;t<tl;t++){
++        bool recompute = (SCFG.tape_stride <= 1) ? true : ((SCFG.tape_stride == 2) ? (t%2==1) : (t%SCFG.tape_stride==1));
+         if(!t)std::copy(initial,initial+4,row.tape[t]);
+-        else if(!frozen && t%2==1)model_moves(g,row.tape[t],false,false);
++        else if(!frozen && SCFG.tape_stride>0 && recompute)model_moves(g,row.tape[t],false,false);
+         else{
+             std::copy(row.tape[t-1],row.tape[t-1]+4,row.tape[t]);
+             for(auto& a:row.tape[t])a.kx=a.ky=0;
+@@ -1100,32 +1207,34 @@
+             pending=-1;played=true;
+         }
+         if(frozen)continue;
++        if(PROF.enabled) PROF.step_calls++;
+         if(g.step(row.tape[t])>=0){frozen=true;continue;}
+         int mask=eligible(g);
+         if(!mask)continue;
+-        if(!played && bool(mask&12)!=bool(mask&3) && t+1<8-1){
++        if(!played && bool(mask&12)!=bool(mask&3) && t+1<tl-1){
+             row.rival=(mask&1)?0:(mask&2)?1:(mask&4)?2:3;pending=row.rival;row.origin={double(g.bx),double(g.by)};
+-            int64_t raw[30];game_raw(g,pending,raw);State s;s.load(raw);s.setup();
++            int64_t raw[30];game_raw(g,pending,raw);State s;s.load(raw);s.setup((HOOKS.move_fn && SCFG.skip_dead_tactics)?0:2);
+             V k=best_kick(s).kick;row.response={k.x,s.flip*k.y};
+         }else frozen=true;
+     }
+ }
+ double move_leaf(soccer::Game g,const MoveCase& row,const V joint[2]){
+     bool reply=false;int pending=-1;double prior=0;
+-    for(int t=0;t<8;t++){
++    int tl=std::min(SCFG.tape_len, 12);
++    for(int t=0;t<tl;t++){
+         soccer::Action a[4];std::copy(row.tape[t],row.tape[t]+4,a);
+         if(t>0)for(auto& v:a)v.kx=v.ky=0;
+         if(pending>=0){a[pending].kx=std::lround(row.response.x);a[pending].ky=std::lround(row.response.y);pending=-1;}
+         if(t<3)for(int p=0;p<2;p++){a[p].ax=std::lround(joint[p].x);a[p].ay=std::lround(joint[p].y);}
+-        int goal=g.step(a);
++        if(PROF.enabled) PROF.step_calls++; int goal=g.step(a);
+         if(goal>=0)return goal_utility(goal,int(g.t-60));
+         if(g.t-60>=match_left)return 0;
+         int mask=eligible(g);
+-        if(!reply && t+1<8-1 && row.rival>=0 && !(mask&(row.rival<2?12:3)) && (mask&(1<<row.rival))){
++        if(!reply && t+1<tl-1 && row.rival>=0 && !(mask&(row.rival<2?12:3)) && (mask&(1<<row.rival))){
+             pending=row.rival;reply=true;prior=estimate(g,mask,true)*(1.-.005*(t+1));
+             continue;
+         }
+-        if(mask || t+1==8){
++        if(mask || t+1==tl){
+             double end=estimate(g,mask,true)*(1.-.005*(t+1));
+             return reply?.28*prior+.72*end:end;
+         }
+@@ -1133,6 +1242,7 @@
+     return 0;
+ }
+ V coordinated_move(const State& root,V original) {
++    if(!SCFG.use_coord_move) return original;
+     double ours=std::min(root.race[0].eta,root.race[1].eta);
+     double opp=std::min(root.race[2].eta,root.race[3].eta);
+     if(ours<.01 || (opp>2.3 && root.goal>=0 && ours>5.5)) return original;
+@@ -1143,7 +1253,7 @@
+     MoveCase cases[2];int nc=1;V shots[2]={{double(g.bvx),double(g.bvy)},{0,0}};
+     int ep=(mask&4)?2:(mask&8)?3:-1;
+     if(ep>=0){
+-        int64_t r[30];game_raw(g,ep,r);State enemy;enemy.load(r);enemy.setup();
++        int64_t r[30];game_raw(g,ep,r);State enemy;enemy.load(r);enemy.setup((HOOKS.move_fn && SCFG.skip_dead_tactics)?0:2);
+         Shortlist ls;Shot greedy=best_kick(enemy,&ls);
+         V second=hand_kick(enemy).kick;
+         if((second-greedy.kick).norm()<115){
+@@ -1173,21 +1283,21 @@
+     };
+     double best=utility();
+     for(int p=0;p<2;p++){
+-        int64_t r[30];game_raw(g,p,r);State s;s.load(r);s.setup();
++        int64_t r[30];game_raw(g,p,r);State s;s.load(r);s.setup((HOOKS.move_fn && SCFG.skip_dead_tactics)?0:2);
+         V candidates[16];int n=0;
+         auto put=[&](V v){
+             v={double(std::lround(v.x)),double(s.flip*std::lround(v.y))};
+             if((v-baseline[p]).norm()<10)return;
+             for(int j=0;j<n;j++)if((v-candidates[j]).norm()<11)return;
+-            if(n<16)candidates[n++]=v;
++            if(n<std::min(SCFG.max_move_cands,16))candidates[n++]=v;
+         };
+-        int offers[5];brain(s,nullptr,offers);
+-        for(int i=1;i<5;i++)put(s.move(offers[i]));
++        V offers[5]; int noff=0; hook_move(s, offers, &noff);
++        for(int i=1;i<noff;i++)put(offers[i]);
+         put(s.chase);put(s.guard);put(s.press);
+         if(ep>=0){
+             for(int c=0;c<nc;c++){
+                 State changed=s;changed.ball.vx=int(std::lround(shots[c].x));changed.ball.vy=int(std::lround(s.flip*shots[c].y));
+-                changed.setup();put(changed.chase);put(changed.move(policy(changed)));
++                changed.setup((HOOKS.move_fn && SCFG.skip_dead_tactics)?0:2);put(changed.chase);if(SCFG.coord_extra_branch)put(hook_move(changed));
+             }
+         } else {
+             V v={baseline[p].x,baseline[p].y*s.flip};
+@@ -1199,7 +1309,7 @@
+             aimed.ball.x=std::lround(r.origin.x);aimed.ball.y=std::lround(4000+s.flip*(r.origin.y-4000));
+             aimed.ball.vx=std::lround(r.response.x*(r.rival<2?1:-1));aimed.ball.vy=std::lround(s.flip*r.response.y);
+             if(r.rival<2)aimed.pl[r.rival==p?0:1].cd=5;
+-            aimed.setup();put(aimed.chase);put(aimed.move(policy(aimed)));
++            aimed.setup((HOOKS.move_fn && SCFG.skip_dead_tactics)?0:2);put(aimed.chase);if(SCFG.coord_extra_branch)put(hook_move(aimed));
+         }
+         V winner=joint[p];
+         for(int j=0;j<n;j++){
+@@ -1207,7 +1317,7 @@
+             if(sc>best){best=sc;winner=joint[p];}
+         }
+         V before=winner;
+-        for(int j=0;j<3;j++){
++        for(int j=0;j<SCFG.coord_fine;j++){
+             double u=j==0?.36:j==1?-.36:0.;
+             V v={std::cos(u)*before.x-std::sin(u)*before.y,std::sin(u)*before.x+std::cos(u)*before.y};
+             if(j==2)v=before*.48;
+@@ -1228,18 +1338,18 @@
+     for(int p=0;p<2;p++){
+         int64_t r[30];game_raw(g,p,r);
+         r[7]=std::lround(shot.x);r[8]=std::lround(shot.y);r[p==shooter?13:18]=6;
+-        State next;next.load(r);next.setup();
+-        int choices[5];brain(next,nullptr,choices);
++        State next;next.load(r);next.setup((HOOKS.move_fn && SCFG.skip_dead_tactics)?0:2);
++        V choices[5]; int nch=0; V ch0 = hook_move(next, choices, &nch);
+         V original={double(first[p].ax),double(first[p].ay)};
+         auto world=[&](V v){return V{double(std::lround(v.x)),double(next.flip*std::lround(v.y))};};
+-        baseline[p]=bounded(original*.22+world(next.move(choices[0]))*.78,40);
++        baseline[p]=bounded(original*.22+world(ch0)*.78,40);
+         first[p].ax=std::lround(baseline[p].x);first[p].ay=std::lround(baseline[p].y);
+         auto add=[&](V v){
+             if((baseline[p]-v).norm()<9)return;
+             for(int j=0;j<num[p];j++)if((offers[p][j]-v).norm()<10)return;
+-            if(num[p]<13)offers[p][num[p]++]=v;
++            if(num[p]<std::min(SCFG.max_ar_cands,13))offers[p][num[p]++]=v;
+         };
+-        for(int j=0;j<5;j++)add(world(next.move(choices[j])));
++        for(int j=0;j<nch;j++)add(world(choices[j]));
+         add(original);add(world(next.chase));add(world(next.guard));add(world(next.press));
+         V v=baseline[p];add({.72*v.x-.69*v.y,.69*v.x+.72*v.y});add({.72*v.x+.69*v.y,-.69*v.x+.72*v.y});
+         add(v*.38);
+@@ -1264,24 +1374,25 @@
+ }
+ 
+ void act(const int64_t* r,int64_t* a) {
++    int64_t _at0 = PROF.enabled ? now_ns() : 0;
+     match_left=int(r[1]);match_margin=int(r[2]-r[3]);
+-    State s; s.load(r); s.setup();
+-    V mv=s.move(policy(s));
++    State s; s.load(r); s.setup((HOOKS.move_fn && SCFG.skip_dead_tactics)?0:2);
++    V mv=hook_move(s);
+     if(!s.kick)mv=coordinated_move(s,mv);
+     V k=s.kick?searched_kick(s):V{0,0};
+     bool mk=s.pl[1].cd==0 && (s.pl[1].p-s.ball.pos()).dot(s.pl[1].p-s.ball.pos())<=250000;
+-    if((s.kick && true) || (!s.kick && mk)) {
++    if((s.kick && SCFG.use_after_release) || (!s.kick && mk && SCFG.use_mate_sim)) {
+         V known=k;
+         if(!s.kick) {
+-            State mate=s;std::swap(mate.pl[0],mate.pl[1]);mate.idx^=1;mate.setup();
++            State mate=s;std::swap(mate.pl[0],mate.pl[1]);mate.idx^=1;mate.setup((HOOKS.move_fn && SCFG.skip_dead_tactics)?0:2);
+             known=searched_kick(mate);
+         }
+         if(known.x!=0 || known.y!=0){
+-        if(s.kick!=mk)mv=after_release(s,s.kick?s.idx:(s.idx^1),known);
++        if(s.kick!=mk && SCFG.use_after_release)mv=after_release(s,s.kick?s.idx:(s.idx^1),known);
+         else{
+         State next=s;next.ball.vx=std::lround(known.x);next.ball.vy=std::lround(known.y);
+-        next.pl[s.kick?0:1].cd=6;next.setup();
+-        V anticipate=next.move(policy(next));
++        next.pl[s.kick?0:1].cd=6;next.setup((HOOKS.move_fn && SCFG.skip_dead_tactics)?0:2);
++        V anticipate=hook_move(next);
+         mv=bounded(mv*0.21999999999999997+anticipate*0.78,40);
+         }
+         }
+@@ -1289,22 +1400,42 @@
+ 
+     a[0]=std::lround(mv.x); a[1]=s.flip*std::lround(mv.y);
+     a[2]=std::lround(k.x); a[3]=s.flip*std::lround(k.y); a[4]=0;
+-}
+-}
+-
+-#ifndef TRAINING
+-int main() {
+-    char header[512];
+-    for(int i=0;i<7;i++) if(!std::fgets(header,sizeof(header),stdin)) return 0;
+-    int idx=0; std::sscanf(header,"%d",&idx);
+-    long long in[29]; int64_t r[30],a[5]; r[29]=idx;
+-    while(std::scanf("%lld",in)==1) {
+-        for(int i=1;i<29;i++) if(std::scanf("%lld",in+i)!=1) return 0;
+-        for(int i=0;i<29;i++) r[i]=in[i];
+-        pitch::act(r,a);
+-        std::printf("%d %d %d %d %d\n",int(a[0]),int(a[1]),int(a[2]),int(a[3]),int(a[4]));
+-        std::fflush(stdout);
+-    }
+-    return 0;
+-}
+-#endif
++    if (PROF.enabled) PROF.total_ns += (now_ns() - _at0);
++}
++
++inline soccer::Obs obs_from_state(const State& s) {
++    soccer::Obs o;
++    o.t = 1200 - match_left;
++    o.left = match_left;
++    o.my_score = match_margin > 0 ? match_margin : 0;
++    o.opp_score = match_margin < 0 ? -match_margin : 0;
++    o.mate_msg = 0;
++    o.idx = s.idx;
++    o.bx = s.ball.x; o.by = s.ball.y; o.bvx = s.ball.vx; o.bvy = s.ball.vy;
++    for (int i = 0; i < 4; ++i) {
++        o.pl[i].x = std::llround(s.pl[i].p.x);
++        o.pl[i].y = std::llround(s.pl[i].p.y);
++        o.pl[i].vx = std::llround(s.pl[i].v.x);
++        o.pl[i].vy = std::llround(s.pl[i].v.y);
++        o.pl[i].cd = s.pl[i].cd;
++    }
++    return o;
++}
++inline void raw_from_state(const State& s, long long* r) {
++    r[0] = 1200 - match_left;
++    r[1] = match_left;
++    r[2] = match_margin > 0 ? match_margin : 0;
++    r[3] = match_margin < 0 ? -match_margin : 0;
++    r[4] = 0;
++    r[5] = s.ball.x; r[6] = s.ball.y; r[7] = s.ball.vx; r[8] = s.ball.vy;
++    for (int i = 0; i < 4; ++i) {
++        r[9 + 5*i] = std::llround(s.pl[i].p.x);
++        r[10 + 5*i] = std::llround(s.pl[i].p.y);
++        r[11 + 5*i] = std::llround(s.pl[i].v.x);
++        r[12 + 5*i] = std::llround(s.pl[i].v.y);
++        r[13 + 5*i] = s.pl[i].cd;
++    }
++    r[29] = s.idx;
++}
++
++}

@@ -1,0 +1,11 @@
+--- a/bots/qwen4-max-preview/player.cpp
++++ b/qwen_norefine.cpp
+@@ -577,7 +577,7 @@
+         for (int i = 1; i < nnf::N_MOVE; ++i) if (z[i] > z[mv]) mv = i;
+         for (int i = 1; i < nnf::N_KICK; ++i) if (z[nnf::N_MOVE + i] > z[nnf::N_MOVE + kk]) kk = i;
+         soccer::Action a = nnf::decode(mv, kk);
+-        refine_kick(c, o, z, a);
++        // refine_kick(c, o, z, a);
+         std::snprintf(buf, sizeof buf, "%lld %lld %lld %lld 0\n", a.ax, a.ay, a.kx, a.ky);
+         std::fputs(buf, stdout);
+         std::fflush(stdout);

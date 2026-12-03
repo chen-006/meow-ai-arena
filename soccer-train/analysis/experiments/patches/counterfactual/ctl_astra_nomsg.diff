@@ -1,0 +1,11 @@
+--- a/control/gpt-6.2-astra/player.cpp
++++ b/ctl_astra_nomsg.cpp
+@@ -1863,7 +1863,7 @@
+             if(std::scanf("%d%d%d%d%d",&x,&y,&vx,&vy,&cd)!=5) return 0;
+             p[i<2?(i^idx):i]={{double(x),double(y)},{double(vx),double(vy)},cd};
+         }
+-        Command a=decide();
++        msg=0; Command a=decide();
+         std::printf("%d %d %d %d %d\n",a.ax,a.ay,a.kx,a.ky,a.msg);
+         std::fflush(stdout);
+     }

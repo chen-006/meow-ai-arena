@@ -1,0 +1,11 @@
+--- a/control/gemini-4-neon/player.cpp
++++ b/ctl_neon_no2ply.cpp
+@@ -1029,7 +1029,7 @@
+             }
+         }
+ 
+-        if (!contested_now && !top_poss.empty() && !best.scores_for_us) {
++        if (false && !contested_now && !top_poss.empty() && !best.scores_for_us) {
+             for (auto& cand : top_poss) {
+                 double c2 = exact_second_touch_shot(s, cand.recv_x, cand.recv_y, cand.best_my_t);
+                 double bonus = 0.0;

@@ -1,0 +1,11 @@
+--- a/control/gpt-6.2-astra/player.cpp
++++ b/ctl_astra_nocarry.cpp
+@@ -1128,7 +1128,7 @@
+     kickoff=wasKickoff; install(initial,original);
+     pick.run=kick_run(shooter,pick.kick);
+     if(pick.value<-1) pick={offers[0].k,offers[0].base,kick_run(shooter,offers[0].k)};
+-    consider_carries(shooter,initial,pick);
++    // ablated consider_carries
+     return flowing.value>pick.value?flowing:pick;
+ }
+ 

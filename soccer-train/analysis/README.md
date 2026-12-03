@@ -12,5 +12,5 @@
 | [`横向主题分析.md`](横向主题分析.md) | 十一大横向深度专题（陪练过拟合与趋同吸引子、读题与自知之明、最后一公里决策、外卷盲测、训练 vs 手写三极分叉、跨届对比、移植实验、一份程序两个人协同、两两克制、同一时刻对比、足球转播级技术统计） |
 | [`花费表.md`](花费表.md) | 11 席 API 折算费用、Token 统计与 TPU 机时成本表（仅含公开单价口径数字） |
 | [`profiles/`](profiles/) | 9 份逐席深度技术解析：8 位训练选手（[`astra.md`](profiles/astra.md)、[`opus.md`](profiles/opus.md)、[`neon.md`](profiles/neon.md)、[`qwen.md`](profiles/qwen.md)、[`deepseek.md`](profiles/deepseek.md)、[`kimi.md`](profiles/kimi.md)、[`glm.md`](profiles/glm.md)、[`doubao.md`](profiles/doubao.md)）+ 3 位手写对照合篇（[`control.md`](profiles/control.md)） |
-| [`experiments/`](experiments/README.md) | 4 份 0 故障控制变量专题实验终版报告：反事实与消融（27 项）、外卷盲测（11,924 局）、网络与搜索移植公平性、跨届公平对比 |
+| [`experiments/`](experiments/README.md) | 4 份 0 故障控制变量专题实验终版报告（反事实与消融、外卷盲测、移植公平性、跨届公平对比），附 27 份精简源码/移植 diff 补丁（`patches/`）与 6 个脱敏复现/统计脚本（`scripts/`） |
 | [`data/`](data/) | 脱敏结构化数据表（`整合_总表.csv` / `.json`、7 份专题实验结果 JSON）与 9 张定稿分析图表 PNG |

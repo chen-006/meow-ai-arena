@@ -1,0 +1,11 @@
+--- a/control/gemini-4-neon/player.cpp
++++ b/ctl_neon_nocliff.cpp
+@@ -1229,7 +1229,7 @@
+             }
+         }
+ 
+-        double cliff_x = std::min(360.0, tx * 0.45);
++        double cliff_x = 0.0; // ablated cliff
+         auto eval_gk_stationary = [&](double cx, double cy, i64 cd) -> std::pair<double, double> {
+             double worst_margin = 1e9;
+             double sum_margin = 0.0;

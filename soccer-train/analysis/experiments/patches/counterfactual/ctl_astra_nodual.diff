@@ -1,0 +1,24 @@
+--- a/control/gpt-6.2-astra/player.cpp
++++ b/ctl_astra_nodual.cpp
+@@ -1090,8 +1090,7 @@
+     for(int rank=0;rank<shortlist;rank++) {
+         int j=order[rank];
+         const Offer& off=plans[j];
+-        altRating[j]=0.22*off.base+0.78*continuation(off,shooter,initial,&alternative[j],true);
+-        robust[j]=0.66*ratings[j]+0.34*altRating[j]-0.08*std::abs(ratings[j]-altRating[j]);
++        alternative[j]=leaves[j]; altRating[j]=ratings[j]; robust[j]=ratings[j]; // ablated dual-def
+     }
+     std::sort(order,order+shortlist,[&](int a,int b){return robust[a]>robust[b];});
+     for(int rank=0;rank<std::min(shortlist,5);rank++) {
+@@ -1112,10 +1111,7 @@
+         double primary=evaluate(rec,ratings[j]);
+         const auto& other=alternative[j];
+         double alt=altRating[j];
+-        if(other.owner>=0 && rank<3) alt=evaluate(other,alt);
+-        else if(rec.owner>=0 && other.owner==rec.owner)
+-            alt+=0.70*(primary-ratings[j]);
+-        double v=0.68*primary+0.32*alt-0.065*std::abs(primary-alt);
++        double v=primary; // ablated dual-def
+         if(v>pick.value) {
+             int receiver=rec.owner>=0?rec.owner:off.receiver;
+             int at=rec.owner>=0?rec.at:off.at;

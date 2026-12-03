@@ -1,0 +1,11 @@
+--- a/control/gemini-4-neon/player.cpp
++++ b/ctl_neon_notelepathy.cpp
+@@ -1977,7 +1977,7 @@
+         if (kicker >= 0 && !chosen_ev.scores_for_us && chosen_ev.best_my_who >= 0 &&
+             chosen_ev.best_my_t <= chosen_ev.best_opp_t + 1 && chosen_ev.best_my_t <= MAX_SIM) {
+             int rcv = chosen_ev.best_my_who;
+-            if (rcv != kicker) {
++            if (false && rcv != kicker) {
+                 if (dist2_i64(s.pl[rcv].x, s.pl[rcv].y, s.ball.x, s.ball.y) > 950LL * 950LL) {
+                     K.steer_intercept(s.pl[rcv], double(chosen_ev.recv_x), double(chosen_ev.recv_y),
+                                       std::max(1, chosen_ev.best_my_t), out_act[rcv].ax, out_act[rcv].ay);

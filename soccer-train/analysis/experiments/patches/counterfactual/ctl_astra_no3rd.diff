@@ -1,0 +1,11 @@
+--- a/control/gpt-6.2-astra/player.cpp
++++ b/ctl_astra_no3rd.cpp
+@@ -858,7 +858,7 @@
+     Offer options[144];
+     int count=0;
+     double best=rec.finish*1.06-0.06;
+-    if(best>0.98) return best;
++    return best; // ablated 3rd-touch
+     auto sample=[&](Kick k) {
+         Offer& off=options[count++];
+         off.k=k; off.base=kick_value(k,owner,off);

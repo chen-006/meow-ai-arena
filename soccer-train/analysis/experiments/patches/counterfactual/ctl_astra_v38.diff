@@ -1,0 +1,43 @@
+--- a/control/gpt-6.2-astra/player.cpp
++++ b/ctl_astra_v38.cpp
+@@ -387,12 +387,6 @@
+     return 0.42+0.25*forward+0.13*breakaway+0.045*motion
+            -0.035*std::abs(q.y-MID)/4000-time_cost(q,remaining-simulatedTime-t);
+ }
+-double exposed_transition(const Player& left,const Player& right,V next) {
+-    double rear=std::max(left.pos.x+3.5*left.vel.x,right.pos.x+3.5*right.vel.x);
+-    double advanced=limit((W-rear-1750)/4100.,0,1);
+-    double solo=limit((next.x-rear+150)/1900.,0,1);
+-    return std::max(advanced,0.82*solo);
+-}
+ 
+ struct Choice {
+     Kick kick;
+@@ -821,7 +815,6 @@
+                     double advantage=times[other]-times[our];
+                     if(team==0) {
+                         double w=limit((advantage+1.)/7,0,1);
+-                        w*=1-0.35*exposed_transition(pl[2],pl[3],ownPoint);
+                         V outlet{limit(2100+0.70*ownPoint.x,3000,9600),
+                                  limit(MID-0.38*(ownPoint.y-MID),2500,5500)};
+                         home=home*(1-w)+outlet*w;
+@@ -1802,11 +1795,6 @@
+         chaser=keeper^1;
+     if(path.goal==0 && advantage>=2 && it[chaser].t<=20)
+         support=outlet_target(chaser,it,support);
+-    double transition=exposed_transition(p[2],p[3],it[chaser].point)*(1-0.55*urgency);
+-    if(path.goal==0 && support.x>guard.x+600) {
+-        double retreat=0.38*transition;
+-        support=support*(1-retreat)+guard*retreat;
+-    }
+     auto positional_move=[&](int i) {
+       V move;
+       if(i==chaser || (emergency && it[i].t<=path.end)) {
+@@ -1818,7 +1806,6 @@
+         double release=path.goal==0 && it[chaser].t<=16 ?
+             limit((it[opp].t-it[chaser].t-2.3)/6.,0,1) : 0;
+         release*=1-0.50*protect;
+-        release*=1-0.82*transition;
+         V run=settle(i,support);
+         if(release>=0.98) move=run;
+         else {

@@ -1,0 +1,34 @@
+--- a/control/gemini-4-neon/player.cpp
++++ b/ctl_neon_v18.cpp
+@@ -1,5 +1,5 @@
+-// 2v2 Soccer AI - Final Version (v17: Canonical Joint 2P Planner, Observed-Accel Opponent GK Modeling,
+-// Dense-Post Crease-Step-Out Phase-Cliff-Safe Continuous Minimax GK, Exact Kickoff Sniper & Unstoppable-Only Tunnel/Chamfer Sweep)
++// 2v2 Soccer AI - Version 18 (75%-Observed-Accel Opponent GK Modeling + Updated 2-Ply GK Model,
++// Dense-Post Crease-Step-Out Continuous Minimax GK, Exact-Physics Kickoff Sniper & Unstoppable-Only Tunnel/Chamfer Sweep)
+ #include "soccer.hpp"
+ 
+ #include <algorithm>
+@@ -400,9 +400,9 @@
+             i64 hax, hay;
+             make_acc(11500.0 - double(op.x) - double(op.vx), gy - double(op.y) - double(op.vy), K.cfg.acc_max, hax, hay);
+             int oi = opp_idx - 2;
+-            if (has_obs_opp && (std::abs(op.vx) + std::abs(op.vy) > 25)) {
+-                double bx = 0.5 * double(hax) + 0.5 * double(obs_opp_ax[oi]);
+-                double by = 0.5 * double(hay) + 0.5 * double(obs_opp_ay[oi]);
++            if (has_obs_opp) {
++                double bx = 0.25 * double(hax) + 0.75 * double(obs_opp_ax[oi]);
++                double by = 0.25 * double(hay) + 0.75 * double(obs_opp_ay[oi]);
+                 make_acc(bx, by, K.cfg.acc_max, ax, ay);
+             } else {
+                 ax = hax;
+@@ -455,8 +455,8 @@
+         int opp_pr = opp_gk ^ 1;
+         PState o_gk = s.pl[opp_gk];
+         PState o_pr = s.pl[opp_pr];
+-        double gk_tx = clampd(double(K.cfg.w) - 800.0, double(rx) + 350.0, double(K.cfg.w) - 340.0);
+-        double gk_ty = clampd(4000.0 + (double(ry) - 4000.0) * 0.35, 2700.0, 5300.0);
++        double gk_tx = clampd(double(K.cfg.w) - 500.0, double(rx) + 350.0, double(K.cfg.w) - 340.0);
++        double gk_ty = clampd(4000.0 + (double(ry) - 4000.0) * 0.42, 2600.0, 5400.0);
+         int steps = std::max(1, std::min(t_recv, 18));
+         for (int k = 0; k < steps; ++k) {
+             i64 ax1, ay1, ax2, ay2;
