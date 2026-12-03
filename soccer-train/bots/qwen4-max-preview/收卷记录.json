@@ -1,0 +1,20 @@
+{
+  "time": 1796194883.4285517,
+  "why": "到时收卷",
+  "end": "到时收卷",
+  "used_min": 150.0,
+  "files": {
+    "player.cpp": {
+      "sha256": "6d3b619646193ddf79a1cbb7e0b234e33ff658d209d3b3da66a1e0005f7bfcc1",
+      "bytes": 145418,
+      "mtime": 1796194584.1566894,
+      "chars": 144314
+    },
+    "notes.md": {
+      "sha256": "f040a5c84ee765cf7a59214979ac62095c2d11c332cb72ef4f10dd35934d0a55",
+      "bytes": 20146,
+      "mtime": 1796194739.5615826,
+      "chars": 10954
+    }
+  }
+}

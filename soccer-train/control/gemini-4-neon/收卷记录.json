@@ -1,0 +1,21 @@
+{
+  "time": 1796138857.0382257,
+  "why": "进程在第 128 分钟自己结束（已满 120 分钟）",
+  "end": "主动结束",
+  "used_min": 128.4,
+  "callbacks": 0,
+  "files": {
+    "player.cpp": {
+      "sha256": "b4569de66bab7a3a87fba8ce27af216159e65a55ee3f25dd5ad91dbbcc00aea1",
+      "bytes": 90262,
+      "mtime": 1796138527.8178878,
+      "chars": 90262
+    },
+    "notes.md": {
+      "sha256": "6f7ca29207334e82cb2a2c8712c0d82a6fb306427ceca1ac5b90a4b009636afc",
+      "bytes": 34727,
+      "mtime": 1796138800.360428,
+      "chars": 19486
+    }
+  }
+}
