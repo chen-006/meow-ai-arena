@@ -40,7 +40,7 @@
     }
   },
   "file_count": 270,
-  "total_bytes": 21216241,
+  "total_bytes": 21216229,
   "files": {
     "analysis/data/图_一份程序两个人_协同与idx扰动.png": {
       "sha256": "9baeb6bc2c9c9c507853dd10266e94ab8e91b91eebda56d2ac526b5148f17a70",
@@ -583,8 +583,8 @@
       "bytes": 6884
     },
     "renderer/README.md": {
-      "sha256": "4cc788b496268264cf04d5e215aaf648943f276768d1d1d21dbc6475fc972791",
-      "bytes": 4821
+      "sha256": "27b99c4499cf8179f960ec5c62243350216f2bbbaf20614cb2eb4abddce52730",
+      "bytes": 4809
     },
     "renderer/src/batch_s.py": {
       "sha256": "997a38ce73c673cc08b57553474022f780534af17c7f5a17270e8ab2807d7c1e",

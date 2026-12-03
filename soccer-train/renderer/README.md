@@ -80,7 +80,7 @@ python src/make_s.py --job job.json --out sample.mp4 --frames 0:60
 
 ```bash
 cd soccer-train/renderer
-python web/py/director.py --job job.json --out _check_out --frames 0:30
+python web/py/director.py job.json _check_out --frames 0:30
 ```
 
 ## 其他工具与本期专用画面
