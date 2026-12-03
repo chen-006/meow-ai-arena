@@ -1,6 +1,6 @@
 # 实验变体补丁与源码清单（`analysis/experiments/patches/`）
 
-全部变体均以相对仓库原件（`bots/`、`control/`）的精简 unified diff 或公共头文件形式收录，总大小约 272 KB，不含重复的大权重文件。使用 [`../scripts/apply_patch.py`](../scripts/apply_patch.py) 可在无外部依赖下还原任意变体源码。
+全部变体均以相对仓库原件（`bots/`、`control/`）的精简 unified diff 或公共头文件形式收录，总大小约 280 KB，不含重复的大权重文件。使用 [`../scripts/apply_patch.py`](../scripts/apply_patch.py) 可在无外部依赖下还原任意变体源码。
 
 ## 一、反事实与消融补丁（`counterfactual/`，共 24 份）
 
