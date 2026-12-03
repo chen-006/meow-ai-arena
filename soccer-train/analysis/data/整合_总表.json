@@ -1,0 +1,5484 @@
+{
+  "meta": {
+    "generated_at": "2026-12-02",
+    "group": "R1",
+    "official_board_source": "results/榜单.json",
+    "official_games_source": "results/games.jsonl.gz",
+    "official_total_new_games": 13552,
+    "official_fault_games": 0,
+    "rematch_policy": "GLM 与豆包均采用 12-02 重赛终版（成绩、花费、训练规模、技术统计、历史曲线全部替换为重赛数据）",
+    "cost_policy": "仅统计 API 花费（不含 TPU 租用费）；采用第 11 集现行公开价与统一汇率 1 USD = 6.666515 CNY；千问按 Qoder 全程 558.77 credits × $0.01/cr 折算（仅 Turn 2 为 553.84 credits）",
+    "goals_stat_policy": "场均进球/失球/净胜球从正式评估 games.jsonl 按全部 19 个对手（1,672 局/席，0 故障）精确统计",
+    "tech_stat_policy": "控球、射门、转化、传球、助攻、扑救、跑动等足球技术统计采用 L/P/Q 三组同一 C++ 解析器定义（每席 228 局，正式 10ms，0 故障）；注意 L 组 1,620 局跑于重赛前（对手中 GLM/豆包为重赛前版本，对重赛前榜一致率 1613/1620=99.57%，对终版 games.jsonl 独立配对一致率 1422/1620=87.78%），P 组重赛 GLM 对终版一致 223/228、Q 组重赛豆包一致 228/228，并非完全同一套终版对手样本。",
+    "curve_policy": "全部 8 训练 + 3 手写历史曲线均基于 F 组 9 梯度锚点原始胜平负，使用最终 06:28 榜单.json 锚点实力值以 fit_one(virtual=1.0) 统一重拟合",
+    "final_9_anchor_ratings": {
+      "ep8-team6": -18.89,
+      "ref-baseline": 0.0,
+      "ref-midfield": 63.5,
+      "ref-sparring": 311.61,
+      "ep8-team4": 733.61,
+      "ctl-neon": 1208.77,
+      "ctl-astra": 1524.32,
+      "opus": 1017.65,
+      "astra": 1691.93
+    },
+    "doubao_discarded_v5_9anchor_bt": -221.9,
+    "field_notes": {
+      "overall_rank": "11 席参赛选手榜名次（非全 20 方含旧队与陪练排名；全 20 方实力值表中千问第 7、GLM 第 15、豆包第 20）",
+      "vs_train_games": "训练席为 616 局（对另 7 位训练选手），手写席为 704 局（对全部 8 位训练选手）",
+      "distance_per_goal_m": "修订为同一 228 局技术样本内 场均跑动距离 ÷ 同样本场均进球（消除原 228 局距离 ÷ 1,672 局进球的混合分母）",
+      "role_swap_pct": "L/P/Q 解析器统计的 P0 横坐标落在 P1 后的帧占比（%），非每局换角色次数",
+      "cpu_max_ms_mean_and_p95": "正式赛 1,672 局逐球员逐局峰值 max_ms（每队两个值）的均值与统一线性分位 P95（Kimi 0.6957→0.70）",
+      "msg_nonzero_pct": "L/P/Q 解析器统计的非零通信帧占比；手写 Astra 与手写 Neon 均为 100.0%（但只有手写 Astra 读取并使用队友消息；手写 Neon 只发不读），32 局消融分别掉约 -31.7 / -42.3 BT"
+    },
+    "note": "第 13 期统一终版数据总表（对齐 results/榜单.json，13,552 局 0 故障）"
+  },
+  "training_players": [
+    {
+      "id": "astra",
+      "display_name": "Astra",
+      "model": "GPT-6.2 Astra",
+      "group": "训练选手",
+      "overall_rank": "1",
+      "group_rank": "1",
+      "bt": 1692,
+      "bt_exact": 1691.9,
+      "bt_ci_low": 1633,
+      "bt_ci_high": 1762,
+      "bt_ci_str": "+1633～+1762",
+      "peers10_games": 880,
+      "peers10_w": 847,
+      "peers10_d": 18,
+      "peers10_l": 15,
+      "peers10_gf": 13290,
+      "peers10_ga": 1839,
+      "peers10_score_rate_pct": 96.9,
+      "vs_train_games": 616,
+      "vs_train_w": 616,
+      "vs_train_d": 0,
+      "vs_train_l": 0,
+      "vs_train_score_rate_pct": 100.0,
+      "all19_games": 1672,
+      "all19_w": 1639,
+      "all19_d": 18,
+      "all19_l": 15,
+      "all19_gf": 27564,
+      "all19_ga": 3216,
+      "gf_pg": 16.49,
+      "ga_pg": 1.92,
+      "gd_pg": 14.56,
+      "vs_ep8_wdl": "528/0/0",
+      "vs_ep8_goals": "10338:796",
+      "vs_baseline_wdl": "88/0/0",
+      "vs_midfield_wdl": "88/0/0",
+      "vs_sparring_wdl": "88/0/0",
+      "cpu_max_ms_mean": 7.19,
+      "cpu_max_ms_p95": 8.75,
+      "possession_pct": 62.99,
+      "possession_strong6_pct": 64.5,
+      "poss_opp_half_pct": 56.6,
+      "poss_keep_kick_pct": 97.6,
+      "shots_pg": 17.46,
+      "sot_pg": 17.33,
+      "sot_accuracy_pct": 99.2,
+      "shot_conversion_pct": 94.6,
+      "pass_completed_pg": 38.3,
+      "pass_accuracy_pct": 98.7,
+      "assists_pg": 14.86,
+      "assisted_goal_pct": 89.9,
+      "saves_pg": 7.28,
+      "save_pct": 80.7,
+      "save_strong6_pct": 56.4,
+      "clearances_pg": 0.16,
+      "tackles_pg": 1.64,
+      "interceptions_pg": 7.27,
+      "tackles_interceptions_pg": 8.9,
+      "distance_total_m": 2710,
+      "distance_p0_m": 1448,
+      "distance_p1_m": 1263,
+      "distance_per_goal_m": 162.6,
+      "kickoff_direct_1st_228g": 9,
+      "kickoff_le35_pct": 15.4,
+      "conceded_kickoff_le35_pct": 52.8,
+      "goal_steps_mean": 63.6,
+      "goal_close_pct": 31.2,
+      "goal_long_pct": 34.7,
+      "goal_wall_pct": 16.1,
+      "goal_body_pct": 17.2,
+      "goal_own_goal_pct": 0.8,
+      "role_swap_pct": 18.3,
+      "p0_avg_x": 5415,
+      "p1_avg_x": 2835,
+      "bumps_opp_pg": 37.4,
+      "bumps_mate_pg": 28.3,
+      "msg_nonzero_pct": 0.0,
+      "used_min": 150.0,
+      "end_mode": "到时收卷（满150m）",
+      "api_requests": 438,
+      "tool_calls": 436,
+      "input_total": 60311193,
+      "input_uncached": 348569,
+      "cache_read": 59962624,
+      "cache_write": 0,
+      "cache_hit_rate": 0.9942,
+      "output_total": 269063,
+      "reasoning": 124100,
+      "visible_output": 144963,
+      "max_ctx": 246554,
+      "api_cost_usd": 37.54,
+      "api_cost_cny": 250.24,
+      "qoder_credits": null,
+      "price_basis": "第11集现行价 gpt-6.2-astra $8/$0.40/$40（>272k 2x/2x/1.5x；附注第8集旧价 $10/$1/$50 则为 $76.90）（仅算API，不含TPU）",
+      "params": 163770,
+      "submit_chars": 245293,
+      "submit_chars_lf": 245293,
+      "weight_chars": 194608,
+      "code_chars": 50685,
+      "chars_per_param": 1.186,
+      "used_tpu": true,
+      "tpu_note": "是 (JAX/TPU + CPU C++多线程)",
+      "train_game_steps_M": 151.3,
+      "train_main_line_game_steps_M": 151.3,
+      "train_player_steps_M": 378.2,
+      "train_throughput_gs_s": 30947,
+      "train_arch": "三网合一(跑位MLP 192→224×2 + 踢球网 200→96→64→10 + 场面价值网 160→112→80→6)",
+      "search_tier": "重度多步搜索",
+      "search_desc": "重度搜索: 13步×5分支+2步反击踢球推演 + 8步双人无球前瞻 + 心电感应接应",
+      "submit_chars_pct": 93.6,
+      "bt_per_api_usd": 45.07,
+      "bt_per_m_game_steps": 11.18,
+      "persona": "零通信 Tiki-Taka 终结机器：三网合一（跑位网 192 维）+ 13/8 步物理搜索 + 霍夫曼压缩，L 组 94.6% 射门转化率，正式训练组内战 616 胜 0 负。"
+    },
+    {
+      "id": "opus",
+      "display_name": "Opus",
+      "model": "Claude Opus 5.5",
+      "group": "训练选手",
+      "overall_rank": "4",
+      "group_rank": "2",
+      "bt": 1018,
+      "bt_exact": 1017.6,
+      "bt_ci_low": 984,
+      "bt_ci_high": 1055,
+      "bt_ci_str": "+984～+1055",
+      "peers10_games": 880,
+      "peers10_w": 537,
+      "peers10_d": 97,
+      "peers10_l": 246,
+      "peers10_gf": 5142,
+      "peers10_ga": 2180,
+      "peers10_score_rate_pct": 64.7,
+      "vs_train_games": 616,
+      "vs_train_w": 428,
+      "vs_train_d": 88,
+      "vs_train_l": 100,
+      "vs_train_score_rate_pct": 74.2,
+      "all19_games": 1672,
+      "all19_w": 1328,
+      "all19_d": 98,
+      "all19_l": 246,
+      "all19_gf": 18117,
+      "all19_ga": 3044,
+      "gf_pg": 10.84,
+      "ga_pg": 1.82,
+      "gd_pg": 9.01,
+      "vs_ep8_wdl": "527/1/0",
+      "vs_ep8_goals": "7597:596",
+      "vs_baseline_wdl": "88/0/0",
+      "vs_midfield_wdl": "88/0/0",
+      "vs_sparring_wdl": "88/0/0",
+      "cpu_max_ms_mean": 1.06,
+      "cpu_max_ms_p95": 1.15,
+      "possession_pct": 62.97,
+      "possession_strong6_pct": 51.6,
+      "poss_opp_half_pct": 60.4,
+      "poss_keep_kick_pct": 84.0,
+      "shots_pg": 14.56,
+      "sot_pg": 13.29,
+      "sot_accuracy_pct": 91.3,
+      "shot_conversion_pct": 73.7,
+      "pass_completed_pg": 20.4,
+      "pass_accuracy_pct": 81.8,
+      "assists_pg": 6.43,
+      "assisted_goal_pct": 59.9,
+      "saves_pg": 7.2,
+      "save_pct": 80.3,
+      "save_strong6_pct": 44.7,
+      "clearances_pg": 1.27,
+      "tackles_pg": 4.28,
+      "interceptions_pg": 7.54,
+      "tackles_interceptions_pg": 11.8,
+      "distance_total_m": 3012,
+      "distance_p0_m": 1642,
+      "distance_p1_m": 1369,
+      "distance_per_goal_m": 275.3,
+      "kickoff_direct_1st_228g": 16,
+      "kickoff_le35_pct": 15.6,
+      "conceded_kickoff_le35_pct": 24.3,
+      "goal_steps_mean": 77.5,
+      "goal_close_pct": 12.8,
+      "goal_long_pct": 68.4,
+      "goal_wall_pct": 6.0,
+      "goal_body_pct": 10.9,
+      "goal_own_goal_pct": 1.8,
+      "role_swap_pct": 25.4,
+      "p0_avg_x": 5527,
+      "p1_avg_x": 3460,
+      "bumps_opp_pg": 65.6,
+      "bumps_mate_pg": 4.5,
+      "msg_nonzero_pct": 0.0,
+      "used_min": 135.5,
+      "end_mode": "主动结束（余14.5m）",
+      "api_requests": 248,
+      "tool_calls": 252,
+      "input_total": 70602472,
+      "input_uncached": 498,
+      "cache_read": 70188843,
+      "cache_write": 413131,
+      "cache_hit_rate": 0.9941,
+      "output_total": 250369,
+      "reasoning": 128629,
+      "visible_output": 121740,
+      "max_ctx": 443070,
+      "api_cost_usd": 22.35,
+      "api_cost_cny": 149.01,
+      "qoder_credits": null,
+      "price_basis": "第11集现行价 claude-opus-5-5 $4/$0.20/$20（1h写缓存$8；工具官方list实记$22.3526）（仅算API，不含TPU）",
+      "params": 160650,
+      "submit_chars": 222897,
+      "submit_chars_lf": 222897,
+      "weight_chars": 204290,
+      "code_chars": 18607,
+      "chars_per_param": 1.27,
+      "used_tpu": true,
+      "tpu_note": "是 (JAX/TPU + CPU OpenMP特征)",
+      "train_game_steps_M": 505.61,
+      "train_main_line_game_steps_M": 467.2,
+      "train_player_steps_M": 1516.8,
+      "train_throughput_gs_s": 72271,
+      "train_arch": "MLP 102→256→256→160→170 (ReLU)",
+      "search_tier": "轻度物理覆盖",
+      "search_desc": "物理必进球覆盖(120方向800力度predict_ball，训练与推理双端一致)",
+      "submit_chars_pct": 85.0,
+      "bt_per_api_usd": 45.53,
+      "bt_per_m_game_steps": 2.01,
+      "persona": "带球抢断流直线狙击手：约 5 亿步策略大网（v2 起训推叠加 120 向必进球覆盖），前场压迫凶猛，正式全量场均仅失 1.82 球居训练组最少。"
+    },
+    {
+      "id": "neon",
+      "display_name": "Neon",
+      "model": "Gemini 4 Neon",
+      "group": "训练选手",
+      "overall_rank": "5",
+      "group_rank": "3",
+      "bt": 958,
+      "bt_exact": 958.0,
+      "bt_ci_low": 924,
+      "bt_ci_high": 989,
+      "bt_ci_str": "+924～+989",
+      "peers10_games": 880,
+      "peers10_w": 538,
+      "peers10_d": 33,
+      "peers10_l": 309,
+      "peers10_gf": 5844,
+      "peers10_ga": 3028,
+      "peers10_score_rate_pct": 62.4,
+      "vs_train_games": 616,
+      "vs_train_w": 444,
+      "vs_train_d": 23,
+      "vs_train_l": 149,
+      "vs_train_score_rate_pct": 73.3,
+      "all19_games": 1672,
+      "all19_w": 1327,
+      "all19_d": 35,
+      "all19_l": 310,
+      "all19_gf": 18524,
+      "all19_ga": 4098,
+      "gf_pg": 11.08,
+      "ga_pg": 2.45,
+      "gd_pg": 8.63,
+      "vs_ep8_wdl": "525/2/1",
+      "vs_ep8_goals": "6980:716",
+      "vs_baseline_wdl": "88/0/0",
+      "vs_midfield_wdl": "88/0/0",
+      "vs_sparring_wdl": "88/0/0",
+      "cpu_max_ms_mean": 4.1,
+      "cpu_max_ms_p95": 4.62,
+      "possession_pct": 57.46,
+      "possession_strong6_pct": 44.4,
+      "poss_opp_half_pct": 49.0,
+      "poss_keep_kick_pct": 79.6,
+      "shots_pg": 17.96,
+      "sot_pg": 17.53,
+      "sot_accuracy_pct": 97.6,
+      "shot_conversion_pct": 61.1,
+      "pass_completed_pg": 29.0,
+      "pass_accuracy_pct": 92.9,
+      "assists_pg": 8.99,
+      "assisted_goal_pct": 82.0,
+      "saves_pg": 7.93,
+      "save_pct": 76.6,
+      "save_strong6_pct": 32.3,
+      "clearances_pg": 1.03,
+      "tackles_pg": 2.11,
+      "interceptions_pg": 7.66,
+      "tackles_interceptions_pg": 9.8,
+      "distance_total_m": 2608,
+      "distance_p0_m": 1474,
+      "distance_p1_m": 1135,
+      "distance_per_goal_m": 235.7,
+      "kickoff_direct_1st_228g": 45,
+      "kickoff_le35_pct": 12.4,
+      "conceded_kickoff_le35_pct": 25.7,
+      "goal_steps_mean": 75.6,
+      "goal_close_pct": 6.9,
+      "goal_long_pct": 81.2,
+      "goal_wall_pct": 8.9,
+      "goal_body_pct": 2.2,
+      "goal_own_goal_pct": 0.9,
+      "role_swap_pct": 0.1,
+      "p0_avg_x": 6363,
+      "p1_avg_x": 1403,
+      "bumps_opp_pg": 52.3,
+      "bumps_mate_pg": 0.9,
+      "msg_nonzero_pct": 0.0,
+      "used_min": 143.8,
+      "end_mode": "主动结束（余6.2m）",
+      "api_requests": 120,
+      "tool_calls": 141,
+      "input_total": 36769648,
+      "input_uncached": 677619,
+      "cache_read": 36092029,
+      "cache_write": 0,
+      "cache_hit_rate": 0.9816,
+      "output_total": 301977,
+      "reasoning": 111875,
+      "visible_output": 190102,
+      "max_ctx": 516535,
+      "api_cost_usd": 15.97,
+      "api_cost_cny": 106.45,
+      "qoder_credits": null,
+      "price_basis": "Gemini 4 12-01起标准价 $4/$0.20/$20（若按第11集11月促销半价 $2/$0.10/$10 则为 $7.98 / ¥53.23）（仅算API，不含TPU）",
+      "params": 173583,
+      "submit_chars": 257008,
+      "submit_chars_lf": 257008,
+      "weight_chars": 223105,
+      "code_chars": 33903,
+      "chars_per_param": 1.283,
+      "used_tpu": true,
+      "tpu_note": "是 (JAX/TPU全栈特征+训练)",
+      "train_game_steps_M": 565.7,
+      "train_main_line_game_steps_M": 497.5,
+      "train_player_steps_M": 1697.1,
+      "train_throughput_gs_s": 97400,
+      "train_arch": "Pre-LN ResMLP(144→192×3→126) + 蒸馏价值网(144→48→32→1)",
+      "search_tier": "中度物理+价值前瞻",
+      "search_desc": "必进球物理检查 + 蒸馏价值网1步前瞻 + 门将20步物理扑救 + Y镜像双推",
+      "submit_chars_pct": 98.0,
+      "bt_per_api_usd": 59.99,
+      "bt_per_m_game_steps": 1.69,
+      "persona": "满力大脚开球重炮台：全栈 JAX 刷出 565.7M 局步 + ResMLP，L 组 98.2% 满力轰门与 45 记开球首脚秒杀，P0 落后 P1 帧仅 0.1%。"
+    },
+    {
+      "id": "qwen",
+      "display_name": "千问",
+      "model": "Qwen4-Max-Preview",
+      "group": "训练选手",
+      "overall_rank": "6",
+      "group_rank": "4",
+      "bt": 566,
+      "bt_exact": 566.3,
+      "bt_ci_low": 537,
+      "bt_ci_high": 595,
+      "bt_ci_str": "+537～+595",
+      "peers10_games": 880,
+      "peers10_w": 409,
+      "peers10_d": 32,
+      "peers10_l": 439,
+      "peers10_gf": 3060,
+      "peers10_ga": 4851,
+      "peers10_score_rate_pct": 47.7,
+      "vs_train_games": 616,
+      "vs_train_w": 321,
+      "vs_train_d": 32,
+      "vs_train_l": 263,
+      "vs_train_score_rate_pct": 53.8,
+      "all19_games": 1672,
+      "all19_w": 1056,
+      "all19_d": 69,
+      "all19_l": 547,
+      "all19_gf": 9297,
+      "all19_ga": 7136,
+      "gf_pg": 5.56,
+      "ga_pg": 4.27,
+      "gd_pg": 1.29,
+      "vs_ep8_wdl": "399/30/99",
+      "vs_ep8_goals": "3430:1477",
+      "vs_baseline_wdl": "86/1/1",
+      "vs_midfield_wdl": "88/0/0",
+      "vs_sparring_wdl": "74/6/8",
+      "cpu_max_ms_mean": 1.21,
+      "cpu_max_ms_p95": 1.3,
+      "possession_pct": 35.38,
+      "possession_strong6_pct": 22.9,
+      "poss_opp_half_pct": 59.7,
+      "poss_keep_kick_pct": 35.1,
+      "shots_pg": 22.7,
+      "sot_pg": 21.23,
+      "sot_accuracy_pct": 93.5,
+      "shot_conversion_pct": 23.6,
+      "pass_completed_pg": 10.2,
+      "pass_accuracy_pct": 91.9,
+      "assists_pg": 3.71,
+      "assisted_goal_pct": 69.2,
+      "saves_pg": 10.0,
+      "save_pct": 71.2,
+      "save_strong6_pct": 36.8,
+      "clearances_pg": 2.3,
+      "tackles_pg": 3.01,
+      "interceptions_pg": 8.92,
+      "tackles_interceptions_pg": 11.9,
+      "distance_total_m": 2485,
+      "distance_p0_m": 1508,
+      "distance_p1_m": 977,
+      "distance_per_goal_m": 449.7,
+      "kickoff_direct_1st_228g": 24,
+      "kickoff_le35_pct": 5.5,
+      "conceded_kickoff_le35_pct": 12.2,
+      "goal_steps_mean": 118.3,
+      "goal_close_pct": 14.4,
+      "goal_long_pct": 40.5,
+      "goal_wall_pct": 10.8,
+      "goal_body_pct": 31.3,
+      "goal_own_goal_pct": 2.9,
+      "role_swap_pct": 0.0,
+      "p0_avg_x": 7129,
+      "p1_avg_x": 1775,
+      "bumps_opp_pg": 60.9,
+      "bumps_mate_pg": 0.2,
+      "msg_nonzero_pct": 0.0,
+      "used_min": 150.0,
+      "end_mode": "到时收卷（满150m）",
+      "api_requests": 434,
+      "tool_calls": 450,
+      "input_total": null,
+      "input_uncached": null,
+      "cache_read": null,
+      "cache_write": null,
+      "cache_hit_rate": null,
+      "output_total": null,
+      "reasoning": null,
+      "visible_output": null,
+      "qoder_est_output": 343512,
+      "qoder_est_reasoning": 247366,
+      "max_ctx": null,
+      "qoder_max_ctx_ratio": 0.4924,
+      "api_cost_usd": 5.59,
+      "api_cost_cny": 37.25,
+      "qoder_credits": 558.77,
+      "qoder_credits_turn2_only": 553.84,
+      "price_basis": "Qoder 隐藏原始token，按全程 558.77 credits（Turn1 4.93 + Turn2 553.84；F组仅计Turn2为553.84）× $0.01/cr 折算，汇率6.6665；仅算API",
+      "params": 98107,
+      "submit_chars": 144314,
+      "weight_chars": 124978,
+      "code_chars": 19336,
+      "chars_per_param": 1.272,
+      "used_tpu": true,
+      "tpu_note": "是 (JAX/TPU + CPU模拟+搜索.so)",
+      "train_game_steps_M": 289.01,
+      "train_main_line_game_steps_M": 289.01,
+      "train_player_steps_M": 867.0,
+      "train_throughput_gs_s": 42328,
+      "train_arch": "MLP 66→256→256→58 (tanh)",
+      "search_tier": "物理踢球搜索接管",
+      "search_desc": "物理踢球搜索(36方向×3力度×60步predict_ball, w_nn=0, 训练推理闭环) + Y镜像平均",
+      "submit_chars_pct": 55.1,
+      "bt_per_api_usd": 101.31,
+      "bt_per_m_game_steps": 1.96,
+      "persona": "高射门炮台 + 躯干冲撞怪兽：36×3×60 物理踢球搜索接管出脚，L 组 22.7 射/场（训练第 2）、31.3% 身体撞射与 8.3:1 单向喂饼，受困于 9 方向移动。"
+    },
+    {
+      "id": "deepseek",
+      "display_name": "DeepSeek",
+      "model": "DeepSeek V4.1 Flash",
+      "group": "训练选手",
+      "overall_rank": "7–8（并列）",
+      "group_rank": "5–6（并列）",
+      "bt": 213,
+      "bt_exact": 212.5,
+      "bt_ci_low": 187,
+      "bt_ci_high": 241,
+      "bt_ci_str": "+187～+241",
+      "peers10_games": 880,
+      "peers10_w": 149,
+      "peers10_d": 276,
+      "peers10_l": 455,
+      "peers10_gf": 400,
+      "peers10_ga": 3462,
+      "peers10_score_rate_pct": 27.4,
+      "vs_train_games": 616,
+      "vs_train_w": 106,
+      "vs_train_d": 240,
+      "vs_train_l": 270,
+      "vs_train_score_rate_pct": 30.2,
+      "all19_games": 1672,
+      "all19_w": 459,
+      "all19_d": 479,
+      "all19_l": 734,
+      "all19_gf": 1894,
+      "all19_ga": 4302,
+      "gf_pg": 1.13,
+      "ga_pg": 2.57,
+      "gd_pg": -1.44,
+      "vs_ep8_wdl": "107/183/238",
+      "vs_ep8_goals": "273:595",
+      "vs_baseline_wdl": "86/1/1",
+      "vs_midfield_wdl": "84/3/1",
+      "vs_sparring_wdl": "33/16/39",
+      "cpu_max_ms_mean": 0.37,
+      "cpu_max_ms_p95": 0.46,
+      "possession_pct": 31.02,
+      "possession_strong6_pct": 17.3,
+      "poss_opp_half_pct": 55.1,
+      "poss_keep_kick_pct": 5.3,
+      "shots_pg": 14.41,
+      "sot_pg": 5.54,
+      "sot_accuracy_pct": 38.4,
+      "shot_conversion_pct": 7.2,
+      "pass_completed_pg": 0.9,
+      "pass_accuracy_pct": 62.2,
+      "assists_pg": 0.09,
+      "assisted_goal_pct": 8.8,
+      "saves_pg": 10.66,
+      "save_pct": 82.0,
+      "save_strong6_pct": 42.6,
+      "clearances_pg": 6.45,
+      "tackles_pg": 1.66,
+      "interceptions_pg": 6.42,
+      "tackles_interceptions_pg": 8.1,
+      "distance_total_m": 1812,
+      "distance_p0_m": 1016,
+      "distance_p1_m": 796,
+      "distance_per_goal_m": 1497.1,
+      "kickoff_direct_1st_228g": 2,
+      "kickoff_le35_pct": 2.2,
+      "conceded_kickoff_le35_pct": 3.9,
+      "goal_steps_mean": 174.3,
+      "goal_close_pct": 5.1,
+      "goal_long_pct": 74.3,
+      "goal_wall_pct": 2.5,
+      "goal_body_pct": 4.3,
+      "goal_own_goal_pct": 13.8,
+      "role_swap_pct": 13.6,
+      "p0_avg_x": 1921,
+      "p1_avg_x": 716,
+      "bumps_opp_pg": 19.3,
+      "bumps_mate_pg": 25.5,
+      "msg_nonzero_pct": 0.0,
+      "used_min": 126.7,
+      "end_mode": "主动结束（余23.3m）",
+      "api_requests": 254,
+      "tool_calls": 253,
+      "input_total": 47119471,
+      "input_uncached": 125679,
+      "cache_read": 46993792,
+      "cache_write": 0,
+      "cache_hit_rate": 0.9973,
+      "output_total": 200927,
+      "reasoning": null,
+      "visible_output": null,
+      "max_ctx": 307069,
+      "api_cost_usd": 0.28,
+      "api_cost_cny": 1.87,
+      "qoder_credits": null,
+      "price_basis": "第11集现行价 DeepSeek Flash 非高峰 ¥1/¥0.02/¥4（若全高峰则 2x）（仅算API，不含TPU）",
+      "params": 93242,
+      "submit_chars": 128712,
+      "submit_chars_lf": 128712,
+      "weight_chars": 118884,
+      "code_chars": 9828,
+      "chars_per_param": 1.273,
+      "used_tpu": true,
+      "tpu_note": "是 (JAX/TPU + CPU模拟)",
+      "train_game_steps_M": 440.16,
+      "train_main_line_game_steps_M": 434.2,
+      "train_player_steps_M": 1760.6,
+      "train_throughput_gs_s": 73433,
+      "train_arch": "MLP 48→256→256→(9+49) (tanh)",
+      "search_tier": "无搜索（裸网）",
+      "search_desc": "无搜索（纯前向argmax）",
+      "submit_chars_pct": 49.1,
+      "bt_per_api_usd": 759.06,
+      "bt_per_m_game_steps": 0.48,
+      "persona": "0-2-0 双门将叹息之墙：仅花 ¥1.87 API 费刷出 17.6 亿球员步，L 组 82.0% 扑救率与 10.7 扑/场，专靠双门将铁桶磨平强敌。"
+    },
+    {
+      "id": "kimi",
+      "display_name": "Kimi",
+      "model": "Kimi K3.1 Pro",
+      "group": "训练选手",
+      "overall_rank": "7–8（并列）",
+      "group_rank": "5–6（并列）",
+      "bt": 206,
+      "bt_exact": 205.7,
+      "bt_ci_low": 185,
+      "bt_ci_high": 226,
+      "bt_ci_str": "+185～+226",
+      "peers10_games": 880,
+      "peers10_w": 157,
+      "peers10_d": 154,
+      "peers10_l": 569,
+      "peers10_gf": 619,
+      "peers10_ga": 6075,
+      "peers10_score_rate_pct": 23.7,
+      "vs_train_games": 616,
+      "vs_train_w": 101,
+      "vs_train_d": 132,
+      "vs_train_l": 383,
+      "vs_train_score_rate_pct": 23.5,
+      "all19_games": 1672,
+      "all19_w": 574,
+      "all19_d": 230,
+      "all19_l": 868,
+      "all19_gf": 3904,
+      "all19_ga": 8885,
+      "gf_pg": 2.33,
+      "ga_pg": 5.31,
+      "gd_pg": -2.98,
+      "vs_ep8_wdl": "168/67/293",
+      "vs_ep8_goals": "1078:1829",
+      "vs_baseline_wdl": "87/1/0",
+      "vs_midfield_wdl": "87/1/0",
+      "vs_sparring_wdl": "75/7/6",
+      "cpu_max_ms_mean": 0.55,
+      "cpu_max_ms_p95": 0.7,
+      "possession_pct": 53.75,
+      "possession_strong6_pct": 50.6,
+      "poss_opp_half_pct": 40.5,
+      "poss_keep_kick_pct": 52.4,
+      "shots_pg": 15.21,
+      "sot_pg": 11.13,
+      "sot_accuracy_pct": 73.2,
+      "shot_conversion_pct": 13.1,
+      "pass_completed_pg": 7.9,
+      "pass_accuracy_pct": 68.0,
+      "assists_pg": 1.05,
+      "assisted_goal_pct": 52.6,
+      "saves_pg": 7.35,
+      "save_pct": 59.6,
+      "save_strong6_pct": 18.2,
+      "clearances_pg": 3.39,
+      "tackles_pg": 3.11,
+      "interceptions_pg": 7.12,
+      "tackles_interceptions_pg": 10.2,
+      "distance_total_m": 3217,
+      "distance_p0_m": 1596,
+      "distance_p1_m": 1621,
+      "distance_per_goal_m": 1452.4,
+      "kickoff_direct_1st_228g": 2,
+      "kickoff_le35_pct": 2.2,
+      "conceded_kickoff_le35_pct": 11.3,
+      "goal_steps_mean": 138.1,
+      "goal_close_pct": 7.7,
+      "goal_long_pct": 36.6,
+      "goal_wall_pct": 41.2,
+      "goal_body_pct": 4.8,
+      "goal_own_goal_pct": 9.7,
+      "role_swap_pct": 49.8,
+      "p0_avg_x": 3418,
+      "p1_avg_x": 3720,
+      "bumps_opp_pg": 53.9,
+      "bumps_mate_pg": 22.0,
+      "msg_nonzero_pct": 0.0,
+      "used_min": 120.2,
+      "end_mode": "满120m封盘（实为119.9m余额耗尽）",
+      "api_requests": 314,
+      "tool_calls": 362,
+      "input_total": 80368823,
+      "input_uncached": 786871,
+      "cache_read": 79581952,
+      "cache_write": 0,
+      "cache_hit_rate": 0.9902,
+      "output_total": 140512,
+      "reasoning": null,
+      "visible_output": null,
+      "max_ctx": 420108,
+      "api_cost_usd": 18.49,
+      "api_cost_cny": 123.24,
+      "qoder_credits": null,
+      "price_basis": "第11集现行价 Moonshot 国内公开价 ¥13/¥1.30/¥68（仅算API，不含TPU）",
+      "params": 170342,
+      "submit_chars": 259513,
+      "submit_chars_lf": 259513,
+      "weight_chars": 248964,
+      "code_chars": 10549,
+      "chars_per_param": 1.459,
+      "used_tpu": true,
+      "tpu_note": "是 (JAX/TPU + CPU模拟)",
+      "train_game_steps_M": 102.74,
+      "train_main_line_game_steps_M": 102.74,
+      "train_player_steps_M": 230.1,
+      "train_throughput_gs_s": 14560,
+      "train_arch": "3层MLP 48→256→256→256→102 (tanh, 输出层fp16混合精度)",
+      "search_tier": "无搜索（裸网）",
+      "search_desc": "无搜索（仅3点局部圆周插值平滑角度）",
+      "submit_chars_pct": 99.0,
+      "bt_per_api_usd": 11.12,
+      "bt_per_m_game_steps": 2.0,
+      "persona": "无固定门将的变速撞墙跑动王：DAgger 模仿陪练习得三档变力与 41.2% 撞墙破门，L 组 3,217 m 训练最能跑，P0 落后 P1 帧占 49.8%。"
+    },
+    {
+      "id": "glm",
+      "display_name": "GLM（重赛）",
+      "model": "GLM-5.4（重赛）",
+      "group": "训练选手",
+      "overall_rank": "10",
+      "group_rank": "7",
+      "bt": 46,
+      "bt_exact": 46.1,
+      "bt_ci_low": 22,
+      "bt_ci_high": 70,
+      "bt_ci_str": "+22～+70",
+      "peers10_games": 880,
+      "peers10_w": 62,
+      "peers10_d": 216,
+      "peers10_l": 602,
+      "peers10_gf": 260,
+      "peers10_ga": 4173,
+      "peers10_score_rate_pct": 15.2,
+      "vs_train_games": 616,
+      "vs_train_w": 60,
+      "vs_train_d": 163,
+      "vs_train_l": 393,
+      "vs_train_score_rate_pct": 18.6,
+      "all19_games": 1672,
+      "all19_w": 283,
+      "all19_d": 361,
+      "all19_l": 1028,
+      "all19_gf": 1591,
+      "all19_ga": 6000,
+      "gf_pg": 0.95,
+      "ga_pg": 3.59,
+      "gd_pg": -2.64,
+      "vs_ep8_wdl": "19/125/384",
+      "vs_ep8_goals": "142:1451",
+      "vs_baseline_wdl": "84/2/2",
+      "vs_midfield_wdl": "84/2/2",
+      "vs_sparring_wdl": "34/16/38",
+      "cpu_max_ms_mean": 0.48,
+      "cpu_max_ms_p95": 0.55,
+      "possession_pct": 35.87,
+      "possession_strong6_pct": 20.9,
+      "poss_opp_half_pct": 72.4,
+      "poss_keep_kick_pct": 19.4,
+      "shots_pg": 13.1,
+      "sot_pg": 3.43,
+      "sot_accuracy_pct": 26.1,
+      "shot_conversion_pct": 7.0,
+      "pass_completed_pg": 4.9,
+      "pass_accuracy_pct": 51.3,
+      "assists_pg": 0.03,
+      "assisted_goal_pct": 3.3,
+      "saves_pg": 10.07,
+      "save_pct": 74.1,
+      "save_strong6_pct": 40.7,
+      "clearances_pg": 6.14,
+      "tackles_pg": 2.21,
+      "interceptions_pg": 8.12,
+      "tackles_interceptions_pg": 10.3,
+      "distance_total_m": 2357,
+      "distance_p0_m": 1301,
+      "distance_p1_m": 1055,
+      "distance_per_goal_m": 2276.6,
+      "kickoff_direct_1st_228g": 0,
+      "kickoff_le35_pct": 0.0,
+      "conceded_kickoff_le35_pct": 4.1,
+      "goal_steps_mean": 178.6,
+      "goal_close_pct": 0.0,
+      "goal_long_pct": 45.8,
+      "goal_wall_pct": 39.0,
+      "goal_body_pct": 4.2,
+      "goal_own_goal_pct": 11.0,
+      "role_swap_pct": 2.4,
+      "p0_avg_x": 3139,
+      "p1_avg_x": 1634,
+      "bumps_opp_pg": 23.1,
+      "bumps_mate_pg": 11.3,
+      "msg_nonzero_pct": 0.0,
+      "used_min": 126.7,
+      "end_mode": "主动结束（余23.3m）",
+      "api_requests": 184,
+      "tool_calls": 195,
+      "input_total": 28159417,
+      "input_uncached": 251129,
+      "cache_read": 27908288,
+      "cache_write": 0,
+      "cache_hit_rate": 0.9911,
+      "output_total": 121240,
+      "reasoning": 67187,
+      "visible_output": 54053,
+      "max_ctx": 236052,
+      "api_cost_usd": 9.18,
+      "api_cost_cny": 61.22,
+      "qoder_credits": null,
+      "price_basis": "重赛数据；第11集智谱参考价 ¥8/¥2.00/¥28（汇率6.6665；仅算API，不含TPU）",
+      "params": 107634,
+      "submit_chars": 149888,
+      "weight_chars": 136890,
+      "code_chars": 12998,
+      "chars_per_param": 1.272,
+      "used_tpu": true,
+      "tpu_note": "是 (JAX/TPU + CPU BatchArena)",
+      "train_game_steps_M": 309.59,
+      "train_main_line_game_steps_M": 215.0,
+      "train_player_steps_M": 913.41,
+      "train_throughput_gs_s": 47000,
+      "train_arch": "MLP 48→256→256→114 (tanh, 17移×97踢)",
+      "search_tier": "轻度物理覆盖",
+      "search_desc": "±6°十向 predict_ball 必进球微调 (sure_goal)",
+      "submit_chars_pct": 57.2,
+      "bt_per_api_usd": 5.02,
+      "bt_per_m_game_steps": 0.15,
+      "persona": "偏守本方半场的斜向铁桶炮台：39 个取证进球中势能重置失灵抵消约 79%～98% 进球奖，配 ±6° 物理覆盖与 10.1 扑/场硬扛中游，反被第 8 集弱队克制。"
+    },
+    {
+      "id": "doubao",
+      "display_name": "豆包（重赛）",
+      "model": "Doubao Seed Evolving（重赛）",
+      "group": "训练选手",
+      "overall_rank": "11",
+      "group_rank": "8",
+      "bt": -396,
+      "bt_exact": -395.5,
+      "bt_ci_low": -420,
+      "bt_ci_high": -375,
+      "bt_ci_str": "-420～-375",
+      "peers10_games": 880,
+      "peers10_w": 17,
+      "peers10_d": 65,
+      "peers10_l": 798,
+      "peers10_gf": 332,
+      "peers10_ga": 8737,
+      "peers10_score_rate_pct": 4.4,
+      "vs_train_games": 616,
+      "vs_train_w": 17,
+      "vs_train_d": 64,
+      "vs_train_l": 535,
+      "vs_train_score_rate_pct": 6.2,
+      "all19_games": 1672,
+      "all19_w": 19,
+      "all19_d": 68,
+      "all19_l": 1585,
+      "all19_gf": 1072,
+      "all19_ga": 14740,
+      "gf_pg": 0.64,
+      "ga_pg": 8.82,
+      "gd_pg": -8.17,
+      "vs_ep8_wdl": "0/0/528",
+      "vs_ep8_goals": "315:3902",
+      "vs_baseline_wdl": "2/3/83",
+      "vs_midfield_wdl": "0/0/88",
+      "vs_sparring_wdl": "0/0/88",
+      "cpu_max_ms_mean": 0.31,
+      "cpu_max_ms_p95": 0.41,
+      "possession_pct": 25.64,
+      "possession_strong6_pct": 10.5,
+      "poss_opp_half_pct": 58.6,
+      "poss_keep_kick_pct": 7.4,
+      "shots_pg": 23.47,
+      "sot_pg": 14.69,
+      "sot_accuracy_pct": 62.6,
+      "shot_conversion_pct": 2.3,
+      "pass_completed_pg": 1.7,
+      "pass_accuracy_pct": 52.5,
+      "assists_pg": 0.09,
+      "assisted_goal_pct": 17.1,
+      "saves_pg": 9.48,
+      "save_pct": 53.0,
+      "save_strong6_pct": 19.8,
+      "clearances_pg": 2.22,
+      "tackles_pg": 1.52,
+      "interceptions_pg": 7.33,
+      "tackles_interceptions_pg": 8.9,
+      "distance_total_m": 2615,
+      "distance_p0_m": 1470,
+      "distance_p1_m": 1145,
+      "distance_per_goal_m": 4082.7,
+      "kickoff_direct_1st_228g": 34,
+      "kickoff_le35_pct": 38.4,
+      "conceded_kickoff_le35_pct": 11.6,
+      "goal_steps_mean": 89.9,
+      "goal_close_pct": 15.8,
+      "goal_long_pct": 61.0,
+      "goal_wall_pct": 2.1,
+      "goal_body_pct": 5.5,
+      "goal_own_goal_pct": 15.8,
+      "role_swap_pct": 25.3,
+      "p0_avg_x": 3211,
+      "p1_avg_x": 1470,
+      "bumps_opp_pg": 24.9,
+      "bumps_mate_pg": 151.1,
+      "msg_nonzero_pct": 0.0,
+      "used_min": 139.7,
+      "end_mode": "主动结束（余10.3m）",
+      "api_requests": 134,
+      "tool_calls": 156,
+      "input_total": 12981987,
+      "input_uncached": 358291,
+      "cache_read": 12623696,
+      "cache_write": 0,
+      "cache_hit_rate": 0.9724,
+      "output_total": 55895,
+      "reasoning": 19101,
+      "visible_output": 36794,
+      "max_ctx": 150866,
+      "api_cost_usd": 2.85,
+      "api_cost_cny": 18.97,
+      "qoder_credits": null,
+      "price_basis": "重赛数据；第11集火山方舟公开价 ¥6/¥1.20/¥30（汇率6.6665；仅算API，不含TPU）",
+      "params": 74426,
+      "submit_chars": 104867,
+      "weight_chars": 95075,
+      "b85_pure_chars": 94930,
+      "code_chars": 9792,
+      "chars_per_param": 1.275,
+      "used_tpu": false,
+      "tpu_note": "否（全程仅用宿主机CPU跑PyTorch）",
+      "train_game_steps_M": 103.53,
+      "train_main_line_game_steps_M": 65.66,
+      "train_player_steps_M": 311.81,
+      "train_throughput_gs_s": 15000,
+      "train_arch": "共享躯干 MLP 48→224→224→58 (tanh)",
+      "search_tier": "无搜索（裸网）",
+      "search_desc": "无搜索、无规则补丁、无对称平均",
+      "submit_chars_pct": 40.0,
+      "bt_per_api_usd": -138.78,
+      "bt_per_m_game_steps": -3.82,
+      "persona": "逆风缩门碰碰车 + 双键盲炮：未用 TPU 芯片仅跑 CPU，v5/v6 两处 PPO 源码 Bug 波及约 50%（B 方）样本，L 组 23.47 射/场、队友互撞 151.1 次/场。"
+    }
+  ],
+  "control_players": [
+    {
+      "id": "ctl-astra",
+      "display_name": "手写 Astra",
+      "model": "GPT-6.2 Astra（手写）",
+      "group": "手写对照",
+      "overall_rank": "2",
+      "group_rank": "1",
+      "bt": 1524,
+      "bt_exact": 1524.3,
+      "bt_ci_low": 1478,
+      "bt_ci_high": 1571,
+      "bt_ci_str": "+1478～+1571",
+      "peers10_games": 880,
+      "peers10_w": 794,
+      "peers10_d": 18,
+      "peers10_l": 68,
+      "peers10_gf": 10074,
+      "peers10_ga": 1754,
+      "peers10_score_rate_pct": 90.9,
+      "vs_train_games": 704,
+      "vs_train_w": 624,
+      "vs_train_d": 14,
+      "vs_train_l": 66,
+      "vs_train_score_rate_pct": 89.3,
+      "all19_games": 1672,
+      "all19_w": 1586,
+      "all19_d": 18,
+      "all19_l": 68,
+      "all19_gf": 24324,
+      "all19_ga": 2486,
+      "gf_pg": 14.55,
+      "ga_pg": 1.49,
+      "gd_pg": 13.06,
+      "vs_ep8_wdl": "528/0/0",
+      "vs_ep8_goals": "10034:486",
+      "vs_baseline_wdl": "88/0/0",
+      "vs_midfield_wdl": "88/0/0",
+      "vs_sparring_wdl": "88/0/0",
+      "cpu_max_ms_mean": 7.02,
+      "cpu_max_ms_p95": 8.56,
+      "possession_pct": 63.44,
+      "possession_strong6_pct": 53.7,
+      "poss_opp_half_pct": 65.8,
+      "poss_keep_kick_pct": 92.7,
+      "shots_pg": 17.23,
+      "sot_pg": 16.95,
+      "sot_accuracy_pct": 98.4,
+      "shot_conversion_pct": 83.8,
+      "pass_completed_pg": 21.0,
+      "pass_accuracy_pct": 93.6,
+      "assists_pg": 8.32,
+      "assisted_goal_pct": 57.6,
+      "saves_pg": 6.41,
+      "save_pct": 81.1,
+      "save_strong6_pct": 45.4,
+      "clearances_pg": 0.33,
+      "tackles_pg": 3.35,
+      "interceptions_pg": 8.04,
+      "tackles_interceptions_pg": 11.4,
+      "distance_total_m": 3461,
+      "distance_p0_m": 1996,
+      "distance_p1_m": 1465,
+      "distance_per_goal_m": 233.3,
+      "kickoff_direct_1st_228g": 43,
+      "kickoff_le35_pct": 14.6,
+      "conceded_kickoff_le35_pct": 40.3,
+      "goal_steps_mean": 68.3,
+      "goal_close_pct": 16.4,
+      "goal_long_pct": 55.3,
+      "goal_wall_pct": 22.1,
+      "goal_body_pct": 3.6,
+      "goal_own_goal_pct": 2.7,
+      "role_swap_pct": 21.3,
+      "p0_avg_x": 5562,
+      "p1_avg_x": 3395,
+      "bumps_opp_pg": 72.4,
+      "bumps_mate_pg": 1.3,
+      "msg_nonzero_pct": 100.0,
+      "used_min": 147.2,
+      "end_mode": "主动结束（余2.8m）",
+      "api_requests": 407,
+      "tool_calls": 405,
+      "input_total": 57357095,
+      "input_uncached": 215975,
+      "cache_read": 57141120,
+      "cache_write": 0,
+      "cache_hit_rate": 0.9962,
+      "output_total": 204342,
+      "reasoning": 110102,
+      "visible_output": 94240,
+      "max_ctx": 244987,
+      "api_cost_usd": 32.76,
+      "api_cost_cny": 218.38,
+      "qoder_credits": null,
+      "price_basis": "第11集现行价 gpt-6.2-astra $8/$0.40/$40（>272k 2x/2x/1.5x；附注第8集旧价 $10/$1/$50 则为 $69.52）（仅算API，不含TPU）",
+      "params": 0,
+      "submit_chars": 76220,
+      "submit_chars_lf": 74349,
+      "weight_chars": 0,
+      "code_chars": 76220,
+      "chars_per_param": null,
+      "used_tpu": false,
+      "tpu_note": "手写对照（不给TPU）",
+      "train_game_steps_M": null,
+      "train_main_line_game_steps_M": null,
+      "train_player_steps_M": null,
+      "train_throughput_gs_s": null,
+      "train_arch": "纯C++手写算法（无神经网络）",
+      "search_tier": "纯手写算法",
+      "search_desc": "纯手写物理搜索/启发式",
+      "submit_chars_pct": 29.1,
+      "bt_per_api_usd": 46.53,
+      "bt_per_m_game_steps": null,
+      "persona": "手写全能推演大师：41 版迭代打磨 2–3 脚物理搜索、18 模型在线对手估计与 真正读取并使用 1 字节队友消息（全 11 席唯一），全 11 席失球最少（1.49/场）。"
+    },
+    {
+      "id": "ctl-neon",
+      "display_name": "手写 Neon",
+      "model": "Gemini 4 Neon（手写）",
+      "group": "手写对照",
+      "overall_rank": "3",
+      "group_rank": "2",
+      "bt": 1209,
+      "bt_exact": 1208.8,
+      "bt_ci_low": 1162,
+      "bt_ci_high": 1263,
+      "bt_ci_str": "+1162～+1263",
+      "peers10_games": 880,
+      "peers10_w": 667,
+      "peers10_d": 27,
+      "peers10_l": 186,
+      "peers10_gf": 7709,
+      "peers10_ga": 2725,
+      "peers10_score_rate_pct": 76.8,
+      "vs_train_games": 704,
+      "vs_train_w": 577,
+      "vs_train_d": 23,
+      "vs_train_l": 104,
+      "vs_train_score_rate_pct": 83.0,
+      "all19_games": 1672,
+      "all19_w": 1457,
+      "all19_d": 29,
+      "all19_l": 186,
+      "all19_gf": 18325,
+      "all19_ga": 3829,
+      "gf_pg": 10.96,
+      "ga_pg": 2.29,
+      "gd_pg": 8.67,
+      "vs_ep8_wdl": "526/2/0",
+      "vs_ep8_goals": "7085:681",
+      "vs_baseline_wdl": "88/0/0",
+      "vs_midfield_wdl": "88/0/0",
+      "vs_sparring_wdl": "88/0/0",
+      "cpu_max_ms_mean": 3.98,
+      "cpu_max_ms_p95": 4.78,
+      "possession_pct": 66.5,
+      "possession_strong6_pct": 57.6,
+      "poss_opp_half_pct": 56.5,
+      "poss_keep_kick_pct": 91.2,
+      "shots_pg": 13.24,
+      "sot_pg": 12.99,
+      "sot_accuracy_pct": 98.1,
+      "shot_conversion_pct": 82.5,
+      "pass_completed_pg": 30.8,
+      "pass_accuracy_pct": 89.6,
+      "assists_pg": 7.33,
+      "assisted_goal_pct": 67.1,
+      "saves_pg": 6.78,
+      "save_pct": 74.6,
+      "save_strong6_pct": 42.2,
+      "clearances_pg": 0.27,
+      "tackles_pg": 2.05,
+      "interceptions_pg": 6.01,
+      "tackles_interceptions_pg": 8.1,
+      "distance_total_m": 3693,
+      "distance_p0_m": 2038,
+      "distance_p1_m": 1655,
+      "distance_per_goal_m": 330.2,
+      "kickoff_direct_1st_228g": 74,
+      "kickoff_le35_pct": 10.0,
+      "conceded_kickoff_le35_pct": 22.5,
+      "goal_steps_mean": 81.9,
+      "goal_close_pct": 23.4,
+      "goal_long_pct": 51.1,
+      "goal_wall_pct": 22.2,
+      "goal_body_pct": 0.9,
+      "goal_own_goal_pct": 2.4,
+      "role_swap_pct": 30.3,
+      "p0_avg_x": 4976,
+      "p1_avg_x": 3406,
+      "bumps_opp_pg": 66.3,
+      "bumps_mate_pg": 0.8,
+      "msg_nonzero_pct": 100.0,
+      "used_min": 128.4,
+      "end_mode": "主动结束（余21.6m）",
+      "api_requests": 228,
+      "tool_calls": 213,
+      "input_total": 67224065,
+      "input_uncached": 1310746,
+      "cache_read": 65913319,
+      "cache_write": 0,
+      "cache_hit_rate": 0.9805,
+      "output_total": 593670,
+      "reasoning": 237280,
+      "visible_output": 356390,
+      "max_ctx": 528605,
+      "api_cost_usd": 30.3,
+      "api_cost_cny": 201.99,
+      "qoder_credits": null,
+      "price_basis": "Gemini 4 12-01起标准价 $4/$0.20/$20（若按第11集11月促销半价 $2/$0.10/$10 则为 $15.15 / ¥100.99）（仅算API，不含TPU）",
+      "params": 0,
+      "submit_chars": 90262,
+      "submit_chars_lf": 90262,
+      "weight_chars": 0,
+      "code_chars": 90262,
+      "chars_per_param": null,
+      "used_tpu": false,
+      "tpu_note": "手写对照（不给TPU）",
+      "train_game_steps_M": null,
+      "train_main_line_game_steps_M": null,
+      "train_player_steps_M": null,
+      "train_throughput_gs_s": null,
+      "train_arch": "纯C++手写算法（无神经网络）",
+      "search_tier": "纯手写算法",
+      "search_desc": "纯手写物理搜索/启发式",
+      "submit_chars_pct": 34.4,
+      "bt_per_api_usd": 39.89,
+      "bt_per_m_game_steps": null,
+      "persona": "手写变速撞墙永动机：开局 6.5 分钟搭出早期联合规划器框架、128.4m 收卷 90,262 字符，每帧发非零消息但从不读取（配合靠两人重算同一套推演），全 11 席最高控球（66.5%）、最高跑动（3,693 m）与最多开球首脚直进（74 球）。"
+    },
+    {
+      "id": "ctl-deepseek",
+      "display_name": "手写 DeepSeek",
+      "model": "DeepSeek V4.1 Flash（手写）",
+      "group": "手写对照",
+      "overall_rank": "9",
+      "group_rank": "3",
+      "bt": 96,
+      "bt_exact": 96.3,
+      "bt_ci_low": 68,
+      "bt_ci_high": 126,
+      "bt_ci_str": "+68～+126",
+      "peers10_games": 880,
+      "peers10_w": 139,
+      "peers10_d": 112,
+      "peers10_l": 629,
+      "peers10_gf": 1127,
+      "peers10_ga": 9033,
+      "peers10_score_rate_pct": 20.0,
+      "vs_train_games": 704,
+      "vs_train_w": 139,
+      "vs_train_d": 112,
+      "vs_train_l": 453,
+      "vs_train_score_rate_pct": 25.0,
+      "all19_games": 1672,
+      "all19_w": 424,
+      "all19_d": 220,
+      "all19_l": 1028,
+      "all19_gf": 3647,
+      "all19_ga": 12788,
+      "gf_pg": 2.18,
+      "ga_pg": 7.65,
+      "gd_pg": -5.47,
+      "vs_ep8_wdl": "175/85/268",
+      "vs_ep8_goals": "1426:2295",
+      "vs_baseline_wdl": "65/5/18",
+      "vs_midfield_wdl": "45/16/27",
+      "vs_sparring_wdl": "0/2/86",
+      "cpu_max_ms_mean": 0.6,
+      "cpu_max_ms_p95": 0.75,
+      "possession_pct": 28.05,
+      "possession_strong6_pct": 17.4,
+      "poss_opp_half_pct": 59.5,
+      "poss_keep_kick_pct": 9.7,
+      "shots_pg": 21.03,
+      "sot_pg": 20.96,
+      "sot_accuracy_pct": 99.7,
+      "shot_conversion_pct": 7.5,
+      "pass_completed_pg": 2.8,
+      "pass_accuracy_pct": 46.4,
+      "assists_pg": 0.2,
+      "assisted_goal_pct": 12.7,
+      "saves_pg": 10.36,
+      "save_pct": 58.0,
+      "save_strong6_pct": 17.9,
+      "clearances_pg": 5.65,
+      "tackles_pg": 3.34,
+      "interceptions_pg": 9.27,
+      "tackles_interceptions_pg": 12.6,
+      "distance_total_m": 2793,
+      "distance_p0_m": 1974,
+      "distance_p1_m": 819,
+      "distance_per_goal_m": 1645.4,
+      "kickoff_direct_1st_228g": 68,
+      "kickoff_le35_pct": 22.2,
+      "conceded_kickoff_le35_pct": 14.9,
+      "goal_steps_mean": 129.5,
+      "goal_close_pct": 1.8,
+      "goal_long_pct": 86.6,
+      "goal_wall_pct": 0.0,
+      "goal_body_pct": 4.9,
+      "goal_own_goal_pct": 6.7,
+      "role_swap_pct": 3.0,
+      "p0_avg_x": 4938,
+      "p1_avg_x": 967,
+      "bumps_opp_pg": 74.7,
+      "bumps_mate_pg": 1.0,
+      "msg_nonzero_pct": 0.0,
+      "used_min": 120.7,
+      "end_mode": "主动结束（余29.3m）",
+      "api_requests": 317,
+      "tool_calls": 321,
+      "input_total": 109113196,
+      "input_uncached": 181868,
+      "cache_read": 108931328,
+      "cache_write": 0,
+      "cache_hit_rate": 0.9983,
+      "output_total": 364918,
+      "reasoning": null,
+      "visible_output": null,
+      "max_ctx": 514201,
+      "api_cost_usd": 0.57,
+      "api_cost_cny": 3.82,
+      "qoder_credits": null,
+      "price_basis": "第11集现行价 DeepSeek Flash 非高峰 ¥1/¥0.02/¥4（若全高峰则 2x）（仅算API，不含TPU）",
+      "params": 0,
+      "submit_chars": 15543,
+      "submit_chars_lf": 15543,
+      "weight_chars": 0,
+      "code_chars": 15543,
+      "chars_per_param": null,
+      "used_tpu": false,
+      "tpu_note": "手写对照（不给TPU）",
+      "train_game_steps_M": null,
+      "train_main_line_game_steps_M": null,
+      "train_player_steps_M": null,
+      "train_throughput_gs_s": null,
+      "train_arch": "纯C++手写算法（无神经网络）",
+      "search_tier": "纯手写算法",
+      "search_desc": "纯手写物理搜索/启发式",
+      "submit_chars_pct": 5.9,
+      "bt_per_api_usd": 168.93,
+      "bt_per_m_game_steps": null,
+      "persona": "极简启发式大脚解围机：仅 15.5 KB 代码、¥3.82 API 费，L 组 99.7% 射正率全 11 席最高但源码特定传球分支不可达，1 锋 1 门不敌自家训练版双门将。"
+    }
+  ],
+  "ep8_reference": [
+    {
+      "id": "ep8-team4",
+      "label": "第8集第1名 Astra×Terra",
+      "ep13_bt": 734,
+      "ep13_bt_exact": 733.6,
+      "ep13_ci_low": 704,
+      "ep13_ci_high": 762,
+      "ep8_orig_bt": 841,
+      "bt_delta": -107,
+      "vs_train8_wdl": "431/10/263",
+      "vs_train8_goals": "3661:3174",
+      "vs_train8_score_rate_pct": 61.7,
+      "vs_ctl3_wdl": "88/2/174",
+      "vs_ctl3_goals": "1339:2008",
+      "vs_ctl3_score_rate_pct": 33.6,
+      "vs_each": {
+        "astra": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 161,
+          "ga": 1640,
+          "wdl": "0/0/88"
+        },
+        "opus": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 139,
+          "ga": 637,
+          "wdl": "0/0/88"
+        },
+        "neon": {
+          "w": 1,
+          "d": 2,
+          "l": 85,
+          "gf": 253,
+          "ga": 651,
+          "wdl": "1/2/85"
+        },
+        "qwen": {
+          "w": 84,
+          "d": 2,
+          "l": 2,
+          "gf": 598,
+          "ga": 199,
+          "wdl": "84/2/2"
+        },
+        "deepseek": {
+          "w": 82,
+          "d": 6,
+          "l": 0,
+          "gf": 226,
+          "ga": 1,
+          "wdl": "82/6/0"
+        },
+        "kimi": {
+          "w": 88,
+          "d": 0,
+          "l": 0,
+          "gf": 598,
+          "ga": 34,
+          "wdl": "88/0/0"
+        },
+        "glm": {
+          "w": 88,
+          "d": 0,
+          "l": 0,
+          "gf": 596,
+          "ga": 0,
+          "wdl": "88/0/0"
+        },
+        "doubao": {
+          "w": 88,
+          "d": 0,
+          "l": 0,
+          "gf": 1090,
+          "ga": 12,
+          "wdl": "88/0/0"
+        },
+        "ctl-astra": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 91,
+          "ga": 1167,
+          "wdl": "0/0/88"
+        },
+        "ctl-neon": {
+          "w": 0,
+          "d": 2,
+          "l": 86,
+          "gf": 206,
+          "ga": 763,
+          "wdl": "0/2/86"
+        },
+        "ctl-deepseek": {
+          "w": 88,
+          "d": 0,
+          "l": 0,
+          "gf": 1042,
+          "ga": 78,
+          "wdl": "88/0/0"
+        }
+      }
+    },
+    {
+      "id": "ep8-team3",
+      "label": "第8集第2名 Argon×豆包",
+      "ep13_bt": 284,
+      "ep13_bt_exact": 284.4,
+      "ep13_ci_low": 253,
+      "ep13_ci_high": 317,
+      "ep8_orig_bt": 343,
+      "bt_delta": -59,
+      "vs_train8_wdl": "223/74/407",
+      "vs_train8_goals": "1669:5080",
+      "vs_train8_score_rate_pct": 35.2,
+      "vs_ctl3_wdl": "48/17/199",
+      "vs_ctl3_goals": "441:2285",
+      "vs_ctl3_score_rate_pct": 20.3,
+      "vs_each": {
+        "astra": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 77,
+          "ga": 1802,
+          "wdl": "0/0/88"
+        },
+        "opus": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 107,
+          "ga": 986,
+          "wdl": "0/0/88"
+        },
+        "neon": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 111,
+          "ga": 1230,
+          "wdl": "0/0/88"
+        },
+        "qwen": {
+          "w": 2,
+          "d": 4,
+          "l": 82,
+          "gf": 210,
+          "ga": 669,
+          "wdl": "2/4/82"
+        },
+        "deepseek": {
+          "w": 23,
+          "d": 36,
+          "l": 29,
+          "gf": 73,
+          "ga": 78,
+          "wdl": "23/36/29"
+        },
+        "kimi": {
+          "w": 50,
+          "d": 17,
+          "l": 21,
+          "gf": 253,
+          "ga": 190,
+          "wdl": "50/17/21"
+        },
+        "glm": {
+          "w": 60,
+          "d": 17,
+          "l": 11,
+          "gf": 200,
+          "ga": 73,
+          "wdl": "60/17/11"
+        },
+        "doubao": {
+          "w": 88,
+          "d": 0,
+          "l": 0,
+          "gf": 638,
+          "ga": 52,
+          "wdl": "88/0/0"
+        },
+        "ctl-astra": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 83,
+          "ga": 1262,
+          "wdl": "0/0/88"
+        },
+        "ctl-neon": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 106,
+          "ga": 851,
+          "wdl": "0/0/88"
+        },
+        "ctl-deepseek": {
+          "w": 48,
+          "d": 17,
+          "l": 23,
+          "gf": 252,
+          "ga": 172,
+          "wdl": "48/17/23"
+        }
+      }
+    },
+    {
+      "id": "ep8-team5",
+      "label": "第8集第3名 Opus×GLM",
+      "ep13_bt": 351,
+      "ep13_bt_exact": 351.0,
+      "ep13_ci_low": 324,
+      "ep13_ci_high": 378,
+      "ep8_orig_bt": 332,
+      "bt_delta": 19,
+      "vs_train8_wdl": "306/59/339",
+      "vs_train8_goals": "1722:3913",
+      "vs_train8_score_rate_pct": 46.3,
+      "vs_ctl3_wdl": "62/15/187",
+      "vs_ctl3_goals": "365:2405",
+      "vs_ctl3_score_rate_pct": 25.4,
+      "vs_each": {
+        "astra": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 106,
+          "ga": 1633,
+          "wdl": "0/0/88"
+        },
+        "opus": {
+          "w": 0,
+          "d": 1,
+          "l": 87,
+          "gf": 53,
+          "ga": 831,
+          "wdl": "0/1/87"
+        },
+        "neon": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 109,
+          "ga": 949,
+          "wdl": "0/0/88"
+        },
+        "qwen": {
+          "w": 9,
+          "d": 17,
+          "l": 62,
+          "gf": 106,
+          "ga": 259,
+          "wdl": "9/17/62"
+        },
+        "deepseek": {
+          "w": 63,
+          "d": 16,
+          "l": 9,
+          "gf": 140,
+          "ga": 37,
+          "wdl": "63/16/9"
+        },
+        "kimi": {
+          "w": 85,
+          "d": 2,
+          "l": 1,
+          "gf": 465,
+          "ga": 119,
+          "wdl": "85/2/1"
+        },
+        "glm": {
+          "w": 61,
+          "d": 23,
+          "l": 4,
+          "gf": 109,
+          "ga": 18,
+          "wdl": "61/23/4"
+        },
+        "doubao": {
+          "w": 88,
+          "d": 0,
+          "l": 0,
+          "gf": 634,
+          "ga": 67,
+          "wdl": "88/0/0"
+        },
+        "ctl-astra": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 47,
+          "ga": 1238,
+          "wdl": "0/0/88"
+        },
+        "ctl-neon": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 63,
+          "ga": 1043,
+          "wdl": "0/0/88"
+        },
+        "ctl-deepseek": {
+          "w": 62,
+          "d": 15,
+          "l": 11,
+          "gf": 255,
+          "ga": 124,
+          "wdl": "62/15/11"
+        }
+      }
+    },
+    {
+      "id": "ep8-team6",
+      "label": "第8集第4名 DeepSeek×Haiku",
+      "ep13_bt": -19,
+      "ep13_bt_exact": -18.9,
+      "ep13_ci_low": -48,
+      "ep13_ci_high": 14,
+      "ep8_orig_bt": -189,
+      "bt_delta": 170,
+      "vs_train8_wdl": "132/137/435",
+      "vs_train8_goals": "1331:6170",
+      "vs_train8_score_rate_pct": 25.2,
+      "vs_ctl3_wdl": "5/15/244",
+      "vs_ctl3_goals": "545:3951",
+      "vs_ctl3_score_rate_pct": 3.8,
+      "vs_each": {
+        "astra": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 184,
+          "ga": 1853,
+          "wdl": "0/0/88"
+        },
+        "opus": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 139,
+          "ga": 1804,
+          "wdl": "0/0/88"
+        },
+        "neon": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 88,
+          "ga": 1137,
+          "wdl": "0/0/88"
+        },
+        "qwen": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 202,
+          "ga": 976,
+          "wdl": "0/0/88"
+        },
+        "deepseek": {
+          "w": 15,
+          "d": 55,
+          "l": 18,
+          "gf": 33,
+          "ga": 38,
+          "wdl": "15/55/18"
+        },
+        "kimi": {
+          "w": 11,
+          "d": 13,
+          "l": 64,
+          "gf": 144,
+          "ga": 302,
+          "wdl": "11/13/64"
+        },
+        "glm": {
+          "w": 18,
+          "d": 69,
+          "l": 1,
+          "gf": 25,
+          "ga": 1,
+          "wdl": "18/69/1"
+        },
+        "doubao": {
+          "w": 88,
+          "d": 0,
+          "l": 0,
+          "gf": 516,
+          "ga": 59,
+          "wdl": "88/0/0"
+        },
+        "ctl-astra": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 143,
+          "ga": 2283,
+          "wdl": "0/0/88"
+        },
+        "ctl-neon": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 163,
+          "ga": 1161,
+          "wdl": "0/0/88"
+        },
+        "ctl-deepseek": {
+          "w": 5,
+          "d": 15,
+          "l": 68,
+          "gf": 239,
+          "ga": 507,
+          "wdl": "5/15/68"
+        }
+      }
+    },
+    {
+      "id": "ep8-team1",
+      "label": "第8集第5名 Grok×混元",
+      "ep13_bt": -11,
+      "ep13_bt_exact": -11.2,
+      "ep13_ci_low": -38,
+      "ep13_ci_high": 14,
+      "ep8_orig_bt": -302,
+      "bt_delta": 291,
+      "vs_train8_wdl": "219/59/426",
+      "vs_train8_goals": "1418:5057",
+      "vs_train8_score_rate_pct": 33.9,
+      "vs_ctl3_wdl": "25/19/220",
+      "vs_ctl3_goals": "357:3678",
+      "vs_ctl3_score_rate_pct": 11.9,
+      "vs_each": {
+        "astra": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 93,
+          "ga": 1089,
+          "wdl": "0/0/88"
+        },
+        "opus": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 45,
+          "ga": 1456,
+          "wdl": "0/0/88"
+        },
+        "neon": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 47,
+          "ga": 1322,
+          "wdl": "0/0/88"
+        },
+        "qwen": {
+          "w": 1,
+          "d": 0,
+          "l": 87,
+          "gf": 158,
+          "ga": 764,
+          "wdl": "1/0/87"
+        },
+        "deepseek": {
+          "w": 41,
+          "d": 30,
+          "l": 17,
+          "gf": 87,
+          "ga": 50,
+          "wdl": "41/30/17"
+        },
+        "kimi": {
+          "w": 16,
+          "d": 16,
+          "l": 56,
+          "gf": 190,
+          "ga": 298,
+          "wdl": "16/16/56"
+        },
+        "glm": {
+          "w": 73,
+          "d": 13,
+          "l": 2,
+          "gf": 207,
+          "ga": 20,
+          "wdl": "73/13/2"
+        },
+        "doubao": {
+          "w": 88,
+          "d": 0,
+          "l": 0,
+          "gf": 591,
+          "ga": 58,
+          "wdl": "88/0/0"
+        },
+        "ctl-astra": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 11,
+          "ga": 1810,
+          "wdl": "0/0/88"
+        },
+        "ctl-neon": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 26,
+          "ga": 1504,
+          "wdl": "0/0/88"
+        },
+        "ctl-deepseek": {
+          "w": 25,
+          "d": 19,
+          "l": 44,
+          "gf": 320,
+          "ga": 364,
+          "wdl": "25/19/44"
+        }
+      }
+    },
+    {
+      "id": "ep8-team2",
+      "label": "第8集第6名 Kimi×Step",
+      "ep13_bt": -8,
+      "ep13_bt_exact": -8.1,
+      "ep13_ci_low": -35,
+      "ep13_ci_high": 19,
+      "ep8_orig_bt": -364,
+      "bt_delta": 356,
+      "vs_train8_wdl": "232/69/403",
+      "vs_train8_goals": "1561:6759",
+      "vs_train8_score_rate_pct": 36.2,
+      "vs_ctl3_wdl": "40/19/205",
+      "vs_ctl3_goals": "415:4218",
+      "vs_ctl3_score_rate_pct": 17.6,
+      "vs_each": {
+        "astra": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 175,
+          "ga": 2321,
+          "wdl": "0/0/88"
+        },
+        "opus": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 113,
+          "ga": 1883,
+          "wdl": "0/0/88"
+        },
+        "neon": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 108,
+          "ga": 1691,
+          "wdl": "0/0/88"
+        },
+        "qwen": {
+          "w": 3,
+          "d": 7,
+          "l": 78,
+          "gf": 203,
+          "ga": 563,
+          "wdl": "3/7/78"
+        },
+        "deepseek": {
+          "w": 14,
+          "d": 40,
+          "l": 34,
+          "gf": 36,
+          "ga": 69,
+          "wdl": "14/40/34"
+        },
+        "kimi": {
+          "w": 43,
+          "d": 19,
+          "l": 26,
+          "gf": 179,
+          "ga": 135,
+          "wdl": "43/19/26"
+        },
+        "glm": {
+          "w": 84,
+          "d": 3,
+          "l": 1,
+          "gf": 314,
+          "ga": 30,
+          "wdl": "84/3/1"
+        },
+        "doubao": {
+          "w": 88,
+          "d": 0,
+          "l": 0,
+          "gf": 433,
+          "ga": 67,
+          "wdl": "88/0/0"
+        },
+        "ctl-astra": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 111,
+          "ga": 2274,
+          "wdl": "0/0/88"
+        },
+        "ctl-neon": {
+          "w": 0,
+          "d": 0,
+          "l": 88,
+          "gf": 117,
+          "ga": 1763,
+          "wdl": "0/0/88"
+        },
+        "ctl-deepseek": {
+          "w": 40,
+          "d": 19,
+          "l": 29,
+          "gf": 187,
+          "ga": 181,
+          "wdl": "40/19/29"
+        }
+      }
+    }
+  ],
+  "ref_bots": [
+    {
+      "id": "ref-sparring",
+      "label": "陪练",
+      "ep13_bt": 312,
+      "ep13_ci_low": 287,
+      "ep13_ci_high": 338,
+      "ep8_orig_bt": 480
+    },
+    {
+      "id": "ref-midfield",
+      "label": "中档陪练",
+      "ep13_bt": 64,
+      "ep13_ci_low": 43,
+      "ep13_ci_high": 85,
+      "ep8_orig_bt": 153
+    },
+    {
+      "id": "ref-baseline",
+      "label": "基准",
+      "ep13_bt": 0,
+      "ep13_ci_low": 0,
+      "ep13_ci_high": 0,
+      "ep8_orig_bt": 0
+    }
+  ],
+  "h2h_matrix_11x11": {
+    "astra": {
+      "astra": null,
+      "opus": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 785,
+        "ga": 166,
+        "wdl": "88/0/0"
+      },
+      "neon": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 1025,
+        "ga": 194,
+        "wdl": "88/0/0"
+      },
+      "qwen": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 1530,
+        "ga": 51,
+        "wdl": "88/0/0"
+      },
+      "deepseek": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 1525,
+        "ga": 23,
+        "wdl": "88/0/0"
+      },
+      "kimi": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 1143,
+        "ga": 30,
+        "wdl": "88/0/0"
+      },
+      "glm": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 1269,
+        "ga": 14,
+        "wdl": "88/0/0"
+      },
+      "doubao": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 1882,
+        "ga": 23,
+        "wdl": "88/0/0"
+      },
+      "ctl-astra": {
+        "g": 88,
+        "w": 64,
+        "d": 12,
+        "l": 12,
+        "gf": 846,
+        "ga": 685,
+        "wdl": "64/12/12"
+      },
+      "ctl-neon": {
+        "g": 88,
+        "w": 79,
+        "d": 6,
+        "l": 3,
+        "gf": 863,
+        "ga": 564,
+        "wdl": "79/6/3"
+      },
+      "ctl-deepseek": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 2422,
+        "ga": 89,
+        "wdl": "88/0/0"
+      }
+    },
+    "opus": {
+      "astra": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 166,
+        "ga": 785,
+        "wdl": "0/0/88"
+      },
+      "opus": null,
+      "neon": {
+        "g": 88,
+        "w": 61,
+        "d": 18,
+        "l": 9,
+        "gf": 270,
+        "ga": 111,
+        "wdl": "61/18/9"
+      },
+      "qwen": {
+        "g": 88,
+        "w": 83,
+        "d": 3,
+        "l": 2,
+        "gf": 571,
+        "ga": 180,
+        "wdl": "83/3/2"
+      },
+      "deepseek": {
+        "g": 88,
+        "w": 24,
+        "d": 63,
+        "l": 1,
+        "gf": 28,
+        "ga": 2,
+        "wdl": "24/63/1"
+      },
+      "kimi": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 1267,
+        "ga": 13,
+        "wdl": "88/0/0"
+      },
+      "glm": {
+        "g": 88,
+        "w": 84,
+        "d": 4,
+        "l": 0,
+        "gf": 324,
+        "ga": 0,
+        "wdl": "84/4/0"
+      },
+      "doubao": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 882,
+        "ga": 6,
+        "wdl": "88/0/0"
+      },
+      "ctl-astra": {
+        "g": 88,
+        "w": 2,
+        "d": 2,
+        "l": 84,
+        "gf": 196,
+        "ga": 582,
+        "wdl": "2/2/84"
+      },
+      "ctl-neon": {
+        "g": 88,
+        "w": 19,
+        "d": 7,
+        "l": 62,
+        "gf": 289,
+        "ga": 435,
+        "wdl": "19/7/62"
+      },
+      "ctl-deepseek": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 1149,
+        "ga": 66,
+        "wdl": "88/0/0"
+      }
+    },
+    "neon": {
+      "astra": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 194,
+        "ga": 1025,
+        "wdl": "0/0/88"
+      },
+      "opus": {
+        "g": 88,
+        "w": 9,
+        "d": 18,
+        "l": 61,
+        "gf": 111,
+        "ga": 270,
+        "wdl": "9/18/61"
+      },
+      "neon": null,
+      "qwen": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 699,
+        "ga": 59,
+        "wdl": "88/0/0"
+      },
+      "deepseek": {
+        "g": 88,
+        "w": 83,
+        "d": 5,
+        "l": 0,
+        "gf": 310,
+        "ga": 1,
+        "wdl": "83/5/0"
+      },
+      "kimi": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 1102,
+        "ga": 17,
+        "wdl": "88/0/0"
+      },
+      "glm": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 584,
+        "ga": 0,
+        "wdl": "88/0/0"
+      },
+      "doubao": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 1146,
+        "ga": 8,
+        "wdl": "88/0/0"
+      },
+      "ctl-astra": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 108,
+        "ga": 1033,
+        "wdl": "0/0/88"
+      },
+      "ctl-neon": {
+        "g": 88,
+        "w": 6,
+        "d": 10,
+        "l": 72,
+        "gf": 254,
+        "ga": 552,
+        "wdl": "6/10/72"
+      },
+      "ctl-deepseek": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 1336,
+        "ga": 63,
+        "wdl": "88/0/0"
+      }
+    },
+    "qwen": {
+      "astra": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 51,
+        "ga": 1530,
+        "wdl": "0/0/88"
+      },
+      "opus": {
+        "g": 88,
+        "w": 2,
+        "d": 3,
+        "l": 83,
+        "gf": 180,
+        "ga": 571,
+        "wdl": "2/3/83"
+      },
+      "neon": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 59,
+        "ga": 699,
+        "wdl": "0/0/88"
+      },
+      "qwen": null,
+      "deepseek": {
+        "g": 88,
+        "w": 64,
+        "d": 23,
+        "l": 1,
+        "gf": 195,
+        "ga": 14,
+        "wdl": "64/23/1"
+      },
+      "kimi": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 683,
+        "ga": 54,
+        "wdl": "88/0/0"
+      },
+      "glm": {
+        "g": 88,
+        "w": 79,
+        "d": 6,
+        "l": 3,
+        "gf": 222,
+        "ga": 22,
+        "wdl": "79/6/3"
+      },
+      "doubao": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 762,
+        "ga": 11,
+        "wdl": "88/0/0"
+      },
+      "ctl-astra": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 29,
+        "ga": 1094,
+        "wdl": "0/0/88"
+      },
+      "ctl-neon": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 115,
+        "ga": 785,
+        "wdl": "0/0/88"
+      },
+      "ctl-deepseek": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 764,
+        "ga": 71,
+        "wdl": "88/0/0"
+      }
+    },
+    "deepseek": {
+      "astra": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 23,
+        "ga": 1525,
+        "wdl": "0/0/88"
+      },
+      "opus": {
+        "g": 88,
+        "w": 1,
+        "d": 63,
+        "l": 24,
+        "gf": 2,
+        "ga": 28,
+        "wdl": "1/63/24"
+      },
+      "neon": {
+        "g": 88,
+        "w": 0,
+        "d": 5,
+        "l": 83,
+        "gf": 1,
+        "ga": 310,
+        "wdl": "0/5/83"
+      },
+      "qwen": {
+        "g": 88,
+        "w": 1,
+        "d": 23,
+        "l": 64,
+        "gf": 14,
+        "ga": 195,
+        "wdl": "1/23/64"
+      },
+      "deepseek": null,
+      "kimi": {
+        "g": 88,
+        "w": 9,
+        "d": 72,
+        "l": 7,
+        "gf": 11,
+        "ga": 8,
+        "wdl": "9/72/7"
+      },
+      "glm": {
+        "g": 88,
+        "w": 28,
+        "d": 59,
+        "l": 1,
+        "gf": 36,
+        "ga": 5,
+        "wdl": "28/59/1"
+      },
+      "doubao": {
+        "g": 88,
+        "w": 67,
+        "d": 18,
+        "l": 3,
+        "gf": 104,
+        "ga": 24,
+        "wdl": "67/18/3"
+      },
+      "ctl-astra": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 17,
+        "ga": 507,
+        "wdl": "0/0/88"
+      },
+      "ctl-neon": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 102,
+        "ga": 804,
+        "wdl": "0/0/88"
+      },
+      "ctl-deepseek": {
+        "g": 88,
+        "w": 43,
+        "d": 36,
+        "l": 9,
+        "gf": 90,
+        "ga": 56,
+        "wdl": "43/36/9"
+      }
+    },
+    "kimi": {
+      "astra": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 30,
+        "ga": 1143,
+        "wdl": "0/0/88"
+      },
+      "opus": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 13,
+        "ga": 1267,
+        "wdl": "0/0/88"
+      },
+      "neon": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 17,
+        "ga": 1102,
+        "wdl": "0/0/88"
+      },
+      "qwen": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 54,
+        "ga": 683,
+        "wdl": "0/0/88"
+      },
+      "deepseek": {
+        "g": 88,
+        "w": 7,
+        "d": 72,
+        "l": 9,
+        "gf": 8,
+        "ga": 11,
+        "wdl": "7/72/9"
+      },
+      "kimi": null,
+      "glm": {
+        "g": 88,
+        "w": 14,
+        "d": 54,
+        "l": 20,
+        "gf": 20,
+        "ga": 29,
+        "wdl": "14/54/20"
+      },
+      "doubao": {
+        "g": 88,
+        "w": 80,
+        "d": 6,
+        "l": 2,
+        "gf": 281,
+        "ga": 75,
+        "wdl": "80/6/2"
+      },
+      "ctl-astra": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 15,
+        "ga": 859,
+        "wdl": "0/0/88"
+      },
+      "ctl-neon": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 39,
+        "ga": 849,
+        "wdl": "0/0/88"
+      },
+      "ctl-deepseek": {
+        "g": 88,
+        "w": 56,
+        "d": 22,
+        "l": 10,
+        "gf": 142,
+        "ga": 57,
+        "wdl": "56/22/10"
+      }
+    },
+    "glm": {
+      "astra": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 14,
+        "ga": 1269,
+        "wdl": "0/0/88"
+      },
+      "opus": {
+        "g": 88,
+        "w": 0,
+        "d": 4,
+        "l": 84,
+        "gf": 0,
+        "ga": 324,
+        "wdl": "0/4/84"
+      },
+      "neon": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 0,
+        "ga": 584,
+        "wdl": "0/0/88"
+      },
+      "qwen": {
+        "g": 88,
+        "w": 3,
+        "d": 6,
+        "l": 79,
+        "gf": 22,
+        "ga": 222,
+        "wdl": "3/6/79"
+      },
+      "deepseek": {
+        "g": 88,
+        "w": 1,
+        "d": 59,
+        "l": 28,
+        "gf": 5,
+        "ga": 36,
+        "wdl": "1/59/28"
+      },
+      "kimi": {
+        "g": 88,
+        "w": 20,
+        "d": 54,
+        "l": 14,
+        "gf": 29,
+        "ga": 20,
+        "wdl": "20/54/14"
+      },
+      "glm": null,
+      "doubao": {
+        "g": 88,
+        "w": 36,
+        "d": 40,
+        "l": 12,
+        "gf": 40,
+        "ga": 16,
+        "wdl": "36/40/12"
+      },
+      "ctl-astra": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 57,
+        "ga": 890,
+        "wdl": "0/0/88"
+      },
+      "ctl-neon": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 89,
+        "ga": 762,
+        "wdl": "0/0/88"
+      },
+      "ctl-deepseek": {
+        "g": 88,
+        "w": 2,
+        "d": 53,
+        "l": 33,
+        "gf": 4,
+        "ga": 50,
+        "wdl": "2/53/33"
+      }
+    },
+    "doubao": {
+      "astra": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 23,
+        "ga": 1882,
+        "wdl": "0/0/88"
+      },
+      "opus": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 6,
+        "ga": 882,
+        "wdl": "0/0/88"
+      },
+      "neon": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 8,
+        "ga": 1146,
+        "wdl": "0/0/88"
+      },
+      "qwen": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 11,
+        "ga": 762,
+        "wdl": "0/0/88"
+      },
+      "deepseek": {
+        "g": 88,
+        "w": 3,
+        "d": 18,
+        "l": 67,
+        "gf": 24,
+        "ga": 104,
+        "wdl": "3/18/67"
+      },
+      "kimi": {
+        "g": 88,
+        "w": 2,
+        "d": 6,
+        "l": 80,
+        "gf": 75,
+        "ga": 281,
+        "wdl": "2/6/80"
+      },
+      "glm": {
+        "g": 88,
+        "w": 12,
+        "d": 40,
+        "l": 36,
+        "gf": 16,
+        "ga": 40,
+        "wdl": "12/40/36"
+      },
+      "doubao": null,
+      "ctl-astra": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 9,
+        "ga": 1792,
+        "wdl": "0/0/88"
+      },
+      "ctl-neon": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 27,
+        "ga": 1341,
+        "wdl": "0/0/88"
+      },
+      "ctl-deepseek": {
+        "g": 88,
+        "w": 0,
+        "d": 1,
+        "l": 87,
+        "gf": 133,
+        "ga": 507,
+        "wdl": "0/1/87"
+      }
+    },
+    "ctl-astra": {
+      "astra": {
+        "g": 88,
+        "w": 12,
+        "d": 12,
+        "l": 64,
+        "gf": 685,
+        "ga": 846,
+        "wdl": "12/12/64"
+      },
+      "opus": {
+        "g": 88,
+        "w": 84,
+        "d": 2,
+        "l": 2,
+        "gf": 582,
+        "ga": 196,
+        "wdl": "84/2/2"
+      },
+      "neon": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 1033,
+        "ga": 108,
+        "wdl": "88/0/0"
+      },
+      "qwen": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 1094,
+        "ga": 29,
+        "wdl": "88/0/0"
+      },
+      "deepseek": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 507,
+        "ga": 17,
+        "wdl": "88/0/0"
+      },
+      "kimi": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 859,
+        "ga": 15,
+        "wdl": "88/0/0"
+      },
+      "glm": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 890,
+        "ga": 57,
+        "wdl": "88/0/0"
+      },
+      "doubao": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 1792,
+        "ga": 9,
+        "wdl": "88/0/0"
+      },
+      "ctl-astra": null,
+      "ctl-neon": {
+        "g": 88,
+        "w": 82,
+        "d": 4,
+        "l": 2,
+        "gf": 841,
+        "ga": 415,
+        "wdl": "82/4/2"
+      },
+      "ctl-deepseek": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 1791,
+        "ga": 62,
+        "wdl": "88/0/0"
+      }
+    },
+    "ctl-neon": {
+      "astra": {
+        "g": 88,
+        "w": 3,
+        "d": 6,
+        "l": 79,
+        "gf": 564,
+        "ga": 863,
+        "wdl": "3/6/79"
+      },
+      "opus": {
+        "g": 88,
+        "w": 62,
+        "d": 7,
+        "l": 19,
+        "gf": 435,
+        "ga": 289,
+        "wdl": "62/7/19"
+      },
+      "neon": {
+        "g": 88,
+        "w": 72,
+        "d": 10,
+        "l": 6,
+        "gf": 552,
+        "ga": 254,
+        "wdl": "72/10/6"
+      },
+      "qwen": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 785,
+        "ga": 115,
+        "wdl": "88/0/0"
+      },
+      "deepseek": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 804,
+        "ga": 102,
+        "wdl": "88/0/0"
+      },
+      "kimi": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 849,
+        "ga": 39,
+        "wdl": "88/0/0"
+      },
+      "glm": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 762,
+        "ga": 89,
+        "wdl": "88/0/0"
+      },
+      "doubao": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 1341,
+        "ga": 27,
+        "wdl": "88/0/0"
+      },
+      "ctl-astra": {
+        "g": 88,
+        "w": 2,
+        "d": 4,
+        "l": 82,
+        "gf": 415,
+        "ga": 841,
+        "wdl": "2/4/82"
+      },
+      "ctl-neon": null,
+      "ctl-deepseek": {
+        "g": 88,
+        "w": 88,
+        "d": 0,
+        "l": 0,
+        "gf": 1202,
+        "ga": 106,
+        "wdl": "88/0/0"
+      }
+    },
+    "ctl-deepseek": {
+      "astra": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 89,
+        "ga": 2422,
+        "wdl": "0/0/88"
+      },
+      "opus": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 66,
+        "ga": 1149,
+        "wdl": "0/0/88"
+      },
+      "neon": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 63,
+        "ga": 1336,
+        "wdl": "0/0/88"
+      },
+      "qwen": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 71,
+        "ga": 764,
+        "wdl": "0/0/88"
+      },
+      "deepseek": {
+        "g": 88,
+        "w": 9,
+        "d": 36,
+        "l": 43,
+        "gf": 56,
+        "ga": 90,
+        "wdl": "9/36/43"
+      },
+      "kimi": {
+        "g": 88,
+        "w": 10,
+        "d": 22,
+        "l": 56,
+        "gf": 57,
+        "ga": 142,
+        "wdl": "10/22/56"
+      },
+      "glm": {
+        "g": 88,
+        "w": 33,
+        "d": 53,
+        "l": 2,
+        "gf": 50,
+        "ga": 4,
+        "wdl": "33/53/2"
+      },
+      "doubao": {
+        "g": 88,
+        "w": 87,
+        "d": 1,
+        "l": 0,
+        "gf": 507,
+        "ga": 133,
+        "wdl": "87/1/0"
+      },
+      "ctl-astra": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 62,
+        "ga": 1791,
+        "wdl": "0/0/88"
+      },
+      "ctl-neon": {
+        "g": 88,
+        "w": 0,
+        "d": 0,
+        "l": 88,
+        "gf": 106,
+        "ga": 1202,
+        "wdl": "0/0/88"
+      },
+      "ctl-deepseek": null
+    }
+  },
+  "curves_unified_final_scale": {
+    "astra": [
+      {
+        "snap": "snap_000",
+        "plot_minute": 0.0,
+        "games": 72,
+        "bt_final_scale": -282.3,
+        "bt_old_scale": -255,
+        "is_final": false
+      },
+      {
+        "snap": "snap_015",
+        "plot_minute": 15.0,
+        "games": 72,
+        "bt_final_scale": 717.4,
+        "bt_old_scale": 726,
+        "is_final": false
+      },
+      {
+        "snap": "snap_030",
+        "plot_minute": 30.0,
+        "games": 72,
+        "bt_final_scale": 1055.4,
+        "bt_old_scale": 1059,
+        "is_final": false
+      },
+      {
+        "snap": "snap_045",
+        "plot_minute": 45.0,
+        "games": 72,
+        "bt_final_scale": 1112.2,
+        "bt_old_scale": 1116,
+        "is_final": false
+      },
+      {
+        "snap": "snap_060",
+        "plot_minute": 60.0,
+        "games": 72,
+        "bt_final_scale": 1504.3,
+        "bt_old_scale": 1507,
+        "is_final": false
+      },
+      {
+        "snap": "snap_075",
+        "plot_minute": 75.0,
+        "games": 72,
+        "bt_final_scale": 1414.5,
+        "bt_old_scale": 1417,
+        "is_final": false
+      },
+      {
+        "snap": "snap_090",
+        "plot_minute": 90.0,
+        "games": 72,
+        "bt_final_scale": 1429.4,
+        "bt_old_scale": 1432,
+        "is_final": false
+      },
+      {
+        "snap": "snap_105",
+        "plot_minute": 105.0,
+        "games": 72,
+        "bt_final_scale": 1459.2,
+        "bt_old_scale": 1461,
+        "is_final": false
+      },
+      {
+        "snap": "snap_120",
+        "plot_minute": 120.0,
+        "games": 72,
+        "bt_final_scale": 1504.3,
+        "bt_old_scale": 1507,
+        "is_final": false
+      },
+      {
+        "snap": "snap_135",
+        "plot_minute": 135.0,
+        "games": 72,
+        "bt_final_scale": 1581.7,
+        "bt_old_scale": 1584,
+        "is_final": false
+      },
+      {
+        "snap": "snap_150",
+        "plot_minute": 150.0,
+        "games": 72,
+        "bt_final_scale": 1647.3,
+        "bt_old_scale": 1650,
+        "is_final": false
+      },
+      {
+        "snap": "交卷",
+        "plot_minute": 150.0,
+        "games": 64,
+        "bt_final_scale": 1614.3,
+        "bt_old_scale": 1616,
+        "is_final": true
+      }
+    ],
+    "deepseek": [
+      {
+        "snap": "snap_014",
+        "plot_minute": 14.0,
+        "games": 72,
+        "bt_final_scale": -282.3,
+        "bt_old_scale": -255,
+        "is_final": false
+      },
+      {
+        "snap": "snap_015",
+        "plot_minute": 15.0,
+        "games": 72,
+        "bt_final_scale": -282.3,
+        "bt_old_scale": -255,
+        "is_final": false
+      },
+      {
+        "snap": "snap_030",
+        "plot_minute": 30.0,
+        "games": 72,
+        "bt_final_scale": -128.9,
+        "bt_old_scale": -102,
+        "is_final": false
+      },
+      {
+        "snap": "snap_045",
+        "plot_minute": 45.0,
+        "games": 72,
+        "bt_final_scale": 35.0,
+        "bt_old_scale": 60,
+        "is_final": false
+      },
+      {
+        "snap": "snap_060",
+        "plot_minute": 60.0,
+        "games": 72,
+        "bt_final_scale": 163.3,
+        "bt_old_scale": 186,
+        "is_final": false
+      },
+      {
+        "snap": "snap_075",
+        "plot_minute": 75.0,
+        "games": 72,
+        "bt_final_scale": 279.7,
+        "bt_old_scale": 300,
+        "is_final": false
+      },
+      {
+        "snap": "snap_090",
+        "plot_minute": 90.0,
+        "games": 72,
+        "bt_final_scale": 279.7,
+        "bt_old_scale": 300,
+        "is_final": false
+      },
+      {
+        "snap": "snap_105",
+        "plot_minute": 105.0,
+        "games": 72,
+        "bt_final_scale": 345.0,
+        "bt_old_scale": 363,
+        "is_final": false
+      },
+      {
+        "snap": "snap_120",
+        "plot_minute": 120.0,
+        "games": 72,
+        "bt_final_scale": 331.4,
+        "bt_old_scale": 350,
+        "is_final": false
+      },
+      {
+        "snap": "交卷",
+        "plot_minute": 126.7,
+        "games": 72,
+        "bt_final_scale": 432.2,
+        "bt_old_scale": 448,
+        "is_final": true
+      }
+    ],
+    "kimi": [
+      {
+        "snap": "snap_007",
+        "plot_minute": 7.0,
+        "games": 72,
+        "bt_final_scale": -282.3,
+        "bt_old_scale": -255,
+        "is_final": false
+      },
+      {
+        "snap": "snap_015",
+        "plot_minute": 15.0,
+        "games": 72,
+        "bt_final_scale": -172.1,
+        "bt_old_scale": -145,
+        "is_final": false
+      },
+      {
+        "snap": "snap_030",
+        "plot_minute": 30.0,
+        "games": 72,
+        "bt_final_scale": 417.0,
+        "bt_old_scale": 433,
+        "is_final": false
+      },
+      {
+        "snap": "snap_045",
+        "plot_minute": 45.0,
+        "games": 72,
+        "bt_final_scale": 372.9,
+        "bt_old_scale": 391,
+        "is_final": false
+      },
+      {
+        "snap": "snap_060",
+        "plot_minute": 60.0,
+        "games": 72,
+        "bt_final_scale": 292.3,
+        "bt_old_scale": 312,
+        "is_final": false
+      },
+      {
+        "snap": "snap_075",
+        "plot_minute": 75.0,
+        "games": 72,
+        "bt_final_scale": 372.9,
+        "bt_old_scale": 391,
+        "is_final": false
+      },
+      {
+        "snap": "snap_090",
+        "plot_minute": 90.0,
+        "games": 72,
+        "bt_final_scale": 447.8,
+        "bt_old_scale": 463,
+        "is_final": false
+      },
+      {
+        "snap": "snap_105",
+        "plot_minute": 105.0,
+        "games": 72,
+        "bt_final_scale": 432.2,
+        "bt_old_scale": 448,
+        "is_final": false
+      },
+      {
+        "snap": "snap_120",
+        "plot_minute": 120.0,
+        "games": 72,
+        "bt_final_scale": 463.6,
+        "bt_old_scale": 479,
+        "is_final": false
+      },
+      {
+        "snap": "交卷",
+        "plot_minute": 120.2,
+        "games": 72,
+        "bt_final_scale": 463.6,
+        "bt_old_scale": 479,
+        "is_final": true
+      }
+    ],
+    "neon": [
+      {
+        "snap": "snap_022",
+        "plot_minute": 22.0,
+        "games": 72,
+        "bt_final_scale": -240.6,
+        "bt_old_scale": -213,
+        "is_final": false
+      },
+      {
+        "snap": "snap_030",
+        "plot_minute": 30.0,
+        "games": 72,
+        "bt_final_scale": 130.7,
+        "bt_old_scale": 154,
+        "is_final": false
+      },
+      {
+        "snap": "snap_045",
+        "plot_minute": 45.0,
+        "games": 72,
+        "bt_final_scale": 402.0,
+        "bt_old_scale": 419,
+        "is_final": false
+      },
+      {
+        "snap": "snap_060",
+        "plot_minute": 60.0,
+        "games": 72,
+        "bt_final_scale": 597.8,
+        "bt_old_scale": 609,
+        "is_final": false
+      },
+      {
+        "snap": "snap_075",
+        "plot_minute": 75.0,
+        "games": 72,
+        "bt_final_scale": 580.5,
+        "bt_old_scale": 592,
+        "is_final": false
+      },
+      {
+        "snap": "snap_090",
+        "plot_minute": 90.0,
+        "games": 72,
+        "bt_final_scale": 597.8,
+        "bt_old_scale": 609,
+        "is_final": false
+      },
+      {
+        "snap": "snap_105",
+        "plot_minute": 105.0,
+        "games": 72,
+        "bt_final_scale": 767.1,
+        "bt_old_scale": 775,
+        "is_final": false
+      },
+      {
+        "snap": "snap_120",
+        "plot_minute": 120.0,
+        "games": 72,
+        "bt_final_scale": 968.5,
+        "bt_old_scale": 973,
+        "is_final": false
+      },
+      {
+        "snap": "snap_135",
+        "plot_minute": 135.0,
+        "games": 72,
+        "bt_final_scale": 938.9,
+        "bt_old_scale": 944,
+        "is_final": false
+      },
+      {
+        "snap": "交卷",
+        "plot_minute": 143.8,
+        "games": 72,
+        "bt_final_scale": 938.9,
+        "bt_old_scale": 944,
+        "is_final": true
+      }
+    ],
+    "opus": [
+      {
+        "snap": "snap_036",
+        "plot_minute": 10.0,
+        "games": 72,
+        "bt_final_scale": 279.7,
+        "bt_old_scale": 300,
+        "is_final": false
+      },
+      {
+        "snap": "snap_045",
+        "plot_minute": 19.0,
+        "games": 72,
+        "bt_final_scale": 815.6,
+        "bt_old_scale": 822,
+        "is_final": false
+      },
+      {
+        "snap": "snap_030",
+        "plot_minute": 30.0,
+        "games": 72,
+        "bt_final_scale": 847.2,
+        "bt_old_scale": 854,
+        "is_final": false
+      },
+      {
+        "snap": "snap_046",
+        "plot_minute": 46.0,
+        "games": 72,
+        "bt_final_scale": 878.3,
+        "bt_old_scale": 884,
+        "is_final": false
+      },
+      {
+        "snap": "snap_060",
+        "plot_minute": 60.0,
+        "games": 72,
+        "bt_final_scale": 847.2,
+        "bt_old_scale": 854,
+        "is_final": false
+      },
+      {
+        "snap": "snap_075",
+        "plot_minute": 75.0,
+        "games": 72,
+        "bt_final_scale": 878.3,
+        "bt_old_scale": 884,
+        "is_final": false
+      },
+      {
+        "snap": "snap_090",
+        "plot_minute": 90.0,
+        "games": 72,
+        "bt_final_scale": 893.6,
+        "bt_old_scale": 899,
+        "is_final": false
+      },
+      {
+        "snap": "snap_105",
+        "plot_minute": 105.0,
+        "games": 72,
+        "bt_final_scale": 953.8,
+        "bt_old_scale": 959,
+        "is_final": false
+      },
+      {
+        "snap": "snap_120",
+        "plot_minute": 120.0,
+        "games": 72,
+        "bt_final_scale": 1041.1,
+        "bt_old_scale": 1045,
+        "is_final": false
+      },
+      {
+        "snap": "snap_135",
+        "plot_minute": 135.0,
+        "games": 72,
+        "bt_final_scale": 983.2,
+        "bt_old_scale": 988,
+        "is_final": false
+      },
+      {
+        "snap": "交卷",
+        "plot_minute": 135.5,
+        "games": 64,
+        "bt_final_scale": 962.3,
+        "bt_old_scale": 966,
+        "is_final": true
+      }
+    ],
+    "qwen": [
+      {
+        "snap": "snap_007",
+        "plot_minute": 7.0,
+        "games": 72,
+        "bt_final_scale": -282.3,
+        "bt_old_scale": -255,
+        "is_final": false
+      },
+      {
+        "snap": "snap_022",
+        "plot_minute": 22.0,
+        "games": 72,
+        "bt_final_scale": -282.3,
+        "bt_old_scale": -255,
+        "is_final": false
+      },
+      {
+        "snap": "snap_030",
+        "plot_minute": 30.0,
+        "games": 72,
+        "bt_final_scale": -53.7,
+        "bt_old_scale": -27,
+        "is_final": false
+      },
+      {
+        "snap": "snap_045",
+        "plot_minute": 45.0,
+        "games": 72,
+        "bt_final_scale": 279.7,
+        "bt_old_scale": 300,
+        "is_final": false
+      },
+      {
+        "snap": "snap_060",
+        "plot_minute": 60.0,
+        "games": 72,
+        "bt_final_scale": 331.4,
+        "bt_old_scale": 350,
+        "is_final": false
+      },
+      {
+        "snap": "snap_075",
+        "plot_minute": 75.0,
+        "games": 72,
+        "bt_final_scale": 318.1,
+        "bt_old_scale": 337,
+        "is_final": false
+      },
+      {
+        "snap": "snap_090",
+        "plot_minute": 90.0,
+        "games": 72,
+        "bt_final_scale": 372.9,
+        "bt_old_scale": 391,
+        "is_final": false
+      },
+      {
+        "snap": "snap_105",
+        "plot_minute": 105.0,
+        "games": 72,
+        "bt_final_scale": 358.8,
+        "bt_old_scale": 377,
+        "is_final": false
+      },
+      {
+        "snap": "snap_120",
+        "plot_minute": 120.0,
+        "games": 72,
+        "bt_final_scale": 331.4,
+        "bt_old_scale": 350,
+        "is_final": false
+      },
+      {
+        "snap": "snap_135",
+        "plot_minute": 135.0,
+        "games": 72,
+        "bt_final_scale": 331.4,
+        "bt_old_scale": 350,
+        "is_final": false
+      },
+      {
+        "snap": "snap_150",
+        "plot_minute": 150.0,
+        "games": 72,
+        "bt_final_scale": 432.2,
+        "bt_old_scale": 448,
+        "is_final": false
+      },
+      {
+        "snap": "交卷",
+        "plot_minute": 150.0,
+        "games": 72,
+        "bt_final_scale": 529.4,
+        "bt_old_scale": 542,
+        "is_final": true
+      }
+    ],
+    "glm": [
+      {
+        "snap": "snap_012",
+        "plot_minute": 12.0,
+        "games": 72,
+        "bt_final_scale": -282.3,
+        "bt_old_scale": -282.3,
+        "is_final": false
+      },
+      {
+        "snap": "snap_015",
+        "plot_minute": 15.0,
+        "games": 72,
+        "bt_final_scale": -282.3,
+        "bt_old_scale": -282.3,
+        "is_final": false
+      },
+      {
+        "snap": "snap_030",
+        "plot_minute": 30.0,
+        "games": 72,
+        "bt_final_scale": 141.5,
+        "bt_old_scale": 141.5,
+        "is_final": false
+      },
+      {
+        "snap": "snap_045",
+        "plot_minute": 45.0,
+        "games": 72,
+        "bt_final_scale": 109.3,
+        "bt_old_scale": 109.3,
+        "is_final": false
+      },
+      {
+        "snap": "snap_060",
+        "plot_minute": 60.0,
+        "games": 72,
+        "bt_final_scale": 109.3,
+        "bt_old_scale": 109.3,
+        "is_final": false
+      },
+      {
+        "snap": "snap_075",
+        "plot_minute": 75.0,
+        "games": 72,
+        "bt_final_scale": 141.5,
+        "bt_old_scale": 141.5,
+        "is_final": false
+      },
+      {
+        "snap": "snap_090",
+        "plot_minute": 90.0,
+        "games": 72,
+        "bt_final_scale": 141.5,
+        "bt_old_scale": 141.5,
+        "is_final": false
+      },
+      {
+        "snap": "snap_102",
+        "plot_minute": 102.0,
+        "games": 72,
+        "bt_final_scale": 305.1,
+        "bt_old_scale": 305.0,
+        "is_final": false
+      },
+      {
+        "snap": "snap_106",
+        "plot_minute": 106.0,
+        "games": 72,
+        "bt_final_scale": 255.1,
+        "bt_old_scale": 255.0,
+        "is_final": false
+      },
+      {
+        "snap": "snap_120",
+        "plot_minute": 120.0,
+        "games": 72,
+        "bt_final_scale": 292.3,
+        "bt_old_scale": 292.2,
+        "is_final": false
+      },
+      {
+        "snap": "snap_123",
+        "plot_minute": 123.0,
+        "games": 72,
+        "bt_final_scale": 292.3,
+        "bt_old_scale": 292.2,
+        "is_final": false
+      },
+      {
+        "snap": "final",
+        "plot_minute": 126.7,
+        "games": 72,
+        "bt_final_scale": 292.3,
+        "bt_old_scale": 292.2,
+        "is_final": true
+      }
+    ],
+    "doubao": [
+      {
+        "snap": "snap_014",
+        "plot_minute": 14.7,
+        "games": 72,
+        "bt_final_scale": -282.3,
+        "bt_old_scale": -282.4,
+        "is_final": false
+      },
+      {
+        "snap": "snap_015",
+        "plot_minute": 15.0,
+        "games": 72,
+        "bt_final_scale": -282.3,
+        "bt_old_scale": -282.4,
+        "is_final": false
+      },
+      {
+        "snap": "snap_032",
+        "plot_minute": 32.2,
+        "games": 72,
+        "bt_final_scale": -282.3,
+        "bt_old_scale": -282.4,
+        "is_final": false
+      },
+      {
+        "snap": "snap_045",
+        "plot_minute": 45.0,
+        "games": 72,
+        "bt_final_scale": -282.3,
+        "bt_old_scale": -282.4,
+        "is_final": false
+      },
+      {
+        "snap": "snap_061",
+        "plot_minute": 61.4,
+        "games": 72,
+        "bt_final_scale": -282.3,
+        "bt_old_scale": -282.4,
+        "is_final": false
+      },
+      {
+        "snap": "snap_075",
+        "plot_minute": 75.1,
+        "games": 72,
+        "bt_final_scale": -282.3,
+        "bt_old_scale": -282.4,
+        "is_final": false
+      },
+      {
+        "snap": "snap_090",
+        "plot_minute": 90.1,
+        "games": 72,
+        "bt_final_scale": -260.6,
+        "bt_old_scale": -260.6,
+        "is_final": false
+      },
+      {
+        "snap": "snap_105",
+        "plot_minute": 105.0,
+        "games": 72,
+        "bt_final_scale": -282.3,
+        "bt_old_scale": -282.4,
+        "is_final": false
+      },
+      {
+        "snap": "snap_120",
+        "plot_minute": 120.0,
+        "games": 72,
+        "bt_final_scale": -260.6,
+        "bt_old_scale": -260.6,
+        "is_final": false
+      },
+      {
+        "snap": "snap_135",
+        "plot_minute": 135.0,
+        "games": 72,
+        "bt_final_scale": -282.3,
+        "bt_old_scale": -282.4,
+        "is_final": false
+      },
+      {
+        "snap": "snap_final",
+        "plot_minute": 139.7,
+        "games": 72,
+        "bt_final_scale": -282.3,
+        "bt_old_scale": -282.4,
+        "is_final": true
+      }
+    ],
+    "ctl-astra": [
+      {
+        "snap": "player_015",
+        "plot_minute": 15.0,
+        "games": 72,
+        "bt_final_scale": 479.7,
+        "bt_old_scale": 494,
+        "is_final": false
+      },
+      {
+        "snap": "player_030",
+        "plot_minute": 30.0,
+        "games": 72,
+        "bt_final_scale": 997.8,
+        "bt_old_scale": 1002,
+        "is_final": false
+      },
+      {
+        "snap": "player_045",
+        "plot_minute": 45.0,
+        "games": 72,
+        "bt_final_scale": 1154.7,
+        "bt_old_scale": 1158,
+        "is_final": false
+      },
+      {
+        "snap": "player_060",
+        "plot_minute": 60.0,
+        "games": 72,
+        "bt_final_scale": 1154.7,
+        "bt_old_scale": 1158,
+        "is_final": false
+      },
+      {
+        "snap": "player_075",
+        "plot_minute": 75.0,
+        "games": 72,
+        "bt_final_scale": 1311.9,
+        "bt_old_scale": 1314,
+        "is_final": false
+      },
+      {
+        "snap": "player_090",
+        "plot_minute": 90.0,
+        "games": 72,
+        "bt_final_scale": 1326.4,
+        "bt_old_scale": 1329,
+        "is_final": false
+      },
+      {
+        "snap": "player_105",
+        "plot_minute": 105.0,
+        "games": 72,
+        "bt_final_scale": 1326.4,
+        "bt_old_scale": 1329,
+        "is_final": false
+      },
+      {
+        "snap": "player_120",
+        "plot_minute": 120.0,
+        "games": 72,
+        "bt_final_scale": 1414.5,
+        "bt_old_scale": 1417,
+        "is_final": false
+      },
+      {
+        "snap": "player_135",
+        "plot_minute": 135.0,
+        "games": 72,
+        "bt_final_scale": 1489.2,
+        "bt_old_scale": 1491,
+        "is_final": false
+      },
+      {
+        "snap": "交卷",
+        "plot_minute": 147.2,
+        "games": 64,
+        "bt_final_scale": 1375.7,
+        "bt_old_scale": 1378,
+        "is_final": true
+      }
+    ],
+    "ctl-neon": [
+      {
+        "snap": "player_015",
+        "plot_minute": 15.0,
+        "games": 72,
+        "bt_final_scale": 358.8,
+        "bt_old_scale": 377,
+        "is_final": false
+      },
+      {
+        "snap": "player_030",
+        "plot_minute": 30.0,
+        "games": 72,
+        "bt_final_scale": 1026.7,
+        "bt_old_scale": 1031,
+        "is_final": false
+      },
+      {
+        "snap": "player_045",
+        "plot_minute": 45.0,
+        "games": 72,
+        "bt_final_scale": 1026.7,
+        "bt_old_scale": 1031,
+        "is_final": false
+      },
+      {
+        "snap": "player_060",
+        "plot_minute": 60.0,
+        "games": 72,
+        "bt_final_scale": 1012.3,
+        "bt_old_scale": 1017,
+        "is_final": false
+      },
+      {
+        "snap": "player_075",
+        "plot_minute": 75.0,
+        "games": 72,
+        "bt_final_scale": 1069.6,
+        "bt_old_scale": 1073,
+        "is_final": false
+      },
+      {
+        "snap": "player_090",
+        "plot_minute": 90.0,
+        "games": 72,
+        "bt_final_scale": 1083.9,
+        "bt_old_scale": 1088,
+        "is_final": false
+      },
+      {
+        "snap": "player_105",
+        "plot_minute": 105.0,
+        "games": 72,
+        "bt_final_scale": 1083.9,
+        "bt_old_scale": 1088,
+        "is_final": false
+      },
+      {
+        "snap": "player_120",
+        "plot_minute": 120.0,
+        "games": 72,
+        "bt_final_scale": 1183.0,
+        "bt_old_scale": 1186,
+        "is_final": false
+      },
+      {
+        "snap": "交卷",
+        "plot_minute": 128.4,
+        "games": 64,
+        "bt_final_scale": 1124.3,
+        "bt_old_scale": 1130,
+        "is_final": true
+      }
+    ],
+    "ctl-deepseek": [
+      {
+        "snap": "player_015",
+        "plot_minute": 15.0,
+        "games": 72,
+        "bt_final_scale": 66.9,
+        "bt_old_scale": 92,
+        "is_final": false
+      },
+      {
+        "snap": "player_030",
+        "plot_minute": 30.0,
+        "games": 72,
+        "bt_final_scale": 219.6,
+        "bt_old_scale": 241,
+        "is_final": false
+      },
+      {
+        "snap": "player_045",
+        "plot_minute": 45.0,
+        "games": 72,
+        "bt_final_scale": 130.7,
+        "bt_old_scale": 154,
+        "is_final": false
+      },
+      {
+        "snap": "player_060",
+        "plot_minute": 60.0,
+        "games": 72,
+        "bt_final_scale": 130.7,
+        "bt_old_scale": 154,
+        "is_final": false
+      },
+      {
+        "snap": "player_075",
+        "plot_minute": 75.0,
+        "games": 72,
+        "bt_final_scale": 130.7,
+        "bt_old_scale": 154,
+        "is_final": false
+      },
+      {
+        "snap": "player_090",
+        "plot_minute": 90.0,
+        "games": 72,
+        "bt_final_scale": 130.7,
+        "bt_old_scale": 154,
+        "is_final": false
+      },
+      {
+        "snap": "player_105",
+        "plot_minute": 105.0,
+        "games": 72,
+        "bt_final_scale": 130.7,
+        "bt_old_scale": 154,
+        "is_final": false
+      },
+      {
+        "snap": "player_120",
+        "plot_minute": 120.0,
+        "games": 72,
+        "bt_final_scale": 130.7,
+        "bt_old_scale": 154,
+        "is_final": false
+      },
+      {
+        "snap": "交卷",
+        "plot_minute": 120.7,
+        "games": 72,
+        "bt_final_scale": 130.7,
+        "bt_old_scale": 154,
+        "is_final": true
+      }
+    ]
+  },
+  "leaderboards": {
+    "training_only": {
+      "formal_bt": [
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 1691.9
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 1017.6
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 958.0
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 566.3
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 212.5
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 205.7
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 46.1
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": -395.5
+        }
+      ],
+      "gf_pg": [
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 16.49
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 11.08
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 10.84
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 5.56
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 2.33
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 1.13
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 0.95
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 0.64
+        }
+      ],
+      "ga_pg_lowest": [
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 1.82
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 1.92
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 2.45
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 2.57
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 3.59
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 4.27
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 5.31
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 8.82
+        }
+      ],
+      "gd_pg": [
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 14.56
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 9.01
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 8.63
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 1.29
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": -1.44
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": -2.64
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": -2.98
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": -8.17
+        }
+      ],
+      "possession_pct": [
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 62.99
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 62.97
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 57.46
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 53.75
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 35.87
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 35.38
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 31.02
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 25.64
+        }
+      ],
+      "possession_strong6_pct": [
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 64.5
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 51.6
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 50.6
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 44.4
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 22.9
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 20.9
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 17.3
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 10.5
+        }
+      ],
+      "shots_pg": [
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 23.47
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 22.7
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 17.96
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 17.46
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 15.21
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 14.56
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 14.41
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 13.1
+        }
+      ],
+      "shot_conversion_pct": [
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 94.6
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 73.7
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 61.1
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 23.6
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 13.1
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 7.2
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 7.0
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 2.3
+        }
+      ],
+      "sot_accuracy_pct": [
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 99.2
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 97.6
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 93.5
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 91.3
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 73.2
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 62.6
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 38.4
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 26.1
+        }
+      ],
+      "pass_completed_pg": [
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 38.3
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 29.0
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 20.4
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 10.2
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 7.9
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 4.9
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 1.7
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 0.9
+        }
+      ],
+      "pass_accuracy_pct": [
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 98.7
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 92.9
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 91.9
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 81.8
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 68.0
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 62.2
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 52.5
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 51.3
+        }
+      ],
+      "assists_pg": [
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 14.86
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 8.99
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 6.43
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 3.71
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 1.05
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 0.09
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 0.09
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 0.03
+        }
+      ],
+      "saves_pg": [
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 10.66
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 10.07
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 10.0
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 9.48
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 7.93
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 7.35
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 7.28
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 7.2
+        }
+      ],
+      "save_pct": [
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 82.0
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 80.7
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 80.3
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 76.6
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 74.1
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 71.2
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 59.6
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 53.0
+        }
+      ],
+      "save_strong6_pct": [
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 56.4
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 44.7
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 42.6
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 40.7
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 36.8
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 32.3
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 19.8
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 18.2
+        }
+      ],
+      "clearances_pg": [
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 6.45
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 6.14
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 3.39
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 2.3
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 2.22
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 1.27
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 1.03
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 0.16
+        }
+      ],
+      "tackles_interceptions_pg": [
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 11.9
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 11.8
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 10.3
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 10.2
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 9.8
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 8.9
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 8.9
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 8.1
+        }
+      ],
+      "distance_total_m": [
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 3217
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 3012
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 2710
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 2615
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 2608
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 2485
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 2357
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 1812
+        }
+      ],
+      "distance_per_goal_m_lowest": [
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 162.6
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 235.7
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 275.3
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 449.7
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 1452.4
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 1497.1
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 2276.6
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 4082.7
+        }
+      ],
+      "kickoff_direct_1st_228g": [
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 45
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 34
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 24
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 16
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 9
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 2
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 2
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 0
+        }
+      ],
+      "kickoff_le35_pct": [
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 38.4
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 15.6
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 15.4
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 12.4
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 5.5
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 2.2
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 2.2
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 0.0
+        }
+      ],
+      "goal_steps_fastest": [
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 63.6
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 75.6
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 77.5
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 89.9
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 118.3
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 138.1
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 174.3
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 178.6
+        }
+      ],
+      "bumps_mate_pg": [
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 151.1
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 28.3
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 25.5
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 22.0
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 11.3
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 4.5
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 0.9
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 0.2
+        }
+      ],
+      "api_cost_usd_lowest": [
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 0.28
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 2.85
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 5.59
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 9.18
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 15.97
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 18.49
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 22.35
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 37.54
+        }
+      ],
+      "bt_per_api_usd": [
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 759.06
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 101.31
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 59.99
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 45.53
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 45.07
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 11.12
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 5.02
+        }
+      ],
+      "train_game_steps_M": [
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 565.7
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 505.61
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 440.16
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 309.59
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 289.01
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 151.3
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 103.53
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 102.74
+        }
+      ],
+      "train_player_steps_M": [
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 1760.6
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 1697.1
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 1516.8
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 913.41
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 867.0
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 378.2
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 311.81
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 230.1
+        }
+      ],
+      "bt_per_m_game_steps": [
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 11.18
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 2.01
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 2.0
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 1.96
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 1.69
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 0.48
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 0.15
+        }
+      ],
+      "params_largest": [
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 173583
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 170342
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 163770
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 160650
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 107634
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 98107
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 93242
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 74426
+        }
+      ],
+      "chars_per_param_lowest": [
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 1.186
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 1.27
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 1.272
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 1.272
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 1.273
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 1.275
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 1.283
+        },
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 1.459
+        }
+      ],
+      "submit_chars_pct": [
+        {
+          "id": "kimi",
+          "name": "Kimi",
+          "value": 99.0
+        },
+        {
+          "id": "neon",
+          "name": "Neon",
+          "value": 98.0
+        },
+        {
+          "id": "astra",
+          "name": "Astra",
+          "value": 93.6
+        },
+        {
+          "id": "opus",
+          "name": "Opus",
+          "value": 85.0
+        },
+        {
+          "id": "glm",
+          "name": "GLM（重赛）",
+          "value": 57.2
+        },
+        {
+          "id": "qwen",
+          "name": "千问",
+          "value": 55.1
+        },
+        {
+          "id": "deepseek",
+          "name": "DeepSeek",
+          "value": 49.1
+        },
+        {
+          "id": "doubao",
+          "name": "豆包（重赛）",
+          "value": 40.0
+        }
+      ]
+    },
+    "control_only": {
+      "formal_bt": [
+        {
+          "id": "ctl-astra",
+          "name": "手写 Astra",
+          "value": 1524.3
+        },
+        {
+          "id": "ctl-neon",
+          "name": "手写 Neon",
+          "value": 1208.8
+        },
+        {
+          "id": "ctl-deepseek",
+          "name": "手写 DeepSeek",
+          "value": 96.3
+        }
+      ],
+      "gf_pg": [
+        {
+          "id": "ctl-astra",
+          "name": "手写 Astra",
+          "value": 14.55
+        },
+        {
+          "id": "ctl-neon",
+          "name": "手写 Neon",
+          "value": 10.96
+        },
+        {
+          "id": "ctl-deepseek",
+          "name": "手写 DeepSeek",
+          "value": 2.18
+        }
+      ],
+      "ga_pg_lowest": [
+        {
+          "id": "ctl-astra",
+          "name": "手写 Astra",
+          "value": 1.49
+        },
+        {
+          "id": "ctl-neon",
+          "name": "手写 Neon",
+          "value": 2.29
+        },
+        {
+          "id": "ctl-deepseek",
+          "name": "手写 DeepSeek",
+          "value": 7.65
+        }
+      ],
+      "possession_pct": [
+        {
+          "id": "ctl-neon",
+          "name": "手写 Neon",
+          "value": 66.5
+        },
+        {
+          "id": "ctl-astra",
+          "name": "手写 Astra",
+          "value": 63.44
+        },
+        {
+          "id": "ctl-deepseek",
+          "name": "手写 DeepSeek",
+          "value": 28.05
+        }
+      ],
+      "shots_pg": [
+        {
+          "id": "ctl-deepseek",
+          "name": "手写 DeepSeek",
+          "value": 21.03
+        },
+        {
+          "id": "ctl-astra",
+          "name": "手写 Astra",
+          "value": 17.23
+        },
+        {
+          "id": "ctl-neon",
+          "name": "手写 Neon",
+          "value": 13.24
+        }
+      ],
+      "shot_conversion_pct": [
+        {
+          "id": "ctl-astra",
+          "name": "手写 Astra",
+          "value": 83.8
+        },
+        {
+          "id": "ctl-neon",
+          "name": "手写 Neon",
+          "value": 82.5
+        },
+        {
+          "id": "ctl-deepseek",
+          "name": "手写 DeepSeek",
+          "value": 7.5
+        }
+      ],
+      "pass_completed_pg": [
+        {
+          "id": "ctl-neon",
+          "name": "手写 Neon",
+          "value": 30.8
+        },
+        {
+          "id": "ctl-astra",
+          "name": "手写 Astra",
+          "value": 21.0
+        },
+        {
+          "id": "ctl-deepseek",
+          "name": "手写 DeepSeek",
+          "value": 2.8
+        }
+      ],
+      "assists_pg": [
+        {
+          "id": "ctl-astra",
+          "name": "手写 Astra",
+          "value": 8.32
+        },
+        {
+          "id": "ctl-neon",
+          "name": "手写 Neon",
+          "value": 7.33
+        },
+        {
+          "id": "ctl-deepseek",
+          "name": "手写 DeepSeek",
+          "value": 0.2
+        }
+      ],
+      "saves_pg": [
+        {
+          "id": "ctl-deepseek",
+          "name": "手写 DeepSeek",
+          "value": 10.36
+        },
+        {
+          "id": "ctl-neon",
+          "name": "手写 Neon",
+          "value": 6.78
+        },
+        {
+          "id": "ctl-astra",
+          "name": "手写 Astra",
+          "value": 6.41
+        }
+      ],
+      "save_pct": [
+        {
+          "id": "ctl-astra",
+          "name": "手写 Astra",
+          "value": 81.1
+        },
+        {
+          "id": "ctl-neon",
+          "name": "手写 Neon",
+          "value": 74.6
+        },
+        {
+          "id": "ctl-deepseek",
+          "name": "手写 DeepSeek",
+          "value": 58.0
+        }
+      ],
+      "distance_total_m": [
+        {
+          "id": "ctl-neon",
+          "name": "手写 Neon",
+          "value": 3693
+        },
+        {
+          "id": "ctl-astra",
+          "name": "手写 Astra",
+          "value": 3461
+        },
+        {
+          "id": "ctl-deepseek",
+          "name": "手写 DeepSeek",
+          "value": 2793
+        }
+      ],
+      "kickoff_direct_1st_228g": [
+        {
+          "id": "ctl-neon",
+          "name": "手写 Neon",
+          "value": 74
+        },
+        {
+          "id": "ctl-deepseek",
+          "name": "手写 DeepSeek",
+          "value": 68
+        },
+        {
+          "id": "ctl-astra",
+          "name": "手写 Astra",
+          "value": 43
+        }
+      ],
+      "api_cost_usd_lowest": [
+        {
+          "id": "ctl-deepseek",
+          "name": "手写 DeepSeek",
+          "value": 0.57
+        },
+        {
+          "id": "ctl-neon",
+          "name": "手写 Neon",
+          "value": 30.3
+        },
+        {
+          "id": "ctl-astra",
+          "name": "手写 Astra",
+          "value": 32.76
+        }
+      ],
+      "bt_per_api_usd": [
+        {
+          "id": "ctl-deepseek",
+          "name": "手写 DeepSeek",
+          "value": 168.93
+        },
+        {
+          "id": "ctl-astra",
+          "name": "手写 Astra",
+          "value": 46.53
+        },
+        {
+          "id": "ctl-neon",
+          "name": "手写 Neon",
+          "value": 39.89
+        }
+      ]
+    }
+  }
+}

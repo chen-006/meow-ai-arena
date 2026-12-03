@@ -1,0 +1,101 @@
+{
+  "astra": {
+    "src": "bots/astra/player.cpp",
+    "total_chars": 245293,
+    "budget_pct": 93.6,
+    "code_chars": 50685,
+    "b85_pure_chars": 194300,
+    "params": 163770,
+    "chars_per_param": 1.186,
+    "huffman": true,
+    "fp16_2d_params": 0,
+    "unused_tensors": []
+  },
+  "opus": {
+    "src": "bots/opus/player.cpp",
+    "total_chars": 222897,
+    "budget_pct": 85.0,
+    "code_chars": 18607,
+    "b85_pure_chars": 203970,
+    "params": 160650,
+    "chars_per_param": 1.27,
+    "huffman": false,
+    "fp16_2d_params": 0,
+    "unused_tensors": []
+  },
+  "neon": {
+    "src": "bots/neon/player.cpp",
+    "total_chars": 257008,
+    "budget_pct": 98.0,
+    "code_chars": 33903,
+    "b85_pure_chars": 222755,
+    "params": 173583,
+    "chars_per_param": 1.283,
+    "huffman": false,
+    "fp16_2d_params": 0,
+    "unused_tensors": []
+  },
+  "kimi": {
+    "src": "bots/kimi_中断时_120分钟/player.cpp",
+    "total_chars": 259513,
+    "budget_pct": 99.0,
+    "code_chars": 10549,
+    "b85_pure_chars": 248575,
+    "params": 170342,
+    "chars_per_param": 1.459,
+    "huffman": false,
+    "fp16_2d_params": 26112,
+    "unused_tensors": []
+  },
+  "glm": {
+    "src": "bots/glm_中断时_138分钟/player.cpp",
+    "total_chars": 138636,
+    "budget_pct": 52.9,
+    "code_chars": 8737,
+    "b85_pure_chars": 129690,
+    "params": 101970,
+    "chars_per_param": 1.272,
+    "huffman": false,
+    "fp16_2d_params": 0,
+    "unused_tensors": []
+  },
+  "qwen": {
+    "src": "bots/qwen/player.cpp",
+    "total_chars": 144314,
+    "budget_pct": 55.1,
+    "code_chars": 19336,
+    "b85_pure_chars": 124775,
+    "params": 98107,
+    "chars_per_param": 1.272,
+    "huffman": false,
+    "fp16_2d_params": 0,
+    "unused_tensors": [
+      "bv",
+      "wv"
+    ]
+  },
+  "doubao": {
+    "src": "bots/doubao/player.cpp",
+    "total_chars": 128342,
+    "budget_pct": 49.0,
+    "code_chars": 9458,
+    "b85_pure_chars": 118690,
+    "params": 93242,
+    "chars_per_param": 1.273,
+    "huffman": false,
+    "fp16_2d_params": 0,
+    "unused_tensors": []
+  },
+  "deepseek": {
+    "src": "bots/deepseek/player.cpp",
+    "total_chars": 128712,
+    "budget_pct": 49.1,
+    "code_chars": 9828,
+    "b85_pure_chars": 118690,
+    "params": 93242,
+    "chars_per_param": 1.273,
+    "huffman": false,
+    "fp16_2d_params": 0,
+    "unused_tensors": []
+  }
+}

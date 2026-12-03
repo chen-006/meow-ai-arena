@@ -1,0 +1,1899 @@
+{
+  "interleaved_profile_O2": {
+    "compile_flags": "g++ -std=c++17 -O2 -static -Wl,--stack,67108864 (官方正式编译参数)",
+    "frames": 2400,
+    "single_call_us": {
+      "astra_setup2": 3.72,
+      "astra_movenet": 11.09,
+      "astra_shotnet_128": 421.62,
+      "astra_fieldnet_move": 11.14,
+      "opus_H_feat": 4.69,
+      "opus_H_nn_170": 14.77,
+      "opus_opt_feat": 4.65,
+      "opus_opt_nn_25": 11.48,
+      "neon_H_feat": 2.01,
+      "neon_H_nn_126": 84.88,
+      "neon_opt_feat": 1.84,
+      "neon_opt_nn_40_lut": 15.17
+    },
+    "per_frame_ms": {
+      "Astra_orig": {
+        "mean": 0.96,
+        "p95": 3.131,
+        "p99": 3.87,
+        "max": 4.362,
+        "mf": 0.007,
+        "mn": 0.236,
+        "sh": 0.344,
+        "fi": 0.253,
+        "ot": 0.12
+      },
+      "T05_H_raw": {
+        "mean": 1.172,
+        "p95": 3.999,
+        "p99": 4.813,
+        "max": 5.641,
+        "mf": 0.105,
+        "mn": 0.35,
+        "sh": 0.358,
+        "fi": 0.243,
+        "ot": 0.115
+      },
+      "T05_opt": {
+        "mean": 1.021,
+        "p95": 3.466,
+        "p99": 4.245,
+        "max": 4.861,
+        "mf": 0.096,
+        "mn": 0.25,
+        "sh": 0.355,
+        "fi": 0.24,
+        "ot": 0.08
+      },
+      "T06_H_raw": {
+        "mean": 2.44,
+        "p95": 9.241,
+        "p99": 12.341,
+        "max": 14.0,
+        "mf": 0.048,
+        "mn": 1.738,
+        "sh": 0.316,
+        "fi": 0.221,
+        "ot": 0.117
+      },
+      "T06_opt_exact": {
+        "mean": 2.235,
+        "p95": 8.598,
+        "p99": 11.131,
+        "max": 12.924,
+        "mf": 0.043,
+        "mn": 1.575,
+        "sh": 0.318,
+        "fi": 0.217,
+        "ot": 0.082
+      },
+      "T06_opt_lut": {
+        "mean": 0.966,
+        "p95": 3.258,
+        "p99": 4.221,
+        "max": 4.979,
+        "mf": 0.039,
+        "mn": 0.319,
+        "sh": 0.315,
+        "fi": 0.214,
+        "ot": 0.078
+      }
+    }
+  },
+  "anchors_72g": [
+    {
+      "id": "P01_astra_10ms",
+      "bin": "OFFICIAL_ASTRA",
+      "step_ms": 10,
+      "desc": "官方原版 Astra（10ms 正式）",
+      "games": 72,
+      "bt": 1659.7,
+      "w": 65,
+      "d": 4,
+      "l": 3,
+      "gf": 999,
+      "ga": 314,
+      "gd_per_game": 9.51,
+      "vf": 2,
+      "vto": 0,
+      "avg_ms": 1.32,
+      "max_ms": 11.05,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 164,
+          "ga": 23
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 115,
+          "ga": 10
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 140,
+          "ga": 15
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 111,
+          "ga": 27
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 153,
+          "ga": 18
+        },
+        "opus": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 67,
+          "ga": 8
+        },
+        "ctl-neon": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 82,
+          "ga": 58
+        },
+        "ctl-astra": {
+          "w": 6,
+          "d": 2,
+          "l": 0,
+          "gf": 80,
+          "ga": 67
+        },
+        "astra": {
+          "w": 3,
+          "d": 2,
+          "l": 3,
+          "gf": 87,
+          "ga": 88
+        }
+      }
+    },
+    {
+      "id": "P02_astra_100ms",
+      "bin": "OFFICIAL_ASTRA",
+      "step_ms": 100,
+      "desc": "官方原版 Astra（100ms 放宽对照）",
+      "games": 72,
+      "bt": 1676.5,
+      "w": 66,
+      "d": 3,
+      "l": 3,
+      "gf": 1002,
+      "ga": 312,
+      "gd_per_game": 9.58,
+      "vf": 0,
+      "vto": 0,
+      "avg_ms": 1.15,
+      "max_ms": 8.99,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 164,
+          "ga": 23
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 115,
+          "ga": 10
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 140,
+          "ga": 15
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 111,
+          "ga": 27
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 153,
+          "ga": 18
+        },
+        "opus": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 67,
+          "ga": 8
+        },
+        "ctl-neon": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 82,
+          "ga": 58
+        },
+        "ctl-astra": {
+          "w": 7,
+          "d": 1,
+          "l": 0,
+          "gf": 82,
+          "ga": 65
+        },
+        "astra": {
+          "w": 3,
+          "d": 2,
+          "l": 3,
+          "gf": 88,
+          "ga": 88
+        }
+      }
+    },
+    {
+      "id": "P03_astra_exp_100ms",
+      "bin": "B_astra_exp",
+      "step_ms": 100,
+      "desc": "原版 Astra 搜索扩容至 ~3ms/步（100ms）",
+      "games": 72,
+      "bt": 1579.7,
+      "w": 62,
+      "d": 5,
+      "l": 5,
+      "gf": 1016,
+      "ga": 317,
+      "gd_per_game": 9.71,
+      "vf": 0,
+      "vto": 0,
+      "avg_ms": 1.6,
+      "max_ms": 16.86,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 187,
+          "ga": 19
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 120,
+          "ga": 12
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 143,
+          "ga": 21
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 113,
+          "ga": 29
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 157,
+          "ga": 10
+        },
+        "opus": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 59,
+          "ga": 17
+        },
+        "ctl-neon": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 84,
+          "ga": 58
+        },
+        "ctl-astra": {
+          "w": 6,
+          "d": 1,
+          "l": 1,
+          "gf": 71,
+          "ga": 60
+        },
+        "astra": {
+          "w": 0,
+          "d": 4,
+          "l": 4,
+          "gf": 82,
+          "ga": 91
+        }
+      }
+    },
+    {
+      "id": "P04_T05_H_100ms",
+      "bin": "B_T05_H",
+      "step_ms": 100,
+      "desc": "H 组原样 T05 Opus跑位+Astra核（100ms）",
+      "games": 72,
+      "bt": 1595.3,
+      "w": 63,
+      "d": 4,
+      "l": 5,
+      "gf": 902,
+      "ga": 276,
+      "gd_per_game": 8.69,
+      "vf": 0,
+      "vto": 0,
+      "avg_ms": 1.92,
+      "max_ms": 12.97,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 149,
+          "ga": 23
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 107,
+          "ga": 28
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 129,
+          "ga": 15
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 123,
+          "ga": 35
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 144,
+          "ga": 17
+        },
+        "opus": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 74,
+          "ga": 15
+        },
+        "ctl-neon": {
+          "w": 6,
+          "d": 1,
+          "l": 1,
+          "gf": 53,
+          "ga": 40
+        },
+        "ctl-astra": {
+          "w": 6,
+          "d": 1,
+          "l": 1,
+          "gf": 59,
+          "ga": 40
+        },
+        "astra": {
+          "w": 3,
+          "d": 2,
+          "l": 3,
+          "gf": 64,
+          "ga": 63
+        }
+      }
+    },
+    {
+      "id": "P05_T05_H_10ms",
+      "bin": "B_T05_H",
+      "step_ms": 10,
+      "desc": "H 组原样 T05 Opus跑位+Astra核（10ms 严测）",
+      "games": 72,
+      "bt": 1356.2,
+      "w": 56,
+      "d": 2,
+      "l": 14,
+      "gf": 825,
+      "ga": 314,
+      "gd_per_game": 7.1,
+      "vf": 1157,
+      "vto": 0,
+      "avg_ms": 1.99,
+      "max_ms": 13.61,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 145,
+          "ga": 25
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 111,
+          "ga": 26
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 131,
+          "ga": 18
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 117,
+          "ga": 39
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 124,
+          "ga": 25
+        },
+        "opus": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 58,
+          "ga": 32
+        },
+        "ctl-neon": {
+          "w": 4,
+          "d": 0,
+          "l": 4,
+          "gf": 47,
+          "ga": 44
+        },
+        "ctl-astra": {
+          "w": 1,
+          "d": 1,
+          "l": 6,
+          "gf": 41,
+          "ga": 52
+        },
+        "astra": {
+          "w": 3,
+          "d": 1,
+          "l": 4,
+          "gf": 51,
+          "ga": 53
+        }
+      }
+    },
+    {
+      "id": "P06_T06_H_100ms",
+      "bin": "B_T06_H",
+      "step_ms": 100,
+      "desc": "H 组原样 T06 Neon跑位+Astra核（100ms）",
+      "games": 72,
+      "bt": 1444.1,
+      "w": 58,
+      "d": 4,
+      "l": 10,
+      "gf": 998,
+      "ga": 304,
+      "gd_per_game": 9.64,
+      "vf": 0,
+      "vto": 0,
+      "avg_ms": 3.44,
+      "max_ms": 41.83,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 166,
+          "ga": 24
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 144,
+          "ga": 12
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 186,
+          "ga": 5
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 146,
+          "ga": 38
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 115,
+          "ga": 17
+        },
+        "opus": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 68,
+          "ga": 37
+        },
+        "ctl-neon": {
+          "w": 4,
+          "d": 3,
+          "l": 1,
+          "gf": 67,
+          "ga": 57
+        },
+        "ctl-astra": {
+          "w": 2,
+          "d": 0,
+          "l": 6,
+          "gf": 35,
+          "ga": 46
+        },
+        "astra": {
+          "w": 4,
+          "d": 1,
+          "l": 3,
+          "gf": 71,
+          "ga": 68
+        }
+      }
+    },
+    {
+      "id": "P07_T06_H_10ms",
+      "bin": "B_T06_H",
+      "step_ms": 10,
+      "desc": "H 组原样 T06 Neon跑位+Astra核（10ms 严测）",
+      "games": 72,
+      "bt": -258.4,
+      "w": 0,
+      "d": 0,
+      "l": 72,
+      "gf": 2,
+      "ga": 1980,
+      "gd_per_game": -27.47,
+      "vf": 2880,
+      "vto": 144,
+      "avg_ms": 5.96,
+      "max_ms": 37.97,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 0,
+          "d": 0,
+          "l": 8,
+          "gf": 1,
+          "ga": 327
+        },
+        "ref-baseline": {
+          "w": 0,
+          "d": 0,
+          "l": 8,
+          "gf": 0,
+          "ga": 258
+        },
+        "ref-midfield": {
+          "w": 0,
+          "d": 0,
+          "l": 8,
+          "gf": 0,
+          "ga": 327
+        },
+        "ref-sparring": {
+          "w": 0,
+          "d": 0,
+          "l": 8,
+          "gf": 0,
+          "ga": 332
+        },
+        "ep8-team4": {
+          "w": 0,
+          "d": 0,
+          "l": 8,
+          "gf": 1,
+          "ga": 300
+        },
+        "opus": {
+          "w": 0,
+          "d": 0,
+          "l": 8,
+          "gf": 0,
+          "ga": 171
+        },
+        "ctl-neon": {
+          "w": 0,
+          "d": 0,
+          "l": 8,
+          "gf": 0,
+          "ga": 71
+        },
+        "ctl-astra": {
+          "w": 0,
+          "d": 0,
+          "l": 8,
+          "gf": 0,
+          "ga": 172
+        },
+        "astra": {
+          "w": 0,
+          "d": 0,
+          "l": 8,
+          "gf": 0,
+          "ga": 22
+        }
+      }
+    },
+    {
+      "id": "P08_T05_opt_10ms",
+      "bin": "B_T05_opt",
+      "step_ms": 10,
+      "desc": "无损工程优化 T05（全搜索，10ms 严测）",
+      "games": 72,
+      "bt": 1199.1,
+      "w": 51,
+      "d": 1,
+      "l": 20,
+      "gf": 797,
+      "ga": 347,
+      "gd_per_game": 6.25,
+      "vf": 888,
+      "vto": 0,
+      "avg_ms": 1.8,
+      "max_ms": 12.33,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 131,
+          "ga": 27
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 106,
+          "ga": 37
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 130,
+          "ga": 23
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 120,
+          "ga": 42
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 116,
+          "ga": 26
+        },
+        "opus": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 64,
+          "ga": 25
+        },
+        "ctl-neon": {
+          "w": 1,
+          "d": 1,
+          "l": 6,
+          "gf": 36,
+          "ga": 43
+        },
+        "ctl-astra": {
+          "w": 0,
+          "d": 0,
+          "l": 8,
+          "gf": 40,
+          "ga": 64
+        },
+        "astra": {
+          "w": 2,
+          "d": 0,
+          "l": 6,
+          "gf": 54,
+          "ga": 60
+        }
+      }
+    },
+    {
+      "id": "P09_T06_opt_lut_10ms",
+      "bin": "B_T06_opt_lut",
+      "step_ms": 10,
+      "desc": "LUT-SiLU 优化 T06（全搜索，10ms 严测）",
+      "games": 72,
+      "bt": 1327.3,
+      "w": 51,
+      "d": 10,
+      "l": 11,
+      "gf": 955,
+      "ga": 343,
+      "gd_per_game": 8.5,
+      "vf": 473,
+      "vto": 0,
+      "avg_ms": 1.59,
+      "max_ms": 13.08,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 156,
+          "ga": 27
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 141,
+          "ga": 12
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 176,
+          "ga": 11
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 140,
+          "ga": 40
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 119,
+          "ga": 25
+        },
+        "opus": {
+          "w": 5,
+          "d": 3,
+          "l": 0,
+          "gf": 63,
+          "ga": 41
+        },
+        "ctl-neon": {
+          "w": 2,
+          "d": 2,
+          "l": 4,
+          "gf": 50,
+          "ga": 62
+        },
+        "ctl-astra": {
+          "w": 1,
+          "d": 2,
+          "l": 5,
+          "gf": 44,
+          "ga": 58
+        },
+        "astra": {
+          "w": 3,
+          "d": 3,
+          "l": 2,
+          "gf": 66,
+          "ga": 67
+        }
+      }
+    },
+    {
+      "id": "P10_T05_eqtime_10ms",
+      "bin": "B_T05_eqtime",
+      "step_ms": 10,
+      "desc": "原样 T05 砍搜索至近等耗时（10ms 严测）",
+      "games": 72,
+      "bt": 1627.0,
+      "w": 64,
+      "d": 4,
+      "l": 4,
+      "gf": 891,
+      "ga": 277,
+      "gd_per_game": 8.53,
+      "vf": 8,
+      "vto": 0,
+      "avg_ms": 1.64,
+      "max_ms": 10.24,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 148,
+          "ga": 12
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 98,
+          "ga": 27
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 131,
+          "ga": 18
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 124,
+          "ga": 41
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 131,
+          "ga": 11
+        },
+        "opus": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 72,
+          "ga": 14
+        },
+        "ctl-neon": {
+          "w": 7,
+          "d": 1,
+          "l": 0,
+          "gf": 64,
+          "ga": 42
+        },
+        "ctl-astra": {
+          "w": 6,
+          "d": 2,
+          "l": 0,
+          "gf": 61,
+          "ga": 46
+        },
+        "astra": {
+          "w": 3,
+          "d": 1,
+          "l": 4,
+          "gf": 62,
+          "ga": 66
+        }
+      }
+    },
+    {
+      "id": "P11_T06_eqtime_10ms",
+      "bin": "B_T06_eqtime",
+      "step_ms": 10,
+      "desc": "原样 T06 砍搜索至近等耗时（10ms 严测）",
+      "games": 72,
+      "bt": 1270.0,
+      "w": 52,
+      "d": 4,
+      "l": 16,
+      "gf": 921,
+      "ga": 304,
+      "gd_per_game": 8.57,
+      "vf": 41,
+      "vto": 0,
+      "avg_ms": 1.45,
+      "max_ms": 12.87,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 165,
+          "ga": 19
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 151,
+          "ga": 10
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 181,
+          "ga": 6
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 137,
+          "ga": 36
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 99,
+          "ga": 21
+        },
+        "opus": {
+          "w": 5,
+          "d": 1,
+          "l": 2,
+          "gf": 58,
+          "ga": 45
+        },
+        "ctl-neon": {
+          "w": 6,
+          "d": 1,
+          "l": 1,
+          "gf": 63,
+          "ga": 49
+        },
+        "ctl-astra": {
+          "w": 0,
+          "d": 1,
+          "l": 7,
+          "gf": 24,
+          "ga": 59
+        },
+        "astra": {
+          "w": 1,
+          "d": 1,
+          "l": 6,
+          "gf": 43,
+          "ga": 59
+        }
+      }
+    },
+    {
+      "id": "P12_T05_opt_eqtime_10ms",
+      "bin": "B_T05_opt_eqtime",
+      "step_ms": 10,
+      "desc": "优化 T05 轻砍搜索（10ms）",
+      "games": 72,
+      "bt": 1611.0,
+      "w": 64,
+      "d": 3,
+      "l": 5,
+      "gf": 926,
+      "ga": 289,
+      "gd_per_game": 8.85,
+      "vf": 3,
+      "vto": 0,
+      "avg_ms": 1.57,
+      "max_ms": 10.25,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 152,
+          "ga": 21
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 113,
+          "ga": 26
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 129,
+          "ga": 16
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 125,
+          "ga": 42
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 129,
+          "ga": 16
+        },
+        "opus": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 75,
+          "ga": 13
+        },
+        "ctl-neon": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 76,
+          "ga": 38
+        },
+        "ctl-astra": {
+          "w": 5,
+          "d": 0,
+          "l": 3,
+          "gf": 58,
+          "ga": 49
+        },
+        "astra": {
+          "w": 3,
+          "d": 3,
+          "l": 2,
+          "gf": 69,
+          "ga": 68
+        }
+      }
+    },
+    {
+      "id": "P13_T06_opt_eqtime_10ms",
+      "bin": "B_T06_opt_eqtime",
+      "step_ms": 10,
+      "desc": "优化 T06 轻砍搜索（10ms）",
+      "games": 72,
+      "bt": 1400.0,
+      "w": 57,
+      "d": 3,
+      "l": 12,
+      "gf": 1017,
+      "ga": 314,
+      "gd_per_game": 9.76,
+      "vf": 9,
+      "vto": 0,
+      "avg_ms": 1.42,
+      "max_ms": 10.34,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 157,
+          "ga": 19
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 148,
+          "ga": 17
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 194,
+          "ga": 3
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 149,
+          "ga": 30
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 121,
+          "ga": 20
+        },
+        "opus": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 66,
+          "ga": 27
+        },
+        "ctl-neon": {
+          "w": 6,
+          "d": 0,
+          "l": 2,
+          "gf": 74,
+          "ga": 63
+        },
+        "ctl-astra": {
+          "w": 2,
+          "d": 2,
+          "l": 4,
+          "gf": 46,
+          "ga": 59
+        },
+        "astra": {
+          "w": 1,
+          "d": 1,
+          "l": 6,
+          "gf": 62,
+          "ga": 76
+        }
+      }
+    },
+    {
+      "id": "P14_astra_trimT05_10ms",
+      "bin": "B_astra_trimT05",
+      "step_ms": 10,
+      "desc": "原版 Astra 套用 P10 同等砍搜索（10ms）",
+      "games": 72,
+      "bt": 1659.7,
+      "w": 65,
+      "d": 4,
+      "l": 3,
+      "gf": 987,
+      "ga": 311,
+      "gd_per_game": 9.39,
+      "vf": 0,
+      "vto": 0,
+      "avg_ms": 1.1,
+      "max_ms": 8.31,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 173,
+          "ga": 23
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 124,
+          "ga": 11
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 147,
+          "ga": 6
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 100,
+          "ga": 42
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 144,
+          "ga": 17
+        },
+        "opus": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 66,
+          "ga": 19
+        },
+        "ctl-neon": {
+          "w": 7,
+          "d": 1,
+          "l": 0,
+          "gf": 78,
+          "ga": 56
+        },
+        "ctl-astra": {
+          "w": 6,
+          "d": 0,
+          "l": 2,
+          "gf": 68,
+          "ga": 56
+        },
+        "astra": {
+          "w": 4,
+          "d": 3,
+          "l": 1,
+          "gf": 87,
+          "ga": 81
+        }
+      }
+    },
+    {
+      "id": "P15_astra_trimT06_10ms",
+      "bin": "B_astra_trimT06",
+      "step_ms": 10,
+      "desc": "原版 Astra 套用 P11 同等砍搜索（10ms）",
+      "games": 72,
+      "bt": 1518.6,
+      "w": 60,
+      "d": 5,
+      "l": 7,
+      "gf": 956,
+      "ga": 335,
+      "gd_per_game": 8.62,
+      "vf": 0,
+      "vto": 0,
+      "avg_ms": 0.8,
+      "max_ms": 5.37,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 179,
+          "ga": 26
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 135,
+          "ga": 14
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 135,
+          "ga": 17
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 105,
+          "ga": 43
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 130,
+          "ga": 16
+        },
+        "opus": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 67,
+          "ga": 18
+        },
+        "ctl-neon": {
+          "w": 7,
+          "d": 1,
+          "l": 0,
+          "gf": 72,
+          "ga": 56
+        },
+        "ctl-astra": {
+          "w": 2,
+          "d": 3,
+          "l": 3,
+          "gf": 60,
+          "ga": 68
+        },
+        "astra": {
+          "w": 3,
+          "d": 1,
+          "l": 4,
+          "gf": 73,
+          "ga": 77
+        }
+      }
+    },
+    {
+      "id": "P16_T05_opt_strict0",
+      "bin": "B_T05_opt_strict0",
+      "step_ms": 10,
+      "desc": "优化 T05 严格 ≤Astra 耗时且 0 故障（10ms）",
+      "games": 72,
+      "bt": 1488.7,
+      "w": 59,
+      "d": 5,
+      "l": 8,
+      "gf": 866,
+      "ga": 277,
+      "gd_per_game": 8.18,
+      "vf": 0,
+      "vto": 0,
+      "avg_ms": 1.3,
+      "max_ms": 6.56,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 149,
+          "ga": 19
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 98,
+          "ga": 23
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 137,
+          "ga": 21
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 118,
+          "ga": 33
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 132,
+          "ga": 10
+        },
+        "opus": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 63,
+          "ga": 19
+        },
+        "ctl-neon": {
+          "w": 4,
+          "d": 1,
+          "l": 3,
+          "gf": 55,
+          "ga": 50
+        },
+        "ctl-astra": {
+          "w": 5,
+          "d": 2,
+          "l": 1,
+          "gf": 59,
+          "ga": 40
+        },
+        "astra": {
+          "w": 2,
+          "d": 2,
+          "l": 4,
+          "gf": 55,
+          "ga": 62
+        }
+      }
+    },
+    {
+      "id": "P17_T06_opt_strict0",
+      "bin": "B_T06_opt_strict0",
+      "step_ms": 10,
+      "desc": "优化 T06 严格 ≤Astra 耗时且 0 故障（10ms）",
+      "games": 72,
+      "bt": 1370.8,
+      "w": 54,
+      "d": 7,
+      "l": 11,
+      "gf": 1001,
+      "ga": 305,
+      "gd_per_game": 9.67,
+      "vf": 0,
+      "vto": 0,
+      "avg_ms": 1.11,
+      "max_ms": 6.58,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 147,
+          "ga": 21
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 147,
+          "ga": 8
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 186,
+          "ga": 6
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 144,
+          "ga": 27
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 124,
+          "ga": 20
+        },
+        "opus": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 70,
+          "ga": 32
+        },
+        "ctl-neon": {
+          "w": 5,
+          "d": 2,
+          "l": 1,
+          "gf": 74,
+          "ga": 59
+        },
+        "ctl-astra": {
+          "w": 0,
+          "d": 2,
+          "l": 6,
+          "gf": 43,
+          "ga": 62
+        },
+        "astra": {
+          "w": 1,
+          "d": 3,
+          "l": 4,
+          "gf": 66,
+          "ga": 70
+        }
+      }
+    },
+    {
+      "id": "P18_T06_H_strict0",
+      "bin": "B_T06_H_strict0",
+      "step_ms": 10,
+      "desc": "原样 T06(无LUT) 严格 ≤Astra 耗时且 0 故障（10ms）",
+      "games": 72,
+      "bt": 1341.7,
+      "w": 55,
+      "d": 3,
+      "l": 14,
+      "gf": 916,
+      "ga": 292,
+      "gd_per_game": 8.67,
+      "vf": 1,
+      "vto": 0,
+      "avg_ms": 1.31,
+      "max_ms": 10.02,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 142,
+          "ga": 17
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 152,
+          "ga": 4
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 188,
+          "ga": 6
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 138,
+          "ga": 39
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 99,
+          "ga": 22
+        },
+        "opus": {
+          "w": 7,
+          "d": 1,
+          "l": 0,
+          "gf": 53,
+          "ga": 38
+        },
+        "ctl-neon": {
+          "w": 5,
+          "d": 1,
+          "l": 2,
+          "gf": 63,
+          "ga": 47
+        },
+        "ctl-astra": {
+          "w": 1,
+          "d": 0,
+          "l": 7,
+          "gf": 35,
+          "ga": 66
+        },
+        "astra": {
+          "w": 2,
+          "d": 1,
+          "l": 5,
+          "gf": 46,
+          "ga": 53
+        }
+      }
+    },
+    {
+      "id": "P19_astra_strict0_ref",
+      "bin": "B_astra_strict0_ref",
+      "step_ms": 10,
+      "desc": "原版 Astra 套用 P16/P17 同等砍搜索（10ms）",
+      "games": 72,
+      "bt": 1579.7,
+      "w": 63,
+      "d": 3,
+      "l": 6,
+      "gf": 996,
+      "ga": 310,
+      "gd_per_game": 9.53,
+      "vf": 0,
+      "vto": 0,
+      "avg_ms": 0.98,
+      "max_ms": 6.2,
+      "per_opp": {
+        "ep8-team6": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 158,
+          "ga": 24
+        },
+        "ref-baseline": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 128,
+          "ga": 10
+        },
+        "ref-midfield": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 144,
+          "ga": 6
+        },
+        "ref-sparring": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 104,
+          "ga": 39
+        },
+        "ep8-team4": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 163,
+          "ga": 12
+        },
+        "opus": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 73,
+          "ga": 14
+        },
+        "ctl-neon": {
+          "w": 8,
+          "d": 0,
+          "l": 0,
+          "gf": 80,
+          "ga": 62
+        },
+        "ctl-astra": {
+          "w": 5,
+          "d": 0,
+          "l": 3,
+          "gf": 62,
+          "ga": 58
+        },
+        "astra": {
+          "w": 2,
+          "d": 3,
+          "l": 3,
+          "gf": 84,
+          "ga": 85
+        }
+      }
+    }
+  ],
+  "h2h_88g": [
+    {
+      "id": "H2H_T05_H_vs_astra_100ms",
+      "a": "B_T05_H",
+      "b": "OFFICIAL_ASTRA",
+      "step_ms": 100,
+      "label": "T05_H vs Astra (100ms)",
+      "n": 88,
+      "w": 43,
+      "d": 22,
+      "l": 23,
+      "win_rate_bt": 61.4,
+      "gf": 724,
+      "ga": 666,
+      "gd_per_game": 0.66,
+      "aavg": 2.08,
+      "amax": 12.94,
+      "bavg": 1.42,
+      "bmax": 9.38,
+      "af": 0,
+      "bf": 0,
+      "ato": 0,
+      "bto": 0
+    },
+    {
+      "id": "H2H_T06_H_vs_astra_100ms",
+      "a": "B_T06_H",
+      "b": "OFFICIAL_ASTRA",
+      "step_ms": 100,
+      "label": "T06_H vs Astra (100ms)",
+      "n": 88,
+      "w": 32,
+      "d": 19,
+      "l": 37,
+      "win_rate_bt": 47.2,
+      "gf": 725,
+      "ga": 748,
+      "gd_per_game": -0.26,
+      "aavg": 3.8,
+      "amax": 33.59,
+      "bavg": 1.4,
+      "bmax": 9.31,
+      "af": 0,
+      "bf": 0,
+      "ato": 0,
+      "bto": 0
+    },
+    {
+      "id": "H2H_T05_eqtime_vs_astra_10ms",
+      "a": "B_T05_eqtime",
+      "b": "OFFICIAL_ASTRA",
+      "step_ms": 10,
+      "label": "T05_eqtime vs Astra (10ms)",
+      "n": 88,
+      "w": 32,
+      "d": 17,
+      "l": 39,
+      "win_rate_bt": 46.0,
+      "gf": 657,
+      "ga": 682,
+      "gd_per_game": -0.28,
+      "aavg": 1.85,
+      "amax": 9.94,
+      "bavg": 1.41,
+      "bmax": 9.12,
+      "af": 0,
+      "bf": 0,
+      "ato": 0,
+      "bto": 0
+    },
+    {
+      "id": "H2H_T06_eqtime_vs_astra_10ms",
+      "a": "B_T06_eqtime",
+      "b": "OFFICIAL_ASTRA",
+      "step_ms": 10,
+      "label": "T06_eqtime vs Astra (10ms)",
+      "n": 88,
+      "w": 9,
+      "d": 15,
+      "l": 64,
+      "win_rate_bt": 18.8,
+      "gf": 522,
+      "ga": 664,
+      "gd_per_game": -1.61,
+      "aavg": 1.62,
+      "amax": 12.12,
+      "bavg": 1.17,
+      "bmax": 9.24,
+      "af": 64,
+      "bf": 0,
+      "ato": 0,
+      "bto": 0
+    },
+    {
+      "id": "H2H_T05_strict0_vs_astra_10ms",
+      "a": "B_T05_opt_strict0",
+      "b": "OFFICIAL_ASTRA",
+      "step_ms": 10,
+      "label": "T05_opt_strict0 vs Astra (10ms)",
+      "n": 88,
+      "w": 25,
+      "d": 23,
+      "l": 40,
+      "win_rate_bt": 41.5,
+      "gf": 633,
+      "ga": 665,
+      "gd_per_game": -0.36,
+      "aavg": 1.42,
+      "amax": 6.56,
+      "bavg": 1.29,
+      "bmax": 8.8,
+      "af": 0,
+      "bf": 0,
+      "ato": 0,
+      "bto": 0
+    },
+    {
+      "id": "H2H_T06_strict0_vs_astra_10ms",
+      "a": "B_T06_opt_strict0",
+      "b": "OFFICIAL_ASTRA",
+      "step_ms": 10,
+      "label": "T06_opt_strict0 vs Astra (10ms)",
+      "n": 88,
+      "w": 30,
+      "d": 25,
+      "l": 33,
+      "win_rate_bt": 48.3,
+      "gf": 715,
+      "ga": 737,
+      "gd_per_game": -0.25,
+      "aavg": 1.27,
+      "amax": 6.74,
+      "bavg": 1.27,
+      "bmax": 9.25,
+      "af": 0,
+      "bf": 0,
+      "ato": 0,
+      "bto": 0
+    },
+    {
+      "id": "H2H_T06_Hstr0_vs_astra_10ms",
+      "a": "B_T06_H_strict0",
+      "b": "OFFICIAL_ASTRA",
+      "step_ms": 10,
+      "label": "T06_H_strict0 vs Astra (10ms)",
+      "n": 88,
+      "w": 13,
+      "d": 19,
+      "l": 56,
+      "win_rate_bt": 25.6,
+      "gf": 512,
+      "ga": 619,
+      "gd_per_game": -1.22,
+      "aavg": 1.4,
+      "amax": 9.42,
+      "bavg": 1.08,
+      "bmax": 8.59,
+      "af": 0,
+      "bf": 0,
+      "ato": 0,
+      "bto": 0
+    },
+    {
+      "id": "H2H_astra_exp_vs_astra_100ms",
+      "a": "B_astra_exp",
+      "b": "OFFICIAL_ASTRA",
+      "step_ms": 100,
+      "label": "Astra_exp vs Astra (100ms)",
+      "n": 88,
+      "w": 31,
+      "d": 18,
+      "l": 39,
+      "win_rate_bt": 45.5,
+      "gf": 900,
+      "ga": 923,
+      "gd_per_game": -0.26,
+      "aavg": 1.78,
+      "amax": 17.12,
+      "bavg": 1.38,
+      "bmax": 8.9,
+      "af": 0,
+      "bf": 0,
+      "ato": 0,
+      "bto": 0
+    },
+    {
+      "id": "H2H_T05_opt_eq_vs_astra_10ms",
+      "a": "B_T05_opt_eqtime",
+      "b": "OFFICIAL_ASTRA",
+      "step_ms": 10,
+      "label": "T05_opt_eqtime vs Astra (10ms)",
+      "n": 88,
+      "w": 34,
+      "d": 20,
+      "l": 34,
+      "win_rate_bt": 50.0,
+      "gf": 721,
+      "ga": 705,
+      "gd_per_game": 0.18,
+      "aavg": 1.55,
+      "amax": 9.65,
+      "bavg": 1.27,
+      "bmax": 9.05,
+      "af": 0,
+      "bf": 0,
+      "ato": 0,
+      "bto": 0
+    },
+    {
+      "id": "H2H_T06_opt_eq_vs_astra_10ms",
+      "a": "B_T06_opt_eqtime",
+      "b": "OFFICIAL_ASTRA",
+      "step_ms": 10,
+      "label": "T06_opt_eqtime vs Astra (10ms)",
+      "n": 88,
+      "w": 22,
+      "d": 20,
+      "l": 46,
+      "win_rate_bt": 36.4,
+      "gf": 703,
+      "ga": 758,
+      "gd_per_game": -0.62,
+      "aavg": 1.4,
+      "amax": 9.19,
+      "bavg": 1.23,
+      "bmax": 8.84,
+      "af": 0,
+      "bf": 0,
+      "ato": 0,
+      "bto": 0
+    }
+  ]
+}

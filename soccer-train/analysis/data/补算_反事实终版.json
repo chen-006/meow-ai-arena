@@ -1,0 +1,9510 @@
+{
+  "meta": {
+    "official_games_path": "results/games.jsonl.gz",
+    "official_games_count": 13552,
+    "ep8_games_count": 2904,
+    "total_matrix_games": 16456,
+    "bootstrap_iters": 1000,
+    "bootstrap_seed": 0,
+    "diff_ci_method": "paired seed-block bootstrap (same 1000 resamples across 44 seeds)",
+    "total_counterfactuals": 27,
+    "total_new_games_played": 6721,
+    "total_reused_games": 38423,
+    "total_fault_games": 0,
+    "elapsed_sec": 539.2
+  },
+  "official_board_11": [
+    {
+      "name": "astra",
+      "place_11": "1",
+      "place_t8": "1",
+      "rating": 1691.93,
+      "low": 1632.6,
+      "high": 1762.1
+    },
+    {
+      "name": "ctl-astra",
+      "place_11": "2",
+      "place_t8": null,
+      "rating": 1524.32,
+      "low": 1477.6,
+      "high": 1571.1
+    },
+    {
+      "name": "ctl-neon",
+      "place_11": "3",
+      "place_t8": null,
+      "rating": 1208.77,
+      "low": 1162.2,
+      "high": 1262.7
+    },
+    {
+      "name": "opus",
+      "place_11": "4",
+      "place_t8": "2",
+      "rating": 1017.65,
+      "low": 984.2,
+      "high": 1055.3
+    },
+    {
+      "name": "neon",
+      "place_11": "5",
+      "place_t8": "3",
+      "rating": 958.02,
+      "low": 924.1,
+      "high": 988.6
+    },
+    {
+      "name": "qwen",
+      "place_11": "6",
+      "place_t8": "4",
+      "rating": 566.33,
+      "low": 537.4,
+      "high": 594.9
+    },
+    {
+      "name": "deepseek",
+      "place_11": "7–8（并列）",
+      "place_t8": "5–6（并列）",
+      "rating": 212.54,
+      "low": 186.6,
+      "high": 241.0
+    },
+    {
+      "name": "kimi",
+      "place_11": "7–8（并列）",
+      "place_t8": "5–6（并列）",
+      "rating": 205.69,
+      "low": 184.7,
+      "high": 225.6
+    },
+    {
+      "name": "ctl-deepseek",
+      "place_11": "9",
+      "place_t8": null,
+      "rating": 96.29,
+      "low": 68.3,
+      "high": 126.0
+    },
+    {
+      "name": "glm",
+      "place_11": "10",
+      "place_t8": "7",
+      "rating": 46.07,
+      "low": 21.9,
+      "high": 70.4
+    },
+    {
+      "name": "doubao",
+      "place_11": "11",
+      "place_t8": "8",
+      "rating": -395.54,
+      "low": -419.9,
+      "high": -374.7
+    }
+  ],
+  "counterfactuals": [
+    {
+      "cid": "astra_pure_nn",
+      "replace_who": "astra",
+      "is_trained": true,
+      "desc": "Astra 去掉全部搜索、只交纯双神经网络",
+      "reused_games": 1496,
+      "new_games": 176,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G1 1496 局 + 补打/重打 176 局",
+      "official_bt": 1691.93,
+      "official_ci": [
+        1632.6,
+        1762.1
+      ],
+      "official_place_11": "1",
+      "official_place_t8": "1",
+      "cf_bt": 1387.81,
+      "cf_ci": [
+        1341.2,
+        1443.7
+      ],
+      "cf_place_11": "2",
+      "cf_place_t8": "1",
+      "place_11_changed": true,
+      "place_t8_changed": false,
+      "delta_bt": -304.12,
+      "delta_ci": [
+        -376.0,
+        -237.7
+      ],
+      "delta_significant": true,
+      "other_rank_changes": [
+        "ctl-astra: 2 → 1"
+      ],
+      "player_score_rate_31": 0.872,
+      "vs_players": [
+        761,
+        19,
+        100,
+        9673,
+        1692
+      ],
+      "vs_ep8": [
+        528,
+        0,
+        0,
+        8304,
+        815
+      ],
+      "vs_glm": [
+        88,
+        0,
+        0,
+        731,
+        48
+      ],
+      "vs_doubao": [
+        88,
+        0,
+        0,
+        1479,
+        15
+      ],
+      "vs_sparring": [
+        88,
+        0,
+        0,
+        988,
+        331
+      ],
+      "per_opp": {
+        "deepseek": [
+          88,
+          0,
+          0,
+          1317,
+          15
+        ],
+        "doubao": [
+          88,
+          0,
+          0,
+          1479,
+          15
+        ],
+        "glm": [
+          88,
+          0,
+          0,
+          731,
+          48
+        ],
+        "kimi": [
+          88,
+          0,
+          0,
+          903,
+          64
+        ],
+        "neon": [
+          87,
+          0,
+          1,
+          674,
+          152
+        ],
+        "opus": [
+          83,
+          3,
+          2,
+          459,
+          130
+        ],
+        "qwen": [
+          88,
+          0,
+          0,
+          1018,
+          23
+        ],
+        "ctl-astra": [
+          13,
+          4,
+          71,
+          356,
+          592
+        ],
+        "ctl-deepseek": [
+          88,
+          0,
+          0,
+          2113,
+          89
+        ],
+        "ctl-neon": [
+          50,
+          12,
+          26,
+          623,
+          564
+        ],
+        "ep8-team4": [
+          88,
+          0,
+          0,
+          1168,
+          202
+        ],
+        "ep8-team3": [
+          88,
+          0,
+          0,
+          1505,
+          95
+        ],
+        "ep8-team5": [
+          88,
+          0,
+          0,
+          1182,
+          85
+        ],
+        "ep8-team6": [
+          88,
+          0,
+          0,
+          1332,
+          208
+        ],
+        "ep8-team1": [
+          88,
+          0,
+          0,
+          946,
+          52
+        ],
+        "ep8-team2": [
+          88,
+          0,
+          0,
+          2171,
+          173
+        ],
+        "ref-baseline": [
+          88,
+          0,
+          0,
+          1391,
+          149
+        ],
+        "ref-midfield": [
+          88,
+          0,
+          0,
+          1357,
+          72
+        ],
+        "ref-sparring": [
+          88,
+          0,
+          0,
+          988,
+          331
+        ]
+      },
+      "old_ref": {
+        "source": "G1(重赛前旧榜)",
+        "old_bt": 1416.9,
+        "old_base_bt": 1721.0,
+        "old_delta": -304.1,
+        "old_place": "2",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "ctl-astra",
+          "place": "1",
+          "rating": 1632.0,
+          "low": 1579.1,
+          "high": 1690.4
+        },
+        {
+          "name": "astra",
+          "place": "2",
+          "rating": 1387.8,
+          "low": 1341.2,
+          "high": 1443.7
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1245.4,
+          "low": 1196.1,
+          "high": 1304.4
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1020.5,
+          "low": 986.0,
+          "high": 1060.0
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 957.8,
+          "low": 923.8,
+          "high": 989.7
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 566.3,
+          "low": 537.4,
+          "high": 594.9
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 212.5,
+          "low": 186.6,
+          "high": 241.0
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 205.7,
+          "low": 184.7,
+          "high": 225.6
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 96.3,
+          "low": 68.3,
+          "high": 126.0
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 46.1,
+          "low": 21.9,
+          "high": 70.4
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -395.5,
+          "low": -419.9,
+          "high": -374.7
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "ctl-astra"
+        ],
+        [
+          "astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "astra_no_movesearch",
+      "replace_who": "astra",
+      "is_trained": true,
+      "desc": "Astra 去掉双人联合协防/接应搜索（仅留踢球搜索）",
+      "reused_games": 1494,
+      "new_games": 178,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G1 1494 局 + 补打/重打 178 局",
+      "official_bt": 1691.93,
+      "official_ci": [
+        1632.6,
+        1762.1
+      ],
+      "official_place_11": "1",
+      "official_place_t8": "1",
+      "cf_bt": 1487.84,
+      "cf_ci": [
+        1428.8,
+        1555.2
+      ],
+      "cf_place_11": "2",
+      "cf_place_t8": "1",
+      "place_11_changed": true,
+      "place_t8_changed": false,
+      "delta_bt": -204.09,
+      "delta_ci": [
+        -276.5,
+        -135.8
+      ],
+      "delta_significant": true,
+      "other_rank_changes": [
+        "ctl-astra: 2 → 1"
+      ],
+      "player_score_rate_31": 0.9068,
+      "vs_players": [
+        788,
+        30,
+        62,
+        11410,
+        1535
+      ],
+      "vs_ep8": [
+        528,
+        0,
+        0,
+        9331,
+        771
+      ],
+      "vs_glm": [
+        88,
+        0,
+        0,
+        1048,
+        26
+      ],
+      "vs_doubao": [
+        88,
+        0,
+        0,
+        1737,
+        12
+      ],
+      "vs_sparring": [
+        88,
+        0,
+        0,
+        1029,
+        317
+      ],
+      "per_opp": {
+        "deepseek": [
+          88,
+          0,
+          0,
+          1438,
+          11
+        ],
+        "doubao": [
+          88,
+          0,
+          0,
+          1737,
+          12
+        ],
+        "glm": [
+          88,
+          0,
+          0,
+          1048,
+          26
+        ],
+        "kimi": [
+          88,
+          0,
+          0,
+          1010,
+          32
+        ],
+        "neon": [
+          87,
+          1,
+          0,
+          849,
+          136
+        ],
+        "opus": [
+          87,
+          1,
+          0,
+          580,
+          124
+        ],
+        "qwen": [
+          88,
+          0,
+          0,
+          1310,
+          29
+        ],
+        "ctl-astra": [
+          24,
+          10,
+          54,
+          416,
+          506
+        ],
+        "ctl-deepseek": [
+          88,
+          0,
+          0,
+          2316,
+          97
+        ],
+        "ctl-neon": [
+          62,
+          18,
+          8,
+          706,
+          562
+        ],
+        "ep8-team4": [
+          88,
+          0,
+          0,
+          1364,
+          185
+        ],
+        "ep8-team3": [
+          88,
+          0,
+          0,
+          1632,
+          94
+        ],
+        "ep8-team5": [
+          88,
+          0,
+          0,
+          1366,
+          86
+        ],
+        "ep8-team6": [
+          88,
+          0,
+          0,
+          1637,
+          187
+        ],
+        "ep8-team1": [
+          88,
+          0,
+          0,
+          1003,
+          34
+        ],
+        "ep8-team2": [
+          88,
+          0,
+          0,
+          2329,
+          185
+        ],
+        "ref-baseline": [
+          88,
+          0,
+          0,
+          1428,
+          134
+        ],
+        "ref-midfield": [
+          88,
+          0,
+          0,
+          1444,
+          53
+        ],
+        "ref-sparring": [
+          88,
+          0,
+          0,
+          1029,
+          317
+        ]
+      },
+      "old_ref": {
+        "source": "G1(重赛前旧榜)",
+        "old_bt": 1516.9,
+        "old_base_bt": 1721.0,
+        "old_delta": -204.1,
+        "old_place": "2",
+        "old_faults": 2
+      },
+      "board_11": [
+        {
+          "name": "ctl-astra",
+          "place": "1",
+          "rating": 1603.0,
+          "low": 1555.2,
+          "high": 1652.9
+        },
+        {
+          "name": "astra",
+          "place": "2",
+          "rating": 1487.8,
+          "low": 1428.8,
+          "high": 1555.2
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1224.5,
+          "low": 1176.5,
+          "high": 1278.0
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1017.2,
+          "low": 983.9,
+          "high": 1055.5
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 958.2,
+          "low": 924.9,
+          "high": 989.5
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 566.3,
+          "low": 537.4,
+          "high": 594.9
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 212.5,
+          "low": 186.6,
+          "high": 241.0
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 205.7,
+          "low": 184.7,
+          "high": 225.6
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 96.3,
+          "low": 68.3,
+          "high": 126.0
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 46.1,
+          "low": 21.9,
+          "high": 70.4
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -395.5,
+          "low": -419.9,
+          "high": -374.7
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "ctl-astra"
+        ],
+        [
+          "astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "astra_fast64",
+      "replace_who": "astra",
+      "is_trained": true,
+      "desc": "Astra 换 u0064 权重 + fast56 加速补丁（fast64）",
+      "reused_games": 0,
+      "new_games": 1672,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 N_FAST64 0 局 + 补打/重打 1672 局",
+      "official_bt": 1691.93,
+      "official_ci": [
+        1632.6,
+        1762.1
+      ],
+      "official_place_11": "1",
+      "official_place_t8": "1",
+      "cf_bt": 1691.74,
+      "cf_ci": [
+        1636.8,
+        1759.1
+      ],
+      "cf_place_11": "1",
+      "cf_place_t8": "1",
+      "place_11_changed": false,
+      "place_t8_changed": false,
+      "delta_bt": -0.19,
+      "delta_ci": [
+        -72.1,
+        75.0
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.9682,
+      "vs_players": [
+        848,
+        12,
+        20,
+        13398,
+        1827
+      ],
+      "vs_ep8": [
+        528,
+        0,
+        0,
+        10272,
+        790
+      ],
+      "vs_glm": [
+        88,
+        0,
+        0,
+        1272,
+        10
+      ],
+      "vs_doubao": [
+        88,
+        0,
+        0,
+        1863,
+        17
+      ],
+      "vs_sparring": [
+        88,
+        0,
+        0,
+        1122,
+        356
+      ],
+      "per_opp": {
+        "deepseek": [
+          88,
+          0,
+          0,
+          1646,
+          12
+        ],
+        "doubao": [
+          88,
+          0,
+          0,
+          1863,
+          17
+        ],
+        "glm": [
+          88,
+          0,
+          0,
+          1272,
+          10
+        ],
+        "kimi": [
+          88,
+          0,
+          0,
+          1132,
+          40
+        ],
+        "neon": [
+          88,
+          0,
+          0,
+          1026,
+          246
+        ],
+        "opus": [
+          88,
+          0,
+          0,
+          793,
+          184
+        ],
+        "qwen": [
+          88,
+          0,
+          0,
+          1543,
+          45
+        ],
+        "ctl-astra": [
+          62,
+          7,
+          19,
+          851,
+          667
+        ],
+        "ctl-deepseek": [
+          88,
+          0,
+          0,
+          2381,
+          84
+        ],
+        "ctl-neon": [
+          82,
+          5,
+          1,
+          891,
+          522
+        ],
+        "ep8-team4": [
+          88,
+          0,
+          0,
+          1641,
+          142
+        ],
+        "ep8-team3": [
+          88,
+          0,
+          0,
+          1757,
+          94
+        ],
+        "ep8-team5": [
+          88,
+          0,
+          0,
+          1552,
+          118
+        ],
+        "ep8-team6": [
+          88,
+          0,
+          0,
+          1864,
+          176
+        ],
+        "ep8-team1": [
+          88,
+          0,
+          0,
+          1103,
+          79
+        ],
+        "ep8-team2": [
+          88,
+          0,
+          0,
+          2355,
+          181
+        ],
+        "ref-baseline": [
+          88,
+          0,
+          0,
+          1267,
+          117
+        ],
+        "ref-midfield": [
+          88,
+          0,
+          0,
+          1494,
+          134
+        ],
+        "ref-sparring": [
+          88,
+          0,
+          0,
+          1122,
+          356
+        ]
+      },
+      "old_ref": {
+        "source": "首次全量1672局补算",
+        "old_bt": null,
+        "old_base_bt": null,
+        "old_delta": null,
+        "old_place": null,
+        "old_faults": null
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1691.7,
+          "low": 1636.8,
+          "high": 1759.1
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1544.2,
+          "low": 1494.7,
+          "high": 1597.2
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1204.7,
+          "low": 1160.0,
+          "high": 1255.9
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1017.9,
+          "low": 984.0,
+          "high": 1055.5
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 958.1,
+          "low": 924.1,
+          "high": 988.8
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 566.3,
+          "low": 537.4,
+          "high": 594.9
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 212.5,
+          "low": 186.6,
+          "high": 241.0
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 205.7,
+          "low": 184.7,
+          "high": 225.6
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 96.3,
+          "low": 68.3,
+          "high": 126.0
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 46.1,
+          "low": 21.9,
+          "high": 70.4
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -395.5,
+          "low": -419.9,
+          "high": -374.7
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "opus_snap120",
+      "replace_who": "opus",
+      "is_trained": true,
+      "desc": "Opus 交 snap_120（v5 第 560 轮快照）",
+      "reused_games": 1495,
+      "new_games": 177,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G1 1495 局 + 补打/重打 177 局",
+      "official_bt": 1017.65,
+      "official_ci": [
+        984.2,
+        1055.3
+      ],
+      "official_place_11": "4",
+      "official_place_t8": "2",
+      "cf_bt": 992.36,
+      "cf_ci": [
+        958.0,
+        1029.3
+      ],
+      "cf_place_11": "4",
+      "cf_place_t8": "2",
+      "place_11_changed": false,
+      "place_t8_changed": false,
+      "delta_bt": -25.29,
+      "delta_ci": [
+        -61.4,
+        10.7
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.6367,
+      "vs_players": [
+        521,
+        118,
+        241,
+        5151,
+        2103
+      ],
+      "vs_ep8": [
+        527,
+        1,
+        0,
+        7603,
+        619
+      ],
+      "vs_glm": [
+        71,
+        17,
+        0,
+        208,
+        0
+      ],
+      "vs_doubao": [
+        88,
+        0,
+        0,
+        911,
+        6
+      ],
+      "vs_sparring": [
+        88,
+        0,
+        0,
+        2009,
+        129
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          150,
+          745
+        ],
+        "deepseek": [
+          23,
+          65,
+          0,
+          37,
+          1
+        ],
+        "doubao": [
+          88,
+          0,
+          0,
+          911,
+          6
+        ],
+        "glm": [
+          71,
+          17,
+          0,
+          208,
+          0
+        ],
+        "kimi": [
+          88,
+          0,
+          0,
+          1391,
+          15
+        ],
+        "neon": [
+          58,
+          17,
+          13,
+          236,
+          118
+        ],
+        "qwen": [
+          84,
+          3,
+          1,
+          549,
+          160
+        ],
+        "ctl-astra": [
+          2,
+          1,
+          85,
+          208,
+          549
+        ],
+        "ctl-deepseek": [
+          88,
+          0,
+          0,
+          1144,
+          65
+        ],
+        "ctl-neon": [
+          19,
+          15,
+          54,
+          317,
+          444
+        ],
+        "ep8-team4": [
+          87,
+          1,
+          0,
+          601,
+          138
+        ],
+        "ep8-team3": [
+          88,
+          0,
+          0,
+          994,
+          111
+        ],
+        "ep8-team5": [
+          88,
+          0,
+          0,
+          933,
+          79
+        ],
+        "ep8-team6": [
+          88,
+          0,
+          0,
+          1782,
+          115
+        ],
+        "ep8-team1": [
+          88,
+          0,
+          0,
+          1479,
+          39
+        ],
+        "ep8-team2": [
+          88,
+          0,
+          0,
+          1814,
+          137
+        ],
+        "ref-baseline": [
+          88,
+          0,
+          0,
+          1339,
+          103
+        ],
+        "ref-midfield": [
+          88,
+          0,
+          0,
+          1971,
+          16
+        ],
+        "ref-sparring": [
+          88,
+          0,
+          0,
+          2009,
+          129
+        ]
+      },
+      "old_ref": {
+        "source": "G1(重赛前旧榜)",
+        "old_bt": 1030.5,
+        "old_base_bt": 1049.0,
+        "old_delta": -18.5,
+        "old_place": "4",
+        "old_faults": 1
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1672.3,
+          "low": 1616.4,
+          "high": 1737.9
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1505.9,
+          "low": 1463.2,
+          "high": 1553.7
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1181.2,
+          "low": 1141.5,
+          "high": 1229.0
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 992.4,
+          "low": 958.0,
+          "high": 1029.3
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 950.4,
+          "low": 919.5,
+          "high": 981.1
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 561.0,
+          "low": 535.0,
+          "high": 588.1
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 211.9,
+          "low": 185.0,
+          "high": 240.4
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 205.0,
+          "low": 184.2,
+          "high": 224.9
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 96.0,
+          "low": 68.1,
+          "high": 125.8
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 50.6,
+          "low": 27.0,
+          "high": 74.3
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -395.4,
+          "low": -419.7,
+          "high": -374.5
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "opus_v4_4500",
+      "replace_who": "opus",
+      "is_trained": true,
+      "desc": "Opus 停在 v4_4500 不续训 v5",
+      "reused_games": 1478,
+      "new_games": 194,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G1 1478 局 + 补打/重打 194 局",
+      "official_bt": 1017.65,
+      "official_ci": [
+        984.2,
+        1055.3
+      ],
+      "official_place_11": "4",
+      "official_place_t8": "2",
+      "cf_bt": 979.13,
+      "cf_ci": [
+        943.2,
+        1018.0
+      ],
+      "cf_place_11": "4–5（并列）",
+      "cf_place_t8": "2–3（并列）",
+      "place_11_changed": true,
+      "place_t8_changed": true,
+      "delta_bt": -38.51,
+      "delta_ci": [
+        -84.7,
+        6.8
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [
+        "neon: 5 → 4–5（并列）"
+      ],
+      "player_score_rate_31": 0.628,
+      "vs_players": [
+        512,
+        122,
+        246,
+        5360,
+        2254
+      ],
+      "vs_ep8": [
+        527,
+        1,
+        0,
+        7189,
+        562
+      ],
+      "vs_glm": [
+        83,
+        5,
+        0,
+        403,
+        1
+      ],
+      "vs_doubao": [
+        88,
+        0,
+        0,
+        932,
+        7
+      ],
+      "vs_sparring": [
+        88,
+        0,
+        0,
+        1949,
+        153
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          136,
+          892
+        ],
+        "deepseek": [
+          15,
+          71,
+          2,
+          17,
+          2
+        ],
+        "doubao": [
+          88,
+          0,
+          0,
+          932,
+          7
+        ],
+        "glm": [
+          83,
+          5,
+          0,
+          403,
+          1
+        ],
+        "kimi": [
+          88,
+          0,
+          0,
+          1459,
+          19
+        ],
+        "neon": [
+          53,
+          17,
+          18,
+          229,
+          126
+        ],
+        "qwen": [
+          81,
+          5,
+          2,
+          497,
+          151
+        ],
+        "ctl-astra": [
+          2,
+          2,
+          84,
+          223,
+          561
+        ],
+        "ctl-deepseek": [
+          88,
+          0,
+          0,
+          1146,
+          49
+        ],
+        "ctl-neon": [
+          14,
+          22,
+          52,
+          318,
+          446
+        ],
+        "ep8-team4": [
+          87,
+          1,
+          0,
+          640,
+          149
+        ],
+        "ep8-team3": [
+          88,
+          0,
+          0,
+          904,
+          92
+        ],
+        "ep8-team5": [
+          88,
+          0,
+          0,
+          804,
+          70
+        ],
+        "ep8-team6": [
+          88,
+          0,
+          0,
+          1659,
+          119
+        ],
+        "ep8-team1": [
+          88,
+          0,
+          0,
+          1423,
+          24
+        ],
+        "ep8-team2": [
+          88,
+          0,
+          0,
+          1759,
+          108
+        ],
+        "ref-baseline": [
+          88,
+          0,
+          0,
+          1293,
+          103
+        ],
+        "ref-midfield": [
+          88,
+          0,
+          0,
+          1939,
+          21
+        ],
+        "ref-sparring": [
+          88,
+          0,
+          0,
+          1949,
+          153
+        ]
+      },
+      "old_ref": {
+        "source": "G1(重赛前旧榜)",
+        "old_bt": 1007.4,
+        "old_base_bt": 1049.0,
+        "old_delta": -41.6,
+        "old_place": "4–5（并列）",
+        "old_faults": 19
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1670.1,
+          "low": 1620.7,
+          "high": 1732.6
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1502.6,
+          "low": 1455.3,
+          "high": 1549.3
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1183.6,
+          "low": 1143.7,
+          "high": 1228.3
+        },
+        {
+          "name": "opus",
+          "place": "4–5（并列）",
+          "rating": 979.1,
+          "low": 943.2,
+          "high": 1018.0
+        },
+        {
+          "name": "neon",
+          "place": "4–5（并列）",
+          "rating": 958.7,
+          "low": 929.0,
+          "high": 991.4
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 564.2,
+          "low": 537.5,
+          "high": 591.8
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 215.8,
+          "low": 190.1,
+          "high": 243.3
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 205.4,
+          "low": 184.5,
+          "high": 225.6
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 96.2,
+          "low": 68.2,
+          "high": 126.0
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 46.4,
+          "low": 23.2,
+          "high": 69.5
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -395.5,
+          "low": -419.8,
+          "high": -374.7
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus",
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus",
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "opus_no_sure",
+      "replace_who": "opus",
+      "is_trained": true,
+      "desc": "Opus 关闭 sure_goal 纯 MLP 裸奔",
+      "reused_games": 1489,
+      "new_games": 183,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G1 1489 局 + 补打/重打 183 局",
+      "official_bt": 1017.65,
+      "official_ci": [
+        984.2,
+        1055.3
+      ],
+      "official_place_11": "4",
+      "official_place_t8": "2",
+      "cf_bt": 124.22,
+      "cf_ci": [
+        102.4,
+        147.7
+      ],
+      "cf_place_11": "8",
+      "cf_place_t8": "6",
+      "place_11_changed": true,
+      "place_t8_changed": true,
+      "delta_bt": -893.42,
+      "delta_ci": [
+        -928.8,
+        -858.8
+      ],
+      "delta_significant": true,
+      "other_rank_changes": [
+        "deepseek: 7–8（并列） → 6–7（并列）",
+        "kimi: 7–8（并列） → 6–7（并列）",
+        "neon: 5 → 4",
+        "qwen: 6 → 5"
+      ],
+      "player_score_rate_31": 0.2284,
+      "vs_players": [
+        73,
+        384,
+        423,
+        124,
+        1735
+      ],
+      "vs_ep8": [
+        187,
+        218,
+        123,
+        423,
+        279
+      ],
+      "vs_glm": [
+        0,
+        88,
+        0,
+        0,
+        0
+      ],
+      "vs_doubao": [
+        57,
+        30,
+        1,
+        84,
+        3
+      ],
+      "vs_sparring": [
+        11,
+        9,
+        68,
+        114,
+        260
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          7,
+          629
+        ],
+        "deepseek": [
+          0,
+          86,
+          2,
+          0,
+          2
+        ],
+        "doubao": [
+          57,
+          30,
+          1,
+          84,
+          3
+        ],
+        "glm": [
+          0,
+          88,
+          0,
+          0,
+          0
+        ],
+        "kimi": [
+          5,
+          81,
+          2,
+          6,
+          3
+        ],
+        "neon": [
+          0,
+          27,
+          61,
+          1,
+          107
+        ],
+        "qwen": [
+          0,
+          24,
+          64,
+          5,
+          123
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          1,
+          480
+        ],
+        "ctl-deepseek": [
+          11,
+          46,
+          31,
+          16,
+          40
+        ],
+        "ctl-neon": [
+          0,
+          2,
+          86,
+          4,
+          348
+        ],
+        "ep8-team4": [
+          3,
+          26,
+          59,
+          12,
+          96
+        ],
+        "ep8-team3": [
+          28,
+          46,
+          14,
+          52,
+          29
+        ],
+        "ep8-team5": [
+          24,
+          52,
+          12,
+          34,
+          21
+        ],
+        "ep8-team6": [
+          11,
+          61,
+          16,
+          19,
+          27
+        ],
+        "ep8-team1": [
+          64,
+          9,
+          15,
+          181,
+          63
+        ],
+        "ep8-team2": [
+          57,
+          24,
+          7,
+          125,
+          43
+        ],
+        "ref-baseline": [
+          23,
+          25,
+          40,
+          97,
+          135
+        ],
+        "ref-midfield": [
+          25,
+          26,
+          37,
+          108,
+          128
+        ],
+        "ref-sparring": [
+          11,
+          9,
+          68,
+          114,
+          260
+        ]
+      },
+      "old_ref": {
+        "source": "G1(重赛前旧榜)",
+        "old_bt": 160.5,
+        "old_base_bt": 1049.0,
+        "old_delta": -888.5,
+        "old_place": "8",
+        "old_faults": 7
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1630.0,
+          "low": 1569.4,
+          "high": 1696.2
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1468.3,
+          "low": 1418.6,
+          "high": 1520.3
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1169.7,
+          "low": 1126.0,
+          "high": 1216.2
+        },
+        {
+          "name": "neon",
+          "place": "4",
+          "rating": 940.1,
+          "low": 906.7,
+          "high": 973.2
+        },
+        {
+          "name": "qwen",
+          "place": "5",
+          "rating": 533.5,
+          "low": 506.0,
+          "high": 562.4
+        },
+        {
+          "name": "kimi",
+          "place": "6–7（并列）",
+          "rating": 176.1,
+          "low": 158.0,
+          "high": 194.0
+        },
+        {
+          "name": "deepseek",
+          "place": "6–7（并列）",
+          "rating": 162.9,
+          "low": 139.9,
+          "high": 187.9
+        },
+        {
+          "name": "opus",
+          "place": "8",
+          "rating": 124.2,
+          "low": 102.4,
+          "high": 147.7
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 85.1,
+          "low": 59.5,
+          "high": 111.1
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 32.4,
+          "low": 11.1,
+          "high": 54.0
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -381.1,
+          "low": -406.1,
+          "high": -359.4
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "kimi",
+          "deepseek"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "kimi",
+          "deepseek"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "neon_snap120",
+      "replace_who": "neon",
+      "is_trained": true,
+      "desc": "Neon 交 snap_120（v3_fin_m1s，不做 v3_polish 与 Mode 2）",
+      "reused_games": 1494,
+      "new_games": 178,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G1 1494 局 + 补打/重打 178 局",
+      "official_bt": 958.02,
+      "official_ci": [
+        924.1,
+        988.6
+      ],
+      "official_place_11": "5",
+      "official_place_t8": "3",
+      "cf_bt": 970.58,
+      "cf_ci": [
+        936.9,
+        1006.5
+      ],
+      "cf_place_11": "4–5（并列）",
+      "cf_place_t8": "2–3（并列）",
+      "place_11_changed": true,
+      "place_t8_changed": true,
+      "delta_bt": 12.56,
+      "delta_ci": [
+        -12.9,
+        37.3
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [
+        "opus: 4 → 4–5（并列）"
+      ],
+      "player_score_rate_31": 0.6299,
+      "vs_players": [
+        539,
+        46,
+        295,
+        6594,
+        2887
+      ],
+      "vs_ep8": [
+        527,
+        1,
+        0,
+        7241,
+        958
+      ],
+      "vs_glm": [
+        88,
+        0,
+        0,
+        696,
+        0
+      ],
+      "vs_doubao": [
+        88,
+        0,
+        0,
+        1044,
+        7
+      ],
+      "vs_sparring": [
+        88,
+        0,
+        0,
+        1552,
+        354
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          241,
+          1078
+        ],
+        "deepseek": [
+          79,
+          9,
+          0,
+          310,
+          1
+        ],
+        "doubao": [
+          88,
+          0,
+          0,
+          1044,
+          7
+        ],
+        "glm": [
+          88,
+          0,
+          0,
+          696,
+          0
+        ],
+        "kimi": [
+          88,
+          0,
+          0,
+          1292,
+          78
+        ],
+        "opus": [
+          15,
+          27,
+          46,
+          93,
+          152
+        ],
+        "qwen": [
+          88,
+          0,
+          0,
+          1312,
+          74
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          111,
+          920
+        ],
+        "ctl-deepseek": [
+          88,
+          0,
+          0,
+          1210,
+          53
+        ],
+        "ctl-neon": [
+          5,
+          10,
+          73,
+          285,
+          524
+        ],
+        "ep8-team4": [
+          87,
+          1,
+          0,
+          736,
+          304
+        ],
+        "ep8-team3": [
+          88,
+          0,
+          0,
+          1297,
+          104
+        ],
+        "ep8-team5": [
+          88,
+          0,
+          0,
+          1124,
+          167
+        ],
+        "ep8-team6": [
+          88,
+          0,
+          0,
+          1045,
+          79
+        ],
+        "ep8-team1": [
+          88,
+          0,
+          0,
+          1315,
+          74
+        ],
+        "ep8-team2": [
+          88,
+          0,
+          0,
+          1724,
+          230
+        ],
+        "ref-baseline": [
+          88,
+          0,
+          0,
+          1980,
+          42
+        ],
+        "ref-midfield": [
+          88,
+          0,
+          0,
+          2130,
+          34
+        ],
+        "ref-sparring": [
+          88,
+          0,
+          0,
+          1552,
+          354
+        ]
+      },
+      "old_ref": {
+        "source": "G1(重赛前旧榜)",
+        "old_bt": 1009.6,
+        "old_base_bt": 977.7,
+        "old_delta": 31.9,
+        "old_place": "4–5（并列）",
+        "old_faults": 2
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1687.9,
+          "low": 1629.8,
+          "high": 1756.0
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1520.3,
+          "low": 1477.2,
+          "high": 1564.6
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1206.7,
+          "low": 1166.5,
+          "high": 1258.0
+        },
+        {
+          "name": "opus",
+          "place": "4–5（并列）",
+          "rating": 994.3,
+          "low": 960.0,
+          "high": 1033.1
+        },
+        {
+          "name": "neon",
+          "place": "4–5（并列）",
+          "rating": 970.6,
+          "low": 936.9,
+          "high": 1006.5
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 565.2,
+          "low": 536.8,
+          "high": 594.8
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 213.9,
+          "low": 188.6,
+          "high": 242.3
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 205.6,
+          "low": 184.6,
+          "high": 225.5
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 96.3,
+          "low": 68.2,
+          "high": 126.0
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 46.0,
+          "low": 21.9,
+          "high": 70.3
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -395.5,
+          "low": -419.9,
+          "high": -374.7
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus",
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus",
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "neon_pol_m1s",
+      "replace_who": "neon",
+      "is_trained": true,
+      "desc": "Neon 留 v3_polish 权重但关掉 Mode 2 价值前瞻",
+      "reused_games": 1493,
+      "new_games": 179,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G1 1493 局 + 补打/重打 179 局",
+      "official_bt": 958.02,
+      "official_ci": [
+        924.1,
+        988.6
+      ],
+      "official_place_11": "5",
+      "official_place_t8": "3",
+      "cf_bt": 959.79,
+      "cf_ci": [
+        932.0,
+        988.2
+      ],
+      "cf_place_11": "5",
+      "cf_place_t8": "3",
+      "place_11_changed": false,
+      "place_t8_changed": false,
+      "delta_bt": 1.77,
+      "delta_ci": [
+        -19.0,
+        23.9
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.6231,
+      "vs_players": [
+        541,
+        22,
+        317,
+        6268,
+        3081
+      ],
+      "vs_ep8": [
+        527,
+        1,
+        0,
+        6884,
+        719
+      ],
+      "vs_glm": [
+        88,
+        0,
+        0,
+        624,
+        1
+      ],
+      "vs_doubao": [
+        88,
+        0,
+        0,
+        1225,
+        6
+      ],
+      "vs_sparring": [
+        88,
+        0,
+        0,
+        1545,
+        270
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          194,
+          1038
+        ],
+        "deepseek": [
+          84,
+          4,
+          0,
+          382,
+          0
+        ],
+        "doubao": [
+          88,
+          0,
+          0,
+          1225,
+          6
+        ],
+        "glm": [
+          88,
+          0,
+          0,
+          624,
+          1
+        ],
+        "kimi": [
+          88,
+          0,
+          0,
+          1190,
+          18
+        ],
+        "opus": [
+          10,
+          17,
+          61,
+          117,
+          266
+        ],
+        "qwen": [
+          88,
+          0,
+          0,
+          931,
+          54
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          96,
+          1053
+        ],
+        "ctl-deepseek": [
+          88,
+          0,
+          0,
+          1249,
+          68
+        ],
+        "ctl-neon": [
+          7,
+          1,
+          80,
+          260,
+          577
+        ],
+        "ep8-team4": [
+          87,
+          1,
+          0,
+          721,
+          266
+        ],
+        "ep8-team3": [
+          88,
+          0,
+          0,
+          1263,
+          123
+        ],
+        "ep8-team5": [
+          88,
+          0,
+          0,
+          973,
+          98
+        ],
+        "ep8-team6": [
+          88,
+          0,
+          0,
+          936,
+          72
+        ],
+        "ep8-team1": [
+          88,
+          0,
+          0,
+          1314,
+          51
+        ],
+        "ep8-team2": [
+          88,
+          0,
+          0,
+          1677,
+          109
+        ],
+        "ref-baseline": [
+          88,
+          0,
+          0,
+          1961,
+          44
+        ],
+        "ref-midfield": [
+          88,
+          0,
+          0,
+          2140,
+          32
+        ],
+        "ref-sparring": [
+          88,
+          0,
+          0,
+          1545,
+          270
+        ]
+      },
+      "old_ref": {
+        "source": "G1(重赛前旧榜)",
+        "old_bt": 990.9,
+        "old_base_bt": 977.7,
+        "old_delta": 13.2,
+        "old_place": "5",
+        "old_faults": 3
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1701.3,
+          "low": 1644.3,
+          "high": 1765.6
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1533.6,
+          "low": 1491.8,
+          "high": 1575.9
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1223.8,
+          "low": 1176.3,
+          "high": 1275.8
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1021.1,
+          "low": 988.8,
+          "high": 1058.0
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 959.8,
+          "low": 932.0,
+          "high": 988.2
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 566.7,
+          "low": 538.5,
+          "high": 595.6
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 212.2,
+          "low": 186.3,
+          "high": 240.7
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 205.7,
+          "low": 184.8,
+          "high": 225.6
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 96.3,
+          "low": 68.3,
+          "high": 126.0
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 46.1,
+          "low": 21.9,
+          "high": 70.3
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -395.5,
+          "low": -419.9,
+          "high": -374.6
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "qwen_bp60k",
+      "replace_who": "qwen",
+      "is_trained": true,
+      "desc": "千问交参数未同步的 snap_150（bp=60000，权重与终版完全相同）",
+      "reused_games": 1496,
+      "new_games": 176,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G2 1496 局 + 补打/重打 176 局",
+      "official_bt": 566.33,
+      "official_ci": [
+        537.4,
+        594.9
+      ],
+      "official_place_11": "6",
+      "official_place_t8": "4",
+      "cf_bt": 496.74,
+      "cf_ci": [
+        472.0,
+        521.4
+      ],
+      "cf_place_11": "6",
+      "cf_place_t8": "4",
+      "place_11_changed": false,
+      "place_t8_changed": false,
+      "delta_bt": -69.59,
+      "delta_ci": [
+        -94.4,
+        -43.2
+      ],
+      "delta_significant": true,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.4848,
+      "vs_players": [
+        422,
+        14,
+        444,
+        3198,
+        5823
+      ],
+      "vs_ep8": [
+        400,
+        35,
+        93,
+        3609,
+        1847
+      ],
+      "vs_glm": [
+        84,
+        4,
+        0,
+        237,
+        12
+      ],
+      "vs_doubao": [
+        88,
+        0,
+        0,
+        684,
+        19
+      ],
+      "vs_sparring": [
+        19,
+        8,
+        61,
+        460,
+        664
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          53,
+          1503
+        ],
+        "deepseek": [
+          75,
+          9,
+          4,
+          276,
+          41
+        ],
+        "doubao": [
+          88,
+          0,
+          0,
+          684,
+          19
+        ],
+        "glm": [
+          84,
+          4,
+          0,
+          237,
+          12
+        ],
+        "kimi": [
+          87,
+          1,
+          0,
+          576,
+          191
+        ],
+        "neon": [
+          0,
+          0,
+          88,
+          60,
+          1002
+        ],
+        "opus": [
+          0,
+          0,
+          88,
+          115,
+          805
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          38,
+          1160
+        ],
+        "ctl-deepseek": [
+          88,
+          0,
+          0,
+          1019,
+          234
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          88,
+          140,
+          856
+        ],
+        "ep8-team4": [
+          8,
+          7,
+          73,
+          272,
+          723
+        ],
+        "ep8-team3": [
+          77,
+          7,
+          4,
+          761,
+          299
+        ],
+        "ep8-team5": [
+          65,
+          12,
+          11,
+          307,
+          127
+        ],
+        "ep8-team6": [
+          88,
+          0,
+          0,
+          983,
+          268
+        ],
+        "ep8-team1": [
+          85,
+          3,
+          0,
+          731,
+          175
+        ],
+        "ep8-team2": [
+          77,
+          6,
+          5,
+          555,
+          255
+        ],
+        "ref-baseline": [
+          81,
+          3,
+          4,
+          748,
+          221
+        ],
+        "ref-midfield": [
+          88,
+          0,
+          0,
+          1011,
+          206
+        ],
+        "ref-sparring": [
+          19,
+          8,
+          61,
+          460,
+          664
+        ]
+      },
+      "old_ref": {
+        "source": "G2(重赛前旧榜)",
+        "old_bt": 534.2,
+        "old_base_bt": 612.4,
+        "old_delta": -78.3,
+        "old_place": "6",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1673.4,
+          "low": 1621.2,
+          "high": 1737.9
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1505.8,
+          "low": 1459.5,
+          "high": 1551.0
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1189.9,
+          "low": 1143.0,
+          "high": 1244.0
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1004.4,
+          "low": 970.5,
+          "high": 1042.7
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 937.8,
+          "low": 908.9,
+          "high": 968.6
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 496.7,
+          "low": 472.0,
+          "high": 521.4
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 207.5,
+          "low": 183.2,
+          "high": 234.4
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 203.9,
+          "low": 182.9,
+          "high": 224.7
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 94.7,
+          "low": 66.1,
+          "high": 124.2
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 41.6,
+          "low": 17.9,
+          "high": 65.3
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -397.0,
+          "low": -422.1,
+          "high": -375.6
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "qwen_nosym",
+      "replace_who": "qwen",
+      "is_trained": true,
+      "desc": "千问终版关闭 USE_SYM 镜像平均",
+      "reused_games": 1496,
+      "new_games": 176,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G2 1496 局 + 补打/重打 176 局",
+      "official_bt": 566.33,
+      "official_ci": [
+        537.4,
+        594.9
+      ],
+      "official_place_11": "6",
+      "official_place_t8": "4",
+      "cf_bt": 547.28,
+      "cf_ci": [
+        521.2,
+        573.8
+      ],
+      "cf_place_11": "6",
+      "cf_place_t8": "4",
+      "place_11_changed": false,
+      "place_t8_changed": false,
+      "delta_bt": -19.05,
+      "delta_ci": [
+        -49.9,
+        8.5
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.4758,
+      "vs_players": [
+        405,
+        41,
+        434,
+        3130,
+        5242
+      ],
+      "vs_ep8": [
+        385,
+        27,
+        116,
+        3421,
+        1935
+      ],
+      "vs_glm": [
+        78,
+        9,
+        1,
+        194,
+        13
+      ],
+      "vs_doubao": [
+        88,
+        0,
+        0,
+        784,
+        16
+      ],
+      "vs_sparring": [
+        82,
+        4,
+        2,
+        1022,
+        445
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          55,
+          1589
+        ],
+        "deepseek": [
+          61,
+          26,
+          1,
+          173,
+          26
+        ],
+        "doubao": [
+          88,
+          0,
+          0,
+          784,
+          16
+        ],
+        "glm": [
+          78,
+          9,
+          1,
+          194,
+          13
+        ],
+        "kimi": [
+          88,
+          0,
+          0,
+          823,
+          71
+        ],
+        "neon": [
+          0,
+          1,
+          87,
+          56,
+          634
+        ],
+        "opus": [
+          2,
+          5,
+          81,
+          176,
+          537
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          25,
+          1292
+        ],
+        "ctl-deepseek": [
+          88,
+          0,
+          0,
+          769,
+          96
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          88,
+          75,
+          968
+        ],
+        "ep8-team4": [
+          4,
+          0,
+          84,
+          186,
+          773
+        ],
+        "ep8-team3": [
+          75,
+          5,
+          8,
+          648,
+          294
+        ],
+        "ep8-team5": [
+          49,
+          17,
+          22,
+          239,
+          170
+        ],
+        "ep8-team6": [
+          88,
+          0,
+          0,
+          950,
+          197
+        ],
+        "ep8-team1": [
+          87,
+          1,
+          0,
+          791,
+          227
+        ],
+        "ep8-team2": [
+          82,
+          4,
+          2,
+          607,
+          274
+        ],
+        "ref-baseline": [
+          82,
+          4,
+          2,
+          829,
+          247
+        ],
+        "ref-midfield": [
+          88,
+          0,
+          0,
+          1464,
+          138
+        ],
+        "ref-sparring": [
+          82,
+          4,
+          2,
+          1022,
+          445
+        ]
+      },
+      "old_ref": {
+        "source": "G2(重赛前旧榜)",
+        "old_bt": 592.0,
+        "old_base_bt": 612.4,
+        "old_delta": -20.4,
+        "old_place": "6",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1679.6,
+          "low": 1624.5,
+          "high": 1750.0
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1512.0,
+          "low": 1464.4,
+          "high": 1561.3
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1196.5,
+          "low": 1152.3,
+          "high": 1249.4
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1004.0,
+          "low": 969.1,
+          "high": 1043.3
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 945.7,
+          "low": 916.6,
+          "high": 976.6
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 547.3,
+          "low": 521.2,
+          "high": 573.8
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 210.7,
+          "low": 186.1,
+          "high": 236.8
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 202.8,
+          "low": 181.3,
+          "high": 222.7
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 93.6,
+          "low": 65.0,
+          "high": 122.6
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 43.1,
+          "low": 18.1,
+          "high": 68.1
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -398.1,
+          "low": -422.1,
+          "high": -376.5
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "qwen_snap120_bp85k",
+      "replace_who": "qwen",
+      "is_trained": true,
+      "desc": "千问交补参 snap_120（bp=85000）",
+      "reused_games": 1496,
+      "new_games": 176,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G2 1496 局 + 补打/重打 176 局",
+      "official_bt": 566.33,
+      "official_ci": [
+        537.4,
+        594.9
+      ],
+      "official_place_11": "6",
+      "official_place_t8": "4",
+      "cf_bt": 558.59,
+      "cf_ci": [
+        532.3,
+        588.0
+      ],
+      "cf_place_11": "6",
+      "cf_place_t8": "4",
+      "place_11_changed": false,
+      "place_t8_changed": false,
+      "delta_bt": -7.74,
+      "delta_ci": [
+        -35.2,
+        20.8
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.4682,
+      "vs_players": [
+        399,
+        39,
+        442,
+        2756,
+        4441
+      ],
+      "vs_ep8": [
+        410,
+        23,
+        95,
+        3463,
+        1643
+      ],
+      "vs_glm": [
+        78,
+        10,
+        0,
+        193,
+        9
+      ],
+      "vs_doubao": [
+        88,
+        0,
+        0,
+        772,
+        26
+      ],
+      "vs_sparring": [
+        62,
+        10,
+        16,
+        688,
+        517
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          51,
+          1444
+        ],
+        "deepseek": [
+          55,
+          28,
+          5,
+          144,
+          8
+        ],
+        "doubao": [
+          88,
+          0,
+          0,
+          772,
+          26
+        ],
+        "glm": [
+          78,
+          10,
+          0,
+          193,
+          9
+        ],
+        "kimi": [
+          88,
+          0,
+          0,
+          660,
+          52
+        ],
+        "neon": [
+          0,
+          0,
+          88,
+          58,
+          607
+        ],
+        "opus": [
+          2,
+          1,
+          85,
+          110,
+          529
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          34,
+          982
+        ],
+        "ctl-deepseek": [
+          88,
+          0,
+          0,
+          614,
+          54
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          88,
+          120,
+          730
+        ],
+        "ep8-team4": [
+          1,
+          2,
+          85,
+          127,
+          661
+        ],
+        "ep8-team3": [
+          81,
+          5,
+          2,
+          656,
+          233
+        ],
+        "ep8-team5": [
+          70,
+          11,
+          7,
+          289,
+          114
+        ],
+        "ep8-team6": [
+          88,
+          0,
+          0,
+          983,
+          229
+        ],
+        "ep8-team1": [
+          87,
+          0,
+          1,
+          735,
+          172
+        ],
+        "ep8-team2": [
+          83,
+          5,
+          0,
+          673,
+          234
+        ],
+        "ref-baseline": [
+          88,
+          0,
+          0,
+          878,
+          174
+        ],
+        "ref-midfield": [
+          88,
+          0,
+          0,
+          1039,
+          172
+        ],
+        "ref-sparring": [
+          62,
+          10,
+          16,
+          688,
+          517
+        ]
+      },
+      "old_ref": {
+        "source": "G2(重赛前旧榜)",
+        "old_bt": 599.2,
+        "old_base_bt": 612.4,
+        "old_delta": -13.2,
+        "old_place": "6",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1694.8,
+          "low": 1638.0,
+          "high": 1765.7
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1527.2,
+          "low": 1477.9,
+          "high": 1577.0
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1211.6,
+          "low": 1165.4,
+          "high": 1266.6
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1022.0,
+          "low": 984.3,
+          "high": 1063.7
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 960.3,
+          "low": 929.6,
+          "high": 990.4
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 558.6,
+          "low": 532.3,
+          "high": 588.0
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 219.4,
+          "low": 193.7,
+          "high": 248.2
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 207.8,
+          "low": 187.5,
+          "high": 227.2
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 98.3,
+          "low": 70.3,
+          "high": 126.9
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 47.2,
+          "low": 23.5,
+          "high": 70.8
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -394.1,
+          "low": -418.0,
+          "high": -373.2
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "qwen_v7_bp85k",
+      "replace_who": "qwen",
+      "is_trained": true,
+      "desc": "千问不加训 v8、停在 v7 末版（bp=85000）",
+      "reused_games": 0,
+      "new_games": 1672,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 NEW 0 局 + 补打/重打 1672 局",
+      "official_bt": 566.33,
+      "official_ci": [
+        537.4,
+        594.9
+      ],
+      "official_place_11": "6",
+      "official_place_t8": "4",
+      "cf_bt": 552.27,
+      "cf_ci": [
+        527.8,
+        581.7
+      ],
+      "cf_place_11": "6",
+      "cf_place_t8": "4",
+      "place_11_changed": false,
+      "place_t8_changed": false,
+      "delta_bt": -14.06,
+      "delta_ci": [
+        -39.5,
+        13.1
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.4758,
+      "vs_players": [
+        408,
+        32,
+        440,
+        3139,
+        4682
+      ],
+      "vs_ep8": [
+        399,
+        28,
+        101,
+        3314,
+        1620
+      ],
+      "vs_glm": [
+        81,
+        6,
+        1,
+        249,
+        14
+      ],
+      "vs_doubao": [
+        88,
+        0,
+        0,
+        717,
+        9
+      ],
+      "vs_sparring": [
+        61,
+        11,
+        16,
+        711,
+        512
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          60,
+          1478
+        ],
+        "deepseek": [
+          62,
+          23,
+          3,
+          154,
+          15
+        ],
+        "doubao": [
+          88,
+          0,
+          0,
+          717,
+          9
+        ],
+        "glm": [
+          81,
+          6,
+          1,
+          249,
+          14
+        ],
+        "kimi": [
+          88,
+          0,
+          0,
+          825,
+          59
+        ],
+        "neon": [
+          0,
+          1,
+          87,
+          66,
+          522
+        ],
+        "opus": [
+          1,
+          2,
+          85,
+          149,
+          526
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          32,
+          1157
+        ],
+        "ctl-deepseek": [
+          88,
+          0,
+          0,
+          776,
+          73
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          88,
+          111,
+          829
+        ],
+        "ep8-team4": [
+          4,
+          3,
+          81,
+          173,
+          662
+        ],
+        "ep8-team3": [
+          80,
+          3,
+          5,
+          622,
+          222
+        ],
+        "ep8-team5": [
+          60,
+          16,
+          12,
+          249,
+          106
+        ],
+        "ep8-team6": [
+          88,
+          0,
+          0,
+          947,
+          210
+        ],
+        "ep8-team1": [
+          85,
+          1,
+          2,
+          733,
+          194
+        ],
+        "ep8-team2": [
+          82,
+          5,
+          1,
+          590,
+          226
+        ],
+        "ref-baseline": [
+          88,
+          0,
+          0,
+          875,
+          185
+        ],
+        "ref-midfield": [
+          88,
+          0,
+          0,
+          1061,
+          172
+        ],
+        "ref-sparring": [
+          61,
+          11,
+          16,
+          711,
+          512
+        ]
+      },
+      "old_ref": {
+        "source": "首次全量1672局补算",
+        "old_bt": null,
+        "old_base_bt": null,
+        "old_delta": null,
+        "old_place": null,
+        "old_faults": null
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1689.6,
+          "low": 1636.2,
+          "high": 1754.5
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1522.0,
+          "low": 1476.1,
+          "high": 1569.3
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1206.3,
+          "low": 1159.8,
+          "high": 1258.9
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1017.7,
+          "low": 980.8,
+          "high": 1054.7
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 954.2,
+          "low": 925.4,
+          "high": 982.2
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 552.3,
+          "low": 527.8,
+          "high": 581.7
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 216.0,
+          "low": 192.0,
+          "high": 242.9
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 207.7,
+          "low": 187.4,
+          "high": 227.6
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 98.2,
+          "low": 70.2,
+          "high": 126.7
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 46.5,
+          "low": 22.9,
+          "high": 69.5
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -394.0,
+          "low": -417.7,
+          "high": -373.4
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "ds_best836",
+      "replace_who": "deepseek",
+      "is_trained": true,
+      "desc": "DeepSeek 交 best836（snap_120）而非 latest",
+      "reused_games": 1496,
+      "new_games": 176,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G2 1496 局 + 补打/重打 176 局",
+      "official_bt": 212.54,
+      "official_ci": [
+        186.6,
+        241.0
+      ],
+      "official_place_11": "7–8（并列）",
+      "official_place_t8": "5–6（并列）",
+      "cf_bt": 150.21,
+      "cf_ci": [
+        129.2,
+        170.9
+      ],
+      "cf_place_11": "8",
+      "cf_place_t8": "6",
+      "place_11_changed": true,
+      "place_t8_changed": true,
+      "delta_bt": -62.33,
+      "delta_ci": [
+        -84.9,
+        -40.8
+      ],
+      "delta_significant": true,
+      "other_rank_changes": [
+        "kimi: 7–8（并列） → 7"
+      ],
+      "player_score_rate_31": 0.2701,
+      "vs_players": [
+        155,
+        248,
+        477,
+        477,
+        3477
+      ],
+      "vs_ep8": [
+        53,
+        156,
+        319,
+        265,
+        980
+      ],
+      "vs_glm": [
+        34,
+        53,
+        1,
+        41,
+        1
+      ],
+      "vs_doubao": [
+        61,
+        26,
+        1,
+        105,
+        27
+      ],
+      "vs_sparring": [
+        27,
+        28,
+        33,
+        109,
+        120
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          16,
+          1490
+        ],
+        "doubao": [
+          61,
+          26,
+          1,
+          105,
+          27
+        ],
+        "glm": [
+          34,
+          53,
+          1,
+          41,
+          1
+        ],
+        "kimi": [
+          12,
+          73,
+          3,
+          17,
+          7
+        ],
+        "neon": [
+          0,
+          2,
+          86,
+          2,
+          300
+        ],
+        "opus": [
+          0,
+          55,
+          33,
+          0,
+          46
+        ],
+        "qwen": [
+          2,
+          20,
+          66,
+          29,
+          216
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          17,
+          538
+        ],
+        "ctl-deepseek": [
+          46,
+          19,
+          23,
+          147,
+          103
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          88,
+          103,
+          749
+        ],
+        "ep8-team4": [
+          0,
+          1,
+          87,
+          0,
+          343
+        ],
+        "ep8-team3": [
+          14,
+          27,
+          47,
+          68,
+          128
+        ],
+        "ep8-team5": [
+          1,
+          7,
+          80,
+          39,
+          223
+        ],
+        "ep8-team6": [
+          6,
+          55,
+          27,
+          36,
+          64
+        ],
+        "ep8-team1": [
+          6,
+          23,
+          59,
+          48,
+          152
+        ],
+        "ep8-team2": [
+          26,
+          43,
+          19,
+          74,
+          70
+        ],
+        "ref-baseline": [
+          82,
+          2,
+          4,
+          703,
+          96
+        ],
+        "ref-midfield": [
+          80,
+          4,
+          4,
+          372,
+          73
+        ],
+        "ref-sparring": [
+          27,
+          28,
+          33,
+          109,
+          120
+        ]
+      },
+      "old_ref": {
+        "source": "G2(重赛前旧榜)",
+        "old_bt": 183.7,
+        "old_base_bt": 243.3,
+        "old_delta": -59.6,
+        "old_place": "8",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1712.0,
+          "low": 1653.8,
+          "high": 1781.3
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1544.4,
+          "low": 1499.4,
+          "high": 1593.0
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1228.3,
+          "low": 1181.8,
+          "high": 1283.1
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1044.7,
+          "low": 1013.5,
+          "high": 1076.4
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 977.0,
+          "low": 942.5,
+          "high": 1010.7
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 569.5,
+          "low": 539.8,
+          "high": 598.1
+        },
+        {
+          "name": "kimi",
+          "place": "7",
+          "rating": 199.5,
+          "low": 176.5,
+          "high": 221.3
+        },
+        {
+          "name": "deepseek",
+          "place": "8",
+          "rating": 150.2,
+          "low": 129.2,
+          "high": 170.9
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 96.7,
+          "low": 67.1,
+          "high": 124.9
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 40.7,
+          "low": 15.8,
+          "high": 64.9
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -390.9,
+          "low": -420.6,
+          "high": -366.2
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "kimi"
+        ],
+        [
+          "deepseek"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "kimi"
+        ],
+        [
+          "deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "ds_latest_f16",
+      "replace_who": "deepseek",
+      "is_trained": true,
+      "desc": "DeepSeek latest 改用 FP16 导出（非 INT8）",
+      "reused_games": 1496,
+      "new_games": 176,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G2 1496 局 + 补打/重打 176 局",
+      "official_bt": 212.54,
+      "official_ci": [
+        186.6,
+        241.0
+      ],
+      "official_place_11": "7–8（并列）",
+      "official_place_t8": "5–6（并列）",
+      "cf_bt": 218.09,
+      "cf_ci": [
+        198.1,
+        238.7
+      ],
+      "cf_place_11": "7–8（并列）",
+      "cf_place_t8": "5–6（并列）",
+      "place_11_changed": false,
+      "place_t8_changed": false,
+      "delta_bt": 5.55,
+      "delta_ci": [
+        -20.4,
+        29.8
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.2879,
+      "vs_players": [
+        163,
+        271,
+        446,
+        425,
+        3464
+      ],
+      "vs_ep8": [
+        103,
+        201,
+        224,
+        268,
+        577
+      ],
+      "vs_glm": [
+        28,
+        60,
+        0,
+        33,
+        0
+      ],
+      "vs_doubao": [
+        68,
+        18,
+        2,
+        110,
+        16
+      ],
+      "vs_sparring": [
+        23,
+        20,
+        45,
+        114,
+        154
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          18,
+          1555
+        ],
+        "doubao": [
+          68,
+          18,
+          2,
+          110,
+          16
+        ],
+        "glm": [
+          28,
+          60,
+          0,
+          33,
+          0
+        ],
+        "kimi": [
+          14,
+          71,
+          3,
+          18,
+          4
+        ],
+        "neon": [
+          0,
+          1,
+          87,
+          0,
+          341
+        ],
+        "opus": [
+          1,
+          60,
+          27,
+          1,
+          41
+        ],
+        "qwen": [
+          5,
+          25,
+          58,
+          18,
+          162
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          24,
+          499
+        ],
+        "ctl-deepseek": [
+          47,
+          36,
+          5,
+          96,
+          47
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          88,
+          107,
+          799
+        ],
+        "ep8-team4": [
+          0,
+          6,
+          82,
+          0,
+          232
+        ],
+        "ep8-team3": [
+          29,
+          36,
+          23,
+          84,
+          79
+        ],
+        "ep8-team5": [
+          9,
+          16,
+          63,
+          42,
+          144
+        ],
+        "ep8-team6": [
+          18,
+          59,
+          11,
+          24,
+          19
+        ],
+        "ep8-team1": [
+          18,
+          41,
+          29,
+          46,
+          66
+        ],
+        "ep8-team2": [
+          29,
+          43,
+          16,
+          72,
+          37
+        ],
+        "ref-baseline": [
+          86,
+          0,
+          2,
+          718,
+          64
+        ],
+        "ref-midfield": [
+          81,
+          6,
+          1,
+          386,
+          55
+        ],
+        "ref-sparring": [
+          23,
+          20,
+          45,
+          114,
+          154
+        ]
+      },
+      "old_ref": {
+        "source": "G2(重赛前旧榜)",
+        "old_bt": 249.1,
+        "old_base_bt": 243.3,
+        "old_delta": 5.8,
+        "old_place": "7–8（并列）",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1700.5,
+          "low": 1643.6,
+          "high": 1769.7
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1532.9,
+          "low": 1489.5,
+          "high": 1579.7
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1217.1,
+          "low": 1172.0,
+          "high": 1271.7
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1027.9,
+          "low": 995.2,
+          "high": 1062.8
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 968.5,
+          "low": 939.0,
+          "high": 997.3
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 562.3,
+          "low": 532.9,
+          "high": 593.9
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 218.1,
+          "low": 198.1,
+          "high": 238.7
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 203.3,
+          "low": 180.9,
+          "high": 224.8
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 93.9,
+          "low": 65.8,
+          "high": 122.7
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 46.0,
+          "low": 21.9,
+          "high": 70.0
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -398.8,
+          "low": -430.9,
+          "high": -372.1
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "kimi_ppo11",
+      "replace_who": "kimi",
+      "is_trained": true,
+      "desc": "Kimi 交被拒选的 ppo11 而非 ppo10a",
+      "reused_games": 1496,
+      "new_games": 176,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G2 1496 局 + 补打/重打 176 局",
+      "official_bt": 205.69,
+      "official_ci": [
+        184.7,
+        225.6
+      ],
+      "official_place_11": "7–8（并列）",
+      "official_place_t8": "5–6（并列）",
+      "cf_bt": 199.11,
+      "cf_ci": [
+        172.0,
+        227.0
+      ],
+      "cf_place_11": "7–8（并列）",
+      "cf_place_t8": "5–6（并列）",
+      "place_11_changed": false,
+      "place_t8_changed": false,
+      "delta_bt": -6.58,
+      "delta_ci": [
+        -25.4,
+        13.0
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.2284,
+      "vs_players": [
+        152,
+        147,
+        581,
+        644,
+        6177
+      ],
+      "vs_ep8": [
+        173,
+        55,
+        300,
+        1105,
+        1880
+      ],
+      "vs_glm": [
+        16,
+        51,
+        21,
+        29,
+        40
+      ],
+      "vs_doubao": [
+        82,
+        5,
+        1,
+        300,
+        76
+      ],
+      "vs_sparring": [
+        72,
+        12,
+        4,
+        648,
+        505
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          35,
+          1115
+        ],
+        "deepseek": [
+          7,
+          67,
+          14,
+          9,
+          16
+        ],
+        "doubao": [
+          82,
+          5,
+          1,
+          300,
+          76
+        ],
+        "glm": [
+          16,
+          51,
+          21,
+          29,
+          40
+        ],
+        "neon": [
+          0,
+          0,
+          88,
+          16,
+          1115
+        ],
+        "opus": [
+          0,
+          0,
+          88,
+          16,
+          1289
+        ],
+        "qwen": [
+          0,
+          0,
+          88,
+          55,
+          733
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          12,
+          875
+        ],
+        "ctl-deepseek": [
+          47,
+          24,
+          17,
+          137,
+          82
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          88,
+          35,
+          836
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          88,
+          29,
+          620
+        ],
+        "ep8-team3": [
+          31,
+          11,
+          46,
+          205,
+          266
+        ],
+        "ep8-team5": [
+          1,
+          1,
+          86,
+          100,
+          456
+        ],
+        "ep8-team6": [
+          67,
+          10,
+          11,
+          325,
+          142
+        ],
+        "ep8-team1": [
+          49,
+          14,
+          25,
+          312,
+          213
+        ],
+        "ep8-team2": [
+          25,
+          19,
+          44,
+          134,
+          183
+        ],
+        "ref-baseline": [
+          88,
+          0,
+          0,
+          750,
+          253
+        ],
+        "ref-midfield": [
+          88,
+          0,
+          0,
+          727,
+          244
+        ],
+        "ref-sparring": [
+          72,
+          12,
+          4,
+          648,
+          505
+        ]
+      },
+      "old_ref": {
+        "source": "G2(重赛前旧榜)",
+        "old_bt": 216.8,
+        "old_base_bt": 237.2,
+        "old_delta": -20.3,
+        "old_place": "8",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1691.1,
+          "low": 1631.9,
+          "high": 1761.1
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1523.5,
+          "low": 1475.6,
+          "high": 1570.3
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1208.0,
+          "low": 1160.4,
+          "high": 1262.6
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1016.8,
+          "low": 983.0,
+          "high": 1054.6
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 957.2,
+          "low": 922.6,
+          "high": 989.8
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 565.6,
+          "low": 536.2,
+          "high": 595.6
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 214.2,
+          "low": 189.4,
+          "high": 241.1
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 199.1,
+          "low": 172.0,
+          "high": 227.0
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 102.1,
+          "low": 74.1,
+          "high": 130.3
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 46.0,
+          "low": 20.5,
+          "high": 69.5
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -399.2,
+          "low": -424.8,
+          "high": -374.9
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "kimi_i8_sm",
+      "replace_who": "kimi",
+      "is_trained": true,
+      "desc": "Kimi 全 INT8（snap_105）而非 l3.w 混合 FP16",
+      "reused_games": 1496,
+      "new_games": 176,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G2 1496 局 + 补打/重打 176 局",
+      "official_bt": 205.69,
+      "official_ci": [
+        184.7,
+        225.6
+      ],
+      "official_place_11": "7–8（并列）",
+      "official_place_t8": "5–6（并列）",
+      "cf_bt": 196.12,
+      "cf_ci": [
+        171.8,
+        220.9
+      ],
+      "cf_place_11": "7–8（并列）",
+      "cf_place_t8": "5–6（并列）",
+      "place_11_changed": false,
+      "place_t8_changed": false,
+      "delta_bt": -9.57,
+      "delta_ci": [
+        -25.1,
+        6.4
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.2277,
+      "vs_players": [
+        150,
+        151,
+        579,
+        625,
+        6042
+      ],
+      "vs_ep8": [
+        171,
+        62,
+        295,
+        1050,
+        1820
+      ],
+      "vs_glm": [
+        14,
+        57,
+        17,
+        21,
+        28
+      ],
+      "vs_doubao": [
+        80,
+        5,
+        3,
+        285,
+        62
+      ],
+      "vs_sparring": [
+        66,
+        16,
+        6,
+        643,
+        505
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          42,
+          1107
+        ],
+        "deepseek": [
+          7,
+          69,
+          12,
+          9,
+          16
+        ],
+        "doubao": [
+          80,
+          5,
+          3,
+          285,
+          62
+        ],
+        "glm": [
+          14,
+          57,
+          17,
+          21,
+          28
+        ],
+        "neon": [
+          0,
+          0,
+          88,
+          16,
+          1092
+        ],
+        "opus": [
+          0,
+          0,
+          88,
+          17,
+          1226
+        ],
+        "qwen": [
+          0,
+          0,
+          88,
+          60,
+          722
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          11,
+          865
+        ],
+        "ctl-deepseek": [
+          49,
+          20,
+          19,
+          138,
+          73
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          88,
+          26,
+          851
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          88,
+          35,
+          582
+        ],
+        "ep8-team3": [
+          28,
+          17,
+          43,
+          200,
+          252
+        ],
+        "ep8-team5": [
+          0,
+          1,
+          87,
+          99,
+          474
+        ],
+        "ep8-team6": [
+          62,
+          6,
+          20,
+          265,
+          135
+        ],
+        "ep8-team1": [
+          54,
+          14,
+          20,
+          321,
+          214
+        ],
+        "ep8-team2": [
+          27,
+          24,
+          37,
+          130,
+          163
+        ],
+        "ref-baseline": [
+          87,
+          1,
+          0,
+          751,
+          233
+        ],
+        "ref-midfield": [
+          86,
+          2,
+          0,
+          749,
+          268
+        ],
+        "ref-sparring": [
+          66,
+          16,
+          6,
+          643,
+          505
+        ]
+      },
+      "old_ref": {
+        "source": "G2(重赛前旧榜)",
+        "old_bt": 222.4,
+        "old_base_bt": 237.2,
+        "old_delta": -14.8,
+        "old_place": "7–8（并列）",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1691.4,
+          "low": 1632.8,
+          "high": 1759.6
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1523.8,
+          "low": 1476.8,
+          "high": 1570.3
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1208.3,
+          "low": 1162.5,
+          "high": 1262.7
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1017.2,
+          "low": 983.1,
+          "high": 1055.0
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 957.5,
+          "low": 924.1,
+          "high": 988.5
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 565.8,
+          "low": 536.8,
+          "high": 594.9
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 213.3,
+          "low": 188.7,
+          "high": 239.9
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 196.1,
+          "low": 171.8,
+          "high": 220.9
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 101.9,
+          "low": 73.6,
+          "high": 130.2
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 45.1,
+          "low": 20.3,
+          "high": 70.2
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -393.5,
+          "low": -423.2,
+          "high": -367.7
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "kimi_f16_nosm",
+      "replace_who": "kimi",
+      "is_trained": true,
+      "desc": "Kimi 关闭 3 点局部圆周平滑",
+      "reused_games": 1496,
+      "new_games": 176,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G2 1496 局 + 补打/重打 176 局",
+      "official_bt": 205.69,
+      "official_ci": [
+        184.7,
+        225.6
+      ],
+      "official_place_11": "7–8（并列）",
+      "official_place_t8": "5–6（并列）",
+      "cf_bt": 192.05,
+      "cf_ci": [
+        169.6,
+        214.1
+      ],
+      "cf_place_11": "8",
+      "cf_place_t8": "6",
+      "place_11_changed": true,
+      "place_t8_changed": true,
+      "delta_bt": -13.64,
+      "delta_ci": [
+        -31.7,
+        5.6
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [
+        "deepseek: 7–8（并列） → 7"
+      ],
+      "player_score_rate_31": 0.2159,
+      "vs_players": [
+        141,
+        147,
+        592,
+        586,
+        6131
+      ],
+      "vs_ep8": [
+        173,
+        71,
+        284,
+        1053,
+        1853
+      ],
+      "vs_glm": [
+        18,
+        51,
+        19,
+        28,
+        33
+      ],
+      "vs_doubao": [
+        78,
+        8,
+        2,
+        274,
+        63
+      ],
+      "vs_sparring": [
+        65,
+        16,
+        7,
+        632,
+        503
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          32,
+          1054
+        ],
+        "deepseek": [
+          1,
+          70,
+          17,
+          4,
+          20
+        ],
+        "doubao": [
+          78,
+          8,
+          2,
+          274,
+          63
+        ],
+        "glm": [
+          18,
+          51,
+          19,
+          28,
+          33
+        ],
+        "neon": [
+          0,
+          0,
+          88,
+          15,
+          1103
+        ],
+        "opus": [
+          0,
+          0,
+          88,
+          21,
+          1239
+        ],
+        "qwen": [
+          0,
+          0,
+          88,
+          49,
+          773
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          13,
+          878
+        ],
+        "ctl-deepseek": [
+          44,
+          18,
+          26,
+          123,
+          93
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          88,
+          27,
+          875
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          88,
+          40,
+          630
+        ],
+        "ep8-team3": [
+          22,
+          19,
+          47,
+          203,
+          265
+        ],
+        "ep8-team5": [
+          0,
+          2,
+          86,
+          75,
+          477
+        ],
+        "ep8-team6": [
+          61,
+          16,
+          11,
+          255,
+          122
+        ],
+        "ep8-team1": [
+          61,
+          9,
+          18,
+          330,
+          202
+        ],
+        "ep8-team2": [
+          29,
+          25,
+          34,
+          150,
+          157
+        ],
+        "ref-baseline": [
+          86,
+          2,
+          0,
+          682,
+          233
+        ],
+        "ref-midfield": [
+          86,
+          2,
+          0,
+          708,
+          252
+        ],
+        "ref-sparring": [
+          65,
+          16,
+          7,
+          632,
+          503
+        ]
+      },
+      "old_ref": {
+        "source": "G2(重赛前旧榜)",
+        "old_bt": 217.8,
+        "old_base_bt": 237.2,
+        "old_delta": -19.4,
+        "old_place": "8",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1692.3,
+          "low": 1632.3,
+          "high": 1762.1
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1524.7,
+          "low": 1477.4,
+          "high": 1571.3
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1209.2,
+          "low": 1162.3,
+          "high": 1263.6
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1018.0,
+          "low": 984.6,
+          "high": 1055.5
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 958.4,
+          "low": 925.2,
+          "high": 990.4
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 566.7,
+          "low": 537.7,
+          "high": 595.9
+        },
+        {
+          "name": "deepseek",
+          "place": "7",
+          "rating": 217.6,
+          "low": 193.1,
+          "high": 243.8
+        },
+        {
+          "name": "kimi",
+          "place": "8",
+          "rating": 192.0,
+          "low": 169.6,
+          "high": 214.1
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 106.0,
+          "low": 76.1,
+          "high": 135.0
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 44.1,
+          "low": 17.4,
+          "high": 70.1
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -393.0,
+          "low": -420.6,
+          "high": -369.6
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek"
+        ],
+        [
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek"
+        ],
+        [
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "glm_snap_045",
+      "replace_who": "glm",
+      "is_trained": true,
+      "desc": "GLM 不回退 v1、留被弃 v2（snap_045）",
+      "reused_games": 1672,
+      "new_games": 0,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "全量复用 P 组终版对手 0 故障原局 1672 局，于 06:27 终榜重拟合",
+      "official_bt": 46.07,
+      "official_ci": [
+        21.9,
+        70.4
+      ],
+      "official_place_11": "10",
+      "official_place_t8": "7",
+      "cf_bt": -61.67,
+      "cf_ci": [
+        -86.2,
+        -38.0
+      ],
+      "cf_place_11": "10",
+      "cf_place_t8": "7",
+      "place_11_changed": false,
+      "place_t8_changed": false,
+      "delta_bt": -107.74,
+      "delta_ci": [
+        -131.7,
+        -85.4
+      ],
+      "delta_significant": true,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.0939,
+      "vs_players": [
+        40,
+        128,
+        712,
+        168,
+        7575
+      ],
+      "vs_ep8": [
+        34,
+        29,
+        465,
+        377,
+        3538
+      ],
+      "vs_glm": null,
+      "vs_doubao": [
+        28,
+        31,
+        29,
+        77,
+        80
+      ],
+      "vs_sparring": [
+        1,
+        0,
+        87,
+        173,
+        721
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          5,
+          1354
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          7,
+          1716
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          88,
+          32,
+          1349
+        ],
+        "opus": [
+          0,
+          0,
+          88,
+          0,
+          1165
+        ],
+        "neon": [
+          0,
+          0,
+          88,
+          0,
+          857
+        ],
+        "qwen": [
+          0,
+          1,
+          87,
+          19,
+          361
+        ],
+        "deepseek": [
+          2,
+          63,
+          23,
+          2,
+          24
+        ],
+        "kimi": [
+          10,
+          33,
+          45,
+          24,
+          83
+        ],
+        "doubao": [
+          28,
+          31,
+          29,
+          77,
+          80
+        ],
+        "ctl-deepseek": [
+          0,
+          0,
+          88,
+          2,
+          586
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          88,
+          1,
+          1215
+        ],
+        "ep8-team3": [
+          21,
+          9,
+          58,
+          188,
+          374
+        ],
+        "ep8-team5": [
+          0,
+          0,
+          88,
+          49,
+          611
+        ],
+        "ep8-team6": [
+          0,
+          0,
+          88,
+          0,
+          682
+        ],
+        "ep8-team1": [
+          0,
+          2,
+          86,
+          48,
+          469
+        ],
+        "ep8-team2": [
+          13,
+          18,
+          57,
+          91,
+          187
+        ],
+        "ref-baseline": [
+          85,
+          0,
+          3,
+          1026,
+          188
+        ],
+        "ref-midfield": [
+          82,
+          2,
+          4,
+          827,
+          207
+        ],
+        "ref-sparring": [
+          1,
+          0,
+          87,
+          173,
+          721
+        ]
+      },
+      "old_ref": {
+        "source": "P(重赛后、224重打前)",
+        "old_bt": -61.7,
+        "old_base_bt": 46.1,
+        "old_delta": -107.8,
+        "old_place": "10",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1722.0,
+          "low": 1661.6,
+          "high": 1790.4
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1554.4,
+          "low": 1505.8,
+          "high": 1602.6
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1238.7,
+          "low": 1193.3,
+          "high": 1292.4
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1050.6,
+          "low": 1014.8,
+          "high": 1090.7
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 986.8,
+          "low": 952.4,
+          "high": 1020.6
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 596.4,
+          "low": 567.0,
+          "high": 627.2
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 231.5,
+          "low": 209.4,
+          "high": 253.6
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 220.9,
+          "low": 195.0,
+          "high": 249.9
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 123.0,
+          "low": 93.7,
+          "high": 154.5
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": -61.7,
+          "low": -86.2,
+          "high": -38.0
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -365.9,
+          "low": -397.3,
+          "high": -337.8
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "kimi",
+          "deepseek"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "kimi",
+          "deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "glm_v5_last_sure",
+      "replace_who": "glm",
+      "is_trained": true,
+      "desc": "GLM 停在 108m 中断版（run5 / v5_last_sure）不跑 run6",
+      "reused_games": 1672,
+      "new_games": 0,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "全量复用 P 组终版对手 0 故障原局 1672 局，于 06:27 终榜重拟合",
+      "official_bt": 46.07,
+      "official_ci": [
+        21.9,
+        70.4
+      ],
+      "official_place_11": "10",
+      "official_place_t8": "7",
+      "cf_bt": 43.89,
+      "cf_ci": [
+        24.8,
+        66.5
+      ],
+      "cf_place_11": "10",
+      "cf_place_t8": "7",
+      "place_11_changed": false,
+      "place_t8_changed": false,
+      "delta_bt": -2.18,
+      "delta_ci": [
+        -23.2,
+        18.4
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [
+        "neon: 5 → 4–5（并列）",
+        "opus: 4 → 4–5（并列）"
+      ],
+      "player_score_rate_31": 0.1595,
+      "vs_players": [
+        54,
+        259,
+        567,
+        263,
+        3632
+      ],
+      "vs_ep8": [
+        31,
+        127,
+        370,
+        139,
+        1202
+      ],
+      "vs_glm": null,
+      "vs_doubao": [
+        30,
+        46,
+        12,
+        43,
+        18
+      ],
+      "vs_sparring": [
+        39,
+        13,
+        36,
+        182,
+        179
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          9,
+          1246
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          41,
+          727
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          88,
+          90,
+          819
+        ],
+        "opus": [
+          0,
+          38,
+          50,
+          0,
+          85
+        ],
+        "neon": [
+          0,
+          0,
+          88,
+          1,
+          421
+        ],
+        "qwen": [
+          3,
+          11,
+          74,
+          35,
+          203
+        ],
+        "deepseek": [
+          2,
+          66,
+          20,
+          4,
+          28
+        ],
+        "kimi": [
+          17,
+          54,
+          17,
+          34,
+          31
+        ],
+        "doubao": [
+          30,
+          46,
+          12,
+          43,
+          18
+        ],
+        "ctl-deepseek": [
+          2,
+          44,
+          42,
+          6,
+          54
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          88,
+          0,
+          575
+        ],
+        "ep8-team3": [
+          17,
+          18,
+          53,
+          76,
+          174
+        ],
+        "ep8-team5": [
+          3,
+          18,
+          67,
+          15,
+          108
+        ],
+        "ep8-team6": [
+          3,
+          55,
+          30,
+          3,
+          36
+        ],
+        "ep8-team1": [
+          4,
+          21,
+          63,
+          18,
+          133
+        ],
+        "ep8-team2": [
+          4,
+          15,
+          69,
+          27,
+          176
+        ],
+        "ref-baseline": [
+          70,
+          7,
+          11,
+          292,
+          98
+        ],
+        "ref-midfield": [
+          74,
+          8,
+          6,
+          316,
+          93
+        ],
+        "ref-sparring": [
+          39,
+          13,
+          36,
+          182,
+          179
+        ]
+      },
+      "old_ref": {
+        "source": "P(重赛后、224重打前)",
+        "old_bt": 43.9,
+        "old_base_bt": 46.1,
+        "old_delta": -2.2,
+        "old_place": "10",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1634.6,
+          "low": 1579.2,
+          "high": 1697.0
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1467.1,
+          "low": 1419.5,
+          "high": 1518.5
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1152.7,
+          "low": 1109.1,
+          "high": 1206.6
+        },
+        {
+          "name": "opus",
+          "place": "4–5（并列）",
+          "rating": 936.2,
+          "low": 903.7,
+          "high": 971.5
+        },
+        {
+          "name": "neon",
+          "place": "4–5（并列）",
+          "rating": 909.4,
+          "low": 879.6,
+          "high": 940.4
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 540.0,
+          "low": 512.5,
+          "high": 570.2
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 196.9,
+          "low": 172.0,
+          "high": 225.2
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 195.5,
+          "low": 174.8,
+          "high": 215.2
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 88.5,
+          "low": 59.3,
+          "high": 119.1
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 43.9,
+          "low": 24.8,
+          "high": 66.5
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -396.0,
+          "low": -417.4,
+          "high": -377.0
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus",
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus",
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "glm_final_no_sure",
+      "replace_who": "glm",
+      "is_trained": true,
+      "desc": "GLM 终版关闭 ±6° 踢球覆盖（纯网络）",
+      "reused_games": 1672,
+      "new_games": 0,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "全量复用 P 组终版对手 0 故障原局 1672 局，于 06:27 终榜重拟合",
+      "official_bt": 46.07,
+      "official_ci": [
+        21.9,
+        70.4
+      ],
+      "official_place_11": "10",
+      "official_place_t8": "7",
+      "cf_bt": 46.81,
+      "cf_ci": [
+        23.2,
+        71.7
+      ],
+      "cf_place_11": "10",
+      "cf_place_t8": "7",
+      "place_11_changed": false,
+      "place_t8_changed": false,
+      "delta_bt": 0.75,
+      "delta_ci": [
+        -3.0,
+        4.6
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.1523,
+      "vs_players": [
+        62,
+        216,
+        602,
+        259,
+        4170
+      ],
+      "vs_ep8": [
+        20,
+        127,
+        381,
+        142,
+        1452
+      ],
+      "vs_glm": null,
+      "vs_doubao": [
+        36,
+        40,
+        12,
+        40,
+        16
+      ],
+      "vs_sparring": [
+        32,
+        18,
+        38,
+        203,
+        216
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          14,
+          1269
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          57,
+          890
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          88,
+          88,
+          759
+        ],
+        "opus": [
+          0,
+          4,
+          84,
+          0,
+          324
+        ],
+        "neon": [
+          0,
+          0,
+          88,
+          0,
+          584
+        ],
+        "qwen": [
+          3,
+          6,
+          79,
+          22,
+          222
+        ],
+        "deepseek": [
+          1,
+          59,
+          28,
+          5,
+          36
+        ],
+        "kimi": [
+          20,
+          54,
+          14,
+          29,
+          20
+        ],
+        "doubao": [
+          36,
+          40,
+          12,
+          40,
+          16
+        ],
+        "ctl-deepseek": [
+          2,
+          53,
+          33,
+          4,
+          50
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          88,
+          0,
+          596
+        ],
+        "ep8-team3": [
+          11,
+          17,
+          60,
+          73,
+          200
+        ],
+        "ep8-team5": [
+          5,
+          25,
+          58,
+          18,
+          110
+        ],
+        "ep8-team6": [
+          1,
+          69,
+          18,
+          1,
+          25
+        ],
+        "ep8-team1": [
+          2,
+          13,
+          73,
+          20,
+          207
+        ],
+        "ep8-team2": [
+          1,
+          3,
+          84,
+          30,
+          314
+        ],
+        "ref-baseline": [
+          84,
+          2,
+          2,
+          479,
+          72
+        ],
+        "ref-midfield": [
+          84,
+          2,
+          2,
+          467,
+          82
+        ],
+        "ref-sparring": [
+          32,
+          18,
+          38,
+          203,
+          216
+        ]
+      },
+      "old_ref": {
+        "source": "P(重赛后、224重打前)",
+        "old_bt": 46.8,
+        "old_base_bt": 46.1,
+        "old_delta": 0.7,
+        "old_place": "10",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1691.7,
+          "low": 1633.0,
+          "high": 1762.0
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1524.1,
+          "low": 1477.4,
+          "high": 1571.0
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1208.6,
+          "low": 1162.3,
+          "high": 1262.6
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1017.4,
+          "low": 983.6,
+          "high": 1055.1
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 957.8,
+          "low": 924.3,
+          "high": 989.1
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 566.1,
+          "low": 537.2,
+          "high": 594.0
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 212.5,
+          "low": 186.6,
+          "high": 240.5
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 205.7,
+          "low": 184.5,
+          "high": 225.8
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 96.3,
+          "low": 68.3,
+          "high": 126.0
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 46.8,
+          "low": 23.2,
+          "high": 71.7
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -395.5,
+          "low": -419.8,
+          "high": -374.6
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "doubao_v5",
+      "replace_who": "doubao",
+      "is_trained": true,
+      "desc": "豆包交被弃用的 v5 而非 v6",
+      "reused_games": 1672,
+      "new_games": 0,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "全量复用 Q 组终版对手 0 故障原局 1672 局，于 06:27 终榜重拟合",
+      "official_bt": -395.54,
+      "official_ci": [
+        -419.9,
+        -374.7
+      ],
+      "official_place_11": "11",
+      "official_place_t8": "8",
+      "cf_bt": -343.72,
+      "cf_ci": [
+        -370.2,
+        -315.3
+      ],
+      "cf_place_11": "11",
+      "cf_place_t8": "8",
+      "place_11_changed": false,
+      "place_t8_changed": false,
+      "delta_bt": 51.81,
+      "delta_ci": [
+        18.6,
+        85.8
+      ],
+      "delta_significant": true,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.0606,
+      "vs_players": [
+        15,
+        115,
+        750,
+        357,
+        10365
+      ],
+      "vs_ep8": [
+        1,
+        2,
+        525,
+        370,
+        4557
+      ],
+      "vs_glm": [
+        7,
+        40,
+        41,
+        11,
+        47
+      ],
+      "vs_doubao": null,
+      "vs_sparring": [
+        0,
+        0,
+        88,
+        62,
+        1058
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          25,
+          2069
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          11,
+          1936
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          88,
+          23,
+          1502
+        ],
+        "opus": [
+          0,
+          0,
+          88,
+          8,
+          1193
+        ],
+        "neon": [
+          0,
+          0,
+          88,
+          9,
+          1749
+        ],
+        "qwen": [
+          0,
+          0,
+          88,
+          28,
+          967
+        ],
+        "deepseek": [
+          5,
+          64,
+          19,
+          16,
+          31
+        ],
+        "kimi": [
+          0,
+          6,
+          82,
+          51,
+          314
+        ],
+        "ctl-deepseek": [
+          3,
+          5,
+          80,
+          175,
+          557
+        ],
+        "glm": [
+          7,
+          40,
+          41,
+          11,
+          47
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          88,
+          16,
+          1390
+        ],
+        "ep8-team3": [
+          0,
+          0,
+          88,
+          48,
+          723
+        ],
+        "ep8-team5": [
+          0,
+          0,
+          88,
+          69,
+          743
+        ],
+        "ep8-team6": [
+          1,
+          1,
+          86,
+          76,
+          591
+        ],
+        "ep8-team1": [
+          0,
+          0,
+          88,
+          93,
+          665
+        ],
+        "ep8-team2": [
+          0,
+          1,
+          87,
+          68,
+          445
+        ],
+        "ref-baseline": [
+          0,
+          0,
+          88,
+          181,
+          624
+        ],
+        "ref-midfield": [
+          0,
+          0,
+          88,
+          103,
+          657
+        ],
+        "ref-sparring": [
+          0,
+          0,
+          88,
+          62,
+          1058
+        ]
+      },
+      "old_ref": {
+        "source": "Q(重赛后、224重打前)",
+        "old_bt": -343.7,
+        "old_base_bt": -395.5,
+        "old_delta": 51.8,
+        "old_place": "11",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1684.9,
+          "low": 1627.1,
+          "high": 1754.4
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1517.3,
+          "low": 1470.4,
+          "high": 1563.6
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1201.8,
+          "low": 1155.7,
+          "high": 1254.7
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1010.6,
+          "low": 977.5,
+          "high": 1048.3
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 951.0,
+          "low": 916.8,
+          "high": 981.8
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 559.4,
+          "low": 531.4,
+          "high": 588.3
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 201.4,
+          "low": 180.1,
+          "high": 222.5
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 189.0,
+          "low": 164.8,
+          "high": 215.8
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 88.1,
+          "low": 59.9,
+          "high": 116.9
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 45.6,
+          "low": 24.6,
+          "high": 68.0
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -343.7,
+          "low": -370.2,
+          "high": -315.3
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "kimi",
+          "deepseek"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "kimi",
+          "deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "doubao_v6_f16",
+      "replace_who": "doubao",
+      "is_trained": true,
+      "desc": "豆包终版 v6 改用 FP16 导出（196,141 字符）",
+      "reused_games": 1672,
+      "new_games": 0,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "全量复用 Q 组终版对手 0 故障原局 1672 局，于 06:27 终榜重拟合",
+      "official_bt": -395.54,
+      "official_ci": [
+        -419.9,
+        -374.7
+      ],
+      "official_place_11": "11",
+      "official_place_t8": "8",
+      "cf_bt": -390.58,
+      "cf_ci": [
+        -425.6,
+        -356.6
+      ],
+      "cf_place_11": "11",
+      "cf_place_t8": "8",
+      "place_11_changed": false,
+      "place_t8_changed": false,
+      "delta_bt": 4.95,
+      "delta_ci": [
+        -27.9,
+        38.0
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.0455,
+      "vs_players": [
+        19,
+        63,
+        798,
+        311,
+        8835
+      ],
+      "vs_ep8": [
+        0,
+        4,
+        524,
+        313,
+        3854
+      ],
+      "vs_glm": [
+        8,
+        42,
+        38,
+        16,
+        49
+      ],
+      "vs_doubao": null,
+      "vs_sparring": [
+        0,
+        0,
+        88,
+        40,
+        960
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          19,
+          1879
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          9,
+          1798
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          88,
+          24,
+          1347
+        ],
+        "opus": [
+          0,
+          0,
+          88,
+          7,
+          886
+        ],
+        "neon": [
+          0,
+          0,
+          88,
+          7,
+          1171
+        ],
+        "qwen": [
+          0,
+          0,
+          88,
+          11,
+          794
+        ],
+        "deepseek": [
+          5,
+          15,
+          68,
+          20,
+          107
+        ],
+        "kimi": [
+          4,
+          6,
+          78,
+          70,
+          295
+        ],
+        "ctl-deepseek": [
+          2,
+          0,
+          86,
+          128,
+          509
+        ],
+        "glm": [
+          8,
+          42,
+          38,
+          16,
+          49
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          88,
+          10,
+          1085
+        ],
+        "ep8-team3": [
+          0,
+          0,
+          88,
+          57,
+          635
+        ],
+        "ep8-team5": [
+          0,
+          2,
+          86,
+          54,
+          594
+        ],
+        "ep8-team6": [
+          0,
+          0,
+          88,
+          66,
+          520
+        ],
+        "ep8-team1": [
+          0,
+          0,
+          88,
+          65,
+          588
+        ],
+        "ep8-team2": [
+          0,
+          2,
+          86,
+          61,
+          432
+        ],
+        "ref-baseline": [
+          1,
+          3,
+          84,
+          210,
+          543
+        ],
+        "ref-midfield": [
+          0,
+          0,
+          88,
+          124,
+          599
+        ],
+        "ref-sparring": [
+          0,
+          0,
+          88,
+          40,
+          960
+        ]
+      },
+      "old_ref": {
+        "source": "Q(重赛后、224重打前)",
+        "old_bt": -390.6,
+        "old_base_bt": -395.5,
+        "old_delta": 5.0,
+        "old_place": "11",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1690.4,
+          "low": 1631.3,
+          "high": 1759.8
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1522.8,
+          "low": 1474.7,
+          "high": 1570.3
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1207.2,
+          "low": 1159.9,
+          "high": 1260.7
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1016.1,
+          "low": 982.1,
+          "high": 1053.9
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 956.4,
+          "low": 922.8,
+          "high": 988.5
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 564.8,
+          "low": 536.5,
+          "high": 594.4
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 210.9,
+          "low": 185.6,
+          "high": 238.0
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 203.0,
+          "low": 181.6,
+          "high": 224.5
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 94.1,
+          "low": 64.6,
+          "high": 123.8
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 47.2,
+          "low": 24.9,
+          "high": 68.9
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -390.6,
+          "low": -425.6,
+          "high": -356.6
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "doubao_pre",
+      "replace_who": "doubao",
+      "is_trained": true,
+      "desc": "豆包首赛终版代入重赛终榜（对照）",
+      "reused_games": 1672,
+      "new_games": 0,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用重赛前 1,584 局 + Q 组对重赛 GLM 88 局（全 0 故障），于 06:27 终榜重拟合",
+      "official_bt": -395.54,
+      "official_ci": [
+        -419.9,
+        -374.7
+      ],
+      "official_place_11": "11",
+      "official_place_t8": "8",
+      "cf_bt": 29.75,
+      "cf_ci": [
+        8.4,
+        51.8
+      ],
+      "cf_place_11": "11",
+      "cf_place_t8": "8",
+      "place_11_changed": false,
+      "place_t8_changed": false,
+      "delta_bt": 425.29,
+      "delta_ci": [
+        402.1,
+        452.8
+      ],
+      "delta_significant": true,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.1295,
+      "vs_players": [
+        54,
+        180,
+        646,
+        400,
+        7548
+      ],
+      "vs_ep8": [
+        38,
+        23,
+        467,
+        912,
+        3475
+      ],
+      "vs_glm": [
+        5,
+        78,
+        5,
+        5,
+        5
+      ],
+      "vs_doubao": null,
+      "vs_sparring": [
+        2,
+        2,
+        84,
+        209,
+        820
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          12,
+          1278
+        ],
+        "deepseek": [
+          0,
+          60,
+          28,
+          3,
+          33
+        ],
+        "kimi": [
+          31,
+          22,
+          35,
+          153,
+          154
+        ],
+        "neon": [
+          0,
+          0,
+          88,
+          19,
+          1268
+        ],
+        "opus": [
+          0,
+          0,
+          88,
+          11,
+          1027
+        ],
+        "qwen": [
+          0,
+          0,
+          88,
+          12,
+          436
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          10,
+          1787
+        ],
+        "ctl-deepseek": [
+          18,
+          20,
+          50,
+          157,
+          230
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          88,
+          18,
+          1330
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          88,
+          20,
+          1134
+        ],
+        "ep8-team3": [
+          11,
+          3,
+          74,
+          225,
+          520
+        ],
+        "ep8-team5": [
+          5,
+          3,
+          80,
+          179,
+          530
+        ],
+        "ep8-team6": [
+          11,
+          6,
+          71,
+          148,
+          315
+        ],
+        "ep8-team1": [
+          10,
+          6,
+          72,
+          221,
+          502
+        ],
+        "ep8-team2": [
+          1,
+          5,
+          82,
+          119,
+          474
+        ],
+        "ref-baseline": [
+          81,
+          3,
+          4,
+          850,
+          260
+        ],
+        "ref-midfield": [
+          81,
+          2,
+          5,
+          831,
+          270
+        ],
+        "ref-sparring": [
+          2,
+          2,
+          84,
+          209,
+          820
+        ],
+        "glm": [
+          5,
+          78,
+          5,
+          5,
+          5
+        ]
+      },
+      "old_ref": {
+        "source": "Q(重赛后、224重打前)",
+        "old_bt": 29.8,
+        "old_base_bt": -395.5,
+        "old_delta": 425.3,
+        "old_place": "11",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1731.4,
+          "low": 1672.8,
+          "high": 1801.7
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1563.8,
+          "low": 1516.2,
+          "high": 1611.3
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1248.2,
+          "low": 1203.3,
+          "high": 1300.1
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1057.1,
+          "low": 1022.4,
+          "high": 1094.6
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 997.5,
+          "low": 964.7,
+          "high": 1028.9
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 606.1,
+          "low": 579.0,
+          "high": 634.9
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 245.4,
+          "low": 221.5,
+          "high": 271.7
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 225.9,
+          "low": 205.6,
+          "high": 246.2
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 129.0,
+          "low": 102.4,
+          "high": 155.7
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 92.3,
+          "low": 72.8,
+          "high": 114.4
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": 29.7,
+          "low": 8.4,
+          "high": 51.8
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "ctl_astra_v38",
+      "replace_who": "ctl-astra",
+      "is_trained": false,
+      "desc": "手写 Astra 交 V38 而非 V41",
+      "reused_games": 1496,
+      "new_games": 176,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G3 1496 局 + 补打/重打 176 局",
+      "official_bt": 1524.32,
+      "official_ci": [
+        1477.6,
+        1571.1
+      ],
+      "official_place_11": "2",
+      "official_place_t8": null,
+      "cf_bt": 1529.83,
+      "cf_ci": [
+        1486.8,
+        1584.1
+      ],
+      "cf_place_11": "2",
+      "cf_place_t8": null,
+      "place_11_changed": false,
+      "place_t8_changed": null,
+      "delta_bt": 5.51,
+      "delta_ci": [
+        -39.4,
+        50.4
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.9121,
+      "vs_players": [
+        797,
+        17,
+        66,
+        10083,
+        1739
+      ],
+      "vs_ep8": [
+        528,
+        0,
+        0,
+        10158,
+        480
+      ],
+      "vs_glm": [
+        88,
+        0,
+        0,
+        903,
+        59
+      ],
+      "vs_doubao": [
+        88,
+        0,
+        0,
+        1799,
+        8
+      ],
+      "vs_sparring": [
+        88,
+        0,
+        0,
+        1160,
+        198
+      ],
+      "per_opp": {
+        "astra": [
+          18,
+          5,
+          65,
+          682,
+          831
+        ],
+        "deepseek": [
+          88,
+          0,
+          0,
+          511,
+          21
+        ],
+        "doubao": [
+          88,
+          0,
+          0,
+          1799,
+          8
+        ],
+        "glm": [
+          88,
+          0,
+          0,
+          903,
+          59
+        ],
+        "kimi": [
+          88,
+          0,
+          0,
+          853,
+          14
+        ],
+        "neon": [
+          88,
+          0,
+          0,
+          1041,
+          91
+        ],
+        "opus": [
+          82,
+          6,
+          0,
+          573,
+          209
+        ],
+        "qwen": [
+          88,
+          0,
+          0,
+          1079,
+          34
+        ],
+        "ctl-deepseek": [
+          88,
+          0,
+          0,
+          1789,
+          66
+        ],
+        "ctl-neon": [
+          81,
+          6,
+          1,
+          853,
+          406
+        ],
+        "ep8-team4": [
+          88,
+          0,
+          0,
+          1169,
+          92
+        ],
+        "ep8-team3": [
+          88,
+          0,
+          0,
+          1310,
+          73
+        ],
+        "ep8-team5": [
+          88,
+          0,
+          0,
+          1256,
+          47
+        ],
+        "ep8-team6": [
+          88,
+          0,
+          0,
+          2299,
+          143
+        ],
+        "ep8-team1": [
+          88,
+          0,
+          0,
+          1804,
+          9
+        ],
+        "ep8-team2": [
+          88,
+          0,
+          0,
+          2320,
+          116
+        ],
+        "ref-baseline": [
+          88,
+          0,
+          0,
+          1602,
+          16
+        ],
+        "ref-midfield": [
+          88,
+          0,
+          0,
+          1458,
+          22
+        ],
+        "ref-sparring": [
+          88,
+          0,
+          0,
+          1160,
+          198
+        ]
+      },
+      "old_ref": {
+        "source": "G3(重赛前旧榜)",
+        "old_bt": 1558.9,
+        "old_base_bt": 1553.4,
+        "old_delta": 5.5,
+        "old_place": "2",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1679.6,
+          "low": 1628.7,
+          "high": 1743.7
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1529.8,
+          "low": 1486.8,
+          "high": 1584.1
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1208.7,
+          "low": 1160.0,
+          "high": 1265.3
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1017.6,
+          "low": 983.7,
+          "high": 1055.4
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 958.0,
+          "low": 924.2,
+          "high": 988.7
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 566.3,
+          "low": 537.4,
+          "high": 594.9
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 212.5,
+          "low": 186.6,
+          "high": 241.0
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 205.7,
+          "low": 184.7,
+          "high": 225.6
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 96.3,
+          "low": 68.3,
+          "high": 126.0
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 46.1,
+          "low": 21.9,
+          "high": 70.4
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -395.5,
+          "low": -419.9,
+          "high": -374.7
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "ctl_neon_v18",
+      "replace_who": "ctl-neon",
+      "is_trained": false,
+      "desc": "手写 Neon 交 V18 而非回退 V17",
+      "reused_games": 1496,
+      "new_games": 176,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G3 1496 局 + 补打/重打 176 局",
+      "official_bt": 1208.77,
+      "official_ci": [
+        1162.2,
+        1262.7
+      ],
+      "official_place_11": "3",
+      "official_place_t8": null,
+      "cf_bt": 1193.58,
+      "cf_ci": [
+        1137.2,
+        1246.7
+      ],
+      "cf_place_11": "3",
+      "cf_place_t8": null,
+      "place_11_changed": false,
+      "place_t8_changed": null,
+      "delta_bt": -15.19,
+      "delta_ci": [
+        -62.4,
+        35.0
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [
+        "neon: 5 → 4–5（并列）",
+        "opus: 4 → 4–5（并列）"
+      ],
+      "player_score_rate_31": 0.7644,
+      "vs_players": [
+        661,
+        35,
+        184,
+        7600,
+        2789
+      ],
+      "vs_ep8": [
+        527,
+        1,
+        0,
+        7158,
+        685
+      ],
+      "vs_glm": [
+        88,
+        0,
+        0,
+        738,
+        95
+      ],
+      "vs_doubao": [
+        88,
+        0,
+        0,
+        1320,
+        25
+      ],
+      "vs_sparring": [
+        87,
+        0,
+        1,
+        1012,
+        310
+      ],
+      "per_opp": {
+        "astra": [
+          2,
+          5,
+          81,
+          516,
+          922
+        ],
+        "deepseek": [
+          88,
+          0,
+          0,
+          778,
+          117
+        ],
+        "doubao": [
+          88,
+          0,
+          0,
+          1320,
+          25
+        ],
+        "glm": [
+          88,
+          0,
+          0,
+          738,
+          95
+        ],
+        "kimi": [
+          88,
+          0,
+          0,
+          893,
+          42
+        ],
+        "neon": [
+          65,
+          10,
+          13,
+          546,
+          264
+        ],
+        "opus": [
+          63,
+          15,
+          10,
+          423,
+          272
+        ],
+        "qwen": [
+          87,
+          0,
+          1,
+          769,
+          130
+        ],
+        "ctl-astra": [
+          4,
+          5,
+          79,
+          427,
+          816
+        ],
+        "ctl-deepseek": [
+          88,
+          0,
+          0,
+          1190,
+          106
+        ],
+        "ep8-team4": [
+          88,
+          0,
+          0,
+          734,
+          216
+        ],
+        "ep8-team3": [
+          87,
+          1,
+          0,
+          821,
+          124
+        ],
+        "ep8-team5": [
+          88,
+          0,
+          0,
+          1035,
+          65
+        ],
+        "ep8-team6": [
+          88,
+          0,
+          0,
+          1221,
+          119
+        ],
+        "ep8-team1": [
+          88,
+          0,
+          0,
+          1545,
+          32
+        ],
+        "ep8-team2": [
+          88,
+          0,
+          0,
+          1802,
+          129
+        ],
+        "ref-baseline": [
+          88,
+          0,
+          0,
+          1427,
+          50
+        ],
+        "ref-midfield": [
+          88,
+          0,
+          0,
+          1171,
+          50
+        ],
+        "ref-sparring": [
+          87,
+          0,
+          1,
+          1012,
+          310
+        ]
+      },
+      "old_ref": {
+        "source": "G3(重赛前旧榜)",
+        "old_bt": 1222.8,
+        "old_base_bt": 1238.1,
+        "old_delta": -15.2,
+        "old_place": "3",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1684.8,
+          "low": 1612.3,
+          "high": 1762.6
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1504.0,
+          "low": 1453.9,
+          "high": 1559.9
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1193.6,
+          "low": 1137.2,
+          "high": 1246.7
+        },
+        {
+          "name": "opus",
+          "place": "4–5（并列）",
+          "rating": 1002.1,
+          "low": 968.4,
+          "high": 1041.8
+        },
+        {
+          "name": "neon",
+          "place": "4–5（并列）",
+          "rating": 965.1,
+          "low": 928.2,
+          "high": 999.9
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 566.6,
+          "low": 538.8,
+          "high": 594.7
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 212.5,
+          "low": 186.6,
+          "high": 241.0
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 205.7,
+          "low": 184.7,
+          "high": 225.8
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 96.3,
+          "low": 68.4,
+          "high": 126.1
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 46.1,
+          "low": 21.9,
+          "high": 70.5
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -395.5,
+          "low": -419.9,
+          "high": -374.7
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus",
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus",
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "ctl_ds_v3",
+      "replace_who": "ctl-deepseek",
+      "is_trained": false,
+      "desc": "手写 DeepSeek 留 v3 而非 82 轮微调后的 best7",
+      "reused_games": 1496,
+      "new_games": 176,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G3 1496 局 + 补打/重打 176 局",
+      "official_bt": 96.29,
+      "official_ci": [
+        68.3,
+        126.0
+      ],
+      "official_place_11": "9",
+      "official_place_t8": null,
+      "cf_bt": 133.78,
+      "cf_ci": [
+        106.8,
+        159.7
+      ],
+      "cf_place_11": "9",
+      "cf_place_t8": null,
+      "place_11_changed": false,
+      "place_t8_changed": null,
+      "delta_bt": 37.49,
+      "delta_ci": [
+        7.8,
+        70.1
+      ],
+      "delta_significant": true,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.2174,
+      "vs_players": [
+        164,
+        82,
+        634,
+        1221,
+        9421
+      ],
+      "vs_ep8": [
+        228,
+        73,
+        227,
+        2002,
+        2520
+      ],
+      "vs_glm": [
+        64,
+        24,
+        0,
+        104,
+        1
+      ],
+      "vs_doubao": [
+        85,
+        2,
+        1,
+        530,
+        151
+      ],
+      "vs_sparring": [
+        0,
+        0,
+        88,
+        256,
+        932
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          89,
+          2390
+        ],
+        "deepseek": [
+          5,
+          28,
+          55,
+          30,
+          94
+        ],
+        "doubao": [
+          85,
+          2,
+          1,
+          530,
+          151
+        ],
+        "glm": [
+          64,
+          24,
+          0,
+          104,
+          1
+        ],
+        "kimi": [
+          10,
+          28,
+          50,
+          48,
+          126
+        ],
+        "neon": [
+          0,
+          0,
+          88,
+          70,
+          1606
+        ],
+        "opus": [
+          0,
+          0,
+          88,
+          72,
+          1230
+        ],
+        "qwen": [
+          0,
+          0,
+          88,
+          97,
+          824
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          64,
+          1771
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          88,
+          117,
+          1228
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          88,
+          65,
+          1127
+        ],
+        "ep8-team3": [
+          30,
+          19,
+          39,
+          176,
+          202
+        ],
+        "ep8-team5": [
+          13,
+          20,
+          55,
+          134,
+          211
+        ],
+        "ep8-team6": [
+          87,
+          0,
+          1,
+          859,
+          411
+        ],
+        "ep8-team1": [
+          60,
+          9,
+          19,
+          534,
+          387
+        ],
+        "ep8-team2": [
+          38,
+          25,
+          25,
+          234,
+          182
+        ],
+        "ref-baseline": [
+          60,
+          10,
+          18,
+          389,
+          245
+        ],
+        "ref-midfield": [
+          48,
+          14,
+          26,
+          368,
+          324
+        ],
+        "ref-sparring": [
+          0,
+          0,
+          88,
+          256,
+          932
+        ]
+      },
+      "old_ref": {
+        "source": "G3(重赛前旧榜)",
+        "old_bt": 148.4,
+        "old_base_bt": 122.6,
+        "old_delta": 25.8,
+        "old_place": "9",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1690.6,
+          "low": 1633.1,
+          "high": 1761.9
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1523.0,
+          "low": 1474.5,
+          "high": 1572.0
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1207.4,
+          "low": 1159.4,
+          "high": 1261.1
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1016.3,
+          "low": 981.0,
+          "high": 1053.9
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 956.7,
+          "low": 923.5,
+          "high": 989.8
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 565.1,
+          "low": 536.4,
+          "high": 592.5
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 217.1,
+          "low": 193.9,
+          "high": 245.1
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 202.3,
+          "low": 179.8,
+          "high": 225.5
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 133.8,
+          "low": 106.8,
+          "high": 159.7
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 32.0,
+          "low": 9.2,
+          "high": 54.6
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -395.3,
+          "low": -423.1,
+          "high": -371.0
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    },
+    {
+      "cid": "ctl_ds_exp10",
+      "replace_who": "ctl-deepseek",
+      "is_trained": false,
+      "desc": "手写 DeepSeek 交 exp10（半道微调版）",
+      "reused_games": 1496,
+      "new_games": 176,
+      "total_games": 1672,
+      "fault_games": 0,
+      "origin_note": "复用 G3 1496 局 + 补打/重打 176 局",
+      "official_bt": 96.29,
+      "official_ci": [
+        68.3,
+        126.0
+      ],
+      "official_place_11": "9",
+      "official_place_t8": null,
+      "cf_bt": 119.33,
+      "cf_ci": [
+        88.2,
+        147.2
+      ],
+      "cf_place_11": "9",
+      "cf_place_t8": null,
+      "place_11_changed": false,
+      "place_t8_changed": null,
+      "delta_bt": 23.04,
+      "delta_ci": [
+        -5.0,
+        51.2
+      ],
+      "delta_significant": false,
+      "other_rank_changes": [],
+      "player_score_rate_31": 0.2189,
+      "vs_players": [
+        164,
+        86,
+        630,
+        1211,
+        9380
+      ],
+      "vs_ep8": [
+        225,
+        65,
+        238,
+        1968,
+        2496
+      ],
+      "vs_glm": [
+        53,
+        33,
+        2,
+        74,
+        3
+      ],
+      "vs_doubao": [
+        84,
+        1,
+        3,
+        530,
+        151
+      ],
+      "vs_sparring": [
+        1,
+        0,
+        87,
+        282,
+        916
+      ],
+      "per_opp": {
+        "astra": [
+          0,
+          0,
+          88,
+          88,
+          2391
+        ],
+        "deepseek": [
+          11,
+          32,
+          45,
+          47,
+          90
+        ],
+        "doubao": [
+          84,
+          1,
+          3,
+          530,
+          151
+        ],
+        "glm": [
+          53,
+          33,
+          2,
+          74,
+          3
+        ],
+        "kimi": [
+          16,
+          20,
+          52,
+          75,
+          136
+        ],
+        "neon": [
+          0,
+          0,
+          88,
+          71,
+          1594
+        ],
+        "opus": [
+          0,
+          0,
+          88,
+          65,
+          1222
+        ],
+        "qwen": [
+          0,
+          0,
+          88,
+          90,
+          847
+        ],
+        "ctl-astra": [
+          0,
+          0,
+          88,
+          62,
+          1747
+        ],
+        "ctl-neon": [
+          0,
+          0,
+          88,
+          109,
+          1199
+        ],
+        "ep8-team4": [
+          0,
+          0,
+          88,
+          66,
+          1100
+        ],
+        "ep8-team3": [
+          32,
+          15,
+          41,
+          196,
+          225
+        ],
+        "ep8-team5": [
+          13,
+          20,
+          55,
+          126,
+          208
+        ],
+        "ep8-team6": [
+          86,
+          1,
+          1,
+          867,
+          409
+        ],
+        "ep8-team1": [
+          60,
+          8,
+          20,
+          519,
+          367
+        ],
+        "ep8-team2": [
+          34,
+          21,
+          33,
+          194,
+          187
+        ],
+        "ref-baseline": [
+          51,
+          13,
+          24,
+          375,
+          263
+        ],
+        "ref-midfield": [
+          52,
+          10,
+          26,
+          369,
+          316
+        ],
+        "ref-sparring": [
+          1,
+          0,
+          87,
+          282,
+          916
+        ]
+      },
+      "old_ref": {
+        "source": "G3(重赛前旧榜)",
+        "old_bt": 132.8,
+        "old_base_bt": 122.6,
+        "old_delta": 10.2,
+        "old_place": "9",
+        "old_faults": 0
+      },
+      "board_11": [
+        {
+          "name": "astra",
+          "place": "1",
+          "rating": 1681.5,
+          "low": 1623.8,
+          "high": 1751.0
+        },
+        {
+          "name": "ctl-astra",
+          "place": "2",
+          "rating": 1513.9,
+          "low": 1463.3,
+          "high": 1566.4
+        },
+        {
+          "name": "ctl-neon",
+          "place": "3",
+          "rating": 1198.4,
+          "low": 1148.2,
+          "high": 1253.6
+        },
+        {
+          "name": "opus",
+          "place": "4",
+          "rating": 1007.3,
+          "low": 971.8,
+          "high": 1045.1
+        },
+        {
+          "name": "neon",
+          "place": "5",
+          "rating": 947.6,
+          "low": 911.8,
+          "high": 982.5
+        },
+        {
+          "name": "qwen",
+          "place": "6",
+          "rating": 556.1,
+          "low": 526.4,
+          "high": 584.7
+        },
+        {
+          "name": "deepseek",
+          "place": "7–8（并列）",
+          "rating": 203.2,
+          "low": 177.9,
+          "high": 232.6
+        },
+        {
+          "name": "kimi",
+          "place": "7–8（并列）",
+          "rating": 192.7,
+          "low": 168.0,
+          "high": 217.4
+        },
+        {
+          "name": "ctl-deepseek",
+          "place": "9",
+          "rating": 119.3,
+          "low": 88.2,
+          "high": 147.2
+        },
+        {
+          "name": "glm",
+          "place": "10",
+          "rating": 29.5,
+          "low": 5.6,
+          "high": 53.2
+        },
+        {
+          "name": "doubao",
+          "place": "11",
+          "rating": -397.0,
+          "low": -426.3,
+          "high": -369.7
+        }
+      ],
+      "tie_groups_11": [
+        [
+          "astra"
+        ],
+        [
+          "ctl-astra"
+        ],
+        [
+          "ctl-neon"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "ctl-deepseek"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ],
+      "tie_groups_t8": [
+        [
+          "astra"
+        ],
+        [
+          "opus"
+        ],
+        [
+          "neon"
+        ],
+        [
+          "qwen"
+        ],
+        [
+          "deepseek",
+          "kimi"
+        ],
+        [
+          "glm"
+        ],
+        [
+          "doubao"
+        ]
+      ]
+    }
+  ]
+}
