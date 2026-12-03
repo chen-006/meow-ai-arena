@@ -1,0 +1,8 @@
+# Published judge inventory and public practice hashes cover the exact file bytes.
+organizer/** -text
+workspace/** -text
+*.cmd -text
+*.ps1 -text
+# Preserve byte equality with the archived final submissions.
+bots/**/*.cpp -text
+bots/**/*.hpp -text

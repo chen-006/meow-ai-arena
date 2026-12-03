@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse Vault · 练习回放</title>
+<style>
+  :root{color-scheme:dark;--bg:#161420;--panel:#211d30;--card:#2a253a;--line:#483956;--accent:#f2ca80;--ink:#f1eaf8;--quiet:#b9acc5}
+  *{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+  main{width:min(1060px,100% - 32px);margin:32px auto}h1{margin:0;font-size:clamp(26px,5vw,40px);letter-spacing:-.04em}
+  h2{margin:0;font-size:20px}p{margin:0}.lead{color:var(--quiet);margin:6px 0 20px}
+  input[type=file]{max-width:100%}button,input::file-selector-button{font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:6px 12px}
+  button:enabled,input::file-selector-button{cursor:pointer}button:enabled:hover,input::file-selector-button:hover{border-color:var(--accent)}
+  .board{margin-top:18px;display:grid;grid-template-columns:minmax(0,3fr) minmax(240px,2fr);gap:12px}
+  section,aside{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  canvas{display:block;width:100%;height:320px;background:#15121e;border-radius:8px;margin:14px 0 10px}
+  .controls,.facts{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.controls input{min-width:100px;flex:1;accent-color:var(--accent)}
+  .facts{gap:6px 16px;color:var(--accent);margin-bottom:12px}.facts span{white-space:nowrap}
+  .map-key{color:var(--quiet);font-size:.86rem;margin-bottom:10px}
+  #status,#events{color:var(--quiet);margin:8px 0}#summary{font-weight:600;color:var(--accent)}
+  ul{padding-left:22px;min-height:27px}pre{max-height:315px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#15121e;padding:8px;border-radius:8px}
+  summary{cursor:pointer} [hidden]{display:none!important} @media(max-width:730px){.board{grid-template-columns:1fr}canvas{height:260px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Pulse Vault 练习回放</h1>
+  <p class="lead">打开训练回放 JSON 或组织方提供的逐拍 JSONL，查看玩家观测与动作。</p>
+  <input id="file" type="file" accept=".json,.jsonl,application/json,application/x-ndjson" aria-label="选择玩家回放文件">
+  <p id="status" role="status">等待载入回放。</p>
+  <div class="board" id="board" hidden>
+    <section>
+      <h2 id="scene"></h2>
+      <canvas id="map" aria-label="训练场玩家视野"></canvas>
+      <p class="map-key">● 表示敌人，! 表示本拍看见准备姿态，! 旁的箭头表示当拍提示的喷火方向，? 表示未辨认轮廓。蓝色波纹是水。× 表示锁定楼梯，↓ 表示已开放。✦ 表示眩晕。黄虚框表示预警形成中，红实框表示即将结算，白斜线表示上一拍可见的影响范围。</p>
+      <div class="controls">
+        <button id="prev" type="button">上一拍</button><button id="play" type="button">播放</button>
+        <button id="next" type="button">下一拍</button><input id="frame" type="range" min="0" value="0" aria-label="回放进度">
+      </div>
+    </section>
+    <aside>
+      <div class="facts" id="hud"></div>
+      <p id="summary"></p>
+      <ul id="events"></ul>
+      <details><summary>本拍玩家 JSON</summary><pre id="input"></pre></details>
+    </aside>
+  </div>
+</main>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const frame = byId("frame"), canvas = byId("map"), context = canvas.getContext("2d");
+const tileColor = {"#":"#514258",".":"#352a45","<":"#5d435e",">":"#846443","~":"#22506f","w":"#183751"};
+const marks = [["traps","△","#cf96ee"],["silhouettes","?","#8492b6"],["chests","▣","#d39b70"],
+  ["ground_items","◆","#efc576"],["shop_stock","店","#eeb5a1"],["enemies","●","#f08082"],["active_bombs","✹","#a7aeda"]];
+const directionArrows = {UP:"↑",DOWN:"↓",LEFT:"←",RIGHT:"→",
+  UP_LEFT:"↖",UP_RIGHT:"↗",DOWN_LEFT:"↙",DOWN_RIGHT:"↘"};
+const departureNames = {STAIRS:"走下楼梯",TRAPDOOR:"落入活板门",SONG_END:"乐曲结束"};
+const reason = {CLEARED:"通过练习楼层",DIED:"死亡",TRAPDOOR:"活板门出层",SONG_END:"曲终",INTERRUPTED:"练习中断",BOT_EOF:"Bot 结束输出",BOT_CRASH:"Bot 崩溃",
+  BOT_IO_TIMEOUT:"Bot 累计超时",INPUT_EOF:"已结束训练"};
+let replay = null, timer = null;
+
+function paint(view) {
+  const size = canvas.getBoundingClientRect(), pixel = window.devicePixelRatio || 1;
+  canvas.width = Math.round(size.width * pixel);
+  canvas.height = Math.round(size.height * pixel);
+  context.setTransform(pixel, 0, 0, pixel, 0, 0);
+  const tiles = view.tiles, player = view.player;
+  const left = Math.min(player.x, ...tiles.map(cell => cell.x));
+  const right = Math.max(player.x, ...tiles.map(cell => cell.x));
+  const top = Math.min(player.y, ...tiles.map(cell => cell.y));
+  const bottom = Math.max(player.y, ...tiles.map(cell => cell.y));
+  const columns = right - left + 1, rows = bottom - top + 1;
+  const cell = Math.min(65, (size.width-16)/columns, (size.height-16)/rows);
+  const x = position => (size.width - cell*columns)/2 + cell * (position.x-left);
+  const y = position => (size.height - cell*rows)/2 + cell * (position.y-top);
+  const visible = new Set(view.visible.map(pair => pair.join(",")));
+  const known = new Set(tiles.map(({x,y}) => `${x},${y}`));
+  function glyph(position, text, color, offset = 0) {
+    context.fillStyle = color;
+    context.font = `bold ${Math.floor(cell * .40)}px system-ui,sans-serif`;
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.fillText(text, x(position) + cell*(.5 + offset), y(position) + cell/2);
+  }
+  for (const position of tiles) {
+    context.globalAlpha = visible.has(`${position.x},${position.y}`) ? 1 : .44;
+    context.fillStyle = tileColor[position.tile] ?? "#514258";
+    context.fillRect(x(position), y(position), cell-1, cell-1);
+    if (position.tile === ">") glyph(position,"↓","#ffe2a4");
+    if (position.tile === "<") glyph(position,"×","#f4a0ad");
+    if (position.tile === "~" || position.tile === "w") {
+      const left = x(position), top = y(position);
+      context.strokeStyle = "#72bad7";
+      context.lineWidth = Math.max(1,cell*.035);
+      context.beginPath();
+      context.moveTo(left+cell*.13,top+cell*.77);
+      context.lineTo(left+cell*.32,top+cell*.72);
+      context.lineTo(left+cell*.51,top+cell*.77);
+      context.lineTo(left+cell*.70,top+cell*.72);
+      context.lineTo(left+cell*.87,top+cell*.77);
+      context.stroke();
+    }
+  }
+  context.globalAlpha = 1;
+  function signalCell(position, stage) {
+    const edge = cell*.08;
+    const left = x(position) + edge, top = y(position) + edge, width = cell - 2*edge;
+    context.save();
+    context.lineWidth = Math.max(1,cell*.06);
+    if (stage === "FORMING") context.setLineDash([cell*.14,cell*.11]);
+    context.strokeStyle = stage === "FORMING" ? "#ffd778" : "#ff786b";
+    context.fillStyle = stage === "FORMING" ? "#f4ad3c44" : "#e8435755";
+    context.fillRect(left,top,width,width);
+    context.strokeRect(left,top,width,width);
+    context.restore();
+  }
+  for (const signal of view.signals ?? []) {
+    if (visible.has(`${signal.x},${signal.y}`) && ["FORMING","IMMINENT"].includes(signal.stage)) {
+      signalCell(signal,signal.stage);
+    }
+  }
+  for (const event of view.last_events ?? []) {
+    if (event.kind === "TRAP_TRIGGER" && Array.isArray(event.landing_cell)) {
+      const [column,row] = event.landing_cell;
+      if (known.has(`${event.x},${event.y}`)) {
+        const blocked = event.outcome === "BLOCKED";
+        context.strokeStyle = blocked ? "#ff786b" : "#84e5ee";
+        context.lineWidth = Math.max(1,cell*.06);
+        context.strokeRect(x(event)+cell*.08,y(event)+cell*.08,cell*.84,cell*.84);
+        if (!blocked && known.has(`${column},${row}`)) {
+          context.beginPath();
+          context.moveTo(x(event)+cell*.5,y(event)+cell*.5);
+          context.lineTo(x({x:column})+cell*.5,y({y:row})+cell*.5);
+          context.stroke();
+        }
+      }
+    }
+    if (event.kind !== "SIGNAL_STRIKE") continue;
+    for (const [column,row] of event.cells ?? []) {
+      if (!known.has(`${column},${row}`)) continue;
+      const left = x({x:column}), top = y({y:row});
+      context.strokeStyle = "#fff4d8";
+      context.lineWidth = Math.max(1,cell*.07);
+      context.beginPath();
+      context.moveTo(left + cell*.18,top + cell*.80);
+      context.lineTo(left + cell*.80,top + cell*.18);
+      context.stroke();
+    }
+  }
+  const standingEnemies = new Set((view.enemies ?? []).filter(enemy => !enemy.falling)
+    .map(enemy => `${enemy.x},${enemy.y}`));
+  for (const [group,text,color] of marks) {
+    for (const position of view[group] ?? []) {
+      if (group === "traps" && position.type?.startsWith("BOUNCE_")) {
+        context.globalAlpha = position.visibility === "remembered" ? .58 : 1;
+        glyph(position, directionArrows[position.direction ?? position.type.slice(7)] ?? text, color);
+        context.globalAlpha = 1;
+      } else if (group === "enemies" && position.falling) {
+        const overlap = standingEnemies.has(`${position.x},${position.y}`);
+        glyph(position, "⇣", "#b6a1ca", overlap ? -.23 : 0);
+      } else if (group === "enemies" && position.telegraph === "STUNNED") {
+        glyph(position, "✦", "#ffd38c");
+      } else if (group === "enemies" && position.primed === true && visible.has(`${position.x},${position.y}`)) {
+        const fireDirection = position.telegraph === "FIRE" ? directionArrows[position.facing] : "";
+        glyph(position, `!${fireDirection ?? ""}`, "#ffd38c");
+      } else {
+        glyph(position, text, color);
+      }
+    }
+  }
+  glyph(player,"@","#fff7d5");
+}
+
+function render() {
+  if (!replay) return;
+  const n = Number(frame.value), final = n >= replay.frames.length;
+  const step = replay.frames[n];
+  const view = final ? replay.terminal_view : step.player_observation;
+  const user = view?.player;
+  const beat = view ? `第 ${view.depth} 层 · 第 ${view.beat} 拍` : "";
+  const scene = final ? (replay.feedback && view ? `终局 · 末次玩家观测 · ${beat}` : `终局 · ${beat}`) : beat;
+  byId("scene").textContent = `${replay.title} · ${scene}`;
+  const labels = user ? [`${user.hp}/${user.max_hp} 半心`, `${user.coins} 金`, `×${user.multiplier}`, user.weapon] : [];
+  if (user?.weapon_ammo_max) labels.push(`${user.weapon_ammo}/${user.weapon_ammo_max} 发`);
+  byId("hud").replaceChildren(...labels.map(text => Object.assign(document.createElement("span"),{textContent:text})));
+  const result = replay.player_game_over;
+  const following = replay.frames[n+1]?.player_observation ?? replay.terminal_view;
+  const departure = !final && following?.depth > view.depth && step.player_view?.last_events?.find(
+    event => Object.hasOwn(departureNames,event.kind));
+  const action = departure ? `${step.action} · ${departureNames[departure.kind]} · 前往第 ${following.depth} 层` : step?.action;
+  const outcome = replay.scenario === "course" && result.cleared ? "三层通关" : reason[result.reason] ?? result.reason;
+  byId("summary").textContent = final ? `${outcome} · ${result.final_coins} 金` : action;
+  const events = final && replay.feedback && result.last_events ? result.last_events : view?.last_events ?? [];
+  const previous = view?.previous_floor;
+  const labelsForEvents = [
+    ...(previous?.last_events ?? []).map(event => `第 ${previous.depth} 层 · ${eventLabel(event)}`),
+    ...events.map(eventLabel),
+  ];
+  byId("events").replaceChildren(...labelsForEvents.map(textContent => Object.assign(
+    document.createElement("li"), {textContent})));
+  byId("input").textContent = JSON.stringify(final && replay.feedback ? result : view ?? result,null,2);
+  byId("prev").disabled = n === 0;
+  byId("next").disabled = final;
+  canvas.hidden = !view;
+  if (view) paint(view);
+}
+
+function eventLabel(event) {
+  if (event.kind === "SIGNAL_STRIKE") return `地面预警结算 · 可见 ${event.cells?.length ?? 0} 格`;
+  if (event.kind === "WATER_DRAINED") return `WATER_DRAINED · 水面排干 (${event.x}, ${event.y})`;
+  if (event.kind === "TRAP_TRIGGER" && Array.isArray(event.landing_cell)) {
+    const bounce = event.outcome === "BLOCKED" ? "弹板受阻" : "弹板位移";
+    return `${bounce} · 踏板 (${event.x}, ${event.y}) · 落点 (${event.landing_cell.join(", ")})`;
+  }
+  const label = event.kind + (event.amount === undefined ? "" : ` · ${event.amount}`);
+  if (event.kind !== "DAMAGE" || !Array.isArray(event.source_cell) || event.source_cell.length !== 2) return label;
+  const source = `受击来源格 (${event.source_cell.join(", ")})`;
+  const appearance = event.source_type ? ` · 攻击者 ${event.source_type}` : "";
+  return `${label} · ${source}${appearance}`;
+}
+
+function stop() {
+  if (timer === null) return;
+  clearInterval(timer);
+  timer = null;
+  byId("play").textContent = "播放";
+}
+
+function move(amount) {
+  frame.value = Math.max(0,Math.min(Number(frame.max),Number(frame.value)+amount));
+  render();
+}
+
+function isPlayerTurn(view) {
+  return view?.type === "turn" && view.schema_version === "classic-player-turn/v1" &&
+    view.coordinate_basis === "floor-spawn" && view.player &&
+    Array.isArray(view.tiles) && Array.isArray(view.visible);
+}
+
+function isGameOver(message) {
+  return message?.type === "game_over" && message.schema_version === "classic-player-turn/v1";
+}
+
+function readReplay(text) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return readFeedback(text.trim().split(/\r?\n/).filter(line => line.trim()).map(line => JSON.parse(line)));
+  }
+  if (isGameOver(data)) return readFeedback([data]);
+  if (data?.schema_version !== "classic-training-replay/v1" || !Array.isArray(data.frames) ||
+      !isPlayerTurn(data.terminal_view) || !isGameOver(data.player_game_over) ||
+      !data.frames.every(step => isPlayerTurn(step.player_observation))) {
+    throw new Error("请选择训练回放 JSON 或逐拍玩家回放 JSONL。");
+  }
+  return data;
+}
+
+function readFeedback(messages) {
+  const result = messages.at(-1);
+  if (!isGameOver(result)) throw new Error("逐拍玩家回放缺少终局记录。");
+  const frames = messages.slice(0,-1).map(step => {
+    if (!isPlayerTurn(step?.observation) || typeof step.action !== "string") {
+      throw new Error("逐拍回放包含无效的玩家观测或动作。");
+    }
+    return {player_observation:step.observation,action:step.action};
+  });
+  return {title:"比赛玩家回放",feedback:true,frames,terminal_view:frames.at(-1)?.player_observation,player_game_over:result};
+}
+
+byId("file").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  stop();
+  try {
+    const data = readReplay(await file.text());
+    replay = data;
+    frame.max = data.frames.length;
+    frame.value = 0;
+    byId("board").hidden = false;
+    render();
+    byId("status").textContent = `${file.name} · ${data.frames.length} 次动作`;
+  } catch (error) {
+    replay = null;
+    byId("board").hidden = true;
+    byId("status").textContent = error.message;
+  }
+});
+frame.addEventListener("input", render);
+byId("prev").addEventListener("click", () => move(-1));
+byId("next").addEventListener("click", () => move(1));
+byId("play").addEventListener("click", () => {
+  if (timer !== null) return stop();
+  if (Number(frame.value) === Number(frame.max)) move(-Number(frame.max));
+  byId("play").textContent = "暂停";
+  timer = setInterval(() => {
+    move(1);
+    if (Number(frame.value) === Number(frame.max)) stop();
+  }, 380);
+});
+window.addEventListener("resize", render);
+</script>
+</body>
+</html>

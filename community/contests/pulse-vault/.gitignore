@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.exe
+!/tools/
+/tools/*
+!/tools/工具来源.txt
+!/tools/licenses/
+/workspace/tools/
+/workspace/retest-results/
+/workspace/snapshots/
+/workspace/feedback/
