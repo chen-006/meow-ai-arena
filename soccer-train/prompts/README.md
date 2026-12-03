@@ -8,7 +8,7 @@
 
 | 文件 | 发送时机 | 发送对象 | 占位符说明 |
 |---|---|---|---|
-| [`train/开赛.txt`](train/开赛.txt) | 比赛开始时 | 全部 8 位训练选手 | `{MINUTES}` 填 `150`，`{MIN_STOP}` 填 `120` |
+| [`train/开赛.txt`](train/开赛.txt) | 比赛开始时 | 全部 9 位训练选手（含补赛 MiniMax M4） | `{MINUTES}` 填 `150`，`{MIN_STOP}` 填 `120` |
 | [`train/叫回.txt`](train/叫回.txt) | 选手未满 120 分钟主动停止时 | 提前停止的选手 | `{MIN_STOP}` 填 `120`，`{USED}` 填停止时已用分钟数 |
 | [`train/中断续接.txt`](train/中断续接.txt) | 因接口/环境中断重启会话时 | 中断后恢复的选手 | `{MIN_STOP}` 填 `120`，`{USED}` 填中断时已用分钟数 |
 | [`train/收卷.txt`](train/收卷.txt) | 满 150 分钟收卷时 | 手动交互席位（Qwen4-Max-Preview） | 无占位符 |

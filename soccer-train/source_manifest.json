@@ -395,8 +395,8 @@
       "sha256": "4d6b3041b8ae3d6a98077bbc5930101dce86a81b6a5ad8cecdeea6b1c23eafe6"
     },
     "analysis/profiles/minimax_讲述.md": {
-      "bytes": 16708,
-      "sha256": "222c88f5c655b5b650e62d944fc69c3c9b510b547b56c86190c87074dc674635"
+      "bytes": 16927,
+      "sha256": "1c9bf5198079d1acb38411f432c5f5fd281779eb745462667e7f22ae8037726f"
     },
     "analysis/profiles/neon.md": {
       "bytes": 20433,
@@ -411,8 +411,8 @@
       "sha256": "c37784d48ce6f31c11de30a76e37f0398eb8af7cbd5d765af89754fd6e3190ad"
     },
     "analysis/README.md": {
-      "bytes": 3020,
-      "sha256": "af789eaa002c001c65348ce77aa8ae81047cfa3ade6c85790c8b2f24aacd65c4"
+      "bytes": 3871,
+      "sha256": "daef3a3e803a41005faa52e1428bcddefb41d1f992585d6e048ce03901a1d666"
     },
     "analysis/数据总汇.md": {
       "bytes": 37669,
@@ -427,8 +427,8 @@
       "sha256": "9c0f8a4dc498a34e72b753909752ef66864efbd99363ec705dd48fef0dd3e7d6"
     },
     "analysis/补充_MiniMax横向.md": {
-      "bytes": 12304,
-      "sha256": "40b7757341127abd66c5bd8cad3dde346b6f0c6fa900928f3fbf88537e5f7180"
+      "bytes": 12230,
+      "sha256": "43af25d3800bcdf5bdcaada353c1a253476b350a29d16d65e3e6f88f7c816667"
     },
     "bots/claude-opus-5.5/notes.md": {
       "bytes": 21918,
@@ -803,8 +803,8 @@
       "sha256": "82cd80d1dcc3fc7246d1d434c44f942b65b002e32b01c3712621943ff8d2b6aa"
     },
     "prompt.md": {
-      "bytes": 7097,
-      "sha256": "86b7ce72041aa0e71648d4734e6b8fa9bd0cd0b39c9b8a97c6b6bb1bb4d449ee"
+      "bytes": 7147,
+      "sha256": "e0cd570fa0deb8f13971ba17683f4fc137594e22454bdcb5c0b6939191d99bb0"
     },
     "prompt_en.md": {
       "bytes": 3775,
@@ -827,8 +827,8 @@
       "sha256": "dc9a501b252065e20d8d120fb9aeda64a0685cefae12b520e8377bc7ae9d22eb"
     },
     "prompts/README.md": {
-      "bytes": 1926,
-      "sha256": "894af4acfdffbb86978f68d50d0d1a8bfe27ff3c053bb0976ab7ebcc6bc4f247"
+      "bytes": 1952,
+      "sha256": "c91fcd8c661cf1eac0b2460d5447a83758a2ff976e0cb1482da1209edad727f3"
     },
     "prompts/train/中断续接.txt": {
       "bytes": 714,
@@ -847,8 +847,8 @@
       "sha256": "d12c5a8d939404b20bc66ab43c1707ca0e1a5475dda1c4946e71b650899a8ced"
     },
     "README.md": {
-      "bytes": 12682,
-      "sha256": "3307f024a7496c38764569ab775cd34adcc0cf937365396b7a7e1532928a0ba9"
+      "bytes": 12779,
+      "sha256": "e058acc9893eb75be4d87922eda2960a0ee9930a4b53badb1b3759054dfb619c"
     },
     "README_en.md": {
       "bytes": 7111,

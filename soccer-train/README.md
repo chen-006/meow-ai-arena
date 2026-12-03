@@ -77,7 +77,7 @@ python 示例_随机策略.py 64 4
 | [`results/`](results/README.md) | 正式榜（`榜单.md` / `榜单.json`）、15,312 局 0 故障逐局数据（`games.jsonl.gz`）、21×21 对阵矩阵、快照进化逐局数据与终版训练曲线 |
 | [`tournament/`](tournament/README.md) | 比赛原版 `bt.py` 与一条命令重算核对脚本 `score.py` |
 | [`replays/`](replays/README.md) | 40 局代表性回放（36 局训练 9 席全对阵覆盖 + 4 局 Astra 开场进化） |
-| [`analysis/`](analysis/README.md) | 脱敏分析稿（AI 整理、经 GPT 核对、可能有误）：数据总汇、十一大横向专题、MiniMax M4 横向补录、全部逐席技术解析（含 M4 档案/讲述/解剖）、12 席花费表、4 份 0 故障控制变量实验、结构化数据（含 M4 9 锚点曲线）与 9 张图表 |
+| [`analysis/`](analysis/README.md) | 脱敏分析稿（AI 整理、经 GPT 核对、可能有误）：数据总汇、十一大横向专题、MiniMax M4 横向补录、全部逐席技术解析（含 M4 档案/讲述/解剖）、12 席花费表、4 份 0 故障控制变量实验、结构化数据（含 M4 9 锚点曲线）与 9 张图表；M4 以外的旧稿按补赛前榜单书写，最新名次与 BT 以 `results/榜单.md` 为准 |
 | [`renderer/`](renderer/README.md) | 体素 3D 足球渲染器（three.js r170 + Blender 5.2 双后端） |
 | [`CONDITIONS.md`](CONDITIONS.md) | 比赛条件、TPU 规格、工具/思考档与全部中断、补时、重赛和事故记录 |
 | [`MANIFEST.md`](MANIFEST.md) | 收录范围：放了什么、不放什么、和比赛时的差别 |

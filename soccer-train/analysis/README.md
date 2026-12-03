@@ -3,6 +3,8 @@
 > **重要声明**：本目录中的分析稿、选手作品解析与专题实验报告由 AI（Gemini、Claude）阅读选手源码、分析训练日志与运行对照实验后整理生成，并经 GPT 逐条核对修订，**仍可能存在疏漏或误差**。所有事实与成绩以封存的选手源码（[`../bots/`](../bots/README.md)、[`../control/`](../control/README.md)）和正式逐局对局数据（[`../results/`](../results/README.md)）为准。
 >
 > 收录前已按本仓库开源范围清理：移除了视频编导指示、内部路径、原始会话日志与成段原始思考摘录；比赛期间的全部中断、补时与重赛事实统一记录在 [`../CONDITIONS.md`](../CONDITIONS.md)。
+>
+> **数字口径**：除 MiniMax M4 的 5 份新稿（`profiles/minimax*.md`、`补充_MiniMax横向.md`、`data/曲线_MiniMax.json`）与 [`花费表.md`](花费表.md) 已按加入 M4 后的最新正式榜书写外，其余分析稿、专题实验与 `data/` 结构化表均写于 M4 补赛之前，引用的是补赛前 20 方正式榜（13,552 局）的 BT 与名次（例如 Astra `+1692`、Opus `+1018`、DeepSeek `+213`）。加入 M4 后原有 20 方的 BT 普遍只变动约 ±25 分（见 [`../results/榜单.md`](../results/榜单.md) 文末“加入 MiniMax M4 后的变化”对照表），M4 插入总榜第 7 名后其下各席总名次顺延一位，原有参赛方之间的相对名次除 DeepSeek / Kimi 由并列变为分列外均不变；**最新名次与 BT 一律以 [`../results/榜单.md`](../results/榜单.md) 为准**。
 
 ## 目录索引
 
