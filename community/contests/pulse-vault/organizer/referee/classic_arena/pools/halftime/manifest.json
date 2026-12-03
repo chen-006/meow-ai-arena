@@ -1,0 +1,64 @@
+{
+  "schema_version": "arena-clean-pool/v1",
+  "pool": "mid",
+  "official_count": 5,
+  "entry_policy": "arena-fixed-normal-and-penalty/v2",
+  "provenance": "Previous five-opening Classic midpoint, common to 2026-11-29 rematch and Neon.",
+  "openings": [
+    {
+      "opening_id": "mid-01",
+      "path": "openings/mid-01.json",
+      "seed": 414246068,
+      "sha256": "45454fd31570b86d2be54d6b5ec2075608c485067c6cef47f9f82d72e6c58d10",
+      "layout_sha256": {
+        "1": "ec0ba0921e2cfc82b10dbcf2286b3942b59201ddc40a88defb2c9be0118d079e",
+        "2": "037222437f6d19c5724552f00899f53e5c108896a897228bf23316c9ab388a46",
+        "3": "34733bfac41d8eda69d00417c3e3464fac1f6a8789e4d70b549bf1a2f5155997"
+      }
+    },
+    {
+      "opening_id": "mid-02",
+      "path": "openings/mid-02.json",
+      "seed": 127013406,
+      "sha256": "7a9d4c54d8df8c7af615d77888bcde56e3ec63fbe1118a279dc1435edc8a0be3",
+      "layout_sha256": {
+        "1": "11924d6639302229011b58d4aa983f7ffec00ddc7cf23e30cfc6d42b96f482a3",
+        "2": "66fc15a563c73978d6955105ff571b244e4142219bd4cd5d072aa37cae14447c",
+        "3": "34192f10a294c49df0a7fccedc0da00ce96e0d089c09384f1dd3e62595363d0b"
+      }
+    },
+    {
+      "opening_id": "mid-03",
+      "path": "openings/mid-03.json",
+      "seed": 1345466546,
+      "sha256": "586f883e351557ea608c95bf37b5b2713049e480f81e41ad1ecd8eecad813912",
+      "layout_sha256": {
+        "1": "8dfdd4911bff0c7ce2160de21a23b5b3d5500557ca0f2196a083fceb346a4538",
+        "2": "0cccc094403314956289cf93c6dd27f18bcec75b2b042ed2aeeae33e6be6645f",
+        "3": "8587b4313f91c9ca13cf175eda91e17eae50fdd5583589b5ede67819d26875e7"
+      }
+    },
+    {
+      "opening_id": "mid-04",
+      "path": "openings/mid-04.json",
+      "seed": 1449716071,
+      "sha256": "3ac8fd36111f34b1fa630a0f89c28040737fa19e0ec06d156685b447e7b0b62c",
+      "layout_sha256": {
+        "1": "2e2fd37ce74ed2c00086e7059a9177c5f89e9bf4b56b2b1941f8e25c1d673b02",
+        "2": "6afeab978d66d8cbd8a738c8077c74945d79a655c577644cf627153122cf7846",
+        "3": "5b292b7e7c8ce2efd43613484509b652cae4e086c2fe075a246245548728abd9"
+      }
+    },
+    {
+      "opening_id": "mid-05",
+      "path": "openings/mid-05.json",
+      "seed": 1578509694,
+      "sha256": "183bc94ed9a9ac2c960214a4d03a3e06f2784ee1104c99ec3a20e26a9a334f8c",
+      "layout_sha256": {
+        "1": "339f3c5f70576d729f049ba5a827182ca7610e858e25c2d49d53b9a8b1ea39cd",
+        "2": "8623c1d343b4939685b75aef928840967c1b4ca47bb341c9366789d02f186fc5",
+        "3": "462096b61db65c1e9960c224860dc24313eea4805538e6c21bdfd08a6b2f6c34"
+      }
+    }
+  ]
+}

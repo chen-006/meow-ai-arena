@@ -1,0 +1,9 @@
+﻿公开材料从 prompt.md 和 RULES.md 开始读。计时以主持人发出的开赛、恢复通知为准。示例源码在 submission/starter_bot.cpp，将自己的 C++ 文件和本地头文件保存在 submission 下。每次修改后可在工作区运行下列命令，测试全部九项公开练习：
+
+tools\python\python.exe -X utf8 group_play.py submission --no-open
+
+第一次编译会在 tools 中解开随包的 C++ 工具链。之后可以在包目录直接比较两个源码快照：
+
+tools\python\python.exe -X utf8 retest.py --bot submission --baseline snapshots/05 --compiler tools\w64devkit\bin\g++.exe
+
+看终端列出的 report.html，检查通关、金币、超时和非法回复。每次都用新目录保存结果。自己的快照请放在 submission 以外。

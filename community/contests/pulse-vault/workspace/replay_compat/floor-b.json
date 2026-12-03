@@ -1,0 +1,1 @@
+{"ground_items":{"insert":[],"remove":[[19,30]]},"traps":{"insert":[[5,{"direction":null,"entity_type":"TravelRune3","id":77,"native_subtype":3,"native_type":8,"type":"NATIVE_TRAP_8_3","x":4,"y":7}],[6,{"direction":null,"entity_type":"TravelRune3","id":78,"native_subtype":3,"native_type":8,"type":"NATIVE_TRAP_8_3","x":28,"y":24}]],"remove":[[18,30],[20,30],[19,29],[19,31]]}}

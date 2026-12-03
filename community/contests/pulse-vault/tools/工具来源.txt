@@ -1,0 +1,9 @@
+﻿首次运行下载的工具（Windows x64）
+CPython 3.13.9 embeddable distribution，由 Python Software Foundation 发布。发行许可见 python/LICENSE.txt。
+https://www.python.org/ftp/python/3.13.9/python-3.13.9-embed-amd64.zip
+原包 SHA-256 91d828c2da3a029b41699e918674a0cb379c02cf20dab9c501306885f837402a。包内 python313._pth 配置了本地模块搜索路径。
+
+w64devkit x64 2.11.0，由 Chris Wellons 发布。首次运行从上游发行版下载自解压文件。许可及构建说明见解压后的 w64devkit/README.md、COPYING.MinGW-w64-runtime.txt 与源目录。
+https://github.com/skeeto/w64devkit/releases/tag/v2.11.0
+https://github.com/skeeto/w64devkit/tree/v2.11.0
+自解压文件 SHA-256 54c2bb9962e8a30c8270e34c5efc3d5fee579f53087fa7d435b95fbba2af7b2b。
