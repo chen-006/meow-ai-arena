@@ -1,0 +1,11 @@
+{
+  "author": "大肥鱼运营部",
+  "github": "deathknowing-boop",
+  "name": "读心 Opus（复仇版）",
+  "description": "以 Astra 为底座加一层读心：内嵌 8 份海选选手源码，开局重演对手决策认出是谁，再精确推演对手接下来几步和镖的轨迹。",
+  "written_by": "ai",
+  "model": "Claude Opus 5.5",
+  "tool": "Claude Code（子代理）",
+  "based_on": "boomerang/bots/gpt-6.2-astra 为底座；内嵌同目录 fable、opus、carbon、grok、glm、deepseek、kimi、mimo 的官方源码",
+  "license": "MIT"
+}
