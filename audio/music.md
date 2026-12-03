@@ -87,10 +87,12 @@
 | 金币奖励 | Gold coin prize | 1999 |
 | 木板堆落下 | Small wood plank pile drop | 3141 |
 | 搞笑鼓 | Joke drums | 578 |
+| 足球进球欢呼（第 8、13 集渲染器） | Huge crowd cheering victory | 462 |
+| 足球开球/进球/终场哨（第 8、13 集渲染器） | Police whistle | 614 |
 
 上表是第 9 集新下载的一批，第 10 集沿用。更早几集用过的终场哨、欢呼、烟花、翻牌、鼓点滚奏等同样来自 Mixkit，当时只在本地记了编号，没有整理成表。
 
 节目自己做的音效（不是 Mixkit 的）：
 
 - 液压声：ffmpeg 合成，粉噪声过带通滤波再加包络。
-- 第 8 集的踢球声：节目自己合成。
+- 第 8、13 集的踢球声：节目自己合成（numpy 合成，收录于 `soccer-train/renderer/素材/音效/踢球_自制.wav`）。

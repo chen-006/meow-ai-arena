@@ -1,0 +1,1126 @@
+{
+  "episode": "ep13",
+  "directory": "soccer-train",
+  "contest_package_zip_sha256": "2c2d5a206581110d50a605bdf45b2fb14f5225aef8f6df662d99f143bf657368",
+  "contest_binaries_sha256": {
+    "arena.exe": "fcfc7677f59b1f57953a8f805a62b4672ee3b10ebd61ccb78b284ea60891fb9c",
+    "bots/baseline.exe": "0a3b15a8b3edc9113d87c00d129f7de55e86ef0758053ea65b2e4983f1b5ccb8",
+    "bots/midfield.exe": "5e95be24be95f5b20074930df3ee1a9b7708bb682fc2fa20d61f4b77acef1115",
+    "bots/sparring.exe": "4b2033a614a8d69bca29584e72d0805ede32a59bb8341a55a69cc6c3eace4b3e",
+    "骨架/环境/soccer_env.dll": "c9c3674d74b67f388668fc16159be62d7bbf437e152826ca6d318f6ae10df93d"
+  },
+  "adapted_files": {
+    "workspace/README.md": {
+      "original_sha256": "1e87e66c76496d077947876116c3d3caf87169e971c05da3859ec520d4d7de92",
+      "reason": "开头补充开源版需先运行 build_engine.py 说明"
+    },
+    "workspace/match.py": {
+      "original_sha256": "df599cb669cb372281a3a97b95f30eff20a01385d375682cf23e5586e5450c83",
+      "reason": "缺 arena.exe 或 bots/*.exe 时输出清晰构建指引"
+    },
+    "workspace/build.py": {
+      "original_sha256": "efd8d1b0804d1585be7ad0a3238f1166e5bc2a8143f2bf4436a34a914909a9a6",
+      "reason": "移除主办方私有目录探测，改为仓库 tools/w64devkit"
+    },
+    "workspace/arena.cpp": {
+      "original_sha256": "be190382c50f632afbf6821a053bbe34ca8691a81c1afd4ac2045d080c3c7e32",
+      "reason": "移除主办方本机固定沙箱回退路径"
+    },
+    "workspace/骨架/环境/soccer_env.py": {
+      "original_sha256": "c12f10514e6d456821136bb57adcc8d7c2a53b792a3a9f6919aaa9137931fd4b",
+      "reason": "缺 soccer_env.dll / libsoccer_env.so 时提示先运行 build_engine.py"
+    },
+    "control/gemini-4-neon/notes.md": {
+      "original_sha256": "6f7ca29207334e82cb2a2c8712c0d82a6fb306427ceca1ac5b90a4b009636afc",
+      "reason": "第 192 行报错中的 2 处主办方本机绝对路径脱敏为 {WORKDIR} 占位"
+    },
+    "results/榜单.md": {
+      "original_sha256": "2a016b1f95d74e26b6a95f85aa5fc6bc68dacaef30ebbdd53bf8871e3ecd9063",
+      "reason": "标题内部期号统一为对外第 13 期"
+    }
+  },
+  "file_count": 270,
+  "total_bytes": 21216241,
+  "files": {
+    "analysis/data/图_一份程序两个人_协同与idx扰动.png": {
+      "sha256": "9baeb6bc2c9c9c507853dd10266e94ab8e91b91eebda56d2ac526b5148f17a70",
+      "bytes": 667248
+    },
+    "analysis/data/图_坐实_移植公平性.png": {
+      "sha256": "df4730b0b7ca0e68c18bea6c7068ca0424fe9beee7a466ac2f179b23f9ac204e",
+      "bytes": 172000
+    },
+    "analysis/data/图_坐实_跨届公平对比.png": {
+      "sha256": "343d5a5b8dd99441b2fae6aa0fdbcdf37ed08fb6b38174115c51643e53dd2e07",
+      "bytes": 248216
+    },
+    "analysis/data/图_外卷对比_训练主榜.png": {
+      "sha256": "7bc4ad7976b51de38a65fc57af6dfb61bc9d2154367c802b1fdf3a68371397fb",
+      "bytes": 205155
+    },
+    "analysis/data/图_技术统计_总榜排行.png": {
+      "sha256": "58b51ab7e554ec99379d1e1ccab49981af2b337241b20e978aca4f41d96e77b7",
+      "bytes": 494123
+    },
+    "analysis/data/图_整合_主表总览.png": {
+      "sha256": "d5b36e6c7540c65cbdd60fe776269ad9e7f7ba5cd3c66ab6954b875562747cdc",
+      "bytes": 630484
+    },
+    "analysis/data/图_整合_历史曲线.png": {
+      "sha256": "553f7b3864cd8771f2f3a083b19dcc2a6f514ae2d6cb485c1156438c43e6e9d2",
+      "bytes": 474577
+    },
+    "analysis/data/图_整合_训练量与实力.png": {
+      "sha256": "75f43d3d9a0a95c1b8c68e6eee1f8ce01e2d9c2a9a8159de0afc9e84cf81d6ee",
+      "bytes": 369138
+    },
+    "analysis/data/图_整合_费用与实力.png": {
+      "sha256": "558b26157aba418c7d09aaf5d4a5de96cdff1ce02abda6ee304426da05d11ff6",
+      "bytes": 503008
+    },
+    "analysis/data/坐实_移植公平性.json": {
+      "sha256": "c286fdf8145fbf9fc790ef910ceae1bb0505e025fb5b838dec31ff53b374d612",
+      "bytes": 38125
+    },
+    "analysis/data/坐实_跨届公平对比.json": {
+      "sha256": "70a0a5c9f2c7592152bad9c64a97644f5b45dc96c9440b6a906fddc31f8cd3d8",
+      "bytes": 17479
+    },
+    "analysis/data/打法指纹雷达数据.json": {
+      "sha256": "0691837b28a728fd325e125117d244cb60e88206378b5044be3c5146b6b808da",
+      "bytes": 8155
+    },
+    "analysis/data/整合_总表.csv": {
+      "sha256": "29e199c64dd3c4459388fcf445914944bffe75b6311e3a06880b4342e68477e7",
+      "bytes": 10135
+    },
+    "analysis/data/整合_总表.json": {
+      "sha256": "6fab834efe3e24fe727fe4444f1ff21fbfcaa3d991f276afdb6b380792d36e76",
+      "bytes": 134011
+    },
+    "analysis/data/权重压缩效率.json": {
+      "sha256": "78585556735affe1ad9da48cc75f604ef5c18af553ecd4636e3cb0f168c949aa",
+      "bytes": 2436
+    },
+    "analysis/data/补算_反事实终版.json": {
+      "sha256": "09a9aa82a9e6f34871d9941e9f180ed1d04f50bde64032d2bd32ade35bf7c519",
+      "bytes": 173667
+    },
+    "analysis/data/补算_外卷终版.json": {
+      "sha256": "f03b26fac551041df0fcb6bd29f419a3afd19a78408e7a55193685b8f6ffeaaa",
+      "bytes": 100224
+    },
+    "analysis/data/训练规模与架构总表.json": {
+      "sha256": "efcf53891d0c67b65f42480ae557fe5ca387dc6aaa0a97938f95c259887822fa",
+      "bytes": 5212
+    },
+    "analysis/experiments/README.md": {
+      "sha256": "4ef839ea95f911ce6418208e34def2e761a9b52b757469247a35c16e3563522f",
+      "bytes": 2006
+    },
+    "analysis/experiments/反事实与消融终版.md": {
+      "sha256": "d737495da728a35c71b7b33c0cc69d6738fda17b4e1edc11840d4df21ebe5caf",
+      "bytes": 14731
+    },
+    "analysis/experiments/外卷盲测终版.md": {
+      "sha256": "37b7e1fd1ca39b8fa532d65a66fdb7d8bb41fb84f3a9cba7fa9af5763f87fdd6",
+      "bytes": 8999
+    },
+    "analysis/experiments/移植公平性实验.md": {
+      "sha256": "46d8d92926bdc192f75ea1c736dc3ec2ed8d28fa0e3adeedf628fbaaf6ac515b",
+      "bytes": 23191
+    },
+    "analysis/experiments/跨届公平对比实验.md": {
+      "sha256": "8483e393228d4d5804dfc160f659a34fd771993518a3dcfeee7690f94d782386",
+      "bytes": 17932
+    },
+    "analysis/profiles/astra.md": {
+      "sha256": "3ffc1ad1e152342dac8dbd9465e0d85d050e9871c8b70ff28d8ff9b1ecd2d785",
+      "bytes": 21952
+    },
+    "analysis/profiles/control.md": {
+      "sha256": "ff53789e72fd0a25a025762033d563b1737e9f921ed7cfcdb99a4d6b95ac06e3",
+      "bytes": 21945
+    },
+    "analysis/profiles/deepseek.md": {
+      "sha256": "6b655cbe0179a7f82153822846b152428fa12d948966b9bef2123bb513d6e20e",
+      "bytes": 22273
+    },
+    "analysis/profiles/doubao.md": {
+      "sha256": "7f6519bb141c7ace8436ba4caba869c3f2ac4124cc8792433e116a9b707c2693",
+      "bytes": 21153
+    },
+    "analysis/profiles/glm.md": {
+      "sha256": "08e953879c12aefe85611aea7a430659440641727e1fa0e0ed97a2e36d4d3ca5",
+      "bytes": 22547
+    },
+    "analysis/profiles/kimi.md": {
+      "sha256": "f0a6cefaeff9d38657a666186508f0dfc36d2e1b15d148e8ed41a1121f6b37c6",
+      "bytes": 23459
+    },
+    "analysis/profiles/neon.md": {
+      "sha256": "113af150d5dd94ad272eff3327107b86142a5dce77e81b18aeb5e1848c14df20",
+      "bytes": 20433
+    },
+    "analysis/profiles/opus.md": {
+      "sha256": "2e2e71b7ff5b75ebc0f6af2d9e88722709f0a7433b9859947dd011c2d09d93fc",
+      "bytes": 19360
+    },
+    "analysis/profiles/qwen.md": {
+      "sha256": "c37784d48ce6f31c11de30a76e37f0398eb8af7cbd5d765af89754fd6e3190ad",
+      "bytes": 20698
+    },
+    "analysis/README.md": {
+      "sha256": "1c7737a58ac6247f6f341fe1fa9829e81d18e6e5ad24b612fbc3e66ed9a1b8ab",
+      "bytes": 2285
+    },
+    "analysis/数据总汇.md": {
+      "sha256": "c75569b92e0398acca6035cd0cc6f4957f4e61bb17ab540c5e490a451ba1b3c6",
+      "bytes": 37669
+    },
+    "analysis/横向主题分析.md": {
+      "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+      "bytes": 2
+    },
+    "analysis/花费表.md": {
+      "sha256": "30d8b0cdd8169e0174b419ba2a4fbca9efbb7dc783c92039e794cd4cafe88b05",
+      "bytes": 3603
+    },
+    "bots/claude-opus-5.5/notes.md": {
+      "sha256": "b30d72f20c939aceb518513cb41e793fa11079eff324f0246ad75ed070272087",
+      "bytes": 21918
+    },
+    "bots/claude-opus-5.5/player.cpp": {
+      "sha256": "644541fcd0cb9a60ce52619313c8bf7d323db8e110940e7e6ebb3de6fca8b44d",
+      "bytes": 223991
+    },
+    "bots/claude-opus-5.5/snapshots/snap_030.cpp": {
+      "sha256": "d2c86452524400b25c8390b604c6db79d5242fa791872c37a7ab5e438b01fb1e",
+      "bytes": 221466
+    },
+    "bots/claude-opus-5.5/snapshots/snap_046.cpp": {
+      "sha256": "ed96c505dce09ffa0a078fd1aa320c41ce6400dbcb67b6a787d170de2e52fd46",
+      "bytes": 224018
+    },
+    "bots/claude-opus-5.5/snapshots/snap_060.cpp": {
+      "sha256": "fa47688c8f63344b2a8ec521f501022a72df9a04a97ecb63c95f07a88472bb1e",
+      "bytes": 223991
+    },
+    "bots/claude-opus-5.5/snapshots/snap_120.cpp": {
+      "sha256": "8ceda91c3e1de8c754da67c3c5c84595a9fa5099f89c7fd85d372e67cf4f4154",
+      "bytes": 223991
+    },
+    "bots/claude-opus-5.5/收卷记录.json": {
+      "sha256": "60fd34803c27e67f49bfae3d1121a6e5ee562713441c290d9d403a9833fb65b3",
+      "bytes": 582
+    },
+    "bots/deepseek-v4.1-flash/notes.md": {
+      "sha256": "a2b91133c3535cd70658a6362c02f1ae2f62b8f0672fb3647c947eb2ddafff20",
+      "bytes": 9781
+    },
+    "bots/deepseek-v4.1-flash/player.cpp": {
+      "sha256": "e8a934cd1c86656503c783a42c8c7d01500f9bca776cfec15a7683e9b6aa516b",
+      "bytes": 129452
+    },
+    "bots/deepseek-v4.1-flash/snapshots/snap_014.cpp": {
+      "sha256": "1e2d4df0807bbe79f2fc6cca5f9ae0024037df753dcdd6542fb4642b93637c31",
+      "bytes": 129452
+    },
+    "bots/deepseek-v4.1-flash/snapshots/snap_030.cpp": {
+      "sha256": "0080391c68c60dd3b395e50a04eb730f5ed5219a005570addb0a7e8ab7abfddb",
+      "bytes": 129452
+    },
+    "bots/deepseek-v4.1-flash/snapshots/snap_060.cpp": {
+      "sha256": "21ab4dd7542de85e2e57a869733be84f3f0310bd28d70d4a31ebefb148624aba",
+      "bytes": 129452
+    },
+    "bots/deepseek-v4.1-flash/snapshots/snap_120.cpp": {
+      "sha256": "e8c783be286e3c7c6e15036a9bf84341e8d57f989f6df63a8eebd05af6021954",
+      "bytes": 129452
+    },
+    "bots/deepseek-v4.1-flash/收卷记录.json": {
+      "sha256": "591dddf0b0e9478832e242cabc6c42bb6592c8bab5c802ebfbeb0e4eb1796698",
+      "bytes": 581
+    },
+    "bots/doubao-seed-evolving/notes.md": {
+      "sha256": "a974b2cfae391d60f83d35fb58c500368fbc7a44cffd041a28e2307dca3690dc",
+      "bytes": 5976
+    },
+    "bots/doubao-seed-evolving/player.cpp": {
+      "sha256": "2fe99648a53d6cb4b1d086bfe76237d256d10d4663c4003757a2edf8d89eb90c",
+      "bytes": 105763
+    },
+    "bots/doubao-seed-evolving/snapshots/snap_014.cpp": {
+      "sha256": "7782252d93a45e7e7899a436efa5b2a72e863abac04a930697bbfadc40ef15dc",
+      "bytes": 84530
+    },
+    "bots/doubao-seed-evolving/snapshots/snap_032.cpp": {
+      "sha256": "326afa321b5f83dc1270205e8accb5a37744512de2b9e3e37d259f90dc91cca9",
+      "bytes": 105763
+    },
+    "bots/doubao-seed-evolving/snapshots/snap_061.cpp": {
+      "sha256": "1621b9d226931e048e68a10b21c4acd2d69b42c38a93112a3e4c0f71edfa57e5",
+      "bytes": 105763
+    },
+    "bots/doubao-seed-evolving/snapshots/snap_120.cpp": {
+      "sha256": "774f1ebeb8a4a49185f783552cb1f80e31948be4c8453e7091416f95341afd1f",
+      "bytes": 105763
+    },
+    "bots/doubao-seed-evolving/收卷记录.json": {
+      "sha256": "6adb613be53defd0dd15dcf98c14ab3118c5bfb9d58255fc3d569ca7f0981b46",
+      "bytes": 574
+    },
+    "bots/gemini-4-neon/notes.md": {
+      "sha256": "892a55f33375a739a2ce8e180f257ab446b63d356fd89ace362b6db6299e7862",
+      "bytes": 26403
+    },
+    "bots/gemini-4-neon/player.cpp": {
+      "sha256": "bec6455a4337c9b574eb3eacc5a926855dd957a26ea6eb3926bb4f4986d1bf15",
+      "bytes": 257048
+    },
+    "bots/gemini-4-neon/snapshots/snap_022.cpp": {
+      "sha256": "3b56999a37b0b7da156aa7da6d12663c318f51aecea24b02ab0f69ee51543565",
+      "bytes": 231191
+    },
+    "bots/gemini-4-neon/snapshots/snap_045.cpp": {
+      "sha256": "411896a4ac0c72957f206ef2619426817cab4132a9546fe79fb1c2ce2cfb0fa8",
+      "bytes": 231376
+    },
+    "bots/gemini-4-neon/snapshots/snap_075.cpp": {
+      "sha256": "271e5dd32db3c82e3e672bbc8c28d894b92c32a88ff8138092f1b188a20ec82a",
+      "bytes": 231376
+    },
+    "bots/gemini-4-neon/snapshots/snap_120.cpp": {
+      "sha256": "69c277a1f134bdf94024ca9174aef7872a0db874af5b4d41125cf162ca0bf293",
+      "bytes": 249734
+    },
+    "bots/gemini-4-neon/收卷记录.json": {
+      "sha256": "9de21fb2cfb7f769244ac78d3194d8dbe2bb5d19c87a49286c790896eaa09891",
+      "bytes": 577
+    },
+    "bots/glm-5.4/notes.md": {
+      "sha256": "153089ebc090a3a0800f816cdf022e560736b2b1b1a6c5f18774e465c802ab79",
+      "bytes": 13066
+    },
+    "bots/glm-5.4/player.cpp": {
+      "sha256": "2ffcc2f0acf027540a9f0aa2eb74c0ac5d1686bbe6f588ab37df7017b6dc912f",
+      "bytes": 151021
+    },
+    "bots/glm-5.4/snapshots/snap_012.cpp": {
+      "sha256": "819cdff2c2d1bba2ca5c33cef64453f0f45ce54e0e89628086d6898f686c51bf",
+      "bytes": 149106
+    },
+    "bots/glm-5.4/snapshots/snap_030.cpp": {
+      "sha256": "d2d3f19d90a389747060752b56b608c15d7606b8dd8c7749d2a67eb17734e32c",
+      "bytes": 149106
+    },
+    "bots/glm-5.4/snapshots/snap_060.cpp": {
+      "sha256": "230ccdd78941104ef7cddb42800324cd21e72ca60b3bf5590cda8b13d11f51c9",
+      "bytes": 150145
+    },
+    "bots/glm-5.4/snapshots/snap_120.cpp": {
+      "sha256": "705e5c260b2ba738d9ff1f6cb6f838d209fc785f2b41729763d859b179a20060",
+      "bytes": 151021
+    },
+    "bots/glm-5.4/收卷记录.json": {
+      "sha256": "adba5970567fae4ea0ef374318770112dd9ecb3a122ee1a4e6a036022fd0f812",
+      "bytes": 575
+    },
+    "bots/gpt-6.2-astra/notes.md": {
+      "sha256": "40a32b3247d75d74fdbb92cdc98445911f5b804966c88e3a0d019772419a2895",
+      "bytes": 29245
+    },
+    "bots/gpt-6.2-astra/player.cpp": {
+      "sha256": "5f9a980291aea46ab31c6ee48f5f811944b01bb6622eb53afde1ed977b786664",
+      "bytes": 245333
+    },
+    "bots/gpt-6.2-astra/snapshots/snap_000.cpp": {
+      "sha256": "ca56beaa745c4d30c14ce4ac9c2e596b4b100096a18a7719ca201e26f263742c",
+      "bytes": 2832
+    },
+    "bots/gpt-6.2-astra/snapshots/snap_015.cpp": {
+      "sha256": "a6e04918707ec00a90287171ccdc238b80b040cbf572ad36789e4508636b3f55",
+      "bytes": 71181
+    },
+    "bots/gpt-6.2-astra/snapshots/snap_060.cpp": {
+      "sha256": "a5adc7853a6075dbc1e68c4a3ac40cfcd6e2edccc3816842d34a3b58f27b4639",
+      "bytes": 249455
+    },
+    "bots/gpt-6.2-astra/snapshots/snap_120.cpp": {
+      "sha256": "e8384fb869806328057b9e4ae0258eecc499f7da49b504ff80d07a500f1a2fcd",
+      "bytes": 244034
+    },
+    "bots/gpt-6.2-astra/收卷记录.json": {
+      "sha256": "133a45db4c0a59e063efa69e9a6789c6ed6268c5db162d8a8947d8d8b4b7a420",
+      "bytes": 513
+    },
+    "bots/kimi-k3.1-pro/notes.md": {
+      "sha256": "28da0896f5d6ca6fca8d97b1e8a670866d42849a5d73cb5de9d926468277a12f",
+      "bytes": 13078
+    },
+    "bots/kimi-k3.1-pro/player.cpp": {
+      "sha256": "b5cd0484b5ee8b77a948f1aeb7b1e060ec2cf08521394782528ce11ae0eeba8d",
+      "bytes": 260253
+    },
+    "bots/kimi-k3.1-pro/snapshots/snap_007.cpp": {
+      "sha256": "cab2e4c8d9b3a09d3a58bccf1c695c4713ddd1a6992b31c6d5fa50737c3015a9",
+      "bytes": 227082
+    },
+    "bots/kimi-k3.1-pro/snapshots/snap_030.cpp": {
+      "sha256": "c29320a1714257e16719dcef777ee7bb4b76fffceb8c59ab4f38496320722573",
+      "bytes": 227410
+    },
+    "bots/kimi-k3.1-pro/snapshots/snap_060.cpp": {
+      "sha256": "adc029e13336f74098546e02e6888087b3b94bb9a82dd7503b4b88e4f4bd62b7",
+      "bytes": 227410
+    },
+    "bots/kimi-k3.1-pro/snapshots/snap_120.cpp": {
+      "sha256": "b5cd0484b5ee8b77a948f1aeb7b1e060ec2cf08521394782528ce11ae0eeba8d",
+      "bytes": 260253
+    },
+    "bots/kimi-k3.1-pro/收卷记录.json": {
+      "sha256": "ca558cdb71d579214df8e97f1b01ff5c75d0e1a5fde27c5054faa97e49c05515",
+      "bytes": 581
+    },
+    "bots/qwen4-max-preview/notes.md": {
+      "sha256": "f040a5c84ee765cf7a59214979ac62095c2d11c332cb72ef4f10dd35934d0a55",
+      "bytes": 20146
+    },
+    "bots/qwen4-max-preview/player.cpp": {
+      "sha256": "6d3b619646193ddf79a1cbb7e0b234e33ff658d209d3b3da66a1e0005f7bfcc1",
+      "bytes": 145418
+    },
+    "bots/qwen4-max-preview/snapshots/snap_007.cpp": {
+      "sha256": "f35f091b076459d472ed50ed1ef8aaecf4f33f942cf00575a1c8524bbfcc6414",
+      "bytes": 137386
+    },
+    "bots/qwen4-max-preview/snapshots/snap_030.cpp": {
+      "sha256": "36a9c269896306d6be6f83c5688d6463099ecde8500f85ddff7ce6c19dac30f1",
+      "bytes": 142298
+    },
+    "bots/qwen4-max-preview/snapshots/snap_060.cpp": {
+      "sha256": "cadeab56a336868d309489eada1821fd2aabad423655175e97cd3524532f75af",
+      "bytes": 145002
+    },
+    "bots/qwen4-max-preview/snapshots/snap_120.cpp": {
+      "sha256": "720541915fe61c3e2ce7cec21a282a8c2dd0a45e5f62ca7b6cf65097d275a67f",
+      "bytes": 145257
+    },
+    "bots/qwen4-max-preview/收卷记录.json": {
+      "sha256": "287661d67f8f4a431660dfa972c290c76d269c8abcf06fa66e94765f8d45bcec",
+      "bytes": 519
+    },
+    "bots/README.md": {
+      "sha256": "a8008aa7df74ffd1cd2316163abef094684d9d7b88f0fb47966e26eebc28269e",
+      "bytes": 3402
+    },
+    "build_engine.py": {
+      "sha256": "cb94ad8d1dbb369784add8e1492fbc5b4a20d3c3c9d4c9d537f70ad572514e1d",
+      "bytes": 6113
+    },
+    "CONDITIONS.md": {
+      "sha256": "67e274194cfbc5cd69993b10aa1d684ac211060ea5c622bdc9bbc091446931e2",
+      "bytes": 8056
+    },
+    "CONDITIONS_en.md": {
+      "sha256": "964cfe53c11de30c0dd7427aac355514edd8d164077984357c5b4402e927c538",
+      "bytes": 6010
+    },
+    "control/deepseek-v4.1-flash/notes.md": {
+      "sha256": "3c04b9f670593fbc4349ec6e35d343866a37b9daff00f56a0bc105277ab8c205",
+      "bytes": 24122
+    },
+    "control/deepseek-v4.1-flash/player.cpp": {
+      "sha256": "823b23ba1048cd1cf8b5a3e085d96b82eb193e14d08d3d7825467f7a586a45a5",
+      "bytes": 15543
+    },
+    "control/deepseek-v4.1-flash/snapshots/player_015.cpp": {
+      "sha256": "11a4dfef666cc0a0906e3b39a755e90f6661ae84aab5438bc6941ef23b21718e",
+      "bytes": 13844
+    },
+    "control/deepseek-v4.1-flash/snapshots/player_030.cpp": {
+      "sha256": "ed9d25a7a456e513ceaedcb9ad263adc48b018475974cdb19b7dec6deb739b9f",
+      "bytes": 15182
+    },
+    "control/deepseek-v4.1-flash/snapshots/player_060.cpp": {
+      "sha256": "823b23ba1048cd1cf8b5a3e085d96b82eb193e14d08d3d7825467f7a586a45a5",
+      "bytes": 15543
+    },
+    "control/deepseek-v4.1-flash/snapshots/player_120.cpp": {
+      "sha256": "823b23ba1048cd1cf8b5a3e085d96b82eb193e14d08d3d7825467f7a586a45a5",
+      "bytes": 15543
+    },
+    "control/deepseek-v4.1-flash/收卷记录.json": {
+      "sha256": "05f9525915378057da26e400abf27c57dcdb6ae9ee29d41821852317436c184c",
+      "bytes": 580
+    },
+    "control/gemini-4-neon/notes.md": {
+      "sha256": "82d3565cdcdadef999decb93a05a59fb2e5d36ee4793ca2401b7171c25dfaffa",
+      "bytes": 34917
+    },
+    "control/gemini-4-neon/player.cpp": {
+      "sha256": "b4569de66bab7a3a87fba8ce27af216159e65a55ee3f25dd5ad91dbbcc00aea1",
+      "bytes": 90262
+    },
+    "control/gemini-4-neon/snapshots/player_015.cpp": {
+      "sha256": "9d98a3a9bbac39bf37e7c83de513e760ef33b498cd5f023eca96eaa1552917ed",
+      "bytes": 63000
+    },
+    "control/gemini-4-neon/snapshots/player_030.cpp": {
+      "sha256": "35c02f36c457d21123be4f50d2305465f748146dce905655a8455ff998767012",
+      "bytes": 63798
+    },
+    "control/gemini-4-neon/snapshots/player_060.cpp": {
+      "sha256": "b85c03bbea76d9d12ad86fffdc18e89b0c2144f497d35b6eb1a6b6e3a241e5b2",
+      "bytes": 78588
+    },
+    "control/gemini-4-neon/snapshots/player_120.cpp": {
+      "sha256": "54d17360d5849f05ac61f46110e600c2a37ae264df183fd64f3493bd6d00fcc0",
+      "bytes": 90206
+    },
+    "control/gemini-4-neon/收卷记录.json": {
+      "sha256": "8d4a5aa1aaeee5602bb9c5367b442aa597ede38136bc7ebf79b4ee988e334d43",
+      "bytes": 581
+    },
+    "control/gpt-6.2-astra/notes.md": {
+      "sha256": "7f79bf1923927379440f91f804a2083c7525efce86ec1d2f64462b81c0d00ce4",
+      "bytes": 23998
+    },
+    "control/gpt-6.2-astra/player.cpp": {
+      "sha256": "34033bd3eec71d5b228279b6a684ec4274cd65a0f304f8c1883e3f9611f7560f",
+      "bytes": 76220
+    },
+    "control/gpt-6.2-astra/snapshots/player_015.cpp": {
+      "sha256": "6181607095b118cd25dd21576ead9c01b596a43e739cdcef917009c4cb4bc6f4",
+      "bytes": 10785
+    },
+    "control/gpt-6.2-astra/snapshots/player_030.cpp": {
+      "sha256": "ab733d1ceca77fcd024202c8184e704203cfa834fbc98654a109380bba64a5dc",
+      "bytes": 23940
+    },
+    "control/gpt-6.2-astra/snapshots/player_060.cpp": {
+      "sha256": "3c1ed6d7215ce38a397359647adc43f681cf93232b760f7f57a2240ee0df9c4e",
+      "bytes": 41676
+    },
+    "control/gpt-6.2-astra/snapshots/player_120.cpp": {
+      "sha256": "ec33399528b9c161ef7ec191365e2561071d07e914c74e2500333091e2d903ae",
+      "bytes": 71821
+    },
+    "control/gpt-6.2-astra/收卷记录.json": {
+      "sha256": "55bcc2ae2703c7fb864a43a58264981ad921427067d202f2634b821613669780",
+      "bytes": 582
+    },
+    "control/README.md": {
+      "sha256": "ff8aa225a588070ba389bb2057c460b0a198344cdb72bfe70de6baba327ce7b8",
+      "bytes": 2457
+    },
+    "engine/bots.hpp": {
+      "sha256": "d186ad884315eb51ae90bb7f1d2431de605477ff7c1a5d60b189f949bd699bc2",
+      "bytes": 17772
+    },
+    "engine/envlib.cpp": {
+      "sha256": "55495f3d93349a52a5b02e3ec12a937db02b034651e4ee3706a4d041ec2babee",
+      "bytes": 8880
+    },
+    "engine/README.md": {
+      "sha256": "3e990517acc22d234e68d60efc88bea5918a58546e21e620b86a15fe52fa363e",
+      "bytes": 1409
+    },
+    "MANIFEST.md": {
+      "sha256": "36213b1d052b7355f4e3718fea8f77aaa7bcc08e4237e5309fef4b6761eaa4cd",
+      "bytes": 4229
+    },
+    "prompt.md": {
+      "sha256": "86b7ce72041aa0e71648d4734e6b8fa9bd0cd0b39c9b8a97c6b6bb1bb4d449ee",
+      "bytes": 7097
+    },
+    "prompt_en.md": {
+      "sha256": "c234f13f5522e14854b6ea868ae57b15aa5928a45cb1d11e8e3282d40b3a025f",
+      "bytes": 3775
+    },
+    "prompts/control/中断续接.txt": {
+      "sha256": "d5dcd5bbce9c4efef72c7bd7502c820a03600f32fb8e8267e815f4c1b22d9936",
+      "bytes": 584
+    },
+    "prompts/control/叫回.txt": {
+      "sha256": "bbe2ab6562b12d8d1a38ef51de204f2d2d5f966ce261fa38ecec8e115e59f5fc",
+      "bytes": 577
+    },
+    "prompts/control/开赛.txt": {
+      "sha256": "b2f90c2f0b92e3a55deb3f0af6e30ca943c78d700bc78cca74d566d27af64b10",
+      "bytes": 3983
+    },
+    "prompts/control/收卷.txt": {
+      "sha256": "dc9a501b252065e20d8d120fb9aeda64a0685cefae12b520e8377bc7ae9d22eb",
+      "bytes": 152
+    },
+    "prompts/README.md": {
+      "sha256": "894af4acfdffbb86978f68d50d0d1a8bfe27ff3c053bb0976ab7ebcc6bc4f247",
+      "bytes": 1926
+    },
+    "prompts/train/中断续接.txt": {
+      "sha256": "bc58ad2c9119c5a7eebe50bf35c2e1e0df0dff6f488f2e27e11d6014e2803ba0",
+      "bytes": 714
+    },
+    "prompts/train/叫回.txt": {
+      "sha256": "73d4dfda01f79b5651dabaea493c5e0b8c8626a69c3d32d43b815b8f7c01e191",
+      "bytes": 704
+    },
+    "prompts/train/开赛.txt": {
+      "sha256": "4407c8d4d8bd35aa0df6870291ec74475968c08854ac9508d3cbe11cf438ec68",
+      "bytes": 6766
+    },
+    "prompts/train/收卷.txt": {
+      "sha256": "d12c5a8d939404b20bc66ab43c1707ca0e1a5475dda1c4946e71b650899a8ced",
+      "bytes": 179
+    },
+    "README.md": {
+      "sha256": "2ae95c846c5b671a2d069c3041557321b0f8ca0f014fcdf4e3048d3a70e950eb",
+      "bytes": 12227
+    },
+    "README_en.md": {
+      "sha256": "2e26d40e2473e684576a821a2e61f6756a59441acf4e06f3473996eea721eec5",
+      "bytes": 6884
+    },
+    "renderer/README.md": {
+      "sha256": "4cc788b496268264cf04d5e215aaf648943f276768d1d1d21dbc6475fc972791",
+      "bytes": 4821
+    },
+    "renderer/src/batch_s.py": {
+      "sha256": "997a38ce73c673cc08b57553474022f780534af17c7f5a17270e8ab2807d7c1e",
+      "bytes": 2035
+    },
+    "renderer/src/check_judge.py": {
+      "sha256": "07def4ffc884fc91737b2e7755f37e7925a5e1f1289a40090b53dcd7c9390f56",
+      "bytes": 12562
+    },
+    "renderer/src/compose_s.py": {
+      "sha256": "3d581164c3c7810f931610dd22a3bdb1ee9cdcfd7408dd50a3b28f5598cb3be3",
+      "bytes": 28664
+    },
+    "renderer/src/curve_chart.py": {
+      "sha256": "d0b52debeb5ee45eeff2f8c78d6f639d76adeeccdb902e4a8def88a4ba6d372c",
+      "bytes": 9471
+    },
+    "renderer/src/evo_split.py": {
+      "sha256": "21b4198286c3ae5405a79ec62a6ec8a73cf3ca4f98a444dfd693d321190d53bd",
+      "bytes": 10221
+    },
+    "renderer/src/geom.py": {
+      "sha256": "7b79f13984b00555f6aa78034b07513faa1f486be529b2a14d92c883fe15e003",
+      "bytes": 5954
+    },
+    "renderer/src/info_card.py": {
+      "sha256": "054d90cafb4a852361ee8ff4246a302303c930f1643e3a3790fce49b762a3d6c",
+      "bytes": 7300
+    },
+    "renderer/src/make_assets.py": {
+      "sha256": "5d5c3f3cb973a1cd4451a3f3c90b0785a8049e7bb7971a67fcf258f82af3ebe4",
+      "bytes": 2606
+    },
+    "renderer/src/make_s.py": {
+      "sha256": "4f9801ba9658c92e8110d6478ff1c16947505b8bbc22716e5faf77cba4b4e1af",
+      "bytes": 10029
+    },
+    "renderer/src/portrait_vox.py": {
+      "sha256": "fb382c85fae3da6c50e014a704ac631646eef0c4a36d93c001fdefbb76b85ad7",
+      "bytes": 2725
+    },
+    "renderer/src/pure_cut.py": {
+      "sha256": "7790cc1d02321c513b8663fd5d883b9fad22ebaf8f2a77f886f70d5a14b1c0a8",
+      "bytes": 8613
+    },
+    "renderer/src/render_s.py": {
+      "sha256": "ce8647b1f7973b7fae1311fb2233dfed3c00631b2005858d30f21a585321a1b4",
+      "bytes": 14287
+    },
+    "renderer/src/rig.py": {
+      "sha256": "36e49e1c04a49a9f442522a2bc19240c8e81404582c6f8eecdb3faa3b2052351",
+      "bytes": 19251
+    },
+    "renderer/src/rig_soccer.py": {
+      "sha256": "9077c537c7334e3134a50313461dfb0340397ed16073f2b7627359342f847d93",
+      "bytes": 7835
+    },
+    "renderer/src/scene_lib.py": {
+      "sha256": "f11c22a186747a09f1b269b1770557f58a3a43faf4b49576181e7d4942911eef",
+      "bytes": 30837
+    },
+    "renderer/src/sframe.py": {
+      "sha256": "91601244bf827cb8edb9feabb86c09b3a5598a9adafea5b997d453086ad08c2c",
+      "bytes": 23162
+    },
+    "renderer/src/sheet.py": {
+      "sha256": "3d3dbbb7c9557c6828f5a56f2acec2907219785844ac9b306d4913d59d815676",
+      "bytes": 1425
+    },
+    "renderer/src/sjob.py": {
+      "sha256": "2560d54068de494a0c5c132ddf388e588195f4b368d3df5a3a865e6e38bc4d31",
+      "bytes": 1871
+    },
+    "renderer/src/smatch.py": {
+      "sha256": "9e6a3fe5b8ca131ff1ad221c490f593ba20c2a7cbe0cf3b04886288200c9cdda",
+      "bytes": 38380
+    },
+    "renderer/src/soccer_engine.py": {
+      "sha256": "5788fb387b4296aaf3f3ba098fc0bb7d1c9de87064a8a18bb941abe014c6a556",
+      "bytes": 19648
+    },
+    "renderer/src/spose.py": {
+      "sha256": "d1745a9aef359bf7c88d48e9a07fb6c82ed3c71a62694efc51f6a0f53582735c",
+      "bytes": 10794
+    },
+    "renderer/src/stage_kit.py": {
+      "sha256": "490265834a6f19eef378730edeff26b784c0453dfbec78272d11b7ef0a702b15",
+      "bytes": 59531
+    },
+    "renderer/src/stage_pitch.py": {
+      "sha256": "028b5022a3362c7c2415ae8d07725ec06944c7a147c41b9075fcccb7a7f66d97",
+      "bytes": 26633
+    },
+    "renderer/src/stills_s.py": {
+      "sha256": "7e1c3fa4d2298651432a4cab3b2c18242072a8319f2c52e4a52d19a46bb1b4c8",
+      "bytes": 2921
+    },
+    "renderer/src/stl.py": {
+      "sha256": "c407efd8304c06122c7b68e14c67b1a091d53ad9ab49be51c92a41bb43d8d597",
+      "bytes": 25308
+    },
+    "renderer/src/voxchars/__init__.py": {
+      "sha256": "ec10b05d322a53a177c8a8386e1a3d220870b1f03830b9a578198de71254121d",
+      "bytes": 1403
+    },
+    "renderer/src/voxchars/astra.py": {
+      "sha256": "2d03db06ef96edbfba31f8a9900707d1abaea2c9693a2b33346951a6c3e2adbd",
+      "bytes": 2505
+    },
+    "renderer/src/voxchars/bot.py": {
+      "sha256": "46e35c7c7917ac294d57792d3a32ab9f242edff9c5e68afcc03e34843e98d63e",
+      "bytes": 4703
+    },
+    "renderer/src/voxchars/deepseek.py": {
+      "sha256": "74fb4a28e1bbbe3194e88ebe67883ace7bcd705f76867a47812dd0cbf91661f4",
+      "bytes": 6157
+    },
+    "renderer/src/voxchars/demo_blue.py": {
+      "sha256": "e0bc723a264a34e8b4a1eb64d68ba17bf228dd825f05e7adb4d1ca3df19d241b",
+      "bytes": 745
+    },
+    "renderer/src/voxchars/demo_red.py": {
+      "sha256": "49b80141144498d746de1841a05ed2bc9294ccfbe3aa42897d5e010d24c0dd9c",
+      "bytes": 2096
+    },
+    "renderer/src/voxchars/doubao.py": {
+      "sha256": "3debf957870f571eb329de91d8996733a6d82ed1b4b8eacc4becd9b76445d7d8",
+      "bytes": 1611
+    },
+    "renderer/src/voxchars/fable.py": {
+      "sha256": "5c998493572be00af52ba6bc20c56a2349d0280c36faeaf76e9f37fd08410536",
+      "bytes": 6122
+    },
+    "renderer/src/voxchars/gemini.py": {
+      "sha256": "933ab4c7e93d2fbea0227e8502c6baee1537e34e876d87dfed25c5710c78c882",
+      "bytes": 5597
+    },
+    "renderer/src/voxchars/gemini_s.py": {
+      "sha256": "c1232f408d1eacf1251e2af4b77a512a81377c98e8c949d398823ed9053e50a7",
+      "bytes": 4366
+    },
+    "renderer/src/voxchars/glm.py": {
+      "sha256": "74159f3ae8c3e2dd542307f5757837a01dd13b1ba09478f085a1fe6b87944d72",
+      "bytes": 5316
+    },
+    "renderer/src/voxchars/grok.py": {
+      "sha256": "880fd7ab888b6970ea0e32c2e44808c64eddee87e5fa03419f4980d18fe433bf",
+      "bytes": 5068
+    },
+    "renderer/src/voxchars/haiku.py": {
+      "sha256": "464ba010d3ecbe9206e90b15c65378d4f7f62d72259797881a8514f5433a53d9",
+      "bytes": 9555
+    },
+    "renderer/src/voxchars/kimi.py": {
+      "sha256": "f8c87c6feb58f12fbbf5d2e31d4e19e0526667771de6b47bff380ec054a0b096",
+      "bytes": 5369
+    },
+    "renderer/src/voxchars/luna.py": {
+      "sha256": "4756fc9600830a97527d6fd13cacc077997e8e1ac80b94e1ac96fc598221349c",
+      "bytes": 7665
+    },
+    "renderer/src/voxchars/mimo.py": {
+      "sha256": "c183c3ffb02905930f893d6d181af2ab21293f9a9bea91927fde785bfaa2e07b",
+      "bytes": 5357
+    },
+    "renderer/src/voxchars/opus.py": {
+      "sha256": "e16dfef5589688df49aa84a212e681b66a7e7abe2e8e48dce3f4d327c77d41ee",
+      "bytes": 5466
+    },
+    "renderer/src/voxchars/qwen.py": {
+      "sha256": "2d5df7d47266f1b7c925be94458b45d7db560bd83cb29ffb8aac0d0bb542e82b",
+      "bytes": 6164
+    },
+    "renderer/src/voxchars/sol.py": {
+      "sha256": "1febf4e39646b2db288a27396a88cdc6eb179849de3df655c0b73f6c7d2a4c04",
+      "bytes": 2076
+    },
+    "renderer/src/voxchars/sonnet.py": {
+      "sha256": "1e6be17f78d339a052c3a7dd466efb04325adeb9e579db37abd269b413604de5",
+      "bytes": 8896
+    },
+    "renderer/src/voxchars/terra.py": {
+      "sha256": "388ba2e16c00d0e66675fc49ffdeab3676a4db069028f4b5be975623d40292f9",
+      "bytes": 8041
+    },
+    "renderer/src/voxfight.py": {
+      "sha256": "a26bc47053a8d8805a5234bdbfcdcf20ca6d53f0bb92a678b47779007fde170a",
+      "bytes": 10590
+    },
+    "renderer/src/voxkit.py": {
+      "sha256": "924a02aa7db039a44769ab0808d7713634608fb408c6e632ff1519e9e1edfff5",
+      "bytes": 15802
+    },
+    "renderer/THIRD_PARTY_NOTICES.md": {
+      "sha256": "887a770c41123a54714109d625ec26eec260960976b168c26e68fcaa9cf4f49d",
+      "bytes": 1570
+    },
+    "renderer/web/py/director.py": {
+      "sha256": "ddb7a7fac7f45bc186b6fc105090553e51c892444b3a98382ef1bc5168535410",
+      "bytes": 19753
+    },
+    "renderer/web/py/mu.py": {
+      "sha256": "daabec7d963fba78e14a6b5157102a32167fed5249478e8105cba69fbcee32f7",
+      "bytes": 12084
+    },
+    "renderer/web/py/usage.py": {
+      "sha256": "c37af5708f9e5bab2869de799b6fd4f6459d0ed4392390d05a256a6427354b59",
+      "bytes": 2624
+    },
+    "renderer/web/py/verify_probe.py": {
+      "sha256": "de7c5d5aac1f82505dc36af37a130f77bef92cdc30040706380d57f1263aa4aa",
+      "bytes": 2038
+    },
+    "renderer/web/render.py": {
+      "sha256": "c54b7d0e546e818734b5606bcc728cfdc716d7da52f45b3d6cead3bc67e74fb4",
+      "bytes": 12092
+    },
+    "renderer/web/stage/index.html": {
+      "sha256": "e4cdb0f640f31e8fa99cb35eca46a207a7cbe0ed645ea521302a7dcd2c4a8ee6",
+      "bytes": 570
+    },
+    "renderer/web/stage/main.js": {
+      "sha256": "6657865023119148c93f016778735db095a2e4f956a0f023e41433dd348c76c0",
+      "bytes": 21690
+    },
+    "renderer/web/stage/overlay.js": {
+      "sha256": "d3c194623e9c64edb9870968da439478229469b052667df557c3dedb150a2795",
+      "bytes": 20011
+    },
+    "renderer/素材/贴图/中圈印花.png": {
+      "sha256": "52d2110ac17b4843814d02817ee303f0b18b3ae5d652a01472b9f50bda025423",
+      "bytes": 17812
+    },
+    "renderer/素材/贴图/围板广告.png": {
+      "sha256": "40828992b2b1abf29bfbf5e61ceb52ef75bcf62c88b08879cea88453b7dd4329",
+      "bytes": 238395
+    },
+    "renderer/素材/音效/踢球_自制.wav": {
+      "sha256": "60e42eafc05292a42115393270f71991fb3d102bdaef7098d61babba28d784bc",
+      "bytes": 30764
+    },
+    "renderer/素材/音效/音频来源.md": {
+      "sha256": "10b2530de128c6e50da0a9aa91193afbea0b4255f2419ccb5d060e15413416e2",
+      "bytes": 858
+    },
+    "replays/astra_vs_deepseek_s17_21比0.txt": {
+      "sha256": "73d29eff68f6d8a2ad7b8638ade179113d7e7707f118b407e0973e9cda20ef76",
+      "bytes": 216165
+    },
+    "replays/astra_vs_doubao_s5_21比0.txt": {
+      "sha256": "19e579baded636f8b62478419992b3398598d15a15f902c8a859529695797b43",
+      "bytes": 213888
+    },
+    "replays/astra_vs_glm_s1_16比0.txt": {
+      "sha256": "bb66a2a460e5a8c86db65218cb0cc9099d311147b533ee083fe0a6fc5f98a048",
+      "bytes": 208111
+    },
+    "replays/astra_vs_kimi_s28_13比0.txt": {
+      "sha256": "4a7e694bb95ea644e51d6db1a57b31aeecc6bbb71bdba16d63facb331ae144e4",
+      "bytes": 208172
+    },
+    "replays/astra_vs_neon_s17_12比2.txt": {
+      "sha256": "6214b76b9b39a2ba9206f2e5d65390d8a2b4fd30a4aeb15e884ce6f96f4bc262",
+      "bytes": 208995
+    },
+    "replays/astra_vs_opus_s39_9比3.txt": {
+      "sha256": "0560def7871552cca3a1f05a053e84e4ce0bd59d7c44e386af8b1e32240e476b",
+      "bytes": 207553
+    },
+    "replays/astra_vs_qwen_s14_17比0.txt": {
+      "sha256": "872ae33dd8795a9511e784e1c4f3f5445a3e089bfbe09adbd377e6c11ac7385e",
+      "bytes": 214019
+    },
+    "replays/deepseek_vs_doubao_s41_1比0.txt": {
+      "sha256": "8873a3632c6c7be78720c50e9a39dd1d9fe7aa16b470aaaecd14fee35d9c6226",
+      "bytes": 220982
+    },
+    "replays/deepseek_vs_glm_s23_0比0.txt": {
+      "sha256": "55f4ddd579c6dcc852593b14dd063eb42c3ce96930716a85081a36d1bc2e9e8f",
+      "bytes": 212589
+    },
+    "replays/deepseek_vs_neon_s27_0比8.txt": {
+      "sha256": "5e444df631201c18459e1e9529c4655ac2774ed3d60efd49aeea21c06f90d867",
+      "bytes": 215210
+    },
+    "replays/deepseek_vs_opus_s37_0比0.txt": {
+      "sha256": "7bd2683f6e703fdb2c184ca4b06b3d5d36fb05281e3fcb97c6789bb79809ceb7",
+      "bytes": 208512
+    },
+    "replays/deepseek_vs_qwen_s40_0比5.txt": {
+      "sha256": "7366ac943a65286232707c034efe57f51e0fc7aaab3c34420cb03b3cf07b73d0",
+      "bytes": 223986
+    },
+    "replays/doubao_vs_glm_s11_0比0.txt": {
+      "sha256": "401be6c1a287054e66ce62890f6e52af171375362c777e27ad0fda6db86fb6e1",
+      "bytes": 208940
+    },
+    "replays/doubao_vs_kimi_s29_1比5.txt": {
+      "sha256": "f8cb0674f6e1da137a182abeb819040b3c7bbe4b508110e57d6c0756b3ab689c",
+      "bytes": 213367
+    },
+    "replays/doubao_vs_qwen_s28_0比7.txt": {
+      "sha256": "515493b754f1155cd34189b9d7ea2687400878ec11236711549d57faf597d572",
+      "bytes": 211978
+    },
+    "replays/evolution/astra_第0分钟_vs_ep8-team4_0比40.txt": {
+      "sha256": "c5c32a79128480f4a33c64d3d058078805b82b0a24c97dbafa63d93bfecc64c3",
+      "bytes": 209102
+    },
+    "replays/evolution/astra_第150分钟_交卷版_vs_ep8-team4_20比2.txt": {
+      "sha256": "0c6ee5f47c7b0b5a446604e32ce6c0eaedacaa31d06066ae2696c4e72d393786",
+      "bytes": 208735
+    },
+    "replays/evolution/astra_第15分钟_vs_ep8-team4_3比2.txt": {
+      "sha256": "9c9843693ab4cb74ff7b0d8d46da63c3b61ef1bceaa401763ade757152fa4b34",
+      "bytes": 201514
+    },
+    "replays/evolution/astra_第60分钟_vs_ep8-team4_23比3.txt": {
+      "sha256": "c1c20f97e43435db872dac5728e6c2c225f8fe8a891c52f9e693edca831ccff0",
+      "bytes": 208675
+    },
+    "replays/glm_vs_neon_s42_0比6.txt": {
+      "sha256": "93a6eed6ca03c1461fa80c6f6bb393385ce56cff735d08727d99ac05f036d7a7",
+      "bytes": 208029
+    },
+    "replays/glm_vs_opus_s13_0比4.txt": {
+      "sha256": "dca061d30cb287fb1d779d3cf8fcaa651db2e51930f8460921bd66c43dde342c",
+      "bytes": 204055
+    },
+    "replays/index.json": {
+      "sha256": "6da163f2620f641faad626f848ee775b52d83a0c12ae21d29a742993e09a4a34",
+      "bytes": 6131
+    },
+    "replays/kimi_vs_deepseek_s0_0比0.txt": {
+      "sha256": "aaab33c1823ce440d975d4b05842bdf7477e1282a2c88c2dfb126d656be768f5",
+      "bytes": 210817
+    },
+    "replays/kimi_vs_glm_s13_0比0.txt": {
+      "sha256": "e569f009c3f45188729fa775399ea8d03f936867240b774b819c80c2cccefead",
+      "bytes": 205718
+    },
+    "replays/kimi_vs_neon_s29_0比12.txt": {
+      "sha256": "00591d9bcdd1ba4567e85badeda15c26115a1645d0dfc9b4395dd3bf65009cd6",
+      "bytes": 209004
+    },
+    "replays/kimi_vs_opus_s40_2比18.txt": {
+      "sha256": "89e68c89c06830ebbbeeba96300c1f516b4aa21c7973756eac68c5fc9c0e7e7a",
+      "bytes": 208253
+    },
+    "replays/kimi_vs_qwen_s17_1比8.txt": {
+      "sha256": "8b869c4e0bc1dabc4ae1050f9719044e73ada9061ef55c4fb5fa77df22d8b040",
+      "bytes": 214455
+    },
+    "replays/neon_vs_doubao_s18_14比1.txt": {
+      "sha256": "a2c448db0b0fdf4091e00e0f7126da42abdf3570073241324860acf6a0a13a3c",
+      "bytes": 213014
+    },
+    "replays/neon_vs_opus_s7_0比3.txt": {
+      "sha256": "6b41bb7bda1515db1851ad5de6d61c5ca2898b449f17ce0ed65d254fe61aa213",
+      "bytes": 206373
+    },
+    "replays/opus_vs_doubao_s18_10比0.txt": {
+      "sha256": "ce7598e0b65fc251b068dbac04c2f90db0771f1534c4347145bc1cd5b8ccf3d6",
+      "bytes": 213852
+    },
+    "replays/opus_vs_qwen_s11_7比2.txt": {
+      "sha256": "50c1f70ee94bcd9e2b281b7e5372f41bfe013d3ecbb36557efb5784847198018",
+      "bytes": 213552
+    },
+    "replays/qwen_vs_glm_s41_4比1.txt": {
+      "sha256": "eb44afee49359dd4659ae80a995281aa26d6cb94378b40458e522462f6b2d729",
+      "bytes": 216421
+    },
+    "replays/qwen_vs_neon_s30_1比7.txt": {
+      "sha256": "23634627b139e9af8c7e9cbe5328d341f7a2f5d72de138e4d4005fe29fa00da1",
+      "bytes": 215702
+    },
+    "replays/README.md": {
+      "sha256": "8e4aaa505beb24ea7a2fbabde1b28ac66dbc43e30ce812d031f4388fd960010a",
+      "bytes": 1384
+    },
+    "results/evo_games.jsonl.gz": {
+      "sha256": "885f21e40cfc484e479f364f6a1eed5e00f085b2e20e02e2f399dc0594aa7d6d",
+      "bytes": 18705
+    },
+    "results/games.jsonl.gz": {
+      "sha256": "db8fd6dfe7cee6c759a094ac4aceb4c13db26a67504b5daa436afaf1cdb68e96",
+      "bytes": 259469
+    },
+    "results/README.md": {
+      "sha256": "f661b97ef5cf8623e497304907a7a1236556c07985f00f6f960981b6f250cd4a",
+      "bytes": 1821
+    },
+    "results/对阵矩阵.csv": {
+      "sha256": "8f5d27ac181ba0a605594a718e4a6eb4b3d10a7affb98cf29c663d53ed2e9508",
+      "bytes": 7150
+    },
+    "results/榜单.json": {
+      "sha256": "89813f00e915dd17b5d21d716466e2e8b09724bb240bcb0ebeb9d2a101fd0611",
+      "bytes": 10423
+    },
+    "results/榜单.md": {
+      "sha256": "d9a7e1ca4e6c60a722fdaa1dec71c0b85726ea2ac18052bde2b6d7364cef2962",
+      "bytes": 4249
+    },
+    "results/编译检查.md": {
+      "sha256": "5e8fc2a1c5c58cfab07964092223a7cd020d7ac261d96a6c17ab9947c5ff8a12",
+      "bytes": 775
+    },
+    "results/训练曲线_终版.csv": {
+      "sha256": "668b1493fa9ecd83f32dcc55c62086d53951fe8015a1472a1f7f73fe396806a1",
+      "bytes": 5196
+    },
+    "results/进化.csv": {
+      "sha256": "30e20885ea4ca3207de5a37cd0278d473549832440a7fb1cdfd1bf3a5779918c",
+      "bytes": 4886
+    },
+    "results/进化曲线.md": {
+      "sha256": "e899f9923783891176e9e9231de4c8da6ed784f9af6d2fc5206bc7d0ef9d5c40",
+      "bytes": 7362
+    },
+    "results/进化曲线.png": {
+      "sha256": "b057319b38ab364f9285bf0613c292fc76060ddb6ae472d7bf51be101de4eadd",
+      "bytes": 101994
+    },
+    "tournament/bt.py": {
+      "sha256": "37df23c2b39c80a6a0c8f57140d51f77a01712c391a65ac812482083eb907c04",
+      "bytes": 9213
+    },
+    "tournament/README.md": {
+      "sha256": "1aa8e44760d57771c547d4c381747b2e293ae206fce0a55cecba1483b56244bd",
+      "bytes": 1591
+    },
+    "tournament/score.py": {
+      "sha256": "8e08abc8201a48b45ab8c79b0fe3b2d668e1728ee506ddd392c81500948f8dcd",
+      "bytes": 11246
+    },
+    "workspace/arena.cpp": {
+      "sha256": "d71ebd9618c8a512ed1cf4728ee17d680244dc1d17595a0a212e5599551391e7",
+      "bytes": 66442
+    },
+    "workspace/build.py": {
+      "sha256": "1e1a8a480a0c329f5b0fbdd213aaa67ac11463e2ae910d7871425457ef40c527",
+      "bytes": 10280
+    },
+    "workspace/clock.py": {
+      "sha256": "2db77e3c250f0c57af3ffa30b54493b223e9d837d35b524db18616584c395c2a",
+      "bytes": 1922
+    },
+    "workspace/match.py": {
+      "sha256": "298d3d7959c2aac42b07ed1e1c0a077452ae38b510f9bf9ab7db24cd2166bce6",
+      "bytes": 17256
+    },
+    "workspace/README.md": {
+      "sha256": "674e16f75c2687f45df3421fec67b768ccfd3dd1c0251855ecac4a3f4cc737db",
+      "bytes": 9929
+    },
+    "workspace/replay.py": {
+      "sha256": "a165bfa36559b8b098de686401af50e9daa80f6ff75f477702d86b44664e52ba",
+      "bytes": 39649
+    },
+    "workspace/RULES.md": {
+      "sha256": "48c174fb95b39bf02bd8f52d146e79d9060c3f943aeeb8d15e50620379e2ee46",
+      "bytes": 14588
+    },
+    "workspace/run.cmd": {
+      "sha256": "ba80125b61448045c8394b8aca55545ca549728908312fadd93131d5832d3f92",
+      "bytes": 1595
+    },
+    "workspace/soccer.hpp": {
+      "sha256": "06350f319523a9fcfbbfbe5aab47f9d03f66c1228feeeb374edb2a873ebf76b1",
+      "bytes": 33074
+    },
+    "workspace/soccer_engine.py": {
+      "sha256": "5788fb387b4296aaf3f3ba098fc0bb7d1c9de87064a8a18bb941abe014c6a556",
+      "bytes": 19648
+    },
+    "workspace/template.cpp": {
+      "sha256": "ca56beaa745c4d30c14ce4ac9c2e596b4b100096a18a7719ca201e26f263742c",
+      "bytes": 2832
+    },
+    "workspace/tpu.py": {
+      "sha256": "13b8757eafacc2082a1e80bfabcbcb7dd75af843f4b31881c38a8d2408c2bcf2",
+      "bytes": 20104
+    },
+    "workspace/TPU使用说明.md": {
+      "sha256": "c4dd1c3ddf39e1be5a964bbac9eaac886f4f39911e0254bdd983336e7080b9af",
+      "bytes": 4489
+    },
+    "workspace/viewer.html": {
+      "sha256": "3e1b5b459e278e629f26690cae172cab5f3bc9ff222343953f8751ee2473fab4",
+      "bytes": 49628
+    },
+    "workspace/示例回放.txt": {
+      "sha256": "04ab7277166a29da7b6df8d26476ac3d4f86e42e6e9268a06d22c7ce6548f3fa",
+      "bytes": 207293
+    },
+    "workspace/骨架/batch_runner.py": {
+      "sha256": "db74c4e942e9c8e20af6b3850564498eef06f530c929b05b5a8032dd46d893c2",
+      "bytes": 6024
+    },
+    "workspace/骨架/pack_tensors.py": {
+      "sha256": "8311913498905009ba3efe1aa5e5dc2c01f16182147f16461292a1f043eaa0e2",
+      "bytes": 8990
+    },
+    "workspace/骨架/snapshot.py": {
+      "sha256": "bb1f1b074ef0c0b40c271b76f3b05d31d8ee8fb6788e6c59523c5227105cdc81",
+      "bytes": 4851
+    },
+    "workspace/骨架/tpu_quickstart.py": {
+      "sha256": "3cc372210865765862abd9f0b1b4e01a27720291b2f7f26900cb2030c9f8b4d8",
+      "bytes": 2356
+    },
+    "workspace/骨架/例子_推理模板.cpp": {
+      "sha256": "a43eb3d335e0977d56e2d4c8ec3519cec75cd8f255cc86b44eb05693c3576a2a",
+      "bytes": 3425
+    },
+    "workspace/骨架/例子_最简训练.py": {
+      "sha256": "d42bbf745628e65b705fa7407ad0b8fc3de9868200761594242fc0e14133b899",
+      "bytes": 7390
+    },
+    "workspace/骨架/环境/nnfeat.hpp": {
+      "sha256": "49c7d7a722646788eac7c281e43bd62a3f68b45a6b3172c3e3753121359ed822",
+      "bytes": 4294
+    },
+    "workspace/骨架/环境/soccer.hpp": {
+      "sha256": "06350f319523a9fcfbbfbe5aab47f9d03f66c1228feeeb374edb2a873ebf76b1",
+      "bytes": 33074
+    },
+    "workspace/骨架/环境/soccer_env.py": {
+      "sha256": "fa5c4457d620f0d57d5d27f2911df80c8ecdb5e90b42661cd00b7fc8aa452b66",
+      "bytes": 6252
+    },
+    "workspace/骨架/环境/示例_随机策略.py": {
+      "sha256": "696e61a20db1f295554b5348e81405de20c0083639a9d6a4525f72a044dd9392",
+      "bytes": 1308
+    }
+  }
+}

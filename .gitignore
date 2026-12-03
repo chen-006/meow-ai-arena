@@ -84,3 +84,14 @@ boomerang/workspace/_dart_box/
 # 第 12 集回旋镖团队赛：渲染器的缓存和中间帧、裁判的沙箱目录
 boomerang-team/renderer/work/
 boomerang-team/workspace/_dart_box/
+
+# 第 13 期训练 AI 足球：本地编译产物、裁判沙箱、回放与渲染缓存
+soccer-train/workspace/_soccer_box/
+soccer-train/workspace/bots/*.exe
+soccer-train/workspace/replays/
+soccer-train/workspace/骨架/环境/soccer_env.dll
+soccer-train/workspace/骨架/环境/libsoccer_env.so
+soccer-train/renderer/_work/
+soccer-train/renderer/_check_out/
+soccer-train/renderer/web/stage/vendor/
+soccer-train/renderer/web/stage/node_modules/
