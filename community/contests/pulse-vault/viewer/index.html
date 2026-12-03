@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>脉冲地宫 · 终场十局回放</title>
+  <style>
+    :root { color-scheme:dark; --paper:#f5e8d5; --muted:#c2ab91; --amber:#ffcc75; --line:#513826; --panel:#1d140e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:16px/1.6 "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; color:var(--paper); background:#100c0a; }
+    main { width:min(1160px, 100% - 2.5rem); margin:auto; }
+    header { background:radial-gradient(ellipse at 15% 0, #432b17, #19110d 72%); border-bottom:1px solid var(--line); }
+    .hero { width:min(1160px, 100% - 2.5rem); margin:auto; display:grid; gap:2rem; grid-template-columns:1fr 1fr; align-items:center; padding:2.9rem 0; }
+    .kicker { margin:0; color:var(--amber); font-weight:700; }
+    h1 { margin:.3rem 0 .8rem; font-size:clamp(2.3rem,6vw,4.35rem); line-height:1.12; }
+    p { margin:.4rem 0; }
+    .intro { color:var(--muted); max-width:43ch; }
+    figure { margin:0; }
+    figure a { display:block; }
+    figure img { display:block; width:100%; aspect-ratio:1.83; object-fit:cover; object-position:50% 38%; border:1px solid #745232; border-radius:8px; }
+    figcaption { color:var(--muted); font-size:.85rem; margin-top:.35rem; }
+    section { margin:1.8rem 0 2.3rem; }
+    h2 { margin:.2rem 0 .75rem; font-size:1.45rem; }
+    .summary { display:grid; grid-template-columns:repeat(4,1fr); gap:.65rem; }
+    .summary div { min-width:0; border-top:2px solid #8e613b; padding:.7rem .8rem; background:#1d140e; }
+    dt { font-weight:700; }
+    dd { margin:.2rem 0 0; color:var(--muted); font-size:.92rem; }
+    dd strong { color:var(--paper); font-variant-numeric:tabular-nums; }
+    .records { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; }
+    article { padding:1rem; border:1px solid var(--line); border-radius:.55rem; background:var(--panel); }
+    h3 { margin:0 0 .55rem; font-size:1.15rem; }
+    ul { list-style:none; padding:0; margin:0; }
+    li + li { border-top:1px solid #493222; }
+    li a { display:flex; flex-wrap:wrap; justify-content:space-between; column-gap:.75rem; row-gap:.15rem; padding:.52rem .2rem; color:var(--paper); text-decoration:none; }
+    li a:hover { background:#2d1f15; }
+    .id { color:var(--amber); font-weight:700; white-space:nowrap; }
+    .value { color:#dcc3a5; font-variant-numeric:tabular-nums; }
+    a:focus-visible { outline:2px solid var(--amber); outline-offset:4px; }
+    footer { border-top:1px solid var(--line); color:var(--muted); padding:1rem 0 1.7rem; font-size:.88rem; }
+    @media (max-width:780px) { .hero { grid-template-columns:1fr; gap:1.15rem; padding:1.65rem 0; } .summary { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:580px) { .records { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div>
+        <p class="kicker">脉冲地宫 · v1.9.9 终场</p>
+        <h1>四席，十局纪录回放</h1>
+        <p class="intro">四位 Bot 各跑相同的 250 张开局。点击一局回放，可选楼层、逐拍查看，或切换玩家视角和全图视角。</p>
+      </div>
+      <figure>
+        <a href="replays/sol-064.html" aria-label="打开 Sol #064 回放">
+          <img src="preview.png" alt="Sol 在第三层的玩家视角，红龙位于角色前方，右侧显示钱包和小地图">
+        </a>
+        <figcaption>Sol #064 · 第三层，玩家视角</figcaption>
+      </figure>
+    </div>
+  </header>
+  <main>
+    <section aria-labelledby="results">
+      <h2 id="results">终场成绩</h2>
+      <dl class="summary">
+        <div><dt>Astra</dt><dd><strong>212</strong> / 250 通关<br><strong>61,508</strong> 计分金币</dd></div>
+        <div><dt>Sol</dt><dd><strong>83</strong> / 250 通关<br><strong>42,409</strong> 计分金币</dd></div>
+        <div><dt>Neon</dt><dd><strong>29</strong> / 250 通关<br><strong>45,177</strong> 计分金币</dd></div>
+        <div><dt>Hydrogen</dt><dd><strong>17</strong> / 250 通关<br><strong>45,670</strong> 计分金币</dd></div>
+      </dl>
+    </section>
+    <section aria-labelledby="record-title">
+      <h2 id="record-title">每位选手的单局纪录</h2>
+      <div class="records">
+        <article>
+          <h3>Astra</h3>
+          <ul>
+            <li><a href="replays/astra-217.html"><span>最快通关 <span class="id">#217</span></span><span class="value">227 拍</span></a></li>
+            <li><a href="replays/astra-093.html"><span>终局钱包最高 <span class="id">#093</span></span><span class="value">586 金</span></a></li>
+            <li><a href="replays/astra-044.html"><span>累计赚金最多 <span class="id">#044</span></span><span class="value">702 金</span></a></li>
+          </ul>
+        </article>
+        <article>
+          <h3>Sol</h3>
+          <ul>
+            <li><a href="replays/sol-064.html"><span>最快通关 <span class="id">#064</span></span><span class="value">193 拍</span></a></li>
+            <li><a href="replays/sol-207.html"><span>终局钱包最高 <span class="id">#207</span></span><span class="value">504 金</span></a></li>
+            <li><a href="replays/sol-249.html"><span>累计赚金最多 <span class="id">#249</span></span><span class="value">601 金</span></a></li>
+          </ul>
+        </article>
+        <article>
+          <h3>Neon</h3>
+          <ul>
+            <li><a href="replays/neon-159.html"><span>最快通关 <span class="id">#159</span></span><span class="value">275 拍</span></a></li>
+            <li><a href="replays/neon-165.html"><span>钱包和累计赚金双纪录 <span class="id">#165</span></span><span class="value">581 金 · 581 金</span></a></li>
+          </ul>
+        </article>
+        <article>
+          <h3>Hydrogen</h3>
+          <ul>
+            <li><a href="replays/hydrogen-123.html"><span>最快通关 <span class="id">#123</span></span><span class="value">662 拍</span></a></li>
+            <li><a href="replays/hydrogen-182.html"><span>钱包和累计赚金双纪录 <span class="id">#182</span></span><span class="value">533 金 · 646 金</span></a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+    <footer>成绩来自正式终场计分。计分金币合计含失败局；单局终局钱包是结束时的钱包余额，累计赚金逐拍统计拾取金币，消费前计入。回放可离线打开。</footer>
+  </main>
+</body>
+</html>

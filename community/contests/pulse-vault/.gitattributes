@@ -3,3 +3,6 @@ organizer/** -text
 workspace/** -text
 *.cmd -text
 *.ps1 -text
+# Preserve byte equality with the archived final submissions.
+bots/**/*.cpp -text
+bots/**/*.hpp -text
