@@ -169,8 +169,9 @@ def main() -> None:
     else:
         pairs = groups[args.group]
 
-    args.out.mkdir(parents=True, exist_ok=True)
-    kit_build = load_kit_build(args.out / '_build_cache')
+    out_dir = args.out.resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    kit_build = load_kit_build(out_dir / '_build_cache')
     seeds = load_seeds()[:args.seeds]
 
     # Compile needed entries

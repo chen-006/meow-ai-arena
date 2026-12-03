@@ -111,18 +111,19 @@ def main() -> None:
     if not selected:
         raise SystemExit('没有匹配的变体名（运行 --list 查看）')
 
-    kit_build = load_kit_build(args.out / '_build_cache')
+    work_dir = args.out.resolve()
+    kit_build = load_kit_build(work_dir / '_build_cache')
     cxx = kit_build.find_compiler()
     if not cxx:
         raise SystemExit('找不到 g++ 编译器；请设置 CXX 或将 w64devkit 放入仓库 tools/w64devkit/')
 
-    args.out.mkdir(parents=True, exist_ok=True)
-    prepare_donors(args.out)
-    bin_dir = args.out / 'bin'
+    work_dir.mkdir(parents=True, exist_ok=True)
+    prepare_donors(work_dir)
+    bin_dir = work_dir / 'bin'
     built = {}
     for v in selected:
         t0 = time.time()
-        exe = compile_variant(cxx, v, args.out, bin_dir)
+        exe = compile_variant(cxx, v, work_dir, bin_dir)
         built[v.stem] = exe
         print(f'[OK] 编译 {v.stem:<22s} -> {exe.name} ({time.time()-t0:.1f}s)', flush=True)
 
