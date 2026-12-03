@@ -1,0 +1,279 @@
+{
+  "rule": "28 pairs among 8 training contestants (1st game per pair from stratified random draw seed=20261202) + 4 opening evolution replays (Astra 0m/15m/60m/150m vs Episode-8 champion)",
+  "matches": [
+    {
+      "file": "astra_vs_deepseek_s17_21比0.txt",
+      "pair": [
+        "astra",
+        "deepseek"
+      ],
+      "bytes": 216165,
+      "end": "END 21 0 85fcf4fe6597733c"
+    },
+    {
+      "file": "astra_vs_doubao_s5_21比0.txt",
+      "pair": [
+        "astra",
+        "doubao"
+      ],
+      "bytes": 213888,
+      "end": "END 21 0 3a233d13e622354c"
+    },
+    {
+      "file": "astra_vs_glm_s1_16比0.txt",
+      "pair": [
+        "astra",
+        "glm"
+      ],
+      "bytes": 208111,
+      "end": "END 16 0 bc555ff5cd126cf8"
+    },
+    {
+      "file": "astra_vs_kimi_s28_13比0.txt",
+      "pair": [
+        "astra",
+        "kimi"
+      ],
+      "bytes": 208172,
+      "end": "END 13 0 7f408d8a148770e2"
+    },
+    {
+      "file": "astra_vs_neon_s17_12比2.txt",
+      "pair": [
+        "astra",
+        "neon"
+      ],
+      "bytes": 208995,
+      "end": "END 12 2 cdf5c649ba352d00"
+    },
+    {
+      "file": "astra_vs_opus_s39_9比3.txt",
+      "pair": [
+        "astra",
+        "opus"
+      ],
+      "bytes": 207553,
+      "end": "END 9 3 9cff2aa35df96d83"
+    },
+    {
+      "file": "astra_vs_qwen_s14_17比0.txt",
+      "pair": [
+        "astra",
+        "qwen"
+      ],
+      "bytes": 214019,
+      "end": "END 17 0 f262713dcd104020"
+    },
+    {
+      "file": "deepseek_vs_doubao_s41_1比0.txt",
+      "pair": [
+        "deepseek",
+        "doubao"
+      ],
+      "bytes": 220982,
+      "end": "END 1 0 abb121bb20dfe0e8"
+    },
+    {
+      "file": "deepseek_vs_glm_s23_0比0.txt",
+      "pair": [
+        "deepseek",
+        "glm"
+      ],
+      "bytes": 212589,
+      "end": "END 0 0 f8f135f63070b02d"
+    },
+    {
+      "file": "kimi_vs_deepseek_s0_0比0.txt",
+      "pair": [
+        "deepseek",
+        "kimi"
+      ],
+      "bytes": 210817,
+      "end": "END 0 0 72caf2ceb0ee8533"
+    },
+    {
+      "file": "deepseek_vs_neon_s27_0比8.txt",
+      "pair": [
+        "deepseek",
+        "neon"
+      ],
+      "bytes": 215210,
+      "end": "END 0 8 fb78e326a07471a9"
+    },
+    {
+      "file": "deepseek_vs_opus_s37_0比0.txt",
+      "pair": [
+        "deepseek",
+        "opus"
+      ],
+      "bytes": 208512,
+      "end": "END 0 0 ed79b3cc35b27d7b"
+    },
+    {
+      "file": "deepseek_vs_qwen_s40_0比5.txt",
+      "pair": [
+        "deepseek",
+        "qwen"
+      ],
+      "bytes": 223986,
+      "end": "END 0 5 d93ddd23b6b6efaa"
+    },
+    {
+      "file": "doubao_vs_glm_s11_0比0.txt",
+      "pair": [
+        "doubao",
+        "glm"
+      ],
+      "bytes": 208940,
+      "end": "END 0 0 0252ef375dbd6a09"
+    },
+    {
+      "file": "doubao_vs_kimi_s29_1比5.txt",
+      "pair": [
+        "doubao",
+        "kimi"
+      ],
+      "bytes": 213367,
+      "end": "END 1 5 141acb999a970977"
+    },
+    {
+      "file": "neon_vs_doubao_s18_14比1.txt",
+      "pair": [
+        "doubao",
+        "neon"
+      ],
+      "bytes": 213014,
+      "end": "END 14 1 d1fe8f8adc74217c"
+    },
+    {
+      "file": "opus_vs_doubao_s18_10比0.txt",
+      "pair": [
+        "doubao",
+        "opus"
+      ],
+      "bytes": 213852,
+      "end": "END 10 0 63e9da90207f06d6"
+    },
+    {
+      "file": "doubao_vs_qwen_s28_0比7.txt",
+      "pair": [
+        "doubao",
+        "qwen"
+      ],
+      "bytes": 211978,
+      "end": "END 0 7 3bf58514145c937e"
+    },
+    {
+      "file": "kimi_vs_glm_s13_0比0.txt",
+      "pair": [
+        "glm",
+        "kimi"
+      ],
+      "bytes": 205718,
+      "end": "END 0 0 e4ee7a7aae711690"
+    },
+    {
+      "file": "glm_vs_neon_s42_0比6.txt",
+      "pair": [
+        "glm",
+        "neon"
+      ],
+      "bytes": 208029,
+      "end": "END 0 6 f61198c297992b68"
+    },
+    {
+      "file": "glm_vs_opus_s13_0比4.txt",
+      "pair": [
+        "glm",
+        "opus"
+      ],
+      "bytes": 204055,
+      "end": "END 0 4 1a79f6e75409cab0"
+    },
+    {
+      "file": "qwen_vs_glm_s41_4比1.txt",
+      "pair": [
+        "glm",
+        "qwen"
+      ],
+      "bytes": 216421,
+      "end": "END 4 1 a19fece08254bf31"
+    },
+    {
+      "file": "kimi_vs_neon_s29_0比12.txt",
+      "pair": [
+        "kimi",
+        "neon"
+      ],
+      "bytes": 209004,
+      "end": "END 0 12 6ec837f7329560df"
+    },
+    {
+      "file": "kimi_vs_opus_s40_2比18.txt",
+      "pair": [
+        "kimi",
+        "opus"
+      ],
+      "bytes": 208253,
+      "end": "END 2 18 530b5bca3080d119"
+    },
+    {
+      "file": "kimi_vs_qwen_s17_1比8.txt",
+      "pair": [
+        "kimi",
+        "qwen"
+      ],
+      "bytes": 214455,
+      "end": "END 1 8 f8593122c9d17783"
+    },
+    {
+      "file": "neon_vs_opus_s7_0比3.txt",
+      "pair": [
+        "neon",
+        "opus"
+      ],
+      "bytes": 206373,
+      "end": "END 0 3 608b54c011e0c966"
+    },
+    {
+      "file": "qwen_vs_neon_s30_1比7.txt",
+      "pair": [
+        "neon",
+        "qwen"
+      ],
+      "bytes": 215702,
+      "end": "END 1 7 90924caac134c7ea"
+    },
+    {
+      "file": "opus_vs_qwen_s11_7比2.txt",
+      "pair": [
+        "opus",
+        "qwen"
+      ],
+      "bytes": 213552,
+      "end": "END 7 2 e314175b2bb7aa05"
+    }
+  ],
+  "evolution": [
+    {
+      "file": "evolution/astra_第0分钟_vs_ep8-team4_0比40.txt",
+      "bytes": 209102,
+      "end": "END 0 40 82e0a97433a87abd"
+    },
+    {
+      "file": "evolution/astra_第150分钟_交卷版_vs_ep8-team4_20比2.txt",
+      "bytes": 208735,
+      "end": "END 20 2 aabfc967721c332c"
+    },
+    {
+      "file": "evolution/astra_第15分钟_vs_ep8-team4_3比2.txt",
+      "bytes": 201514,
+      "end": "END 3 2 a8f183a5cf218f85"
+    },
+    {
+      "file": "evolution/astra_第60分钟_vs_ep8-team4_23比3.txt",
+      "bytes": 208675,
+      "end": "END 23 3 fa96eeb4e20dd878"
+    }
+  ]
+}
