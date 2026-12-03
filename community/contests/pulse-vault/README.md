@@ -56,7 +56,7 @@
 
 ## 本地开赛与复跑
 
-正式裁判使用 Windows 10/11 x64。第一次运行 `host.cmd` 会下载并校验 Python 3.13.9 和 w64devkit 2.11.0，之后可离线评测，无需安装原游戏。完整一场会在本机生成逐拍记录与观战页，建议预留至少 40 GB。
+正式裁判使用 Windows 10/11 x64。第一次运行 `host.cmd` 会下载并校验 Python 3.13.9 和 w64devkit 2.11.0，之后可离线评测，无需安装原游戏。主持默认使用轻量归档。终场每局复验后，就只保存动作、计时、成绩和回放的 SHA-256。请保留这版裁判及固定开局，之后便可按局号重建。中场的 25 份玩家视角反馈照常交付；工具、反馈与并行复验的临时文件也需要磁盘空间。 实测起手 Bot 跑完 250 局，终场归档约 10.8 MiB；不同 Bot 的局长会影响大小。
 
 **开一场新比赛。** 在本目录打开 PowerShell，选择仓库外尚未创建的赛事目录。初始化后，只把生成的 `player/` 交给一个新的独立选手 Agent。历届源码与正式开局留在主持端。
 
@@ -75,7 +75,17 @@ $eventDir = "$env:LOCALAPPDATA\PulseVault\match-01"
 .\host.cmd evaluate --stage final --submission .\bots\Astra --output "$env:LOCALAPPDATA\PulseVault\astra-final-01" --jobs 4
 ```
 
-**看成绩和回放。** 独立复跑完成后，打开输出目录的 `leaderboard.md`，点击任一局即可看观战页，`scores.json` 有逐局结果。计时赛的可分享榜单在赛事目录 `public/leaderboard.md`，主持人的逐局回放入口在 `private/runs/` 的终场归档中。选手看中场反馈时，用自己工作区的 `replay.html` 打开 `feedback/` 下对应的 JSONL。
+**按局号看回放。** 打开终场归档的 `leaderboard.md` 选一局，再从主持目录运行下面任一条命令。裁判核对重建回放的 SHA-256 后才写出这局的观战页，并打印文件路径。多选手归档可以加 `--name Sol` 指定选手。
+
+```powershell
+# 独立复跑的归档（沿用上面的 Astra 示例）
+.\host.cmd replay fresh-064 --results "$env:LOCALAPPDATA\PulseVault\astra-final-01"
+
+# 计时赛的终场归档
+.\host.cmd --event $eventDir replay fresh-064
+```
+
+例如，Sol 的 #064 用原开局和 7,028 字节的动作记录就能重建全部 193 拍，回放与原件逐字节一致。计时赛的可分享榜单在 `public/leaderboard.md`，逐局结果在终场归档的 `scores.json`。中场反馈可直接用选手工作区的 `replay.html` 打开 `feedback/` 下的 JSONL。
 
 ## 目录与来源
 

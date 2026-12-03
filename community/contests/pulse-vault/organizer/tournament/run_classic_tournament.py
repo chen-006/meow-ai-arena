@@ -323,7 +323,7 @@ def _scoreable_game(meta: dict, start_floor: int) -> str | None:
 
 
 def _run_game(executable: Path, launcher: Path, name: str, opening: Opening, start_floor: int, output: Path,
-              relative: Path, *, verify: bool) -> dict:
+              relative: Path, *, verify: bool, compact: bool = False) -> dict:
     row = {"opening_id": opening.opening_id, "start_floor": start_floor}
     if opening.stage != "classic":
         row.update(stage=opening.stage, rules_version=rules_version_for_stage(opening.stage))
@@ -351,9 +351,10 @@ def _run_game(executable: Path, launcher: Path, name: str, opening: Opening, sta
         _json(timing, timings)
         row.update({"replay": replay.relative_to(output).as_posix(), "actions": tape.relative_to(output).as_posix(),
                     "timing": timing.relative_to(output).as_posix()})
-        stage = "html"
-        export_native_html(replay, html)
-        row["html"] = html.relative_to(output).as_posix()
+        if not compact:
+            stage = "html"
+            export_native_html(replay, html)
+            row["html"] = html.relative_to(output).as_posix()
         if error := _scoreable_game(meta, start_floor):
             return {**row, "reason": "REFEREE_ERROR", "simulator_reason": meta["reason"],
                     "referee_error": {"stage": "terminal", "message": error}}
@@ -362,6 +363,12 @@ def _run_game(executable: Path, launcher: Path, name: str, opening: Opening, sta
             repeat = make_arena_game(opening.source, bot_name=name, start_floor=start_floor, stage=opening.stage,
                                      yellow_to_black=opening.yellow_to_black)
             verify_replay(repeat, replay)
+        if compact:
+            # Midpoint feedback still needs the verified player observations.
+            row["replay_sha256"] = sha256(replay.read_bytes()).hexdigest()
+            if opening.stage == "final":
+                replay.unlink()
+                del row["replay"]
         return {**row, "reason": meta["reason"], "exit_reason": meta["exit_reason"], "depth": meta["depth"],
                 "cleared": meta["cleared"], "final_coins": meta["final_coins"],
                 "score_coins": meta["final_coins"] if meta["reason"] in NATURAL_OUTCOMES else 0,
@@ -429,13 +436,19 @@ def _leaderboard(path: Path, rows: list[dict], official_count: int) -> None:
                          f"{row['final_coins_sum']} | {reached} |")
         else:
             lines.append(f"| — | {row['bot_name']}（编译失败） | — | — | — |")
+    if any(g.get("replay_sha256") for row in rows for g in row["games"]):
+        lines.extend(["", '从主持包目录运行 `host.cmd replay fresh-064 --results "本榜所在目录"` 可导出指定局。'
+                          '多选手归档另加 `--name 选手名`。'])
     lines.extend(["", "## 逐局回放"])
     for row in rows:
         lines.extend(["", f"### {row['bot_name']}", ""])
         if not row["games"]:
             lines.append("编译失败。诊断见 `scores.json`。")
         for game in row["games"]:
-            lines.append(f"- [{game['opening_id']}]({game['html']}) · {PRESENTATION[game['reason']]} · "
+            label = game["opening_id"]
+            if game.get("html"):
+                label = f"[{label}]({game['html']})"
+            lines.append(f"- {label} · {PRESENTATION[game['reason']]} · "
                          f"第 {game['depth']} 层 · {game['total_kills']} 击杀 · {game['score_coins']} 计分金")
     staged = path.with_suffix(".tmp")
     try:
@@ -476,7 +489,9 @@ def _write_mid_feedback(output: Path, rows: list[dict], openings: list[Opening])
 
 def run_tournament(submissions: list[Submission], manifest: Path, output: Path, *, jobs: int = 1,
                    compiler: str | None = None, audit_floors: bool = False, verify: bool = False,
-                   stage: str = "classic") -> dict:
+                   stage: str = "classic", compact: bool = False) -> dict:
+    if compact and (stage not in {"mid", "final"} or manifest.resolve() != _stage_manifest(stage).resolve() or audit_floors):
+        raise ValueError("轻量归档需要标准中场或终场赛池和完整开局。")
     if stage not in STAGES:
         raise ValueError(f"unknown tournament stage {stage!r}")
     if not submissions or jobs < 1:
@@ -523,7 +538,7 @@ def run_tournament(submissions: list[Submission], manifest: Path, output: Path, 
         phase = "compiler"
         executable = _compiler(compiler)
         rows = _evaluate(submissions, openings, output, jobs=jobs, compiler=executable,
-                         audit_floors=audit_floors, verify=verify or (midpoint and not audit_floors), report=report)
+                         audit_floors=audit_floors, verify=verify or compact or (midpoint and not audit_floors), report=report, compact=compact)
         report["fidelity_notes"] = dict(sorted(Counter(
             note.get("code", "uncategorized") for row in rows for game in row["games"]
             for note in game.get("runtime_gaps", [])
@@ -533,6 +548,11 @@ def run_tournament(submissions: list[Submission], manifest: Path, output: Path, 
             if valid_rows and midpoint:
                 phase = "feedback"
                 _write_mid_feedback(output, valid_rows, openings)
+                if compact:
+                    for row in valid_rows:
+                        for game in row["games"]:
+                            (output / game["replay"]).unlink()
+                            del game["replay"]
                 report["midpoint_valid"] = True
             elif valid_rows:
                 phase = "scoring"
@@ -546,7 +566,7 @@ def run_tournament(submissions: list[Submission], manifest: Path, output: Path, 
 
 
 def _evaluate(submissions: list[Submission], openings: list[Opening], output: Path, *, jobs: int,
-              compiler: str, audit_floors: bool, verify: bool, report: dict) -> list[dict]:
+              compiler: str, audit_floors: bool, verify: bool, report: dict, compact: bool = False) -> list[dict]:
     rows = report["rows"]
     requests = []
     with TemporaryDirectory(prefix="classic-arena-builds-") as directory, isolated_toolchain(compiler) as toolchain:
@@ -575,7 +595,7 @@ def _evaluate(submissions: list[Submission], openings: list[Opening], output: Pa
 
         if requests and jobs > 1:
             with ProcessPoolExecutor(max_workers=min(jobs, len(requests))) as pool:
-                pending = {pool.submit(_run_game, *request[1:], verify=verify): request for request in requests}
+                pending = {pool.submit(_run_game, *request[1:], verify=verify, compact=compact): request for request in requests}
                 for completed in as_completed(pending):
                     index, _, _, _, opening, floor, *_ = pending[completed]
                     try:
@@ -586,7 +606,7 @@ def _evaluate(submissions: list[Submission], openings: list[Opening], output: Pa
                     record(index, game)
         else:
             for index, *request in requests:
-                record(index, _run_game(*request, verify=verify))
+                record(index, _run_game(*request, verify=verify, compact=compact))
     order = {opening.opening_id: i for i, opening in enumerate(openings)}
     for row in rows:
         row["games"].sort(key=lambda game: (order[game["opening_id"]], game["start_floor"]))
@@ -679,6 +699,7 @@ def main() -> int:
     parser.add_argument("--compiler", help="独立 MinGW-w64 工具链的 bin/g++.exe 路径，也可设定 CXX")
     parser.add_argument("--jobs", type=int, default=1, help="同时运行的裁判进程数，默认 1")
     parser.add_argument("--audit-floors", action="store_true", help="逐个从三层固定开局启动诊断")
+    parser.add_argument("--compact", action="store_true", help="逐局复验，保留可重建回放的动作和校验值")
     parser.add_argument("--verify-replays", action="store_true", help="逐局重放并验证全部状态哈希和观测")
     parser.add_argument("--verify-replay", type=Path, help="独立重放并检验一局")
     parser.add_argument("--opening-id", help="独立重放所用的开局 ID")
@@ -712,7 +733,7 @@ def main() -> int:
         stage = args.stage or "final"
         report = run_tournament(submissions, args.pool or _stage_manifest(stage), output,
                                 compiler=args.compiler, jobs=args.jobs, audit_floors=args.audit_floors,
-                                verify=args.verify_replays, stage=stage)
+                                verify=args.verify_replays, stage=stage, compact=args.compact)
     except (OSError, RuntimeError, ValueError) as error:
         parser.exit(1, f"{error}\n")
     if report["official_valid"]:
