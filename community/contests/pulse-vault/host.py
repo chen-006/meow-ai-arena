@@ -368,7 +368,7 @@ def run_judge(stage, submission, output, name, jobs):
     compiler = compiler_path()
     command = [sys.executable, "-B", "-X", "utf8", "-u", str(PACKAGE / "organizer" / "judge.py"),
                "--stage", stage, "--bot", f"{name}={submission}", "--output", str(output),
-               "--compiler", str(compiler), "--jobs", str(jobs), "--verify-replays"]
+               "--compiler", str(compiler), "--jobs", str(jobs), "--verify-replays", "--compact"]
     log_path = output.with_name(output.name + ".judge.log")
     say(f"正在评测并复验 {GAME_COUNTS[stage]} 局。裁判日志位于 {log_path}")
     with log_path.open("xb") as log:
@@ -618,7 +618,27 @@ def main():
             subcommand.add_argument("--stage", choices=GAME_COUNTS, required=True)
             subcommand.add_argument("--submission", type=Path, required=True)
             subcommand.add_argument("--output", type=Path, required=True)
+    replay = subcommands.add_parser("replay", help="按局号重建并导出一份完整观战 HTML")
+    replay.add_argument("opening_id")
+    replay.add_argument("--results", type=Path, help="独立归档目录（内含 scores.json）")
+    replay.add_argument("--stage", choices=GAME_COUNTS, default="final", help="赛事目录下的阶段")
+    replay.add_argument("--name", help="多选手归档中要导出的选手")
     args = parser.parse_args()
+    if args.command == "replay":
+        if bool(args.results) == bool(args.event):
+            parser.error("指定 --results 归档目录，或在 replay 前指定 --event 赛事目录。")
+        if args.event:
+            event = Event(args.event.resolve())
+            run = event.read()["runs"].get(args.stage)
+            if not run:
+                raise ValueError("赛事尚未生成该阶段的成绩。")
+            directory = event.private / "runs" / run
+        else:
+            directory = args.results.resolve()
+        sys.path.insert(0, str(PACKAGE / "organizer"))
+        from tournament.export_match_replay import export_match
+        say(f"观战回放：{export_match(directory, args.opening_id, args.name)}")
+        return
     if args.command == "evaluate":
         if args.event is not None:
             parser.error("独立 QA 不使用 --event。")
