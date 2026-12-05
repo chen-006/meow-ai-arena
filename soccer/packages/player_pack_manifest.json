@@ -58,7 +58,7 @@
       "historical_sha256": "a5125c5085e3c471bf5cc559b1fbc4cc3d00df6f49c4ca463712e48ac8caad3b",
       "kind": "published-file",
       "published_source": "workspace/arena.cpp",
-      "published_sha256": "e5c74322932e2cb8b36b00f9acc2d228c8cfb0cf5cb3d0bf8ed35672c0e78173"
+      "published_sha256": "f68777e5ff2c30318fd20ddd9d727c893c63d617a2498b5167bedbd0715becad"
     },
     {
       "path": "arena.exe",
