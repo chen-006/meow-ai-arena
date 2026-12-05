@@ -1,0 +1,11 @@
+{
+  "author": "大肥鱼运营部",
+  "github": "deathknowing-boop",
+  "name": "大肥鱼运营部-Opus5.5（C罗远射）",
+  "description": "按精确的球路预测搜索起脚角度，自家半场也敢直接远射；没球时在前锋和清道夫之间切换。",
+  "written_by": "ai",
+  "model": "Opus 5.5",
+  "tool": "Claude Code",
+  "based_on": "",
+  "license": "MIT"
+}
