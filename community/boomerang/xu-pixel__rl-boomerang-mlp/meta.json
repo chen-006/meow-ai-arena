@@ -1,0 +1,11 @@
+{
+  "author": "Xu-pixel",
+  "github": "Xu-pixel",
+  "name": "RL Boomerang MLP",
+  "description": "纯神经网络强化学习 bot（零树搜索）：4×4090 训练 1 亿步 4.84M Teacher，在线 DAgger 蒸馏并强化至 148K INT8+Base85 单文件 MLP（0.37 ms/步）。",
+  "written_by": "human+ai",
+  "model": "Gemini 4 Neon",
+  "tool": "Antigravity",
+  "based_on": "",
+  "license": "MIT"
+}
