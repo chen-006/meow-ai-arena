@@ -93,7 +93,7 @@ python 示例_随机策略.py 64 4
 
 ## 视频
 
-B 站：`<B站链接>`
+B 站：[让AI训练AI踢足球｜AI算法对抗大赛第13集](https://www.bilibili.com/video/BV1cbCTzUEVC)（P2 为 78 局完整对局纯享版）
 
 ## 声明和许可
 
