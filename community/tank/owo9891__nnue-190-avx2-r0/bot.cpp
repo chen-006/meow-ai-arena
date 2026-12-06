@@ -14,7 +14,7 @@
 #define K_H2 64
 #define K_DEPTH 24
 #include "tank.hpp"
-static uint32_t jk[1024];static uint8_t ja[1024][3];static uint16_t jn[1024];static float js[1024];static void jclear(){for(int i=0;i<1024;++i){jk[i]=0;jn[i]=0;js[i]=0;}}static void jadd(uint32_t key,const uint8_t*a,float v){uint32_t at=(key*2654435761u)&1023u;for(int k=0;k<16;++k,at=(at+1)&1023u){if(!jn[at]){jk[at]=key;ja[at][0]=a[0];ja[at][1]=a[1];ja[at][2]=a[2];jn[at]=1;js[at]=v;return;}if(jk[at]==key){++jn[at];js[at]+=v;return;}}}static int jbest(uint8_t*o){int bi=-1;int bc=0;for(int i=0;i<1024;++i)if(jn[i]&&jn[i]>bc){bc=jn[i];bi=i;}if(bi<0)return 0;o[0]=ja[bi][0];o[1]=ja[bi][1];o[2]=ja[bi][2];return 1;}
+static uint32_t jk[1024];static uint8_t ja[1024][3];static uint16_t jcnt[1024];static float js[1024];static void jclear(){for(int i=0;i<1024;++i){jk[i]=0;jcnt[i]=0;js[i]=0;}}static void jadd(uint32_t key,const uint8_t*a,float v){uint32_t at=(key*2654435761u)&1023u;for(int k=0;k<16;++k,at=(at+1)&1023u){if(!jcnt[at]){jk[at]=key;ja[at][0]=a[0];ja[at][1]=a[1];ja[at][2]=a[2];jcnt[at]=1;js[at]=v;return;}if(jk[at]==key){++jcnt[at];js[at]+=v;return;}}}static int jbest(uint8_t*o){int bi=-1;int bc=0;for(int i=0;i<1024;++i)if(jcnt[i]&&jcnt[i]>bc){bc=jcnt[i];bi=i;}if(bi<0)return 0;o[0]=ja[bi][0];o[1]=ja[bi][1];o[2]=ja[bi][2];return 1;}
 
 #include <algorithm>
 #include <array>

@@ -32,3 +32,7 @@ g++ -O2 -std=c++20 -static \
 - 按原生正式预算自行截止：首回合 2000 CPU 毫秒，之后每回合 50 CPU 毫秒。
 - 推理路径带 `#pragma GCC target("avx2,fma,bmi,bmi2,popcnt")`，在支持 AVX2 的 x86-64 机器上走向量路径。AVX2 是编译期目标属性，不要求评测机在编译期显式加 `-mavx2`。
 - 如果评测机不支持 AVX2，本程序会非法指令退出；这正是本次测试想确认的一点。
+
+## 修正记录
+
+- **2026-12-06**：联合出招哈希表的计数器原名 `jn`，在 Ubuntu/glibc 上与 `<math.h>` 的贝塞尔函数 `double jn(int, double)` 重名，导致 Linux 编译失败（MinGW 不暴露该符号，本地未能复现）。已重命名为 `jcnt`，并用一个声明 glibc 数学符号的 shim 头文件复现验证。功能不变。
