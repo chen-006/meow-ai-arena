@@ -1,0 +1,79 @@
+{
+ "commit": "483e86e574bbde3c8a3b30f179025e81a29ee25b",
+ "detail": {
+  "ci95": [
+   138.5,
+   307.2
+  ],
+  "field": [
+   {
+    "name": "Fable 5.1",
+    "score": 178.9
+   },
+   {
+    "name": "GPT-6.1 Sol",
+    "score": 169.7
+   },
+   {
+    "name": "Sonnet 5.5",
+    "score": 141.4
+   },
+   {
+    "name": "GPT-6 Astra",
+    "score": 139.3
+   },
+   {
+    "name": "Opus 5.5",
+    "score": 85.6
+   },
+   {
+    "name": "DeepSeek V4.1 Flash",
+    "score": 46.8
+   },
+   {
+    "name": "Kimi K3",
+    "score": 2.5
+   },
+   {
+    "name": "基准",
+    "score": 0.0
+   },
+   {
+    "name": "MiMo V2.6 Pro",
+    "score": -13.6
+   },
+   {
+    "name": "Qwen 3.8 Max",
+    "score": -18.8
+   },
+   {
+    "name": "GLM 5.3",
+    "score": -38.2
+   },
+   {
+    "name": "豆包 Seed 2.1 Turbo",
+    "score": -216.2
+   }
+  ],
+  "field_size": 13,
+  "games_note": "180 局",
+  "rank": 1
+ },
+ "entry": "deathknowing-boop__dafeiyu-gpt",
+ "env": {
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cpus": 4,
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "python": "3.12.3"
+ },
+ "episode": "ctf",
+ "errors": [],
+ "files": {
+  "bot.cpp": "bb83b934a09344e7ba84fb3f0fb2249aef91cdc92d8db57dcb4403b4f05db1f8"
+ },
+ "mode": "quick",
+ "schema": 1,
+ "score": 219.3,
+ "status": "pass",
+ "time": "2026-12-06T05:56:16Z"
+}

@@ -75,26 +75,27 @@
 | 2 | [弈喵（MeowMind）](ctf/huixiong806__meowmind/) | orangebird（[@huixiong806](https://github.com/huixiong806)） | 人和 AI 合写 | GPT-6.1 Sol / Codex | 298 | 1 / 13 | 2026-10-13 |
 | 3 | [Astra6.2优化版（Astra6）](ctf/swe-et__astra6-2-optimized/) | Swe-et（[@swe-et](https://github.com/swe-et)） | AI 写 | Astra6.2 / Codex | 279 | 1 / 13 | 2026-11-14 |
 | 4 | [meowmind\_p3\_distill](ctf/mbfcasper__meowmind-p3-distill/) | mbfcasper（[@mbfcasper](https://github.com/mbfcasper)） | 人和 AI 合写 | GPT-6.1 Sol + Claude Opus 5.5 / Codex / Antigravity / Claude Code | 231 | 1 / 13 | 2026-11-05 |
-| 5 | [Gemini 4 Argon](ctf/sugarzo__gemini-4-argon/) | sugarzo（[@sugarzo](https://github.com/sugarzo)） | AI 写 | Gemini 4 Argon / Cursor | 180 | 1 / 13 | 2026-10-17 |
-| 6 | [Sol61 · Hermes](ctf/brucebest__sol61-hermes/) | BruceBest（[@brucebest](https://github.com/brucebest)） | 人和 AI 合写 | GPT-6.1 Sol（原版）+ Claude Opus 5.5（超时修复） / Hermes Agent | 161 | 1 / 13 | 2026-11-16 |
-| 7 | [小鲸鱼热旗（Whale HotFlag）](ctf/8d0p0201-sudo__whale-hotflag/) | 小鲸鱼（[@8d0p0201-sudo](https://github.com/8d0p0201-sudo)） | 人和 AI 合写 | Opus 5.5 / Claude Code | 154 | 4 / 13 | 2026-11-07 |
+| 5 | [大肥鱼运营部-GPT6.2（候旗回家）](ctf/deathknowing-boop__dafeiyu-gpt/) | 大肥鱼运营部（[@deathknowing-boop](https://github.com/deathknowing-boop)） | AI 写 | GPT-6.2 Sol / Codex | 219 | 1 / 13 | 2026-12-06 |
+| 6 | [Gemini 4 Argon](ctf/sugarzo__gemini-4-argon/) | sugarzo（[@sugarzo](https://github.com/sugarzo)） | AI 写 | Gemini 4 Argon / Cursor | 180 | 1 / 13 | 2026-10-17 |
+| 7 | [Sol61 · Hermes](ctf/brucebest__sol61-hermes/) | BruceBest（[@brucebest](https://github.com/brucebest)） | 人和 AI 合写 | GPT-6.1 Sol（原版）+ Claude Opus 5.5（超时修复） / Hermes Agent | 161 | 1 / 13 | 2026-11-16 |
+| 8 | [小鲸鱼热旗（Whale HotFlag）](ctf/8d0p0201-sudo__whale-hotflag/) | 小鲸鱼（[@8d0p0201-sudo](https://github.com/8d0p0201-sudo)） | 人和 AI 合写 | Opus 5.5 / Claude Code | 154 | 4 / 13 | 2026-11-07 |
 
 官方选手参照：每份投稿评测时，官方选手和基准也在同一台虚拟机上打了同一轮小比赛。下表是它们在各次评测里实力值的中位数。
 
 | 官方选手 | 实力值（中位数） | 出现在几次评测里 |
 |---|---:|---:|
-| GPT-6.1 Sol | 185 | 7 |
-| GPT-6 Astra | 175 | 7 |
-| Fable 5.1 | 163 | 7 |
-| Sonnet 5.5 | 137 | 7 |
-| Opus 5.5 | 104 | 7 |
-| DeepSeek V4.1 Flash | 86 | 7 |
-| MiMo V2.6 Pro | 15 | 7 |
-| 基准 | 0 | 7 |
-| Kimi K3 | -20 | 7 |
-| Qwen 3.8 Max | -25 | 7 |
-| GLM 5.3 | -67 | 7 |
-| 豆包 Seed 2.1 Turbo | -183 | 7 |
+| GPT-6.1 Sol | 181 | 8 |
+| GPT-6 Astra | 167 | 8 |
+| Fable 5.1 | 164 | 8 |
+| Sonnet 5.5 | 139 | 8 |
+| Opus 5.5 | 102 | 8 |
+| DeepSeek V4.1 Flash | 73 | 8 |
+| MiMo V2.6 Pro | 13 | 8 |
+| 基准 | 0 | 8 |
+| Kimi K3 | -15 | 8 |
+| Qwen 3.8 Max | -22 | 8 |
+| GLM 5.3 | -66 | 8 |
+| 豆包 Seed 2.1 Turbo | -200 | 8 |
 
 ## 第 5 集 · 仓储调度（`warehouse/`）
 
