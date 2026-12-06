@@ -65,7 +65,7 @@ export class BoomerangView {
   private finalHit: [number, number] | null = null;
   private lastTs: number | null = null;
   private cueT = -1e9;
-  private endNotified = false;
+  private finishingLive = false;
 
   // 选项
   ghost = false;
@@ -84,7 +84,7 @@ export class BoomerangView {
   /** 每帧回调：gt、是否在播放（给进度条、技能栏刷新） */
   onFrame: ((gt: number) => void) | null = null;
   /** 一局（实时）演完庆祝以后调用一次 */
-  onLiveEnd: (() => void) | null = null;
+  onLiveEnd: ((replay: ParsedReplay) => void) | null = null;
   /** 事件提示（音效、顿帧）：kind，是否和真人有关 */
   onCue: ((kind: string, mine: boolean) => void) | null = null;
 
@@ -158,7 +158,7 @@ export class BoomerangView {
     this.buildStops();
     this.gt = opts.startGt ?? -INTRO;
     this.cueT = this.gt;
-    this.endNotified = false;
+    this.finishingLive = false;
     this.holdLeft = 0;
     this.homeCamera();
     this.ready = true;
@@ -178,7 +178,7 @@ export class BoomerangView {
   setLive(clock: (() => number) | null) {
     this.liveClock = clock;
     this.playing = !clock ? this.playing : false;
-    this.endNotified = false;
+    this.finishingLive = false;
   }
   get live() { return !!this.liveClock; }
   get minT() { return -INTRO; }
@@ -328,7 +328,7 @@ export class BoomerangView {
     const dtm = this.lastTs == null ? 0 : Math.min(0.1, (ts - this.lastTs) / 1000);
     this.lastTs = ts;
     this.measure(dtm);
-    if (!this.ready || !this.rp || !this.scene) return;
+    if (!this.ready || !this.rp || !this.scene || !this.P) return;
     const rp = this.rp;
     if (this.liveClock) {
       if (rp.sync()) { this.stage.refresh(); this.cueScan(); }
@@ -336,13 +336,17 @@ export class BoomerangView {
       if (rp.over && c >= rp.T - 0.001) {
         // 对局结束：接着自己往下演庆祝（胜者跳、彩纸、横幅）
         this.liveClock = null; this.gt = rp.T; this.playing = true; this.speed = 1;
+        this.finishingLive = true;
         this.buildStops(); this.stops = []; this.finalHit = null;
       } else this.gt = clamp(c, -INTRO, rp.T);
     } else if (this.playing) {
       this.advance(dtm);
       if (this.gt >= this.maxT) { this.gt = this.maxT; this.playing = false; }
     }
-    if (!this.liveClock && rp.over && !this.endNotified && this.gt >= rp.T + 30) { this.endNotified = true; this.onLiveEnd?.(); }
+    if (this.finishingLive && this.gt >= rp.T + 30) {
+      this.finishingLive = false;
+      this.onLiveEnd?.(this.P);
+    }
     this.cueScan();
     this.renderNow(dtm);
     this.onFrame?.(this.gt);
