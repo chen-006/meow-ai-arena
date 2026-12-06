@@ -1,0 +1,11 @@
+{
+  "author": "大肥鱼运营部",
+  "github": "deathknowing-boop",
+  "name": "大肥鱼运营部-GPT6.2（候旗回家）",
+  "description": "预估追兵的攻击范围来选带旗回撤路线，按实战命中记录修正对手射击预测，大混战里让队友掩护拾旗。",
+  "written_by": "ai",
+  "model": "GPT-6.2 Sol",
+  "tool": "Codex",
+  "based_on": "",
+  "license": "MIT"
+}
