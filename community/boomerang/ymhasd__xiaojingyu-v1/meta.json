@@ -1,0 +1,10 @@
+{
+  "author": "小鲸鱼",
+  "github": "ymhasd",
+  "name": "小鲸鱼-v1",
+  "description": "短距离预判投掷、按观察延迟躲镖、开局散开避免被一镖穿多人。新手程序，先从生存做起。",
+  "written_by": "ai",
+  "model": "DeepSeek V4.1 Flash",
+  "tool": "DeepSeek Harness",
+  "license": "MIT"
+}
