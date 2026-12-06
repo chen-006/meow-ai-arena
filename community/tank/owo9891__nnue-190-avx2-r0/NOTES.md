@@ -30,9 +30,10 @@ g++ -O2 -std=c++20 -static \
 - 只依赖官方 `tank.hpp` 和 C++ 标准库，只定义 `init` 与 `decide`，没有自己的 `main`。
 - 不读写文件、不联网、不启动其他程序、单进程单线程运行。
 - 按原生正式预算自行截止：首回合 2000 CPU 毫秒，之后每回合 50 CPU 毫秒。
-- 推理路径带 `#pragma GCC target("avx2,fma,bmi,bmi2,popcnt")`，在支持 AVX2 的 x86-64 机器上走向量路径。AVX2 是编译期目标属性，不要求评测机在编译期显式加 `-mavx2`。
+- 推理路径的 AVX2 只通过函数级 `__attribute__((target("avx2,fma")))` 打开（热点函数 `infer_avx`），**不使用文件级 `#pragma GCC target`**。AVX2 是编译期目标属性，不要求评测机在编译期显式加 `-mavx2`。
 - 如果评测机不支持 AVX2，本程序会非法指令退出；这正是本次测试想确认的一点。
 
 ## 修正记录
 
-- **2026-12-06**：联合出招哈希表的计数器原名 `jn`，在 Ubuntu/glibc 上与 `<math.h>` 的贝塞尔函数 `double jn(int, double)` 重名，导致 Linux 编译失败（MinGW 不暴露该符号，本地未能复现）。已重命名为 `jcnt`，并用一个声明 glibc 数学符号的 shim 头文件复现验证。功能不变。
+- **2026-12-06（1）**：联合出招哈希表的计数器原名 `jn`，在 Ubuntu/glibc 上与 `<math.h>` 的贝塞尔函数 `double jn(int, double)` 重名，导致 Linux 编译失败（MinGW 不暴露该符号，本地未能复现）。已重命名为 `jcnt`。
+- **2026-12-06（2）**：去掉文件级 `#pragma GCC target("avx2,fma,bmi,bmi2,popcnt")`。该 pragma 在 GCC 13/libstdc++ 下与 `always_inline` 的 STL 成员冲突——`std::deque` 的 allocator 析构函数报 `target specific option mismatch`。AVX2 改回只留在热点函数的 attribute 上，这正是 v4 时代能通过评测的形态。
