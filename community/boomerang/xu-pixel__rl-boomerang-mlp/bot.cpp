@@ -46,21 +46,23 @@ inline float clampf(float v, float lo, float hi) {
 }
 
 struct ObsTracker {
-    bool has_last = false;
-    dart::i64 last_x = 0;
-    dart::i64 last_y = 0;
-    dart::i64 last_t = 0;
+    bool has_last[dart::MAXP] = {};
+    dart::i64 last_x[dart::MAXP] = {};
+    dart::i64 last_y[dart::MAXP] = {};
+    dart::i64 last_t[dart::MAXP] = {};
     void reset() {
-        has_last = false;
-        last_x = last_y = last_t = 0;
+        for (int i = 0; i < dart::MAXP; ++i) {
+            has_last[i] = false;
+            last_x[i] = last_y[i] = last_t[i] = 0;
+        }
     }
 };
 
-// Find primary opponent seat (for 1v1 it's 1 - o.seat; for FFA/general, nearest alive enemy)
+// Find primary opponent seat (for 1v1 it's 1 - o.seat; for FFA/general, nearest visible alive enemy, else hidden fallback)
 inline int find_enemy_seat(const dart::GameInfo& gi, const dart::Obs& o) {
     if (o.n == 2) return 1 - o.seat;
     const dart::Player& me = o.me();
-    int best = -1;
+    int best_vis = -1, best_hid = -1;
     dart::i64 best_d2 = -1;
     for (int i = 1; i < o.n; ++i) {
         int k = (o.seat + i) % o.n;
@@ -68,12 +70,14 @@ inline int find_enemy_seat(const dart::GameInfo& gi, const dart::Obs& o) {
         if (o.p[k].vis) {
             dart::i64 dx = o.p[k].x - me.x, dy = o.p[k].y - me.y;
             dart::i64 d2 = dx * dx + dy * dy;
-            if (best < 0 || d2 < best_d2) { best = k; best_d2 = d2; }
-        } else if (best < 0) {
-            best = k;
+            if (best_vis < 0 || d2 < best_d2) { best_vis = k; best_d2 = d2; }
+        } else if (best_hid < 0) {
+            best_hid = k;
         }
     }
-    return best >= 0 ? best : ((o.seat + 1) % std::max(1, o.n));
+    if (best_vis >= 0) return best_vis;
+    if (best_hid >= 0) return best_hid;
+    return (o.seat + 1) % std::max(1, o.n);
 }
 
 // Compute terrain danger at world point (px, py) at step t:
@@ -99,11 +103,15 @@ inline void extract_obs_features(const dart::GameInfo& gi, const dart::Obs& o,
     const dart::Player& opp = o.p[opp_idx];
     const dart::Dart& od = o.d[opp_idx];
 
-    if (opp.alive && opp.vis) {
-        tracker.has_last = true;
-        tracker.last_x = opp.x;
-        tracker.last_y = opp.y;
-        tracker.last_t = o.t;
+    for (int k = 0; k < o.n; ++k) {
+        if (k != o.seat && o.p[k].alive && o.p[k].vis) {
+            tracker.has_last[k] = true;
+            tracker.last_x[k] = o.p[k].x;
+            tracker.last_y[k] = o.p[k].y;
+            tracker.last_t[k] = o.t;
+        } else if (!o.p[k].alive) {
+            tracker.has_last[k] = false;
+        }
     }
 
     // Skill mask (5)
@@ -159,8 +167,8 @@ inline void extract_obs_features(const dart::GameInfo& gi, const dart::Obs& o,
     bool opp_vis = (opp.alive && opp.vis);
     out[idx++] = opp_vis ? 1.0f : 0.0f;
     out[idx++] = opp.alive ? 1.0f : 0.0f;
-    dart::i64 ex = opp_vis ? opp.x : (tracker.has_last ? tracker.last_x : M.width() / 2);
-    dart::i64 ey = opp_vis ? opp.y : (tracker.has_last ? tracker.last_y : M.height() / 2);
+    dart::i64 ex = opp_vis ? opp.x : (tracker.has_last[opp_idx] ? tracker.last_x[opp_idx] : M.width() / 2);
+    dart::i64 ey = opp_vis ? opp.y : (tracker.has_last[opp_idx] ? tracker.last_y[opp_idx] : M.height() / 2);
     float edx = float(ex - me.x), edy = float(ey - me.y);
     float edist = std::sqrt(edx * edx + edy * edy);
     out[idx++] = clampf(edx / POS_SCALE, -1.0f, 1.0f);
@@ -185,7 +193,7 @@ inline void extract_obs_features(const dart::GameInfo& gi, const dart::Obs& o,
     } else {
         // Not visible: zero velocity/state, wall_between=1, timer encodes staleness
         for (int k = 0; k < 12; ++k) out[idx++] = 0.0f;
-        out[idx - 4] = tracker.has_last ? clampf(float(o.t - tracker.last_t) / 60.0f, 0.0f, 1.0f) : 1.0f;
+        out[idx - 4] = tracker.has_last[opp_idx] ? clampf(float(o.t - tracker.last_t[opp_idx]) / 60.0f, 0.0f, 1.0f) : 1.0f;
         out[idx++] = 1.0f;
     }
     out[idx++] = (od.st == dart::D_HAND) ? 1.0f : 0.0f;
@@ -340,8 +348,8 @@ inline dart::Action decode_action(int move_idx, int skill_idx, int aim_idx,
             const dart::Player& me = o.me();
             int opp_idx = find_enemy_seat(gi, o);
             const dart::Player& opp = o.p[opp_idx];
-            dart::i64 tx = (opp.alive && opp.vis) ? opp.x : (tracker.has_last ? tracker.last_x : gi.M().width() / 2);
-            dart::i64 ty = (opp.alive && opp.vis) ? opp.y : (tracker.has_last ? tracker.last_y : gi.M().height() / 2);
+            dart::i64 tx = (opp.alive && opp.vis) ? opp.x : (tracker.has_last[opp_idx] ? tracker.last_x[opp_idx] : gi.M().width() / 2);
+            dart::i64 ty = (opp.alive && opp.vis) ? opp.y : (tracker.has_last[opp_idx] ? tracker.last_y[opp_idx] : gi.M().height() / 2);
             float dx = float(tx - me.x), dy = float(ty - me.y);
             float d = std::sqrt(dx * dx + dy * dy);
             if (d > 1e-3f) {
@@ -420,8 +428,8 @@ inline void extract_obs_features_v2(const dart::GameInfo& gi, const dart::Obs& o
     int idx = rl_feat::OBS_DIM; // 96
 
     // 2. Enemy 4-step & 8-step delay-compensated position extrapolation (10 dims)
-    dart::i64 px4 = tracker.has_last ? tracker.last_x : M.width() / 2;
-    dart::i64 py4 = tracker.has_last ? tracker.last_y : M.height() / 2;
+    dart::i64 px4 = tracker.has_last[opp_idx] ? tracker.last_x[opp_idx] : M.width() / 2;
+    dart::i64 py4 = tracker.has_last[opp_idx] ? tracker.last_y[opp_idx] : M.height() / 2;
     dart::i64 px8 = px4, py8 = py4;
     if (opp_vis) {
         dart::i64 x = opp.x, y = opp.y, vx = opp.vx, vy = opp.vy;
