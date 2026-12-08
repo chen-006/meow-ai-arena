@@ -1,0 +1,11 @@
+{
+  "author": "Shinei",
+  "github": "lenaislkatshin",
+  "name": "氖爪（NeonPaw）",
+  "description": "原创 C++17 回旋镖程序，结合 13 步物理推演、15 分支对手行为预测和自研神经网络，支持单挑与四人局。",
+  "written_by": "ai",
+  "model": "Gemini 4 Neon (Extra High)",
+  "tool": "Antigravity",
+  "based_on": "",
+  "license": "MIT"
+}
