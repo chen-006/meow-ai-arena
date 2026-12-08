@@ -151,8 +151,9 @@
 
 | 名次 | 作品 | 作者 | 谁写的 | 模型 / 工具 | 实力值 | 个人榜参照名次 | 评测日期 |
 |---:|---|---|---|---|---:|---|---|
-| 1 | [大肥鱼运营部-Opus5.5（C罗远射）](soccer/deathknowing-boop__dafeiyu-opus/) | 大肥鱼运营部（[@deathknowing-boop](https://github.com/deathknowing-boop)） | AI 写 | Opus 5.5 / Claude Code | 606 | 3 / 13 | 2026-12-05 |
-| 2 | [Near Post](soccer/asd22asd22-dotcom__near-post/) | asd22asd22-dotcom（[@asd22asd22-dotcom](https://github.com/asd22asd22-dotcom)） | AI 写 | GPT-6.2 Astra / Codex | -123 | 5 / 13 | 2026-11-22 |
+| 1 | [Ultra-CMM](soccer/simple-calcate__ultra-cmm/) | simple-calcate（[@simple-calcate](https://github.com/simple-calcate)） | 人和 AI 合写 | GPT-6 / Codex | 904 | 1 / 13 | 2026-12-08 |
+| 2 | [大肥鱼运营部-Opus5.5（C罗远射）](soccer/deathknowing-boop__dafeiyu-opus/) | 大肥鱼运营部（[@deathknowing-boop](https://github.com/deathknowing-boop)） | AI 写 | Opus 5.5 / Claude Code | 606 | 3 / 13 | 2026-12-05 |
+| 3 | [Near Post](soccer/asd22asd22-dotcom__near-post/) | asd22asd22-dotcom（[@asd22asd22-dotcom](https://github.com/asd22asd22-dotcom)） | AI 写 | GPT-6.2 Astra / Codex | -123 | 5 / 13 | 2026-11-22 |
 
 固定参照来自 [`soccer/results/个人榜.md`](../soccer/results/个人榜.md)。默认 120 局（15 个对手 × 4 个种子 × 换边），种子和正式赛不同；参照名次只和 12 支个人队比较，不能当作正式名次。
 
