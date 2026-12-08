@@ -1,0 +1,11 @@
+{
+  "author": "simple-calcate",
+  "github": "simple-calcate",
+  "name": "Ultra-CMM",
+  "description": "Astra V41 双人战术搜索，结合循环 CMM 对接球后局面重新估值。",
+  "written_by": "human+ai",
+  "model": "GPT-6",
+  "tool": "Codex",
+  "based_on": "soccer-train/control/gpt-6.2-astra/player.cpp (Astra V41, bd348d0)",
+  "license": "MIT"
+}
