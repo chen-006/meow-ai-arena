@@ -24,51 +24,194 @@ Game state(const Config& c,const Obs& o){
  return g;
 }
 PlayerView view(const Game& g,int j){return {g.px[j],g.py[j],g.pvx[j],g.pvy[j],g.cd[j]};}
-V pickkick(const Config& c,const Obs& o,V accel,int attacker){
- V ball{double(o.bx),double(o.by)},bestk{800,0}; double best=-1e30;
- Game base=state(c,o);
- std::vector<V> cand;
- for(int mirror=0;mirror<3;mirror++)for(int y=3070;y<=4930;y+=155){
-  double yy=mirror==0?y:(mirror==1?300-y:15700-y);
-  cand.push_back(unit(V{12080.-o.bx,yy-o.by},800));
- }
- for(int i=-11;i<=11;i++){double an=i*.14; for(double speed:{280.,460.,800.})cand.push_back({speed*cos(an),speed*sin(an)});}
- V lead=pos(o.pl[1])+vel(o.pl[1])*5;
- for(double speed:{400.,600.,800.})cand.push_back(unit(lead-ball,speed));
- double decay[36],reach[36];for(int t=0;t<36;t++){decay[t]=10*(1-pow(.9,t));reach[t]=400*(t-decay[t]);}
- for(V k:cand){
-  Game g=base;double score=0; bool done=false;double nearest=1e9;int friendly=99,enemy=99;
-  for(int t=0;t<30;t++){
-   Action acts[4]{};
+struct ReachModel {
+ V center[4][41];
+ double radius[41]{};
+ ReachModel(const Game& g) {
+  double coast=0;
+  for(int t=0;t<=40;t++){
    for(int j=0;j<4;j++){
-    auto p=view(g,j);V b{double(g.bx),double(g.by)};
-    V target=b+V{double(g.bvx),double(g.bvy)}*2;
-    if(j==1 && attacker==0)target={std::clamp(g.bx*.32,650.,3300.),std::clamp(4000+(g.by-4000)*.22,3000.,5000.)};
-    V a=t==0&&j==0?accel:drive(p,target);
-    acts[j].ax=llround(j>=2?-a.x:a.x);acts[j].ay=llround(a.y);
-    double d=len(b-pos(p));
-    if(t>0 && p.cd==0 && d<=500){
-     if(j>=2){enemy=std::min(enemy,t);score-= (g.bx<4000?22000:12500)/(1+t*.12);done=true;}
-     else{friendly=std::min(friendly,t);if(j==1){score+=3500+g.bx*.28;done=true;}}
-    }
+    V free=pos(view(g,j))+vel(view(g,j))*coast;
+    center[j][t]={std::clamp(free.x,300.,11700.),std::clamp(free.y,300.,7700.)};
    }
-   if(done)break;
-   if(t==0){acts[0].kx=llround(k.x);acts[0].ky=llround(k.y);}
-   int goal=g.step(acts);
-   if(goal>=0){score+=goal==0?100000-t*500:-150000;done=true;break;}
-   // Envelope estimates a defender's ability to change direction before a collision.
-   if(t<18)for(int j=2;j<4;j++){
-    V pp=pos(o.pl[j])+vel(o.pl[j])*decay[t+1];
-    double slack=len(V{double(g.bx),double(g.by)}-pp)-500-reach[t+1]*.8;
-    if(t+1>=o.pl[j].cd)nearest=std::min(nearest,slack);
+   coast=1+.9*coast;
+   if(t<40)radius[t+1]=radius[t]+40*coast;
+  }
+ }
+};
+
+// Value the next touch by the shot it opens. Coast the defenders from
+// their simulated receiving-time velocities and test both posts.
+double nextShot(const Game& g){
+ double best=0;
+ for(double y:{3050.,3500.,4000.,4500.,4950.}){
+  V run=unit({12130.-g.bx,y-g.by},800);
+  V b={double(g.bx),double(g.by)};
+  double coast=0,radius=0,clearance=1800;
+  for(int t=1;t<=24;t++){
+   b=b+run;run=run*.97;
+   if(b.x>12000){
+    if(b.y>=3000 && b.y<=5000)
+     best=std::max(best,std::clamp((clearance+600.)/1200.,0.,1.)*(1.-.018*t));
+    break;
+   }
+   coast=1+.9*coast;radius+=40*coast;
+   for(int j=2;j<4;j++){
+    V center=pos(view(g,j))+vel(view(g,j))*coast;
+    center.x=std::clamp(center.x,300.,11700.);
+    center.y=std::clamp(center.y,300.,7700.);
+    clearance=std::min(clearance,len(b-center)-480-radius*.82);
    }
   }
-  score+=(g.bx-o.bx)*.65-std::abs(g.by-4000)*.08;
-  score+=std::clamp(nearest,-2000.,1000.)*2;
-  if(g.bvx<0)score-=1200;
-  if(score>best){best=score;bestk=k;}
  }
- return bestk;
+ return best;
+}
+
+struct KickPlan {
+ V kick,receive;
+ int receiver, ticks;
+ double value,fallback;
+};
+
+double followup(Game g,const KickPlan& plan,Action actions[4]){
+ actions[0].kx=llround(plan.kick.x);
+ actions[0].ky=llround(plan.kick.y);
+ int keeper=g.px[2]>g.px[3]?2:3;
+ for(int t=0;t<=std::min(24,plan.ticks+4);t++){
+  if(t){
+   V b={double(g.bx),double(g.by)};
+   for(int j=2;j<4;j++)
+    if(!g.cd[j] && len(pos(view(g,j))-b)<=500)return plan.fallback;
+   for(int j=0;j<2;j++){
+    if(!g.cd[j] && len(pos(view(g,j))-b)<=500){
+     return 3300+g.bx*.62-std::abs(g.by-4000)*.14-65*t+9500*nextShot(g);
+    }
+   }
+   for(int j=0;j<4;j++){
+    V target=b+V{double(g.bvx),double(g.bvy)}*2;
+    if(j==plan.receiver)target=plan.receive;
+    if(j==keeper && g.bx<8500)
+     target={11150.,std::clamp(4000+(g.by-4000)*.28,3050.,4950.)};
+    V a=drive(view(g,j),target);
+    actions[j]={llround(j>=2?-a.x:a.x),llround(a.y)};
+   }
+  }
+  int goal=g.step(actions);
+  if(goal>=0)return goal==0?22000:-40000;
+ }
+ return plan.fallback;
+}
+
+V pickkick(const Config& c,const Obs& o,V accel){
+ V ball{double(o.bx),double(o.by)}, bestKick{800,0};
+ Game initial=state(c,o);
+ std::vector<V> candidates;
+ for(int side=0;side<3;side++){
+  for(int y=3010;y<=4990;y+=60){
+   double aim=y;
+   if(side==1)aim=c.rb-(y-c.rb)/.8;
+   if(side==2)aim=c.h-c.rb+(c.h-c.rb-y)/.8;
+   candidates.push_back(unit({c.w+180.-ball.x,aim-ball.y},800));
+  }
+ }
+ for(int i=-16;i<=16;i++){
+  double angle=i*.115;
+  V dir={cos(angle),sin(angle)};
+  for(double speed:{200.,320.,430.,530.,650.,800.})candidates.push_back(dir*speed);
+ }
+ V lead=pos(o.pl[1])+vel(o.pl[1])*6-ball;
+ for(double speed:{430.,650.,800.})candidates.push_back(unit(lead,speed));
+ candidates.push_back({0,0});
+
+ Action actions[4]{};
+ for(int j=0;j<4;j++){
+  V move=j==0?accel:drive(o.pl[j],ball);
+  actions[j].ax=llround(j>=2?-move.x:move.x);
+  actions[j].ay=llround(move.y);
+  if(j>=2 && !o.pl[j].cd && len(pos(o.pl[j])-ball)<=500){
+   V reply=unit(V{-120.,4000.}-ball,800);
+   actions[j].kx=-llround(reply.x);
+   actions[j].ky=llround(reply.y);
+  }
+ }
+ // The first tick includes body deflections. Player motion on this tick is
+ // independent of kick direction, so all candidates share a reach model.
+ Game first=initial;
+ first.step(actions);
+ ReachModel model(first);
+ double best=-1e30;
+ std::vector<KickPlan> plans;
+ std::vector<BallPt> path;
+ for(V k:candidates){
+  Game g=initial;
+  actions[0].kx=llround(k.x);
+  actions[0].ky=llround(k.y);
+  int immediate=g.step(actions);
+  if(immediate==0)return k;
+  if(immediate==1)continue;
+  int goal=predict_ball(c,g.bx,g.by,g.bvx,g.bvy,40,path);
+  double worstLane=3000, possession=-1e20, turnover=-1e20;
+  KickPlan plan{k,ball,0,0,0,0};
+  int firstEnemy=99;
+  V end={double(g.bx),double(g.by)};
+  for(int t=0;t<=int(path.size());t++){
+   if(t>0)end={double(path[t-1].x),double(path[t-1].y)};
+   if(goal && t==int(path.size()))break;
+   double clearance=1e10;
+   for(int j=2;j<4;j++){
+    if(t<g.cd[j])continue;
+    // A reacting defender loses one acceleration tick to the change of direction.
+    double slack=len(end-model.center[j][t])-500-model.radius[std::max(0,t-1)]*.92;
+    clearance=std::min(clearance,slack);
+   }
+   worstLane=std::min(worstLane,clearance);
+   if(clearance<=0 && firstEnemy==99){
+    firstEnemy=t;
+    turnover=-3200+end.x*.55-std::abs(4000-end.y)*.07;
+   }
+   if(firstEnemy+1<t)continue;
+   for(int j=0;j<2;j++){
+    if(t<g.cd[j])continue;
+    double own=len(end-model.center[j][t])-475-model.radius[t]*.93;
+    if(own>0)continue;
+    double safety=std::clamp(clearance/650.,0.,1.);
+    double chance=std::clamp((worstLane+260.)/600.,0.,1.);
+    double value=2000+end.x*.68-std::abs(end.y-4000)*.18-55*t+1400*safety;
+    value=value*chance+(1-chance)*(-2000+end.x*.45);
+    if(value>possession){
+     possession=value;plan.receiver=j;plan.ticks=t+1;plan.receive=end;
+    }
+   }
+  }
+  double value=firstEnemy==99?end.x*.52-1600:turnover;
+  if(goal>0){
+   double quality=std::clamp((worstLane+1100.)/1450.,0.,1.);
+   value+=quality*(18000-110*path.size());
+  }
+  if(goal<0 && firstEnemy==99 && possession<0)value-=40000;
+  if(possession>value && plan.ticks<=22){
+   plan.value=possession;
+   plan.fallback=value;
+   plans.push_back(plan);
+  }
+  if(value>best){best=value;bestKick=k;}
+ }
+ std::sort(plans.begin(),plans.end(),[](const KickPlan& a,const KickPlan& b){return a.value>b.value;});
+ std::vector<V> tested;
+ for(const KickPlan& plan:plans){
+  bool similar=false;
+  for(V k:tested)if(len(k-plan.kick)<90)similar=true;
+  if(similar)continue;
+  tested.push_back(plan.kick);
+  Action replay[4];
+  std::copy(actions,actions+4,replay);
+  double result=followup(initial,plan,replay);
+  double value=.8*result+.2*plan.value;
+  if(len(plan.kick)==0)value-=1100;
+  if(value>best){best=value;bestKick=plan.kick;}
+  if(tested.size()==16)break;
+ }
+ return bestKick;
 }
 int main(){std::ios::sync_with_stdio(false);std::cin.tie(nullptr); Config c;std::string magic;int ver,idx; i64 ms,first;
  if(!(std::cin>>magic>>ver))return 0;
@@ -76,26 +219,48 @@ int main(){std::ios::sync_with_stdio(false);std::cin.tie(nullptr); Config c;std:
  Obs o; while(std::cin>>o.t>>o.left>>o.my_score>>o.opp_score>>o.mate_msg>>o.bx>>o.by>>o.bvx>>o.bvy){for(auto &p:o.pl)std::cin>>p.x>>p.y>>p.vx>>p.vy>>p.cd;
  V ball={(double)o.bx,(double)o.by}; auto me=o.pl[0],mate=o.pl[1];
  std::vector<BallPt> future;future.push_back({o.bx,o.by,o.bvx,o.bvy});std::vector<BallPt> tmp;int danger=predict_ball(c,o.bx,o.by,o.bvx,o.bvy,30,tmp);future.insert(future.end(),tmp.begin(),tmp.end());
- Reach r[2]={intercept(me,future),intercept(mate,future)};
- int attacker=std::abs(r[0].t-r[1].t)<=3?(idx==0?0:1):(r[0].t<r[1].t?0:1);
+ Reach r[4];
+ for(int j=0;j<4;j++)r[j]=intercept(o.pl[j],future);
+ int attacker=std::abs(r[0].t-r[1].t)<=2?idx:(r[0].t<r[1].t?0:1);
+ int enemy=r[2].t<r[3].t?2:3;
+ int ourTime=r[attacker].t, theirTime=r[enemy].t;
+ V contest=r[enemy].target;
  V target=r[0].target;
- if(attacker!=0){double x=std::clamp(o.bx*.35,650.,4200.);if(o.bx<4500||o.bvx< -350)x=std::min(x,850.);
- double enemyDist=std::min(len(ball-pos(o.pl[2])),len(ball-pos(o.pl[3]))); if(enemyDist<1800) x=650;
- double y=4000+(o.by-4000)*x/std::max(500.,(double)o.bx);target={x,std::clamp(y,2900.,5100.)};
- if((o.bx<mate.x && o.bvx<0 && r[0].t<8)||r[0].t+4<=r[1].t)target=r[0].target;
- if(len(pos(me)-pos(mate))<1200 && len(target-pos(mate))<850)target.y+=me.y<mate.y?-900:900;
- // Track the crossing of a real incoming shot rather than current ball height.
- if(o.bvx< -100 && danger==-1){ target=r[0].target; }
- else if(std::abs(o.by-4000)>2000 && o.bx>3000){target.y=4000+(o.by-4000)*.12;}
+ if(attacker==0 && theirTime+1<ourTime && danger!=-1){
+  // Get between the opponent's first touch and our goal before the shot.
+  V towardGoal=unit(V{0.,4000.}-contest,1.);
+  double screen=std::clamp(450.+(ourTime-theirTime)*200.,600.,2350.);
+  target=contest+towardGoal*screen;
  }
- // Approach a slow ball from the own-goal side when immediate kicking is impossible.
- if(o.bx<2200 && me.x>o.bx && (me.cd>0||len(ball-pos(me))>500) && len(target-ball)<600){target={std::max(330.,o.bx-500.),o.by+(me.y<o.by?-650.:650.)};}
- if(danger==-1 && o.bvx<0 && attacker==0) target=r[0].target;
+ if(attacker!=0){
+  double x=std::clamp(contest.x*.22,450.,1550.);
+  double y=4000+(contest.y-4000)*x/std::max(600.,contest.x);
+  target={x,std::clamp(y,2950.,5050.)};
+  if(ourTime+2<theirTime && danger!=-1){
+   // Run ahead on the free side when the teammate wins the ball race.
+   V take=r[1].target;
+   target={std::clamp(take.x+2600.,2500.,10300.),
+           std::clamp(4000.-(take.y-4000.)*.55,2250.,5750.)};
+  }
+  if(danger==-1 && o.bvx< -80){
+   // Cut across the shot from the current position, including lateral drift.
+   double best=1e20, coast=0,radius=0;
+   for(int t=1;t<(int)future.size();t++){
+    coast=1+.9*coast;
+    radius+=40*coast;
+    V gap=V{double(future[t].x),double(future[t].y)}-pos(me)-vel(me)*coast;
+    double miss=len(gap)-radius;
+    if(miss<best){best=miss;target=pos(me)+vel(me)*2+gap;}
+    if(miss<360)break;
+   }
+  }
+ }
  V a=drive(me,target),kick{0,0};
+
  bool can=me.cd==0&&len(ball-pos(me))<=500;
  bool mateCan=mate.cd==0&&len(ball-pos(mate))<=500;
  if(can&&(!mateCan||attacker==0)){
- kick=pickkick(c,o,a,attacker);
+ kick=pickkick(c,o,a);
  }
  std::cout<<std::llround(a.x)<<' '<<std::llround(a.y)<<' '<<std::llround(kick.x)<<' '<<std::llround(kick.y)<<' '<<(attacker==0?1:2)<<std::endl;
  }
