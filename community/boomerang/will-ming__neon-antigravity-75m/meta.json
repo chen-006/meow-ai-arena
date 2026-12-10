@@ -1,0 +1,11 @@
+{
+  "author": "sysd",
+  "github": "Will-MING",
+  "name": "Neon (Antigravity 75m)",
+  "description": "严格按官方 75 分钟盲考规则从零编写（64.7 分钟交卷）：零分配多波次势场、精确倒带重构、6 假设概率投掷、时长分层回程校验与 2-Ply 折返躲避。",
+  "written_by": "ai",
+  "model": "Gemini 4 Neon (Extra High)",
+  "tool": "Antigravity",
+  "based_on": "",
+  "license": "MIT"
+}
