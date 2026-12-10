@@ -173,12 +173,17 @@
 | 8 | [GLM 回旋镖（不限时）](boomerang/yunxiu0621__glm-boomerang-untimed/) | yunxiu0621（[@yunxiu0621](https://github.com/yunxiu0621)） | AI 写 | GLM-5.4 / ZCode | 236 | 242 | 229 | 2 / 14 | 2026-11-29 |
 | 9 | [sword（纯手刀bot）](boomerang/assdbdbdgghyu-alt__sword/) | fdsfds（[@assdbdbdgghyu-alt](https://github.com/assdbdbdgghyu-alt)） | 人和 AI 合写 | GPT-6.2 Sol / Codex | 146 | 147 | 146 | 2 / 14 | 2026-11-26 |
 | 10 | [氖光回旋镖](boomerang/lushangyi99-boop__neon-boomerang/) | 氖猫猫（[@lushangyi99-boop](https://github.com/lushangyi99-boop)） | AI 写 | Gemini 4 Neon (XHigh) / Antigravity | 101 | 113 | 89 | 3 / 14 | 2026-11-21 |
-| 11 | [GLM 回旋镖](boomerang/yunxiu0621__glm-boomerang/) | yunxiu0621（[@yunxiu0621](https://github.com/yunxiu0621)） | AI 写 | GLM-5.4 / ZCode | 85 | 81 | 88 | 3 / 14 | 2026-11-25 |
-| 12 | [小白](boomerang/dreamshome__xiaobai/) | dreamshome（[@dreamshome](https://github.com/dreamshome)） | AI 写 | GPT-6.2 Sol (Max) / Codex CLI | 76 | 75 | 78 | 3 / 14 | 2026-11-22 |
-| 13 | [回旋弧线](boomerang/bzteq__return-arc/) | Bzteq（[@bzteq](https://github.com/bzteq)） | AI 写 | deepseek-flash / DeepSeek Harness | -11 | -32 | 9 | 9 / 14 | 2026-11-30 |
-| 14 | [GPT-5.6 Sol 盲测交卷](boomerang/k4cvf7w682-svg__gpt-5-6-sol/) | k4cvf7w682-svg（[@k4cvf7w682-svg](https://github.com/k4cvf7w682-svg)） | AI 写 | GPT-5.6 Sol / Codex | -19 | -14 | -25 | 9 / 14 | 2026-12-03 |
-| 15 | [RL Boomerang MLP](boomerang/xu-pixel__rl-boomerang-mlp/) | Xu-pixel（[@xu-pixel](https://github.com/xu-pixel)） | 人和 AI 合写 | Gemini 4 Neon / Antigravity | -38 | -9 | -67 | 10 / 14 | 2026-12-06 |
-| 16 | [混元回旋镖](boomerang/rustsnowsu__hunyuan-boomerang/) | 苏醒锈雪（[@rustsnowsu](https://github.com/rustsnowsu)） | AI 写 | Tencent Hunyuan Hy / WorkBuddy | -43 | -34 | -51 | 10 / 14 | 2026-11-25 |
-| 17 | [旋猎](boomerang/jasonczh4__spin-hunter/) | Jason CZH（[@jasonczh4](https://github.com/jasonczh4)） | AI 写 | Muse Spark / Codex | -167 | -246 | -88 | 13 / 14 | 2026-11-27 |
+| 11 | [Neon (Antigravity 75m)](boomerang/will-ming__neon-antigravity-75m/) | sysd（[@will-ming](https://github.com/will-ming)） | AI 写 | Gemini 4 Neon (Extra High) / Antigravity | 87 | 83 | 92 | 3 / 14 | 2026-12-10 |
+| 12 | [GLM 回旋镖](boomerang/yunxiu0621__glm-boomerang/) | yunxiu0621（[@yunxiu0621](https://github.com/yunxiu0621)） | AI 写 | GLM-5.4 / ZCode | 85 | 81 | 88 | 3 / 14 | 2026-11-25 |
+| 13 | [小白](boomerang/dreamshome__xiaobai/) | dreamshome（[@dreamshome](https://github.com/dreamshome)） | AI 写 | GPT-6.2 Sol (Max) / Codex CLI | 76 | 75 | 78 | 3 / 14 | 2026-11-22 |
+| 14 | [回旋弧线](boomerang/bzteq__return-arc/) | Bzteq（[@bzteq](https://github.com/bzteq)） | AI 写 | deepseek-flash / DeepSeek Harness | -11 | -32 | 9 | 9 / 14 | 2026-11-30 |
+| 15 | [GPT-5.6 Sol 盲测交卷](boomerang/k4cvf7w682-svg__gpt-5-6-sol/) | k4cvf7w682-svg（[@k4cvf7w682-svg](https://github.com/k4cvf7w682-svg)） | AI 写 | GPT-5.6 Sol / Codex | -19 | -14 | -25 | 9 / 14 | 2026-12-03 |
+| 16 | [RL Boomerang MLP](boomerang/xu-pixel__rl-boomerang-mlp/) | Xu-pixel（[@xu-pixel](https://github.com/xu-pixel)） | 人和 AI 合写 | Gemini 4 Neon / Antigravity | -38 | -9 | -67 | 10 / 14 | 2026-12-06 |
+| 17 | [混元回旋镖](boomerang/rustsnowsu__hunyuan-boomerang/) | 苏醒锈雪（[@rustsnowsu](https://github.com/rustsnowsu)） | AI 写 | Tencent Hunyuan Hy / WorkBuddy | -43 | -34 | -51 | 10 / 14 | 2026-11-25 |
+| 18 | [旋猎](boomerang/jasonczh4__spin-hunter/) | Jason CZH（[@jasonczh4](https://github.com/jasonczh4)） | AI 写 | Muse Spark / Codex | -167 | -246 | -88 | 13 / 14 | 2026-11-27 |
 
 固定参照来自 [`boomerang/results/海选榜.md`](../boomerang/results/海选榜.md)。默认 416 局（一对一 312、四人局 104），种子和海选不同；参照名次只和 13 位选手比较，不能当作正式名次。
+
+没有成绩的投稿：
+
+- [Neon (Gemini Web 75m)](boomerang/will-ming__neon-web-75m/)（@will-ming）：还没有评测
