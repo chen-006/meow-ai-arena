@@ -1,0 +1,11 @@
+{
+  "author": "sysd",
+  "github": "Will-MING",
+  "name": "Neon (Gemini Web 75m)",
+  "description": "严格按官方 75 分钟盲考规则由网页版 Gemini 任务模式在远端 Linux 沙箱从零独立编写（迭代 18 版）：延迟还原、9 步对抗推演、5 假设投掷覆盖与跨平台控时。",
+  "written_by": "ai",
+  "model": "Gemini 4 Neon",
+  "tool": "Gemini Web (Task Mode)",
+  "based_on": "",
+  "license": "MIT"
+}
