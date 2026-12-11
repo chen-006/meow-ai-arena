@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电梯回放</title>
+<style>
+  :root { --bg:#14161b; --panel:#1d2027; --line:#2c313b; --text:#e6e8ee; --dim:#8a91a0; --car:#d8dde8; --up:#4fc38a; --down:#e8a33d; --boss:#ffcf3f; --bad:#ff5a5a; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 system-ui, "Microsoft YaHei", sans-serif; }
+  header { display:flex; gap:12px; align-items:center; padding:8px 14px; background:var(--panel); flex-wrap:wrap; }
+  header b { font-size:15px; }
+  button, select { background:#2a2f39; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:4px 10px; cursor:pointer; }
+  input[type=range] { flex:1; min-width:160px; }
+  #wrap { display:flex; gap:12px; padding:10px 14px; flex-wrap:wrap; }
+  canvas { background:#181b21; border-radius:8px; max-width:100%; }
+  #side { flex:1; min-width:260px; }
+  #sum { font-size:13px; color:var(--dim); white-space:pre-wrap; }
+  #log { height:420px; overflow:auto; font:12px/1.35 Consolas, monospace; background:#181b21; border-radius:8px; padding:6px; color:#b9c0cc; }
+  #log .now { color:#fff; background:#2b3242; }
+</style>
+</head>
+<body>
+<header>
+  <b id="title">电梯回放</b>
+  <button id="play">▶ 播放</button>
+  <select id="speed"><option>1</option><option>2</option><option selected>5</option><option>10</option><option>20</option></select>倍速
+  <input id="seek" type="range" min="0" value="0">
+  <span id="clock">0 秒</span>
+</header>
+<div id="wrap">
+  <canvas id="cv" width="560" height="760"></canvas>
+  <div id="side"><div id="sum"></div><div id="log"></div></div>
+</div>
+<script>
+const DATA = /*__REPLAY__*/null;
+const F = 20, cv = document.getElementById('cv'), g = cv.getContext('2d');
+const frames = DATA ? DATA.frames : [];
+document.getElementById('title').textContent = '电梯回放 · ' + (DATA ? DATA.title : '（没有数据）');
+const seek = document.getElementById('seek'); seek.max = Math.max(0, frames.length - 1);
+const s = DATA ? DATA.summary : {};
+document.getElementById('sum').textContent = DATA ? `乘客 ${s.passengers}　送达 ${s.delivered}　送错 ${s.wrong_floor}　没送到 ${s.undelivered}\n平均等待 ${s.avg_wait} 秒　最长等待 ${s.max_wait} 秒　平均全程 ${s.avg_journey} 秒` + (s.crash ? `\n宕机：${s.crash}` : '') + (s.stalled ? '\n停摆' : '') : '';
+// 日志按秒建索引
+const logEl = document.getElementById('log'); const logLines = DATA ? DATA.log : []; const byT = {};
+logLines.forEach((l, i) => { const t = +l.split(' ')[0]; (byT[t] = byT[t] || []).push(i); });
+const COLW = 70, TOP = 30, FH = 35, X0 = 70, QX = X0 + 3 * COLW + 18;
+function fy(f) { return TOP + (F - f) * FH; }
+function draw(i) {
+  const fr = frames[i]; if (!fr) return;
+  const [t, cars, queues, lamps] = fr;
+  g.clearRect(0, 0, cv.width, cv.height);
+  // 楼层
+  for (let f = 1; f <= F; f++) {
+    const y = fy(f);
+    g.fillStyle = f === 20 ? '#3a3220' : (f % 2 ? '#1c1f26' : '#1f232b'); g.fillRect(0, y, cv.width, FH);
+    g.fillStyle = f === 20 ? '#ffcf3f' : '#8a91a0'; g.font = '13px system-ui'; g.fillText(f === 20 ? '20 老板' : (f === 1 ? '1 大堂' : f), 6, y + 22);
+  }
+  // 井道
+  for (let c = 0; c < 3; c++) { g.fillStyle = '#121419'; g.fillRect(X0 + c * COLW + 8, TOP, COLW - 16, F * FH); }
+  // 厅外灯
+  const lit = new Set(lamps.map(l => l[0] + l[1]));
+  for (let f = 1; f <= F; f++) {
+    const y = fy(f);
+    if (lit.has(f + 'UP')) { g.fillStyle = '#4fc38a'; g.beginPath(); g.moveTo(QX - 10, y + 15); g.lineTo(QX - 5, y + 8); g.lineTo(QX, y + 15); g.fill(); }
+    if (lit.has(f + 'DOWN')) { g.fillStyle = '#e8a33d'; g.beginPath(); g.moveTo(QX - 10, y + 20); g.lineTo(QX - 5, y + 27); g.lineTo(QX, y + 20); g.fill(); }
+  }
+  // 排队的人
+  for (const [f, up, dn, vip] of queues) {
+    const y = fy(f); let x = QX + 6; const n = up + dn;
+    for (let k = 0; k < Math.min(n, 26); k++) {
+      g.fillStyle = k < vip ? '#ffcf3f' : (k < vip + up - Math.min(vip, up) ? '#4fc38a' : '#e8a33d');
+      g.beginPath(); g.arc(x + 5, y + 12, 4, 0, 7); g.fill(); g.fillRect(x + 2, y + 17, 6, 12); x += 11;
+    }
+    if (n > 26) { g.fillStyle = '#ff5a5a'; g.fillText('+' + (n - 26), x + 2, y + 24); }
+    if (n >= 8) { g.fillStyle = 'rgba(255,90,90,' + Math.min(0.35, n / 60) + ')'; g.fillRect(QX, y, cv.width - QX, FH); }
+  }
+  // 轿厢
+  cars.forEach(([pos, door, n, disp, vip], c) => {
+    const x = X0 + c * COLW + 12, w = COLW - 24, y = fy(pos) + 3, h = FH - 6;
+    g.fillStyle = vip ? '#ffcf3f' : '#d8dde8'; g.fillRect(x, y, w, h);
+    g.fillStyle = '#20242c';
+    const open = door === 2 ? 0.8 : door === 1 ? 0.4 : 0; const gap = w * open / 2;
+    g.fillRect(x + 2, y + 2, w / 2 - 2 - gap, h - 4); g.fillRect(x + w / 2 + gap, y + 2, w / 2 - 2 - gap, h - 4);
+    g.fillStyle = vip ? '#5a4200' : '#14161b'; g.font = 'bold 12px system-ui'; g.fillText(n, x + w / 2 - 4, y + h / 2 + 4);
+    g.fillStyle = '#9fb3ff'; g.font = '12px system-ui'; g.fillText('ABC'[c], X0 + c * COLW + COLW / 2 - 4, 14);
+    g.fillStyle = /维修|满载|VIP/.test(disp) ? '#ffcf3f' : '#6ee7ff'; g.font = '11px system-ui';
+    g.fillText(disp, X0 + c * COLW + 4, TOP + F * FH + 18 + (c % 2) * 14);
+  });
+  document.getElementById('clock').textContent = t + ' 秒';
+  // 日志
+  const lo = Math.max(0, t - 6); let html = '';
+  for (let tt = lo; tt <= t; tt++) for (const k of (byT[tt] || [])) html += `<div class="${tt === t ? 'now' : ''}">${logLines[k].replace(/&/g, '&amp;').replace(/</g, '&lt;')}</div>`;
+  logEl.innerHTML = html; logEl.scrollTop = logEl.scrollHeight;
+}
+let cur = 0, playing = false, acc = 0, last = 0;
+function loop(ts) {
+  if (playing) { acc += (ts - last) / 1000 * +document.getElementById('speed').value; while (acc >= 1 && cur < frames.length - 1) { cur++; acc -= 1; } seek.value = cur; draw(cur); if (cur >= frames.length - 1) setPlay(false); }
+  last = ts; requestAnimationFrame(loop);
+}
+function setPlay(p) { playing = p; document.getElementById('play').textContent = p ? '⏸ 暂停' : '▶ 播放'; }
+document.getElementById('play').onclick = () => setPlay(!playing);
+seek.oninput = () => { cur = +seek.value; draw(cur); };
+draw(0); requestAnimationFrame(loop);
+</script>
+</body>
+</html>
