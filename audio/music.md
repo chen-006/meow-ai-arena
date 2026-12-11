@@ -69,7 +69,7 @@
 
 ## 第 14 集（电梯埋雷）
 
-这一集用了 1 首 CC BY 4.0 的曲子（必须署名）和 6 首 Mixkit 曲子。简介里的声明原文：
+这一集用了 1 首 CC BY 4.0 的曲子（必须署名）和 10 首 Mixkit 曲子。简介里的声明原文：
 
 ```text
 背景音乐：
@@ -80,6 +80,10 @@ http://creativecommons.org/licenses/by/4.0/
 其余背景音乐（Mixkit Stock Music Free License，mixkit.co/license）：
 - Funky Martian (1029) — Michael Ramir C.
 - Funkee Monkeee (1140) — Michael Ramir C.
+- Marcus (850) — Michael Ramir C.
+- Keep the Funk ON (1003) — Michael Ramir C.
+- Blue Funk (1054) — Michael Ramir C.
+- Gimme that Groove! (872) — Michael Ramir C.
 - Sounds Good (1077) — Michael Ramir C.
 - Greed (404) — Arulo
 - Playboi (452) — Arulo
@@ -88,9 +92,7 @@ http://creativecommons.org/licenses/by/4.0/
 音效：Mixkit Sound Effects Free License。
 ```
 
-<!-- 待补：第 14 集配乐还在调整，可能新增 Michael Ramir C. 的 Marcus (850)、Keep the Funk ON (1003)、Blue Funk (1054)、Gimme that Groove! (872)。发布前按最终简介核对本节的声明原文、曲目数和上表。 -->
-
-- 上半场以 Funky Martian、下半场以 Funkee Monkeee 为主曲；其余几首按段落挑。
+- 主体段落用 6 首放克曲（Funky Martian、Funkee Monkeee、Marcus、Keep the Funk ON、Blue Funk、Gimme that Groove!）整首或大段顺播、按段落轮换，换曲点放在段界或停顿处，约 1.5 秒交叉淡化；其余几首按段落挑。
 - "Local Forecast - Elevator" 来自 [incompetech.com](https://incompetech.com)，许可是 CC BY 4.0；同样不放文件，到原站下载。
 - 混音：人声处音乐压低 12 dB，整片 -14 LUFS。
 
