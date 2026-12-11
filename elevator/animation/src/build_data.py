@@ -85,7 +85,8 @@ def portrait(who, name, size=360):
 
 
 if __name__ == '__main__':
-    for m in sys.argv[1:] or [d for d in os.listdir(WORK) if d in WHO]:
+    # 不带参数时处理 ../work/ 里所有有画面配置的段；ds_boss 只跑了模拟、没有画面配置，要的话单独指定
+    for m in sys.argv[1:] or [d for d in os.listdir(WORK) if d in WHO and d != 'ds_boss']:
         d = os.path.join(WORK, m)
         out = {k: parse(os.path.join(d, f'{k}.log')) for k in ('clean', 'bug') if os.path.exists(os.path.join(d, f'{k}.log'))}
         out['img'] = {k: portrait(WHO[m], f) for k, f in FACES.items()}

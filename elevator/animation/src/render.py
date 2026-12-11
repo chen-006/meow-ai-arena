@@ -18,7 +18,7 @@ NAMES = {'step1': '阶跃雷1_满载锁报修', 'minimax3': 'MiniMax雷3_满载�
 
 ap = argparse.ArgumentParser()
 ap.add_argument('mines', nargs='+'); ap.add_argument('--stills'); ap.add_argument('--fps', type=int, default=60)
-ap.add_argument('--dir', default=str(OUT / 'work' / 'stills'))
+ap.add_argument('--dir', default=str(HERE.parent / 'work' / 'stills'))
 a = ap.parse_args()
 
 with sync_playwright() as pw:
