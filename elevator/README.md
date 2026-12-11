@@ -84,9 +84,10 @@ python tools/check.py      # 雷清单自检（审核同款）
 | [`results/`](results/README.md) | 结算单、结算数据、213 条逐条裁定、审核结果、匿名编号与评委分派 |
 | [`tournament/`](tournament/README.md) | 一条命令复现正式榜 |
 | [`analysis/`](analysis/README.md) | 脱敏分析稿（AI 整理，可能有误）和花费统计表 |
+| [`animation/`](animation/README.md) | 视频里的名雷动画（2D 电梯剖面）渲染器：跑模拟、出数据、逐帧出片 |
 | [`CONDITIONS.md`](CONDITIONS.md) | 比赛条件、赛制细节和全部中断、补跑、换人记录 |
 | [`MANIFEST.md`](MANIFEST.md) | 收录清单：放了什么、没放什么、为什么 |
 
 ## 署名
 
-整个仓库 MIT 许可（见仓库根目录 [`LICENSE`](../LICENSE)）。角色形象设计参考：小叶子XIYZ；美术和制作：喵了个猫了个咪了个猫。本集配乐清单见 [`audio/music.md`](../audio/music.md)，配音设置见 [`audio/tts.md`](../audio/tts.md)。
+整个仓库 MIT 许可（见仓库根目录 [`LICENSE`](../LICENSE)）。角色形象设计参考：小叶子XIYZ；美术和制作：喵了个猫了个咪了个猫。本集两套服装的立绘和表情差分在 [`art/outfits/elevator/`](../art/outfits/elevator/README.md)。本集配乐清单见 [`audio/music.md`](../audio/music.md)，配音设置见 [`audio/tts.md`](../audio/tts.md)。

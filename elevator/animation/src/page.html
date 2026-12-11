@@ -1,0 +1,403 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"NSC";src:local("Noto Sans SC"),local("Noto Sans SC Variable"),local("NotoSansSC-VF"),url("fonts/NotoSansSC-VF.ttf");font-weight:100 900;}
+html,body{margin:0;background:#0b1220;overflow:hidden}
+canvas{display:block}
+</style>
+<script>const MINE = new URLSearchParams(location.search).get('m') || 'step1';
+document.write(`<script src="data_${MINE}.js"><\/script><script src="scenes.js"><\/script><script src="scenes_extra.js"><\/script>`);</script>
+</head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// 名雷动画通用版：在 画面小样/src/page.html 基础上扩成 1～3 部梯、任意楼层窗口、按场景配置（scenes.js）
+const C = document.getElementById('c'), X = C.getContext('2d');
+const W = 1920, H = 1080, F = 'NSC';
+const SC = SCENES[MINE];
+const SOLO = !!SC.solo;
+const PY = 112, PH = 820, TOP = 64;
+const PANELS = SC.panels || (SOLO ? [{x: 40, w: 1840, key: SC.solo}] : [{x: 40, w: 900, key: 'clean'}, {x: 980, w: 900, key: 'bug'}]);
+const COL = {
+  bg0: '#0b1220', bg1: '#141d30', facade: '#232d40', room: '#f3eadb', room20: '#efe0c4', lobby: '#ede3d2', wains: '#e2d4bd',
+  slab: '#3a4456', shaft: '#161e2c', rail: '#3b4759', car: '#c7d0dc', door: '#9fb0c4',
+  ok: '#22c55e', bad: '#ef4444', badDark: '#b91c1c', ink: '#111827', muted: '#94a3b8', amber: '#fbbf24', dest: '#38bdf8', vip: '#f59e0b'
+};
+const SHIRTS = ['#6366f1', '#14b8a6', '#ec4899', '#f97316', '#84cc16', '#06b6d4', '#a855f7', '#e11d48', '#0ea5e9', '#65a30d', '#d946ef', '#f59e0b'];
+const HAIRS = ['#2b2118', '#5b3a1e', '#111111', '#3f2a14', '#1f1b16', '#6b4423'];
+const IMG = {};
+for (const k of ['shock', 'awk']) { IMG[k] = new Image(); IMG[k].src = DATA.img[k]; }
+
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ss = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const lerp = (a, b, t) => a + (b - a) * t;
+const outBack = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function hash(s) { let h = 7; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
+
+// ---------- 时间：视频秒 v ↔ 模拟秒 s ----------
+const WARP = SC.warp;
+function simT(v) {
+  if (v <= WARP[0][0]) return WARP[0][1];
+  for (let i = 1; i < WARP.length; i++) {
+    const [v0, s0] = WARP[i - 1], [v1, s1] = WARP[i];
+    if (v1 === v0) continue;
+    if (v <= v1) return s0 + (s1 - s0) * (v - v0) / (v1 - v0);
+  }
+  return WARP[WARP.length - 1][1];
+}
+function vOf(s) {
+  for (let i = 1; i < WARP.length; i++) {
+    const [v0, s0] = WARP[i - 1], [v1, s1] = WARP[i];
+    if (s <= s1 && s1 > s0) return v0 + (v1 - v0) * clamp((s - s0) / (s1 - s0));
+  }
+  return 1e9;
+}
+function speedAt(v) {
+  for (let i = 1; i < WARP.length; i++) { const [v0, s0] = WARP[i - 1], [v1, s1] = WARP[i]; if (v1 > v0 && v < v1) return (s1 - s0) / (v1 - v0); }
+  return 0;
+}
+
+// ---------- 由日志推状态 ----------
+window.carPosOf = (c, s) => carPos(c, s);
+function carPos(c, s) {
+  const k = c.keys;
+  if (s <= k[0][0]) return k[0][1];
+  for (let i = 1; i < k.length; i++) if (s <= k[i][0]) {
+    const [t0, f0] = k[i - 1], [t1, f1] = k[i];
+    return t1 === t0 ? f1 : lerp(f0, f1, (s - t0) / (t1 - t0));
+  }
+  return k[k.length - 1][1];
+}
+function doorFrac(c, s) {
+  for (const d of c.doors) {
+    const end = d.closed != null ? d.closed : (d.close != null ? d.close + 2 : 1e9);
+    if (s >= d.stop && s <= end) {
+      const o = ss((s - d.stop) / Math.max(0.5, (d.open != null ? d.open : d.stop + 2) - d.stop));
+      const cl = d.close != null ? ss((s - d.close) / Math.max(0.5, end - d.close)) : 0;
+      return d.open == null && d.close == null ? 0 : Math.min(o, 1 - cl);
+    }
+  }
+  return 0;
+}
+const lastOn = (evs, s) => { let on = false; for (const e of evs) if (e[0] <= s) on = e[1]; return on; };
+const inMaint = (c, s) => lastOn(c.maint, s);
+function lampOn(d, f, dir, s) { let on = false; for (const l of d.lamps) if (l[0] <= s && l[1] === f && l[2] === dir) on = l[3]; return on; }
+function riders(d, car, s) { return d.pax.filter(p => p.car === car && p.board != null && p.board <= s && (p.alight == null || p.alight > s)); }
+function dispAt(c, s) { let m = ''; for (const e of c.disp || []) if (e[0] <= s) m = e[1]; return m; }
+function modeAt(d, s) { let m = null; for (const e of d.modes) if (e[0] <= s) m = e[1]; return m; }
+
+// ---------- 画小零件 ----------
+function rr(x, y, w, h, r) { X.beginPath(); X.roundRect(x, y, w, h, r); }
+function txt(s, x, y, size, color, w = 900, align = 'left', base = 'alphabetic') {
+  X.font = `${w} ${size}px ${F}`; X.fillStyle = color; X.textAlign = align; X.textBaseline = base; X.fillText(s, x, y);
+}
+function pill(s, x, y, size, bg, fg, padX = 18, padY = 10, align = 'left') {
+  X.font = `900 ${size}px ${F}`;
+  const w = X.measureText(s).width + padX * 2, h = size + padY * 2;
+  const x0 = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
+  rr(x0, y, w, h, h / 2); X.fillStyle = bg; X.fill();
+  txt(s, x0 + padX, y + padY + size * 0.86, size, fg);
+  return w;
+}
+function qmark(x, y, k, q) {
+  const kk = outBack(q) * k;
+  X.save(); X.translate(x, y); X.scale(kk, kk); X.rotate(Math.sin(q * 9) * 0.12);
+  X.beginPath(); X.arc(0, 0, 26, 0, 7); X.fillStyle = '#fff'; X.fill();
+  X.lineWidth = 4; X.strokeStyle = COL.bad; X.stroke();
+  txt('?', 0, 13, 40, COL.bad, 900, 'center'); X.restore();
+}
+
+function drawPassenger(p, x, y, k, o) {   // y = 脚底，k = 缩放
+  const idx = hash(p.id);
+  const bob = o.walk ? Math.abs(Math.sin(o.walk * Math.PI * 2)) * 4 * k : 0;
+  X.save(); X.globalAlpha = o.alpha == null ? 1 : o.alpha;
+  X.translate(x, y - bob); X.scale(k, k);
+  if (o.shake) X.translate(Math.sin(o.shake * 60) * 3 * (1 - clamp(o.shakeDecay || 0)), 0);
+  const big = p.w >= 100 ? 1.18 : 1;
+  X.fillStyle = '#334155'; rr(-13 * big, -30, 11 * big, 30, 4); X.fill(); rr(2 * big, -30, 11 * big, 30, 4); X.fill();
+  X.fillStyle = p.vip ? '#1f2937' : SHIRTS[idx % SHIRTS.length]; rr(-20 * big, -74, 40 * big, 50, 12); X.fill();
+  if (p.vip) { X.fillStyle = '#fbbf24'; X.beginPath(); X.moveTo(-3, -72); X.lineTo(3, -72); X.lineTo(4, -44); X.lineTo(0, -38); X.lineTo(-4, -44); X.fill(); }
+  else { X.fillStyle = 'rgba(255,255,255,.18)'; rr(-20 * big, -74, 14, 50, 10); X.fill(); }
+  X.fillStyle = '#f5d0b0'; X.beginPath(); X.arc(0, -90, 17, 0, Math.PI * 2); X.fill();
+  X.fillStyle = HAIRS[(idx >> 3) % HAIRS.length]; X.beginPath(); X.arc(0, -94, 17.5, Math.PI * 1.05, Math.PI * 1.95); X.fill();
+  X.fillStyle = '#1f2937'; X.beginPath(); X.arc(-6, -89, 2.2, 0, 7); X.arc(6, -89, 2.2, 0, 7); X.fill();
+  if (p.vip && SC.crown) {   // 金色皇冠
+    X.save(); X.shadowColor = '#fde047'; X.shadowBlur = 18; X.fillStyle = (SC.badgeCol || {})[p.id] || '#facc15';
+    X.beginPath(); X.moveTo(-17, -106); X.lineTo(-19, -128); X.lineTo(-9, -116); X.lineTo(0, -134); X.lineTo(9, -116); X.lineTo(19, -128); X.lineTo(17, -106); X.closePath(); X.fill();
+    X.shadowBlur = 0; X.lineWidth = 2.5; X.strokeStyle = '#a16207'; X.stroke(); X.restore();
+  }
+  X.restore();
+  if (o.noBadge) return;
+  // 徽章：字号不随人缩得太小
+  const fs = Math.max(19, 24 * k), bh = fs + 10;
+  const bad = o.state === 'bad', good = o.state === 'good';
+  const nm = (SC.labels || {})[p.id];
+  const bc = bad ? COL.bad : good ? COL.ok : (SC.badgeCol || {})[p.id] || (p.vip ? COL.vip : COL.dest);
+  const label = good ? `✓ ${nm ? nm + ' ' : ''}${p.dst}` : p.vip && !o.inCar ? `${nm || '老板'} 去${p.dst}` : o.inCar ? (nm || `${p.dst}`) : `${nm ? nm + ' ' : ''}去${p.dst}`;
+  X.save(); X.globalAlpha = o.alpha == null ? 1 : o.alpha;
+  X.font = `900 ${fs}px ${F}`;
+  const bw = X.measureText(label).width + 16, by = y - bob - (p.vip && SC.crown ? 136 : 112) * k - bh - 6 - (o.lift || 0) * (bh + 6);
+  rr(x - bw / 2, by, bw, bh, 9); X.fillStyle = bc; X.fill();
+  X.beginPath(); X.moveTo(x - 6, by + bh); X.lineTo(x + 6, by + bh); X.lineTo(x, by + bh + 6); X.fill();
+  txt(label, x, by + bh / 2 + fs * 0.36, fs, bad || good || p.vip ? '#fff' : '#0b1220', 900, 'center');
+  if (o.timer != null) {
+    const t = o.timer, tc = t >= 60 ? COL.bad : t >= 30 ? '#d97706' : '#334155', tf = Math.max(22, 26 * k);
+    pill(`等了 ${t} 秒`, x, by - tf - 18, tf, tc, '#fff', 10, 5, 'center');
+  }
+  if (o.q > 0) qmark(x + bw / 2 + 14, by - 4, Math.max(0.6, k), o.q);
+  X.restore();
+}
+
+function drawSign(x, y, f, h) {
+  const fs = Math.max(22, h * 0.74);
+  const label = String(f), sub = f === 1 ? '楼 大堂' : f === 20 ? '楼 老板层' : '楼';
+  X.font = `900 ${fs}px ${F}`; const w1 = X.measureText(label).width;
+  X.font = `800 ${fs * 0.5}px ${F}`; const w2 = X.measureText(sub).width;
+  const w = w1 + w2 + 26;
+  rr(x - w, y, w, h, 10); X.fillStyle = '#1e293b'; X.fill();
+  txt(label, x - w + 10, y + h * 0.5 + fs * 0.36, fs, '#fff');
+  txt(sub, x - w + 14 + w1, y + h * 0.5 + fs * 0.3, fs * 0.5, '#cbd5e1', 800);
+}
+
+// ---------- 一块面板 ----------
+function geom(P, s) {   // SC.view 可以是函数（跟拍镜头）：view(模拟秒, 该面板数据) → [lo, hi]
+  const [lo, hi] = typeof SC.view === 'function' ? SC.view(s, DATA[P.key]) : SC.view, n = SC.cars.length;
+  const FH = (PH - TOP) / (hi - lo);
+  const k = SC.k || clamp(FH / 200, 0.34, 1.1);
+  const sw = SC.shaftW || (SOLO ? 250 : (n === 1 ? 280 : n === 2 ? 210 : 150));
+  const shX0 = P.x + 30, lobX = shX0 + n * sw;
+  const Y = f => PY + TOP + (hi - f) * FH;
+  const SL = Math.max(6, 16 * FH / 200);
+  return {lo, hi, FH, k, sw, shX0, lobX, Y, SL, x0: P.x, PW: P.w, n};
+}
+
+function drawPanel(P, v) {
+  const d = DATA[P.key], s = simT(v), g = geom(P, s), bugSide = P.key === 'bug';
+  const {lo, hi, FH, k, sw, shX0, lobX, Y, SL, x0, PW} = g;
+  X.save(); rr(x0, PY, PW, PH, 26); X.clip();
+  X.fillStyle = COL.facade; X.fillRect(x0, PY, PW, PH);
+  // 楼层房间
+  for (let f = Math.floor(lo); f <= Math.ceil(hi); f++) {
+    if (f < 1 || f > 20) continue;
+    const top = Y(f + 1) + SL, bot = Y(f);
+    X.fillStyle = f === 1 ? COL.lobby : f === 20 ? COL.room20 : COL.room; X.fillRect(lobX, top, x0 + PW - lobX, bot - top);
+    X.fillStyle = COL.wains; X.fillRect(lobX, bot - FH * 0.22, x0 + PW - lobX, FH * 0.22);
+    X.fillStyle = COL.slab; X.fillRect(x0, bot, PW, SL);
+    const sh = Math.max(SC.signMin || 32, Math.min(64, FH * 0.24));
+    drawSign(x0 + PW - 14, top + Math.max(SC.signMin ? 3 : 6, FH * 0.05), f, sh);
+    if (SC.btnFloors && !SC.btnFloors.includes(f)) continue;
+    // 厅外按钮（每层一块）
+    const bx = lobX + 14, bh = Math.max(40, FH * 0.3), by = bot - FH * 0.52 - bh / 2, bw = bh * 0.55;
+    rr(bx, by, bw, bh, 6); X.fillStyle = '#334155'; X.fill();
+    for (const [dir, yy, sgn] of [['UP', by + bh * 0.3, -1], ['DOWN', by + bh * 0.7, 1]]) {
+      if (f === 20 && dir === 'UP' || f === 1 && dir === 'DOWN') continue;
+      const on = lampOn(d, f, dir, s), r = bw * 0.3;
+      X.beginPath(); X.moveTo(bx + bw / 2, yy + sgn * r); X.lineTo(bx + bw / 2 - r, yy - sgn * r * 0.7); X.lineTo(bx + bw / 2 + r, yy - sgn * r * 0.7); X.closePath();
+      X.fillStyle = on ? COL.amber : '#64748b'; X.fill();
+      if (on) { X.save(); X.shadowColor = COL.amber; X.shadowBlur = 14; X.fill(); X.restore(); }
+    }
+    // 按钮被按（含重按）的脉冲
+    for (const c of d.calls) if (c[1] === f) {
+      const dv = v - vOf(c[0]);
+      if (dv >= 0 && dv < 0.7) {
+        X.save(); X.globalAlpha = 1 - dv / 0.7; X.lineWidth = 4; X.strokeStyle = COL.amber;
+        X.beginPath(); X.arc(bx + bw / 2, by + bh / 2, bh * 0.4 + dv * 60, 0, 7); X.stroke(); X.restore();
+      }
+    }
+  }
+  // 井道 + 车厢
+  const carGeo = {};
+  SC.cars.forEach((name, i) => {
+    const c = d.cars[name], sx = shX0 + i * sw;
+    X.fillStyle = COL.shaft; X.fillRect(sx, PY, sw, PH);
+    X.fillStyle = COL.rail; X.fillRect(sx + 8, PY, 5, PH); X.fillRect(sx + sw - 13, PY, 5, PH);
+    for (let f = Math.floor(lo); f <= Math.ceil(hi) + 1; f++) { X.fillStyle = COL.slab; X.fillRect(sx, Y(f), 8, SL); X.fillRect(sx + sw - 8, Y(f), 8, SL); }
+    X.fillStyle = '#0b1220'; X.fillRect(sx + sw - 3, PY, 6, PH);
+    const pos = carPos(c, s), cb = Y(pos), ch = FH * (SC.carH || 0.84), ct = cb - ch, cx = sx + 18, cw = sw - 36;
+    carGeo[name] = {cx, cw, cb, ct, ch, pos, sx};
+    const maint = inMaint(c, s), crashed = d.crash && s >= d.crash[0];
+    X.strokeStyle = '#64748b'; X.lineWidth = 3; X.beginPath(); X.moveTo(cx + cw * 0.35, PY); X.lineTo(cx + cw * 0.35, ct); X.moveTo(cx + cw * 0.65, PY); X.lineTo(cx + cw * 0.65, ct); X.stroke();
+    rr(cx - 6, ct - 8, cw + 12, ch + 8, 12); X.fillStyle = crashed ? '#7f1d1d' : COL.car; X.fill();
+    const gr = X.createLinearGradient(0, ct, 0, cb); gr.addColorStop(0, crashed ? '#fecaca' : '#fffaf0'); gr.addColorStop(1, crashed ? '#f87171' : '#f3e3c2');
+    X.fillStyle = gr; X.fillRect(cx + 5, ct + 3, cw - 10, ch - 4);
+    // 车顶显示屏
+    const fl = Math.round(pos);
+    const nextK = c.keys.find(kk => kk[0] > s);
+    const moving = nextK && Math.abs(nextK[1] - pos) > 0.02 && Math.abs(pos - fl) > 0.02;
+    const dir = moving ? (nextK[1] < pos ? '▼' : '▲') : '';
+    const dsW = Math.max(84, 90 * Math.min(1, k + 0.2)), dsH = Math.max(30, 34 * Math.min(1, k + 0.2));
+    rr(cx + 6, ct - dsH - 12, dsW, dsH, 7); X.fillStyle = '#0f172a'; X.fill();
+    txt(crashed ? 'ERR' : `${name} ${dir}${fl}`, cx + 6 + dsW / 2, ct - 12 - dsH * 0.24, dsH * 0.66, crashed ? COL.bad : COL.amber, 900, 'center');
+    if (maint && !crashed) pill('报修', cx + dsW + 12, ct - dsH - 12, Math.max(18, dsH * 0.56), COL.bad, '#fff', 9, (dsH - Math.max(18, dsH * 0.56)) / 2);
+    // 载重条（车里人多时）
+    const rd = riders(d, name, s), kg = rd.reduce((a, p) => a + p.w, 0);
+    if (SC.loadChip && rd.length) {
+      const full = kg >= 900;
+      pill(`${rd.length} 人 · ${kg} kg`, cx + cw / 2, ct - dsH - 14 - Math.max(18, 22 * k) - 16, Math.max(18, 22 * k), full ? COL.badDark : '#334155', '#fff', 10, 6, 'center');
+    }
+    // 车厢在窗口外：在井道边上标出它在哪
+    if (pos < lo - 0.15 || pos + 0.84 > hi + 0.6) {
+      const below = pos < lo; const yy = below ? PY + PH - 46 : PY + TOP + 6;
+      pill(`${name} 梯 · ${fl} 楼 ${below ? '↓' : '↑'}${maint ? ' 报修' : ''}`, sx + sw / 2, yy, 20, 'rgba(15,23,42,.9)', maint ? '#fca5a5' : '#e2e8f0', 10, 6, 'center');
+    }
+  });
+  // 乘客
+  const maxOcc = {}; for (const name of SC.cars) maxOcc[name] = Math.max(1, ...d.pax.filter(p => p.car === name).map(p => p.slot + 1));
+  const lobbyW = x0 + PW - lobX;
+  const maxQ = Math.max(1, ...d.pax.filter(p => p.src >= lo - 0.5 && p.src <= hi).map(p => p.q + 1));
+  const qs = SC.qs || Math.min(74 * k, (lobbyW - 140 * k - 60) / Math.max(1, maxQ));
+  const front = [];
+  for (const p of d.pax) {
+    if (s < p.t - 0.01 || !SC.cars.includes(p.car || SC.cars[0]) && p.car) continue;
+    const appear = clamp((v - vOf(p.t)) / 0.35);
+    const qx = lobX + 54 + 50 * k + p.q * qs;
+    let px, py, walk = 0, state = 'n', q = 0, shake = 0, shakeDecay = 0, inCar = false, alpha = appear, noBadge = false, timer = null;
+    const cg = p.car ? carGeo[p.car] : null;
+    const m = p.car ? maxOcc[p.car] : 1;
+    const spacing = m <= 1 ? 0 : Math.min(60 * k, (cg.cw - 46 * k) / (m - 1));
+    const inX = cg ? cg.cx + cg.cw / 2 + (p.slot - (m - 1) / 2) * spacing : 0;
+    if (p.board == null || s < p.board - 1.2) {
+      px = qx; py = Y(p.src);
+      if ((SC.timers || []).includes(p.id) || SC.timers === 'all') timer = Math.max(0, Math.floor(s - p.t));
+    } else if (s < p.board) { const kk = ss((s - (p.board - 1.2)) / 1.2); px = lerp(qx, inX, kk); py = Y(p.src); walk = s; inCar = kk > 0.6; }
+    else if (p.alight == null || s < p.alight - 0.9) {
+      px = inX; py = cg.cb; inCar = true; noBadge = !(SC.badgeInCar && m <= 3);
+    } else {
+      const leave = SC.fadeOk != null && p.ok;
+      const outX = leave ? x0 + PW - 40 : x0 + PW - 90 - 60 * k - p.as * Math.max(44, 62 * k);
+      const kk = leave ? ss((v - vOf(p.alight - 0.9)) / SC.fadeOk) : ss((s - (p.alight - 0.9)) / 1.3);
+      px = lerp(inX, outX, kk); py = Y(p.af); walk = kk < 1 ? (leave ? v * 2 : s) : 0;
+      const after = s - (p.alight + 0.35);
+      if (leave) alpha = Math.min(alpha, 1 - clamp((kk - 0.6) / 0.4));
+      if (after > 0) {
+        if (p.ok) { state = 'good'; }
+        else { state = 'bad'; q = clamp(after / 0.6); shake = after; shakeDecay = after / 1.2; }
+      }
+    }
+    if (alpha <= 0) continue;
+    const o = {walk, state, q, shake, shakeDecay, inCar, alpha, noBadge, timer, lift: !inCar && px === qx && qs < 64 && p.q % 2 ? 1 : 0};
+    const pk = inCar && m > 4 ? k * 0.92 : k;
+    if (cg && px > cg.cx + cg.cw - 10) front.push([p, px, py, pk, o]); else drawPassenger(p, px, py, pk, o);
+  }
+  // 门（半透明，左右滑开）
+  SC.cars.forEach(name => {
+    const c = d.cars[name], g2 = carGeo[name], o = doorFrac(c, s);
+    const dw = (g2.cw / 2 - 5) * (1 - o) + 4;
+    X.save(); X.globalAlpha = 0.55; X.fillStyle = COL.door;
+    X.fillRect(g2.cx + 5, g2.ct + 3, dw, g2.ch - 4); X.fillRect(g2.cx + g2.cw - 5 - dw, g2.ct + 3, dw, g2.ch - 4); X.restore();
+    X.fillStyle = '#7b8ca3'; X.fillRect(g2.cx + 5 + dw - 3, g2.ct + 3, 3, g2.ch - 4); X.fillRect(g2.cx + g2.cw - 5 - dw, g2.ct + 3, 3, g2.ch - 4);
+  });
+  for (const a of front) drawPassenger(...a);
+  // 场景标注：模式牌
+  const mode = modeAt(d, s);
+  if (mode && SC.showMode) pill(mode === 'UPPEAK' ? '早高峰模式' : '平时模式', x0 + PW - 22, PY + 16, 26, mode === 'UPPEAK' ? '#7c3aed' : '#334155', '#fff', 14, 7, 'right');
+  // 车厢大问号
+  for (const cm of SC.carMarks || []) if ((cm.side || 'bug') === P.key && v >= cm.v0 && v < (cm.v1 || 1e9)) {
+    const g2 = carGeo[cm.car]; qmark(g2.cx + g2.cw - 4, g2.ct - 10, Math.max(0.8, k * 1.3), clamp((v - cm.v0) / 0.5));
+  }
+  // 标注气泡
+  for (const co of SC.callouts || []) {
+    if (co.side !== 'both' && co.side !== P.key) continue;
+    if (v < co.v0 || v >= co.v1) continue;
+    const a = clamp((v - co.v0) / 0.25) * (1 - clamp((v - co.v1 + 0.3) / 0.3)), sc = 0.8 + 0.2 * outBack(clamp((v - co.v0) / 0.35));
+    const cx = co.car ? carGeo[co.car].cx + carGeo[co.car].cw / 2 + (co.dx || 0) : x0 + co.x * PW;
+    const fs = co.size || 28, lines = co.text.split('\n');
+    X.font = `900 ${fs}px ${F}`;
+    const w = Math.max(...lines.map(l => X.measureText(l).width)) + 34, h = lines.length * fs * 1.3 + 18;
+    let cy = co.f != null ? Y(co.f) : (co.car ? carGeo[co.car].ct - 58 - (SC.loadChip ? 44 : 0) : PY + 100);
+    if (co.car && co.f == null && cy - h < PY + TOP + 10) cy = carGeo[co.car].cb + h + 24;   // 车在顶上：标注挪到车下面
+    X.save(); X.globalAlpha = a; X.translate(cx, cy); X.scale(sc, sc);
+    const ax = co.align === 'left' ? 0 : co.align === 'right' ? -w : -w / 2;
+    X.shadowColor = 'rgba(0,0,0,.4)'; X.shadowBlur = 14; X.shadowOffsetY = 4;
+    rr(ax, -h, w, h, 16); X.fillStyle = co.color || (P.key === 'bug' ? COL.bad : '#15803d'); X.fill(); X.shadowColor = 'transparent';
+    lines.forEach((l, i) => txt(l, ax + 17, -h + 9 + fs * 1.05 + i * fs * 1.3, fs, '#fff'));
+    X.restore();
+  }
+  if (SC.custom) SC.custom({X, P, v, s, d, g, carGeo, txt, pill, rr, COL, clamp, outBack, dispAt, vOf});
+  // 横幅（面板底部）
+  const bannerY = PY + PH - 112;
+  const bwid = Math.min(PW - 48, bugSide && !SOLO ? 1588 - (x0 + 24) : SOLO ? 1530 : PW - 48), bxc = x0 + 24 + bwid / 2;
+  let ban = null; for (const b of (SC.banners || {})[P.key] || []) if (v >= b[0]) ban = b;
+  if (ban) {
+    const a = outBack(clamp((v - ban[0]) / 0.4));
+    X.save(); X.translate(bxc, bannerY + 48); X.scale(a, a);
+    let fs = ban[3] || 40; X.font = `900 ${fs}px ${F}`;
+    while (fs > 24 && X.measureText(ban[1]).width > bwid - 40) { fs -= 1; X.font = `900 ${fs}px ${F}`; }
+    rr(-bwid / 2, -48, bwid, 96, 18); X.fillStyle = ban[2] || (bugSide ? COL.bad : '#16a34a'); X.fill();
+    txt(ban[1], 0, fs * 0.36, fs, '#fff', 900, 'center');
+    X.restore();
+  }
+  // 宕机：整块面板发红 + 报错
+  if (d.crash && s >= d.crash[0] - 0.001) {
+    const cv = v - vOf(d.crash[0]);
+    X.save(); X.globalAlpha = 0.25 + 0.15 * (cv < 1 ? (Math.sin(cv * 30) > 0 ? 1 : 0) : 0.5); X.fillStyle = COL.bad; X.fillRect(x0, PY, PW, PH); X.restore();
+  }
+  X.restore();
+  // 面板标签 + 边框
+  if (!SOLO) pill((SC.panelLabels || {})[P.key] || (bugSide ? '原版（有雷）' : '拆掉雷之后'), x0 + 22, PY + 16, 30, bugSide ? COL.badDark : '#15803d', '#fff', 18, 8);
+  let bc = 'rgba(148,163,184,.35)', bw = 3;
+  const fv = SC.flash;
+  if (bugSide && fv != null && v > fv) { const kk = v - fv; bc = `rgba(239,68,68,${kk < 1.2 ? (Math.sin(kk * Math.PI * 5) > 0 ? 1 : 0.35) : 1})`; bw = kk < 1.2 ? 12 : 7; }
+  if (!bugSide && SC.okAt != null && v > SC.okAt) { bc = COL.ok; bw = 7; }
+  X.lineWidth = bw; X.strokeStyle = bc; rr(x0, PY, PW, PH, 26); X.stroke();
+  if (bugSide && fv != null && v > fv && v < fv + 1.2) {
+    X.save(); X.globalAlpha = 0.16 * Math.max(0, Math.sin((v - fv) * Math.PI * 5)); X.fillStyle = COL.bad; rr(x0, PY, PW, PH, 26); X.fill(); X.restore();
+  }
+}
+
+function drawFrame(v) {
+  const g = X.createLinearGradient(0, 0, 0, H); g.addColorStop(0, COL.bg1); g.addColorStop(1, COL.bg0);
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+  // 标题栏：选手 · 雷号「简称」 押注额
+  X.font = `900 48px ${F}`; const w1 = X.measureText(SC.title).width;
+  txt(SC.title, 44, 76, 48, '#fff');
+  X.font = `900 42px ${F}`; const w2 = X.measureText(`「${SC.nick}」`).width;
+  txt(`「${SC.nick}」`, 44 + w1 + 8, 76, 42, COL.amber);
+  if (SC.bet) pill(`押 ${SC.bet} 元`, 44 + w1 + w2 + 26, 38, 26, '#7c2d12', '#fed7aa', 14, 7);
+  const s = simT(v);
+  txt(SC.subtitle || '同一段场景 跑两遍', W - 44, 58, 28, '#cbd5e1', 700, 'right');
+  const sp = speedAt(v);
+  X.font = `600 24px ${F}`; const tw = X.measureText(`模拟时间 第 ${Math.floor(s)} 秒`).width;
+  txt(`模拟时间 第 ${Math.floor(s)} 秒`, W - 44, 92, 24, COL.muted, 600, 'right');
+  if (sp >= 1.8) pill(`快进 ×${Math.round(sp)}`, W - 44 - tw - 14, 68, 20, '#334155', '#e2e8f0', 10, 4, 'right');
+  else if (sp > 0 && sp <= 0.8) pill('慢放', W - 44 - tw - 14, 68, 20, '#334155', '#e2e8f0', 10, 4, 'right');
+  for (const P of PANELS) drawPanel(P, v);
+  // 图例
+  let lx = 48; const ly = 960;
+  for (const it of SC.legend || []) {
+    const cw = pill(it[0], lx, ly, 22, it[1], it[2] || '#0b1220', 12, 6);
+    X.font = `700 24px ${F}`; const tw2 = X.measureText(it[3]).width;
+    txt(it[3], lx + cw + 10, ly + 27, 24, '#cbd5e1', 700); lx += cw + tw2 + 40;
+  }
+  // 作者表情差分
+  const pin = SC.persona;
+  if (pin && v > pin.in) {
+    const kk = ss((v - pin.in) / 0.45), img = pin.awk != null && v > pin.awk ? IMG.awk : IMG.shock;
+    const sz = pin.size || 270, ix = pin.x || 1606, iy = (pin.y || 772) + (1 - kk) * 120;
+    X.save(); X.globalAlpha = kk;
+    rr(ix, iy, sz, sz, 24); X.fillStyle = '#1e293b'; X.fill(); X.save(); X.clip();
+    X.drawImage(img, 0, 0, img.width, img.height, ix, iy, sz, sz); X.restore();
+    X.lineWidth = 6; X.strokeStyle = img === IMG.awk ? '#f8fafc' : COL.bad; rr(ix, iy, sz, sz, 24); X.stroke();
+    pill(pin.tag || `${SC.name} · 埋雷的人`, ix + sz / 2, iy + sz - 20, 24, 'rgba(15,23,42,.88)', '#fff', 14, 7, 'center');
+    X.restore();
+  }
+  // 面板外的横幅（窄面板时用），支持换行
+  const EB = SC.extBanners;
+  if (EB) { let ban = null; for (const b of EB.items) if (v >= b[0]) ban = b;
+    if (ban) { const a = outBack(clamp((v - ban[0]) / 0.4)); X.save(); X.translate(EB.x + EB.w / 2, EB.y + 48); X.scale(a, a);
+      let fs = ban[3] || 40; X.font = `900 ${fs}px ${F}`; const ls = ban[1].split('\n');
+      while (fs > 24 && Math.max(...ls.map(l => X.measureText(l).width)) > EB.w - 40) { fs -= 1; X.font = `900 ${fs}px ${F}`; }
+      const hh = Math.max(96, ls.length * fs * 1.3 + 30);
+      rr(-EB.w / 2, -48, EB.w, hh, 18); X.fillStyle = ban[2] || COL.bad; X.fill();
+      ls.forEach((l, i) => txt(l, 0, -48 + hh / 2 + fs * 0.36 + (i - (ls.length - 1) / 2) * fs * 1.3, fs, '#fff', 900, 'center'));
+      X.restore(); } }
+  // 跳切过场卡
+  for (const cu of SC.cuts || []) { const dv = Math.abs(v - cu.v), half = cu.half || 0.45;
+    if (dv < half) { X.save(); X.globalAlpha = Math.min(1, 1.6 * (1 - dv / half)); X.fillStyle = '#0b1220'; X.fillRect(0, 0, W, H);
+      txt(cu.text, W / 2, H / 2 + 22, 64, '#fff', 900, 'center'); X.restore(); } }
+  if (SC.overlay) SC.overlay({X, v, s, txt, pill, rr, COL, clamp, outBack, ss, W, H, F, DATA, carPos, dispAt, vOf, lerp});
+}
+window.drawFrame = drawFrame;
+window.ready = (async () => { await document.fonts.load(`900 40px ${F}`); await document.fonts.load(`600 40px ${F}`); await document.fonts.load(`700 40px ${F}`);
+  await Promise.all(Object.values(IMG).map(i => i.decode())); drawFrame(0); return true; })();
+</script>
+</body></html>

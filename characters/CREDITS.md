@@ -30,3 +30,18 @@ Model and company names in character names belong to their owners and only indic
 | `fable`、`opus`、`gemini`、`deepseek`、`kimi`、`glm`、`grok`、`qwen`、`mimo` | `art/v2/portraits/` 里的同名立绘（正式形象 v2 / v2 art） |
 | `gemini_s` | `art/v2/portraits_small/Gemini_小.png` |
 | `doubao` | 节目组另做，不对应仓库里的立绘 / made by the show, no matching illustration in the repo |
+
+## 第 14 集的两套服装 / Episode 14 outfits（[art/outfits/elevator/](../art/outfits/elevator/README.md)）
+
+署名同上。Credit as above.
+
+8 位角色的"格子衫老员工""西装新人"两套立绘和表情差分，是节目组在各自原形象上换的服装；第 14 集的名雷动画（[elevator/animation/](../elevator/animation/README.md)）用的是其中的格子衫差分。
+Two outfits ("plaid-shirt veteran", "suit newcomer") with expression sheets for 8 characters, made by the show on top of each character's existing design; the episode-14 bug animations ([elevator/animation/](../elevator/animation/README.md)) use the plaid-shirt expressions.
+
+| 角色 / Character | 照哪套形象改的 / Based on |
+|---|---|
+| `Opus`、`Gemini`、`DeepSeek`、`Kimi` | `art/v2/portraits/` 里的同名立绘（正式形象 v2 / v2 art） |
+| `Astra` | `art/portraits/GPT_大_Astra.png`（第 10 集那一套 / the episode-10 set） |
+| `MiniMax` | 节目组按正式形象 v2 的体系新设计 / designed by the show following the v2 design system |
+| `阶跃` | 第 7 集《光轮对战》里用的阶跃形象 / the Step character used in episode 7 |
+| `豆包` | 豆包的官方形象 / Doubao's official character |

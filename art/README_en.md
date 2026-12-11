@@ -107,3 +107,7 @@ The scripts read and write under the current directory; output folders can be ch
 ## v2 character art (episode 11 on)
 
 From episode 11 (*Boomerang Brawl*) on, ten characters (all except GPT's Astra and Sol, and Doubao) use the redesigned "v2" art: portraits, small versions, expression sheets and prompts are in [v2/](v2/README.md) (documentation in Chinese). The episode-10 set in this folder is unchanged.
+
+## Episode 14 outfits
+
+Two outfits ("plaid-shirt veteran" and "suit newcomer") with portraits and expression sheets for the 8 characters of episode 14 (*Elevator Minefield*) are in [outfits/elevator/](outfits/elevator/README.md) (documentation in Chinese).
