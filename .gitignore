@@ -104,3 +104,5 @@ elevator/engine/*.html
 !elevator/engine/viewer.html
 elevator/engine/*.json
 elevator/engine/*.log
+# 第 14 集选手包的自检工具是比赛材料，不是放编译器的 tools/
+!elevator/workspace/_共用/tools/
