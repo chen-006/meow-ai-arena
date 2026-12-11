@@ -1,0 +1,3 @@
+# 作品2 dispatcher.py:94-99 残留 import sys + print(..., file=_s) 宕机且排除空梯
+ARRIVE 0 p1 1 10 70
+ARRIVE 4 p2 5 12 70

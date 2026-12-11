@@ -1,0 +1,8 @@
+# 【原版回放】A 报修后第 14 秒仍在 4 楼亮 UP，第 17 秒接走 next。
+# 【本地单点修正对照】在 CLOSING 收到报修时立即切换，A 越过 4 楼，第 24 秒在 9 楼为 rider 亮 OUT。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 rider 1 9 70
+MAINT 6 A ON
+ARRIVE 8 next 4 6 70
+MAINT 45 B OFF

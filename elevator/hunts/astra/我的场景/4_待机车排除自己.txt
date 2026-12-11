@@ -1,0 +1,10 @@
+# 【原版回放】C 已在高区，第 53、74、95、116 秒轮流上、下行，此间没有乘客登梯。
+# 【本地单点修正对照】驻点占用核算排除 C 自己后，第 53 秒不再向上空驶，C 直到下一份呼叫才发车。
+MAINT 0 A ON
+MAINT 0 B ON
+HALLBTN 0 15 DOWN
+HALLBTN 1 15 DOWN
+HALLBTN 2 15 DOWN
+HALLBTN 3 15 DOWN
+HALLBTN 4 15 DOWN
+ARRIVE 150 last 15 1 70

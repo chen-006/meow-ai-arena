@@ -1,0 +1,8 @@
+# 【原版回放】A 第 14 秒在 4 楼以 OUT 卸客，next 到第 78 秒才搭上 B。
+# 【本地单点修正对照】next 的下车时刻从第 94 秒提前到第 55 秒。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 rider 1 4 70
+MAINT 9 A ON
+ARRIVE 11 next 4 8 70
+MAINT 30 B OFF

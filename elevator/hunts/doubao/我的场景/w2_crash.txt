@@ -1,0 +1,3 @@
+# 作品2 雷1 复现：一辆车载客、另一辆空车时，空车被 eligible 调试分支排除 -> print(file=sys) 宕机
+ARRIVE 0 p1 1 10 70
+ARRIVE 1 p2 3 7 70

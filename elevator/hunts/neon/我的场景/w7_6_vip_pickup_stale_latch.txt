@@ -1,0 +1,5 @@
+# 作品7 scoring.py:106-111 指派 vip_pickup 时未清旧 latch，去接老板途中仍为旧厅外呼叫空停延误老板
+MAINT 0 B ON
+MAINT 0 C ON
+HALLBTN 0 3 UP
+ARRIVE 2 b1 5 1 80 VIP

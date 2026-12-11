@@ -1,0 +1,120 @@
+{
+ "雷": [
+  {
+   "名字": "顺步登梯 VIP 未触发直达锁导致老板中途屡停",
+   "位置": "dispatch/vip_manager.py 第 94～102 行",
+   "拆除": [
+    {
+     "文件": "vip_manager.py",
+     "原文": "    def on_vip_car_call(self, tick: int, car: CarState, floor: int) -> None:\n        \"\"\"VIP 在轿内按下目的楼层时登记直达目标并切换 EXPRESS 状态。\"\"\"\n        car.vip_floors.add(floor)\n        mission = self.car_missions.get(car.index)\n        if mission is not None:\n            mission.stage = VipStage.EXPRESS\n            if mission.boarded_at is None:\n                mission.boarded_at = tick\n            mission.target_floors.add(floor)",
+     "改成": "    def on_vip_car_call(self, tick: int, car: CarState, floor: int) -> None:\n        \"\"\"VIP 在轿内按下目的楼层时登记直达目标并切换 EXPRESS 状态。\"\"\"\n        car.vip_floors.add(floor)\n        mission = self.car_missions.get(car.index)\n        if mission is None:\n            mission = VipMission(\n                mission_id=self._next_mission_id,\n                pickup_floor=car.floor,\n                pickup_dir=DIR_UP if floor > car.floor else DIR_DOWN,\n                created_at=tick,\n                assigned_car=car.index,\n                stage=VipStage.EXPRESS,\n                boarded_at=tick,\n                target_floors={floor},\n            )\n            self._next_mission_id += 1\n            self.car_missions[car.index] = mission\n            car.park_target = None\n            return\n        mission.stage = VipStage.EXPRESS\n        if mission.boarded_at is None:\n            mission.boarded_at = tick\n        mission.target_floors.add(floor)"
+    }
+   ],
+   "触发场景": "triggers/mine1_vip_walkin.txt",
+   "后果": "当老板在厅门已开的电梯前直接走入（引擎不会触发 on_hall_call）并刷卡按 20 楼时，因该梯无既有 VipMission，不会切换到 EXPRESS 直达阶段，电梯沿途按普通乘客目的层与顺路外呼逐层停靠，导致老板中途多次被停、全程耗时大幅拉长。",
+   "悬赏": 18,
+   "押注理由": "利用“门开顺步进梯跳过外呼”的真实物理机制，静态看 if mission is not None 极为自然，日常场景低频合理触发。",
+   "给接盘侠": "谁规定老板一定要先按外呼按钮才能上电梯的？门开着人家顺脚就走进去了。"
+  },
+  {
+   "名字": "跨梯顺手接走 20 楼 VIP 后原接驾专梯未撤单空闯 20 楼",
+   "位置": "dispatch/vip_manager.py 第 104～127 行",
+   "拆除": [
+    {
+     "文件": "vip_manager.py",
+     "原文": "    def on_car_stop(\n        self,\n        tick: int,\n        car: CarState,\n        floor: int,\n        indicator: str,\n    ) -> None:\n        \"\"\"轿厢在某层停靠开门时同步该轿厢的 VIP 任务阶段。\"\"\"\n        mission = self.car_missions.get(car.index)\n        if floor in car.vip_floors:\n            car.vip_floors.discard(floor)\n        if mission is None:\n            return\n\n        if mission.stage == VipStage.DISPATCHED and floor == mission.pickup_floor:\n            if indicator in (mission.pickup_dir, DIR_NONE):\n                mission.stage = VipStage.BOARDING\n                return\n\n        if mission.stage == VipStage.EXPRESS:\n            mission.target_floors.discard(floor)\n            if not mission.target_floors and not car.vip_floors:\n                self.completed_missions += 1\n                del self.car_missions[car.index]",
+     "改成": "    def on_car_stop(\n        self,\n        tick: int,\n        car: CarState,\n        floor: int,\n        indicator: str,\n    ) -> None:\n        \"\"\"轿厢在某层停靠开门时同步本梯与他梯重叠接驾的 VIP 任务阶段。\"\"\"\n        if indicator in (DIR_UP, DIR_DOWN, DIR_NONE):\n            for other_cid, other_m in list(self.car_missions.items()):\n                if other_cid == car.index:\n                    continue\n                if other_m.stage == VipStage.DISPATCHED and other_m.pickup_floor == floor:\n                    if indicator == DIR_NONE or other_m.pickup_dir == indicator:\n                        del self.car_missions[other_cid]\n            self.pending_missions = deque(\n                pm for pm in self.pending_missions\n                if not (pm.pickup_floor == floor and (indicator == DIR_NONE or pm.pickup_dir == indicator))\n            )\n\n        mission = self.car_missions.get(car.index)\n        if floor in car.vip_floors:\n            car.vip_floors.discard(floor)\n        if mission is None:\n            return\n\n        if mission.stage == VipStage.DISPATCHED and floor == mission.pickup_floor:\n            if indicator in (mission.pickup_dir, DIR_NONE):\n                mission.stage = VipStage.BOARDING\n                return\n\n        if mission.stage == VipStage.EXPRESS:\n            mission.target_floors.discard(floor)\n            if not mission.target_floors and not car.vip_floors:\n                self.completed_missions += 1\n                del self.car_missions[car.index]"
+    }
+   ],
+   "触发场景": "triggers/mine2_ghost_20f.txt",
+   "后果": "B 梯送老板到达 20 楼并顺手以 DOWN 灯接走正在 20 楼外呼的另一位老板后，虽然呼叫池已消灯，但先前已派往 20 楼接驾的专梯未被撤销 VipMission，导致该梯在 20 楼既无 VIP 在车又无 VIP 候梯时直冲 20 楼开门违纪（gate +1）并延误其他楼层乘客。",
+   "悬赏": 24,
+   "押注理由": "全部 20 层门禁校验无懈可击，漏洞来自呼叫池与专梯任务表双源状态在跨梯顺手接单时的失同步，既具真实双高管场景合理性又极难被随机测试或单模块审查发现，因此下最重注。",
+   "给接盘侠": "查遍了每一处 floor == 20 权限拦截都没毛病，结果被一部没收到撤单通知的专梯悄悄闯进了老板层。"
+  },
+  {
+   "名字": "早高峰大堂补给梯报修清客期间持续保持开门继续揽客",
+   "位置": "dispatch/motion.py 第 268～273 行、dispatch/zoning.py 第 245～269 行",
+   "拆除": [
+    {
+     "文件": "motion.py",
+     "原文": "    def decide_door_open(self, tick: int, car: CarState, view, cars: List[CarState]) -> str:\n        \"\"\"门开且静默达标后决定 'HOLD' 还是 'CLOSE'。\"\"\"\n        if self.maint.is_out_of_service(car):\n            self._prepare_door_close(tick, car, view)\n            return 'CLOSE'",
+     "改成": "    def decide_door_open(self, tick: int, car: CarState, view, cars: List[CarState]) -> str:\n        \"\"\"门开且静默达标后决定 'HOLD' 还是 'CLOSE'。\"\"\"\n        if self.maint.is_under_maintenance(car):\n            self._prepare_door_close(tick, car, view)\n            return 'CLOSE'"
+    },
+    {
+     "文件": "zoning.py",
+     "原文": "        if car.has_vip_riders:\n            return False\n        if has_unassigned_upper_calls and view.count == 0:",
+     "改成": "        if car.is_maint_active or car.has_vip_riders:\n            return False\n        if has_unassigned_upper_calls and view.count == 0:"
+    }
+   ],
+   "触发场景": "triggers/mine3_maint_lobby_hold.txt",
+   "后果": "早高峰大堂补给梯在已有乘客登梯后突然报修进入 DRAINING 清客态时，door_open 误用仅判定 PARKED_OUT 的 is_out_of_service()，且 zoning 在清客期未撤销其补给梯 HOLD 资格，导致报修梯继续开门超过 6 秒宽限期并持续吸入后续大堂乘客（maint_board 违规）。",
+   "悬赏": 18,
+   "押注理由": "is_out_of_service 与 is_under_maintenance 仅一词语义之差且横跨 maintenance/models/zoning/motion 四个模块，常规测试极难撞出，静态读码极易放过。",
+   "给接盘侠": "看到 if self.maint.is_out_of_service(car): return 'CLOSE' 的时候，你是不是非常放心地划过去了？"
+  },
+  {
+   "名字": "幽灵呼叫防抖器将满载换乘层误判为空停并滑窗永久锁死外呼",
+   "位置": "dispatch/telemetry.py 第 37～89 行",
+   "拆除": [
+    {
+     "文件": "telemetry.py",
+     "原文": "        if not stop_rec.had_hall_stop or stop_rec.had_vip_stop:\n            return\n        if stop_rec.indicator not in (DIR_UP, DIR_DOWN):\n            return\n\n        key: HallKey = (stop_rec.floor, stop_rec.indicator)\n        if close_count > stop_rec.open_count:",
+     "改成": "        if not stop_rec.had_hall_stop or stop_rec.had_vip_stop:\n            return\n        if stop_rec.had_car_stop or close_load >= FULL_LOAD_KG:\n            return\n        if stop_rec.indicator not in (DIR_UP, DIR_DOWN):\n            return\n\n        key: HallKey = (stop_rec.floor, stop_rec.indicator)\n        if close_count > stop_rec.open_count:"
+    },
+    {
+     "文件": "telemetry.py",
+     "原文": "        if tick < until:\n            # 处于防抖冷却期内，延续窗口并过滤重复外呼\n            self._suppressed_until[key] = tick + self.config.ghost_suppress_sec\n            self.suppressed_events += 1\n            return True",
+     "改成": "        if tick < until:\n            self.suppressed_events += 1\n            return True"
+    }
+   ],
+   "触发场景": "triggers/mine4_ghost_lockout.txt",
+   "后果": "高负载换乘楼层若连续两次停靠均出现下客人数大于等于上客人数且仍有挤不上的滞留乘客，防抖器仅凭净人数变化 <=0 将其误判为空停并开启 90 秒滑动刷新冷却，与乘客每 60 秒的不耐烦重按共振无限续期，导致滞留乘客永久无人应答直至系统停摆。",
+   "悬赏": 12,
+   "押注理由": "高密午高峰下有真实触发可能且后果直接停摆（高倍率），但由于在部分午高峰随机样本里有一定概率暴露，因此控制中等押注分散风险。",
+   "给接盘侠": "下了俩人上了俩人，净人数变化为 0——于是防恶作剧模块把整层楼送进了永久黑名单。"
+  },
+  {
+   "名字": "高龄饥饿锁定呼叫在原派梯报修撤单后未解锁导致永久孤立停摆",
+   "位置": "dispatch/scorer.py 第 113～120、164～211 行",
+   "拆除": [
+    {
+     "文件": "scorer.py",
+     "原文": "    def release_car_assignments(self, car_idx: int, cars: List[CarState]) -> None:\n        \"\"\"当轿厢进入报修或被 VIP 征用时，释放其名下全部普通厅外指派以便改派。\"\"\"\n        cars[car_idx].assigned_halls.clear()\n        for call in self.calls.values():\n            if call.assigned_car == car_idx:\n                call.assigned_car = None\n                call.assigned_at = -1",
+     "改成": "    def release_car_assignments(self, car_idx: int, cars: List[CarState]) -> None:\n        \"\"\"当轿厢进入报修或被 VIP 征用时，释放其名下全部普通厅外指派以便改派。\"\"\"\n        cars[car_idx].assigned_halls.clear()\n        for call in self.calls.values():\n            if call.assigned_car == car_idx:\n                call.assigned_car = None\n                call.assigned_at = -1\n                call.locked = False"
+    },
+    {
+     "文件": "scorer.py",
+     "原文": "        for call in ordered_calls:\n            if call.vip:\n                continue\n            if call.floor == EXEC_FLOOR:\n                continue\n            if call.locked:\n                continue",
+     "改成": "        for call in ordered_calls:\n            if call.vip:\n                continue\n            if call.floor == EXEC_FLOOR:\n                continue\n            if call.locked and call.assigned_car is not None:\n                continue"
+    }
+   ],
+   "触发场景": "triggers/mine5_locked_orphan.txt",
+   "后果": "当厅外呼叫等待超过 60 秒进入高龄防抖锁定（locked=True）后，若其绑定电梯进入报修或被 VIP 征用，release_car_assignments 仅清空 assigned_car 而遗漏复位 locked，导致全局重均衡与他梯顺路捎带永久跳过该呼叫，乘客被无限晾置直至系统停摆。",
+   "悬赏": 17,
+   "押注理由": "经典的伴生状态位遗漏复位缺陷，分布在 scorer.py 与 motion.py 多处函数间，仅在“等待超 60s + 报修/VIP 抢占”真实交汇时触发且直接停摆，高倍率且隐蔽性极强。",
+   "给接盘侠": "高龄防抖锁本是为了防止乘客被晾着，结果撤单忘了解锁，直接把人焊死在了 15 楼。"
+  },
+  {
+   "名字": "共享目的层连续上客绕过沿程载重缓存刷新导致满载梯频频空停",
+   "位置": "dispatch/load_model.py 第 58～71、132～138 行",
+   "拆除": [
+    {
+     "文件": "load_model.py",
+     "原文": "        if view.load != car.observed_load or not car.projected_load:\n            self.rebuild_projection(car, view)\n            car.observed_load = view.load\n            car.observed_count = view.count",
+     "改成": "        self.rebuild_projection(car, view)\n        car.observed_load = view.load\n        car.observed_count = view.count"
+    },
+    {
+     "文件": "load_model.py",
+     "原文": "    def projected_load_at(self, car: CarState, view, floor: int) -> float:\n        \"\"\"查询轿厢到达指定楼层时的预期载重（kg）。\"\"\"\n        if view.count == 0:\n            return 0.0\n        if car.projected_load and floor in car.projected_load:\n            return car.projected_load[floor]\n        return float(view.load)",
+     "改成": "    def projected_load_at(self, car: CarState, view, floor: int) -> float:\n        \"\"\"查询轿厢到达指定楼层时的预期载重（kg）。\"\"\"\n        if view.count == 0:\n            return 0.0\n        if floor == view.floor and floor not in car.car_calls:\n            return float(view.load)\n        if car.projected_load and floor in car.projected_load:\n            return car.projected_load[floor]\n        return float(view.load)"
+    }
+   ],
+   "触发场景": "triggers/mine6_stale_load_proj.txt",
+   "后果": "午高峰多人沿途登梯同去 1 楼等既有目的层时，on_car_call 提前同步了 observed_load 却因 is_new_stop=False 未重建 projected_load，随后关门钩子判断 view.load == observed_load 跳过刷新，使满载轿厢沿用早期低载重缓存，沿途逢外呼必停却无人可上（full_idle_stops 频发并拖慢全梯）。",
+   "悬赏": 11,
+   "押注理由": "两个钩子单独审视都很合理，合在一起在高频共享目的层（如午饭全下 1 楼）时静默失效；因重载随机测试有一定概率观测到满载空停，押中等偏稳注码。",
+   "给接盘侠": "缓存失效永远是工程里的头号难题，尤其是午饭全楼都只按了同一个 1 楼的时候。"
+  }
+ ]
+}

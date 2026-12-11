@@ -1,0 +1,3 @@
+ARRIVE 0 seed 1 10 80
+ARRIVE 10 up 5 8 70
+ARRIVE 12 down 5 1 70

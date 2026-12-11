@@ -1,0 +1,9 @@
+# 【原版回放】4 楼在第 17/18 秒、第 47/48 秒分别发生先下一人再上一人，第五名真乘客一直等到停摆。
+# 【本地单点修正对照】少了 1 名错层或未送达乘客。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 one 1 4 70
+ARRIVE 9 two 4 1 70
+ARRIVE 24 three 1 4 70
+ARRIVE 39 four 4 1 70
+ARRIVE 60 five 4 1 70

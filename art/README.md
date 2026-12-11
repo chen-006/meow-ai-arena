@@ -107,3 +107,7 @@ python <仓库>/art/tools/preview.py                 出预览
 ## 第 11 集起的正式形象 v2
 
 第 11 集《回旋镖大作战》起，除 GPT 家的 Astra、Sol 和豆包外，十位角色换成了重新设计的"正式形象 v2"，立绘、小版、表情差分和提示词在 [v2/](v2/README.md)。这一层的第 10 集那一套保持原样。
+
+## 第 14 集的两套服装
+
+第 14 集《电梯埋雷》里 8 位角色的"格子衫老员工""西装新人"两套立绘和表情差分在 [outfits/elevator/](outfits/elevator/README.md)。

@@ -1,0 +1,5 @@
+# VIP 目的层是 10 楼，不是 20/1 端点
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 boss 1 10 60 VIP
+ARRIVE 20 p1 5 1 60

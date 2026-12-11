@@ -1,0 +1,7 @@
+# 作品5 controller.py:85-92 报修未调用 release_car，原派单永久滞留在报修梯上导致停摆
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 p1 1 15 70
+ARRIVE 5 p2 10 2 70
+MAINT 10 B OFF
+MAINT 12 A ON

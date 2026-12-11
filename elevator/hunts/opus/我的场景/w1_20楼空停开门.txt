@@ -1,0 +1,4 @@
+# 作品1：老板送到 20 楼后，空车在 20 楼为未刷卡的误按（20 DOWN）重新开门
+ARRIVE 0 boss1 1 20 80 VIP
+HALLBTN 2 20 DOWN
+ARRIVE 80 p1 2 1 70

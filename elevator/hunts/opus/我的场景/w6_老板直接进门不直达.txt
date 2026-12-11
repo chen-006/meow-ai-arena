@@ -1,0 +1,6 @@
+# 作品6：老板从开着的门直接走进车（没按厅外钮、没有接驾任务），上车后不进入直达
+ARRIVE 0 p1 1 10 70
+ARRIVE 3 boss1 1 20 80 VIP
+ARRIVE 4 p2 5 12 70
+MAINT 4 B ON
+MAINT 4 C ON

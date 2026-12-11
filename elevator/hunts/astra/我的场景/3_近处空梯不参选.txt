@@ -1,0 +1,6 @@
+# 【原版回放】B 已停在 16 楼。第 55 秒，A 从 1 楼去接 15 楼的乘客，他第 86 秒才上车。
+# 【本地单点修正对照】nearB 的下车时刻从第 124 秒提前到第 98 秒。
+MAINT 0 A ON
+ARRIVE 0 first 1 16 70
+MAINT 50 A OFF
+ARRIVE 55 nearB 15 1 70

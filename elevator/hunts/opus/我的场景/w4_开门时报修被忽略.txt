@@ -1,0 +1,8 @@
+# 作品4：开门（OPEN）期间收到报修，报修被直接丢弃，车继续正常接客
+ARRIVE 0 p1 1 10 70
+MAINT 4 A ON
+ARRIVE 6 p2 5 12 70
+MAINT 6 B ON
+MAINT 6 C ON
+MAINT 120 B OFF
+MAINT 120 C OFF

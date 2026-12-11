@@ -1,0 +1,7 @@
+# 【原版回放】B 修好后就在大堂。最终由 A 从 18 楼赶回，于第 88 秒接到 later。
+# 【本地单点修正对照】later 的下车时刻从第 102 秒提前到第 67 秒。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 first 1 18 70
+MAINT 49 B OFF
+ARRIVE 50 later 1 4 70

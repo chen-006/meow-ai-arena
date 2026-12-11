@@ -1,0 +1,3 @@
+ARRIVE 0 first 1 10 80
+MAINT 6 A ON
+ARRIVE 8 second 1 5 70

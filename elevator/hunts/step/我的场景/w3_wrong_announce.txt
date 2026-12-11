@@ -1,0 +1,3 @@
+# 两部 VIP 从 20 楼下行，先停 19 楼时错误报成 18 楼
+ARRIVE 0 boss1 20 18 60 VIP
+ARRIVE 0 boss2 20 19 60 VIP

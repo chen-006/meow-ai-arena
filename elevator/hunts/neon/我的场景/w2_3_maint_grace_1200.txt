@@ -1,0 +1,6 @@
+# 作品2 config.py:59 + dispatcher.py:88-89 报修恢复后 1200 秒内拒绝派梯
+MAINT 0 C ON
+ARRIVE 0 p0 1 19 70
+MAINT 2 A ON
+MAINT 5 A OFF
+ARRIVE 55 p1 1 5 70

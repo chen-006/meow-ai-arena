@@ -1,0 +1,6 @@
+# 【原版回放】峰期 B 从大堂向上空驶四段。第 100 秒大堂有乘客，第 112 秒才接上。
+# 【本地单点修正对照】first 的下车时刻从第 130 秒提前到第 121 秒。
+MAINT 0 A ON
+MAINT 0 C ON
+MODE 0 UPPEAK
+ARRIVE 100 first 1 6 70

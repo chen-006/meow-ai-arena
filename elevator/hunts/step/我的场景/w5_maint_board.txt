@@ -1,0 +1,6 @@
+# 报修梯到站送客时方向灯必须为 OUT，不能顺手接走候梯乘客
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 p1 1 10 60
+MAINT 5 A ON
+ARRIVE 10 p2 10 15 60

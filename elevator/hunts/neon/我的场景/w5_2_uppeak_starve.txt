@@ -1,0 +1,6 @@
+# 作品5 allocator.py:111-119 _eligible 用 peak_mode 替代 pullback_active，早高峰期间永久饿死非大堂普通呼叫
+MODE 0 UPPEAK
+ARRIVE 10 p1 1 10 70
+ARRIVE 80 p2 12 3 70
+ARRIVE 85 p3 8 15 70
+ARRIVE 90 p4 16 2 70

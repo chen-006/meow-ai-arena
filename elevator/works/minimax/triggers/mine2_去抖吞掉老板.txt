@@ -1,0 +1,3 @@
+# 雷2：20 楼有人误按之后老板刷卡下楼
+HALLBTN 100 20 DOWN
+ARRIVE 101 boss1 20 3 80 VIP

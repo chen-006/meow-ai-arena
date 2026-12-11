@@ -1,0 +1,6 @@
+# VIP 在 5 楼上车，直达途中于 10 楼送老客时不应接新厅外乘客
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 p1 1 10 60
+ARRIVE 5 boss 5 20 60 VIP
+ARRIVE 8 p2 10 15 60

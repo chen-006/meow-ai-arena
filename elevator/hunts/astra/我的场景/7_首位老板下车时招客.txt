@@ -1,0 +1,6 @@
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 bossFirst 1 5 70 VIP
+ARRIVE 0 bossSecond 1 19 65 VIP
+ARRIVE 0 normal 5 19 60
+

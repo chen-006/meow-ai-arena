@@ -1,0 +1,7 @@
+# 作品8 coverage.py:52 缓存键仅含 band 不含 car，活跃梯切换而分区不变时返回已报修梯导致全楼停摆
+MAINT 0 A ON
+MAINT 0 B ON
+MAINT 2 A OFF
+MAINT 2 C ON
+ARRIVE 12 p1 5 12 70
+ARRIVE 20 p2 10 2 70

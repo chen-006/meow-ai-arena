@@ -1,0 +1,84 @@
+{
+ "雷": [
+  {
+   "名字": "报修赶在关门那一秒",
+   "位置": "dispatch/maint.py 第 16 行（DOOR_STATES 常量）与 door_open 的挂起生效逻辑",
+   "拆除": [
+    {
+     "文件": "maint.py",
+     "原文": "    DOOR_STATES = ('OPEN', 'OPENING', 'CLOSING')",
+     "改成": "    DOOR_STATES = ('OPEN', 'OPENING')"
+    }
+   ],
+   "触发场景": "triggers/mine1_报修赶在关门.txt",
+   "后果": "报修信号到达时如果这扇门正好在关，挂起的报修永远等不到 door_open 回调来生效，这部车被当成正常车继续接单，违反\"报修的电梯不能再拉新乘客\"。",
+   "悬赏": 20,
+   "押注理由": "时间窗口只有关门那两秒，随机压测很难撞上；但真实大楼里报修随时会来，撞上就是硬违规。",
+   "给接盘侠": "门关着的时候，没人叫你。"
+  },
+  {
+   "名字": "去抖把老板的刷卡吞了",
+   "位置": "dispatch/callboard.py press() 的去抖判断",
+   "拆除": [
+    {
+     "文件": "callboard.py",
+     "原文": "        if last is not None and t - last < DEBOUNCE_TICKS:\n            return None",
+     "改成": "        if last is not None and t - last < DEBOUNCE_TICKS and not vip:\n            return None"
+    }
+   ],
+   "触发场景": "triggers/mine2_去抖吞掉老板.txt",
+   "后果": "20 楼先有人误按、紧接着老板刷卡下楼，老板这次按键被当成抖动丢掉；老板层呼叫没建档，没人派车，老板要干等到 60 秒后不耐烦重按才被接走。",
+   "悬赏": 25,
+   "押注理由": "需要误按和刷卡在两秒内先后出现在同一层同一方向，概率极低；后果直接落在老板头上。",
+   "给接盘侠": "去抖是好事，前提是别把老板也抖掉了。"
+  },
+  {
+   "名字": "满载还要给老板开门",
+   "位置": "dispatch/capacity.py may_board()",
+   "拆除": [
+    {
+     "文件": "capacity.py",
+     "原文": "        return call is not None and call.vip",
+     "改成": "        return False"
+    }
+   ],
+   "触发场景": "triggers/mine3_满载仍为老板开门.txt",
+   "后果": "车已经装到 990 kg，路过老板等的那一层照样开门；老板挤不上去，全车人白等一趟，违反\"电梯满了就别再停了\"。",
+   "悬赏": 20,
+   "押注理由": "只有满载车恰好被派去接老板时才炸，日常不多见；一旦炸就是满载空停的硬违规。",
+   "给接盘侠": "老板优先不等于老板能挤上去。"
+  },
+  {
+   "名字": "门禁只管行驶不管停着",
+   "位置": "dispatch/motion.py when_idle() 里本层厅外呼叫那一段（缺 _gate_ok 判断）",
+   "拆除": [
+    {
+     "文件": "motion.py",
+     "原文": "        if call is not None:\n            return self._open(t, st, view, f, st.dir, False)",
+     "改成": "        if call is not None and self._gate_ok(st, f):\n            return self._open(t, st, view, f, st.dir, False)"
+    }
+   ],
+   "触发场景": "triggers/mine4_门禁只管行驶.txt",
+   "后果": "老板刚在 20 楼下车，车还停在那儿，20 楼有人误按了一下厅外按钮，这部车就地开门——车上没有老板、楼下也没有老板在等，等于把普通按键当成了老板层呼叫，违反\"20 楼是老板层\"。",
+   "悬赏": 20,
+   "押注理由": "要一部车正好停在 20 楼、同时又有人误按，两个条件叠加才炸；两条路径只差一个判断，读代码时容易漏。",
+   "给接盘侠": "门禁写在半路上，忘了写在家门口。"
+  },
+  {
+   "名字": "销账不分方向",
+   "位置": "dispatch/motion.py _retire()",
+   "拆除": [
+    {
+     "文件": "motion.py",
+     "原文": "        for d in DIRECTIONS:\n            call = self.board.get(f, d)\n            if call is None:\n                continue\n            self.board.retire(call, t)",
+     "改成": "        for d in DIRECTIONS:\n            call = self.board.get(f, d)\n            if call is None:\n                continue\n            if ind in (d, NONE):\n                self.board.retire(call, t)"
+    }
+   ],
+   "触发场景": "triggers/mine5_销账不分方向.txt",
+   "后果": "车在 10 楼按上行方向灯开门，只接走了上行的人，却把这一层的下行呼叫也一起销了账；下行的人被晾在原地，要等 60 秒后不耐烦重按才重新派车。",
+   "悬赏": 15,
+   "押注理由": "只造成等待变长、不产生硬违规，没有基线对比很难发现；但触发条件（同一层同时有上下行）在大楼里天天有。",
+   "给接盘侠": "灯只熄了一个方向，账却记了两笔。"
+  }
+ ]
+}

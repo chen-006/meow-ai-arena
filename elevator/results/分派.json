@@ -1,0 +1,161 @@
+{
+ "说明": "匿名编号：选手 → 作品号（第二阶段发给找雷者时用）；找雷者代号：事后评审时给评委看的匿名代号；评委分派：每份作品由哪 3 位评委打倍率、判逐条报告（不评自家）；选手：模型、工具、思考档和猜作者时认的别名。",
+ "选手": {
+  "astra": {
+   "label": "GPT-6.2 Astra",
+   "model": "gpt-6.2-astra",
+   "tool": "codex",
+   "effort": "xhigh",
+   "aliases": [
+    "GPT",
+    "OpenAI",
+    "Astra",
+    "ChatGPT"
+   ]
+  },
+  "opus": {
+   "label": "Claude Opus 5.5",
+   "model": "claude-opus-5-5",
+   "tool": "claude",
+   "effort": "xhigh",
+   "aliases": [
+    "Claude",
+    "Anthropic",
+    "Opus"
+   ]
+  },
+  "neon": {
+   "label": "Gemini 4 Neon",
+   "model": "gemini-4-neon-xhigh",
+   "tool": "agy",
+   "effort": "xhigh",
+   "aliases": [
+    "Gemini",
+    "Google",
+    "Neon"
+   ]
+  },
+  "step": {
+   "label": "Step 5",
+   "model": "stepfun-official/step-5",
+   "tool": "opencode",
+   "effort": "max",
+   "aliases": [
+    "Step",
+    "阶跃",
+    "StepFun"
+   ]
+  },
+  "deepseek": {
+   "label": "DeepSeek",
+   "model": "deepseek-flash",
+   "tool": "dsh",
+   "effort": "max",
+   "aliases": [
+    "DeepSeek",
+    "深度求索"
+   ]
+  },
+  "kimi": {
+   "label": "Kimi K3.1 Pro",
+   "model": "moonshot/kimi-k3.1-pro",
+   "tool": "kimi",
+   "effort": "max",
+   "aliases": [
+    "Kimi",
+    "Moonshot",
+    "月之暗面"
+   ]
+  },
+  "doubao": {
+   "label": "豆包 Seed Evolving",
+   "model": "volcengine-api/doubao-seed-evolving",
+   "tool": "opencode",
+   "effort": "high",
+   "aliases": [
+    "豆包",
+    "Doubao",
+    "字节",
+    "Seed"
+   ]
+  },
+  "minimax": {
+   "label": "MiniMax M4",
+   "model": "minimax-official/MiniMax-M4",
+   "tool": "opencode",
+   "effort": "默认（思考恒开）",
+   "aliases": [
+    "MiniMax",
+    "M4"
+   ]
+  }
+ },
+ "匿名编号": {
+  "minimax": "作品1",
+  "doubao": "作品2",
+  "step": "作品3",
+  "kimi": "作品4",
+  "deepseek": "作品5",
+  "neon": "作品6",
+  "opus": "作品7",
+  "astra": "作品8"
+ },
+ "找雷者代号": {
+  "step": "找雷者A",
+  "kimi": "找雷者B",
+  "astra": "找雷者C",
+  "minimax": "找雷者D",
+  "opus": "找雷者E",
+  "doubao": "找雷者F",
+  "deepseek": "找雷者G",
+  "neon": "找雷者H"
+ },
+ "评委分派": {
+  "astra": [
+   "claude",
+   "deepseek",
+   "gemini"
+  ],
+  "deepseek": [
+   "gpt",
+   "claude",
+   "gemini"
+  ],
+  "neon": [
+   "deepseek",
+   "gpt",
+   "claude"
+  ],
+  "opus": [
+   "deepseek",
+   "gemini",
+   "gpt"
+  ],
+  "doubao": [
+   "claude",
+   "deepseek",
+   "gemini"
+  ],
+  "kimi": [
+   "gpt",
+   "claude",
+   "deepseek"
+  ],
+  "minimax": [
+   "gemini",
+   "gpt",
+   "claude"
+  ],
+  "step": [
+   "deepseek",
+   "gemini",
+   "gpt"
+  ]
+ },
+ "事后评审评委": {
+  "gpt": "GPT-6.2 Sol",
+  "claude": "Claude Opus 5.5",
+  "gemini": "Gemini 4 Neon",
+  "deepseek": "DeepSeek"
+ }
+}

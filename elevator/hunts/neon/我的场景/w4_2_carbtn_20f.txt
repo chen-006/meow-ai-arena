@@ -1,0 +1,6 @@
+# 作品4 controller.py:69-78 on_car_call 缺少 20 楼 VIP 门禁，普通误按 CARBTN 20 把车拉去 20 楼开门延误乘客
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 p1 1 15 70
+CARBTN 4 A 20
+ARRIVE 46 p2 12 1 70

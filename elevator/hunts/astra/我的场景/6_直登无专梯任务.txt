@@ -1,0 +1,6 @@
+# 【原版回放】老板未发厅呼，第 4 秒直接走入 A。A 第 19 秒在普通目的地 6 楼停车。
+# 【本地单点修正对照】boss 的下车时刻从第 58 秒提前到第 50 秒。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 first 1 6 70
+ARRIVE 4 boss 1 20 90 VIP

@@ -96,3 +96,13 @@ soccer-train/renderer/_check_out/
 soccer-train/renderer/web/stage/vendor/
 soccer-train/renderer/web/stage/node_modules/
 soccer-train/analysis/experiments/_*/
+
+# 第 14 集电梯埋雷：生成的选手包、单份作品审核和回放输出
+elevator/workspace/_pack/
+elevator/_审核/
+elevator/engine/*.html
+!elevator/engine/viewer.html
+elevator/engine/*.json
+elevator/engine/*.log
+# 第 14 集选手包的自检工具是比赛材料，不是放编译器的 tools/
+!elevator/workspace/_共用/tools/

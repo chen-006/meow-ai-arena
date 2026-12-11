@@ -1,0 +1,5 @@
+# VIP 登记后，同层同向普通乱按把 VIP 标记覆盖掉
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 boss 20 1 60 VIP
+HALLBTN 0 20 DOWN

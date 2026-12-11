@@ -1,0 +1,16 @@
+# 【原版回放】第 60 秒队首重按，第 68 秒 A 已载 960 kg。B 第 65 秒已经复梯，最后一人第 134 秒才上车。
+# 【本地单点修正对照】late7 的下车时刻从第 180 秒提前到第 158 秒。
+MAINT 0 B ON
+MAINT 0 C ON
+MAINT 0 A ON
+ARRIVE 0 elder 20 1 120 VIP
+MAINT 20 A OFF
+ARRIVE 59 late0 20 1 120 VIP
+ARRIVE 59 late1 20 1 120 VIP
+ARRIVE 59 late2 20 1 120 VIP
+ARRIVE 59 late3 20 1 120 VIP
+ARRIVE 59 late4 20 1 120 VIP
+ARRIVE 59 late5 20 1 120 VIP
+ARRIVE 59 late6 20 1 120 VIP
+ARRIVE 59 late7 20 1 120 VIP
+MAINT 65 B OFF

@@ -1,0 +1,7 @@
+# 老板在车上，途中三单被派给同一台梯，轿厢为它们中途停靠
+ARRIVE 0 boss1 1 20 85 VIP
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 10 p1 8 16 70
+ARRIVE 11 p2 12 18 70
+ARRIVE 12 p3 15 19 70

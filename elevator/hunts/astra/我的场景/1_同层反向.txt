@@ -1,0 +1,7 @@
+# 【原版回放】第 14 秒 A 在 4 楼只亮 UP，下行客第 80 秒才上车。
+# 【本地单点修正对照】down 的下车时刻从第 94 秒提前到第 75 秒。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 rider 1 9 70
+ARRIVE 7 up 4 6 70
+ARRIVE 7 down 4 1 70

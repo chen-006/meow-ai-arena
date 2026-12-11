@@ -1,0 +1,4 @@
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 ordinary 1 10 70
+ARRIVE 1 boss 1 20 80 VIP

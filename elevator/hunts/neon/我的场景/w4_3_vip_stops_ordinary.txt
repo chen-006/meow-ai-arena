@@ -1,0 +1,9 @@
+# 作品4 controller.py:224-239,152-158 _vip_floor 用全量 car_stops 且亮非 OUT 灯，老板直达被迫逐层停靠普通楼层并继续上客
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 p1 1 4 70
+ARRIVE 0 p2 1 7 70
+ARRIVE 0 p3 1 11 70
+ARRIVE 0 p4 1 15 70
+ARRIVE 4 b1 1 20 80 VIP
+ARRIVE 12 p5 4 18 70

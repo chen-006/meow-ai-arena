@@ -1,0 +1,9 @@
+# 触发场景 1：大堂上班时段，普通员工陆续登梯时老板顺步走入正开门的电梯
+ARRIVE 0 p1 1 5 75
+ARRIVE 0 p2 1 8 80
+ARRIVE 1 p3 1 12 70
+ARRIVE 2 p4 1 16 85
+ARRIVE 4 boss1 1 20 80 VIP
+ARRIVE 6 p5 7 18 70
+ARRIVE 8 p6 11 19 75
+ARRIVE 10 p7 14 19 80

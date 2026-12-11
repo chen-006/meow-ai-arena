@@ -1,0 +1,16 @@
+# 雷3触发（偏空车路线）：车送完客在高区时，大堂在 60 秒短窗口内按亮 4 次上行灯
+# （只按灯、不排队），把 lobby_congested 顶过阈值。空车被叫回大堂，门开后无人进出
+# -> quiet 2 秒 -> 门控被询问。
+# 干净版：UPPEAK+大堂+拥堵+load<800（空车成立）-> HOLD 多等一拍；
+# 有雷版：条件反成 load>400，空车不成立 -> 立刻 CLOSE。多轮重复并穿插真实乘客，
+# 干净版 HOLD 等到的乘客有雷版只能等下一趟，等待与全程被系统性拉长。
+MODE 0 UPPEAK
+ARRIVE 2 a1 1 19 80
+ARRIVE 2 a2 1 18 80
+ARRIVE 2 a3 1 17 80
+ARRIVE 2 a4 1 16 80
+HALLBTN 40 1 UP
+HALLBTN 50 1 UP
+HALLBTN 60 1 UP
+HALLBTN 70 1 UP
+MODE 300 NORMAL

@@ -1,0 +1,10 @@
+# 作品7 vip.py:58-68 + motion.py:77-82 老板直达期间仍停靠早先登记的普通楼层并亮非 OUT 灯继续上客
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 p1 1 4 70
+ARRIVE 0 p2 1 7 70
+ARRIVE 0 p3 1 11 70
+ARRIVE 0 p4 1 15 70
+ARRIVE 6 b1 1 20 80 VIP
+ARRIVE 14 p5 4 18 70
+ARRIVE 14 p6 7 18 70

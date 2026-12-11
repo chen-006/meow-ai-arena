@@ -1,0 +1,52 @@
+{
+ "5_接第二位老板打断直达": {
+  "作品": "deepseek",
+  "补丁": [
+   {
+    "文件": "motion.py",
+    "原文": "\n        if plan.priority_floor >= 0:\n            return self._arrive_priority(t, plan, view, floor, heading)\n",
+    "改成": "\n        if plan.priority_floor >= 0 and not plan.vip_targets:\n            return self._arrive_priority(t, plan, view, floor, heading)\n"
+   },
+   {
+    "文件": "motion.py",
+    "原文": "\n        if plan.priority_floor >= 0:\n            target = plan.priority_floor\n",
+    "改成": "\n        if plan.priority_floor >= 0 and not plan.vip_targets:\n            target = plan.priority_floor\n"
+   },
+   {
+    "文件": "motion.py",
+    "原文": "            cand.add(f)\n        if plan.priority_floor >= 0:\n            cand.add(plan.priority_floor)\n",
+    "改成": "            cand.add(f)\n        if plan.priority_floor >= 0 and not plan.vip_targets:\n            cand.add(plan.priority_floor)\n"
+   }
+  ]
+ },
+ "4_待机车排除自己": {
+  "作品": "kimi",
+  "补丁": [
+   {
+    "文件": "traffic.py",
+    "原文": "                          if not any(v.floor == f and v.state == 'IDLE' for v in views)]\n",
+    "改成": "                          if not any(v.index != car and v.floor == f and v.state == 'IDLE' for v in views)]\n"
+   }
+  ]
+ },
+ "3_多人领同一单": {
+  "作品": "step",
+  "补丁": [
+   {
+    "文件": "router.py",
+    "原文": "        for call in vip_calls:\n            choices = []\n",
+    "改成": "        for call in vip_calls:\n            if call.key in taken: continue\n            choices = []\n"
+   }
+  ]
+ },
+ "8_单梯救援被截": {
+  "作品": "astra",
+  "补丁": [
+   {
+    "文件": "corridor.py",
+    "原文": "        if not car.solo or order.priority or view.floor == order.landing.floor:\n",
+    "改成": "        if not car.solo or order.protected or order.priority or view.floor == order.landing.floor:\n"
+   }
+  ]
+ }
+}

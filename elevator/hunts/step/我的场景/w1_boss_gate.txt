@@ -1,0 +1,6 @@
+# VIP 下梯后，20 楼未刷卡厅外乱按不应让空梯再次开门
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 boss 1 20 60 VIP
+ARRIVE 0 p1 5 1 60
+HALLBTN 50 20 DOWN

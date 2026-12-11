@@ -1,6 +1,6 @@
 # 背景音乐和音效
 
-全部来自 [Mixkit](https://mixkit.co)，按下载时的 Mixkit 免费许可使用（音乐是 Mixkit Stock Music Free License，音效是 Mixkit Sound Effects Free License）：可以免费用在视频里，包括商用，不要求署名；不允许把素材本身单独再分发或转卖。所以这里只有清单，没有文件。条款以 [mixkit.co/license](https://mixkit.co/license/) 的原文为准。
+除第 14 集的一首 CC BY 4.0 曲子（见下面"第 14 集"一节）外，全部来自 [Mixkit](https://mixkit.co)，按下载时的 Mixkit 免费许可使用（音乐是 Mixkit Stock Music Free License，音效是 Mixkit Sound Effects Free License）：可以免费用在视频里，包括商用，不要求署名；不允许把素材本身单独再分发或转卖。所以这里只有清单，没有文件。条款以 [mixkit.co/license](https://mixkit.co/license/) 的原文为准。
 
 节目照惯例在每集简介里写"曲名 — 作者，来自 Mixkit"。
 
@@ -15,11 +15,11 @@
 
 | 曲名 | 作者 | 编号 | 用在哪 |
 |---|---|---|---|
-| Funky Martian | Michael Ramir C. | 1029 | 正片主曲：第 2～5、7～10 集 |
+| Funky Martian | Michael Ramir C. | 1029 | 正片主曲：第 2～5、7～10、14 集 |
 | Unforgiven | Michael Ramir C. | 890 | 开场悬疑段：第 1～4、6、7、8 集 |
 | Bold and Brash | Ahjay Stelino | 62 | 排名揭晓段：第 4、6、7、8、9、10 集 |
 | Cyberpunk City | Alejandro Magaña (A. M.) | 140 | 第 4、7、8 集；第 8、9、10 集纯享版 |
-| Funkee Monkeee | Michael Ramir C. | 1140 | 第 4 集；第 8、9 集片头 |
+| Funkee Monkeee | Michael Ramir C. | 1140 | 第 4 集；第 8、9 集片头；第 14 集片头和下半场主曲 |
 | Bob | Michael Ramir C. | 824 | 第 6 集主曲；第 8、9、10 集纯享版 |
 | Karma | Michael Ramir C. | 1183 | 第 6 集；第 8、9、10 集纯享版 |
 | Gummies | Michael Ramir C. | 1142 | 第 9、10 集正片；第 9、10 集纯享版 |
@@ -36,6 +36,10 @@
 | Owies Ukulele | Michael Ramir C. | 1072 | 第 9、10 集纯享版 |
 | Sports Highlights | Ahjay Stelino | 51 | 第 9、10 集纯享版 |
 | Rising Forest | Diego Nava | 471 | 第 9、10 集纯享版结尾 |
+| Sounds Good | Michael Ramir C. | 1077 | 第 14 集开场、规则段和结尾 |
+| Greed | Arulo | 404 | 第 14 集前两次排名揭晓 |
+| Playboi | Arulo | 452 | 第 14 集总榜揭晓 |
+| Drawing the Sky | Eugenio Mininni | 606 | 第 14 集复盘和结尾 |
 
 ### 第 12 集候选曲
 
@@ -53,17 +57,44 @@
 | Pitbull | Michael Ramir C. | 1008 | 电子摇滚 |
 | Beating Break | Alejandro Magaña (A. M.) | 174 | Breakbeat |
 | H. K. | Arulo | 356 | 冷峻 Trap |
-| Greed | Arulo | 404 | 悬疑 Trap |
 | No Turning Back | Alejandro Magaña (A. M.) | 118 | 工业重低音 |
 | A Voice from The Past | Eugenio Mininni | 548 | 科技脉冲 |
 | Life's a Movie | Arulo | 322 | 史诗 |
-| Drawing the Sky | Eugenio Mininni | 606 | 钢琴 |
 
 ### 第 10 集正片的铺法
 
 - 主曲 Funky Martian 从开头一直铺到四人混战结束，片头那几秒压低。
 - 采访段换 Gummies，排名揭晓换 Bold and Brash，赛后采访和复盘回到 Gummies，结尾回到主曲。
 - 换曲用 2 秒交叉淡化；有人说话的地方音乐自动压低；整片响度约 -13 LUFS。
+
+## 第 14 集（电梯埋雷）
+
+这一集用了 1 首 CC BY 4.0 的曲子（必须署名）和 10 首 Mixkit 曲子。简介里的声明原文：
+
+```text
+背景音乐：
+"Local Forecast - Elevator" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+
+其余背景音乐（Mixkit Stock Music Free License，mixkit.co/license）：
+- Funky Martian (1029) — Michael Ramir C.
+- Funkee Monkeee (1140) — Michael Ramir C.
+- Marcus (850) — Michael Ramir C.
+- Keep the Funk ON (1003) — Michael Ramir C.
+- Blue Funk (1054) — Michael Ramir C.
+- Gimme that Groove! (872) — Michael Ramir C.
+- Sounds Good (1077) — Michael Ramir C.
+- Greed (404) — Arulo
+- Playboi (452) — Arulo
+- Drawing the Sky (606) — Eugenio Mininni
+
+音效：Mixkit Sound Effects Free License。
+```
+
+- 主体段落用 6 首放克曲（Funky Martian、Funkee Monkeee、Marcus、Keep the Funk ON、Blue Funk、Gimme that Groove!）整首或大段顺播、按段落轮换，换曲点放在段界或停顿处，约 1.5 秒交叉淡化；其余几首按段落挑。
+- "Local Forecast - Elevator" 来自 [incompetech.com](https://incompetech.com)，许可是 CC BY 4.0；同样不放文件，到原站下载。
+- 混音：人声处音乐压低 12 dB，整片 -14 LUFS。
 
 ## 音效
 

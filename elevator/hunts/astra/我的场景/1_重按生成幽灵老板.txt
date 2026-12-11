@@ -1,0 +1,8 @@
+# 【原版回放】A 第 64 秒在 20 楼开门，第 65 秒老板重按，第 67 秒下车，第 72 秒空车又在 20 楼开 OUT 门。
+# 【本地单点修正对照】把门周期判断提前后，第 72 秒不再凭空开门。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 boss 2 20 50 VIP
+ARRIVE 0 v0 2 3 50 VIP
+ARRIVE 0 v1 2 4 50 VIP
+MODE 74 NORMAL

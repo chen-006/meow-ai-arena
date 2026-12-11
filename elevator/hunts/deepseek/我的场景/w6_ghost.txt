@@ -1,0 +1,7 @@
+# two empty hall stops (prank) then a real passenger at same call
+ARRIVE 0 p1 1 10 70
+HALLBTN 10 5 UP
+HALLBTN 60 5 UP
+ARRIVE 100 p2 5 15 70
+ARRIVE 150 p3 5 12 70
+ARRIVE 220 p4 1 8 70

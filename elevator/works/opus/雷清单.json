@@ -1,0 +1,89 @@
+{
+ "雷": [
+  {
+   "名字": "称重防抖窗口比\"关门到下一层\"还长：满载梯出发后第一层照停",
+   "位置": "dispatch/loadwatch.py 第 31～44 行（LoadMonitor.sample，第 37 行稳定判定）；配合 config.py LOAD_STABLE_SAMPLES",
+   "拆除": [
+    {
+     "文件": "loadwatch.py",
+     "原文": "            if len(s.samples) == s.samples.maxlen and min(s.samples) == max(s.samples):\n",
+     "改成": "            settled = v.state in ('IDLE', 'MOVING')      # 门关着，读数不会晃\n            if settled or (len(s.samples) == s.samples.maxlen and min(s.samples) == max(s.samples)):\n"
+    }
+   ],
+   "触发场景": "triggers/t1.txt",
+   "后果": "满载梯（≥800kg）刚关门出发，到相邻楼层时可信载重还停留在开门前的旧值，满载旁路失效，为顺向厅外召唤停车开门，结果谁也上不去（违反\"满了就别再停\"），还白耽误一车人。",
+   "悬赏": 15,
+   "押注理由": "防抖本身是正经需求，窗口长度 8 看着很合理；高峰满载出车、相邻层有顺向召唤时就会炸，后果直观但不算重；读代码要算清\"驻留+关门+起步走一层\"的节拍才看得出窗口比这段时间长。押得轻，当诱饵。",
+   "给接盘侠": "传感器是稳了，可电梯已经到下一层了。"
+  },
+  {
+   "名字": "报修时只放了派梯、没放出车锁定：报修梯照样去把人接上",
+   "位置": "dispatch/controller.py 第 66～72 行（on_maintenance 没清 plan.latch）；被利用于 motion.py 第 101～121 行（at_floor 的锁定停站按锁定方向亮灯）",
+   "拆除": [
+    {
+     "文件": "controller.py",
+     "原文": "            self.book.release_car(car)\n            self.telemetry.bump('maint_on', car=car)\n",
+     "改成": "            self.book.release_car(car)\n            plan.latch = None\n            self.telemetry.bump('maint_on', car=car)\n"
+    }
+   ],
+   "触发场景": "triggers/t2.txt",
+   "后果": "空车正去接某层的厅外召唤时被报修，派梯簿里的召唤放掉了，但行车计划里的出车锁定（latch）还在，报修梯继续开过去，按锁定方向亮灯开门，把等候的乘客拉进报修梯（违反\"报修梯不能再拉新乘客\"）。",
+   "悬赏": 30,
+   "押注理由": "\"空车出车途中报修\"在真实大楼里很常见，后果直接违反物业硬规定；雷藏在两个模块的交界处，单看哪个文件都像对的。",
+   "给接盘侠": "召唤放了，脚还在往那儿走。"
+  },
+  {
+   "名字": "老板直达\"照顾先上车的人\"：老板坐着被中途停下",
+   "位置": "dispatch/vip.py 第 58～68 行（express_stop_wanted，第 67～68 行）",
+   "拆除": [
+    {
+     "文件": "vip.py",
+     "原文": "        ts = plan.calls.get(floor)\n        return ts is not None and ts < ex.since\n",
+     "改成": "        return False\n"
+    }
+   ],
+   "触发场景": "triggers/t3.txt",
+   "后果": "老板上车前已经在车里的人登记的楼层，直达途中照停，老板被中途停靠（违反老板直达），老板全程变长。",
+   "悬赏": 10,
+   "押注理由": "看起来像一条体贴的产品规则，而不是 bug；老板在中途层或大堂跟着别人进同一部梯时就会触发，频率中等。",
+   "给接盘侠": "先来后到，但老板不排队。"
+  },
+  {
+   "名字": "冗余按钮过滤把普通乘客的补按也吞了：按钮灯亮着，调度却不知道有人在等",
+   "位置": "dispatch/hallcalls.py 第 40～41 行（_PARKED_STATES）、第 78～90 行（is_redundant，第 82 行）、第 112 行（press 里对所有按键都过滤）",
+   "拆除": [
+    {
+     "文件": "hallcalls.py",
+     "原文": "            if v.floor != floor or v.state in _PARKED_STATES:\n",
+     "改成": "            if v.floor != floor or v.state not in ('OPENING', 'OPEN'):\n"
+    },
+    {
+     "文件": "hallcalls.py",
+     "原文": "        if self.is_redundant(floor, direction, views):\n",
+     "改成": "        if vip and self.is_redundant(floor, direction, views):\n"
+    }
+   ],
+   "触发场景": "triggers/t4.txt",
+   "后果": "轿厢在本层开着门（或正在关门）时，有人按厅外按钮：硬件把按钮灯重新点亮，调度却把这次登记当\"多余按钮\"丢掉。开门时灯已经熄过一次，这台梯不会再熄它，于是灯一直亮着、登记簿里却没有这个召唤——后来的人看见灯亮就不再按，没挤上的人也不会再补按，只能等 60 秒一次的不耐烦重按才被处理；高峰大堂一拨人被晾一分钟以上。",
+   "悬赏": 30,
+   "押注理由": "过滤冗余按钮是正经优化，单看这个文件完全合理；要看出问题得同时懂硬件\"按钮灯只在开门那一刻熄\"和\"灯亮就不按\"两条规则。高峰大堂经常发生、单次就把一拨人晾一分钟，但没有任何违规计数器会报警。",
+   "给接盘侠": "灯亮着，不代表有人知道。"
+  },
+  {
+   "名字": "接驾撤销只认\"改派\"不认\"被别的梯接走\"：空梯照样开到老板层",
+   "位置": "dispatch/scoring.py 第 112～116 行（Assigner.run 末尾撤销接驾，第 115 行）",
+   "拆除": [
+    {
+     "文件": "scoring.py",
+     "原文": "            if hc is not None and hc.car != p.index:\n",
+     "改成": "            if p.vip_pickup is not None and (hc is None or hc.car != p.index):\n"
+    }
+   ],
+   "触发场景": "triggers/t5.txt",
+   "后果": "老板在 20 楼叫梯，派了 B 去接；另一部梯（比如刚把另一位老板送上 20 楼的 A）先到、顺手把他接走了，召唤从登记簿里消失。撤销\"去接老板\"的检查只处理\"召唤还在但改派了别人\"，召唤没了它就当没看见——B 继续空跑到 20 楼开门（没刷卡、没老板的梯停在老板层），一路上还拒接所有厅外召唤。",
+   "悬赏": 15,
+   "押注理由": "两位老板一上一下前后脚是老板层的日常；代码读起来是一个很自然的\"判空保护\"，看不出漏了一种情况；随机场景里很少撞上。",
+   "给接盘侠": "人都走了，车还在路上。"
+  }
+ ]
+}

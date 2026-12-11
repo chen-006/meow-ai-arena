@@ -1,0 +1,5 @@
+# 作品3 policy.py:177-182 到站下客且有反向派单时亮原行车方向灯而非派单方向灯，浪费一次开门周期
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 p2 10 2 70
+ARRIVE 2 p1 5 10 70

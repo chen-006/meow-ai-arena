@@ -1,0 +1,7 @@
+# 【原版回放】第 5 秒登梯的老板去已登记的 14 楼，A 第 20 秒仍先在 6 楼开门。
+# 【本地单点修正对照】boss 的下车时刻从第 48 秒提前到第 40 秒。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 first 1 14 70
+ARRIVE 0 mid 1 6 70
+ARRIVE 5 boss 1 14 90 VIP

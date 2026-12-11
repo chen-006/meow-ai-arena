@@ -1,0 +1,6 @@
+# 【原版回放】老板已登梯，A 第 16 秒在 5 楼亮 UP，第 19 秒又接了一位普通乘客。
+# 【本地单点修正对照】boss 的下车时刻从第 57 秒提前到第 49 秒。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 boss 1 20 80 VIP
+ARRIVE 9 next 5 9 70

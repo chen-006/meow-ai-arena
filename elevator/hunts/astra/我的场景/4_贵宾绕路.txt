@@ -1,0 +1,6 @@
+# 【原版回放】老板第 3 秒登梯，第 17 秒 A 先停普通目的层 5 楼，第 58 秒才将老板送到 20 楼。
+# 【本地单点修正对照】boss 的下车时刻从第 58 秒提前到第 50 秒。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 boss 1 20 80 VIP
+ARRIVE 0 guest 1 5 70

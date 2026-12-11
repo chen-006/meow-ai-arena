@@ -1,0 +1,6 @@
+# 作品7 carplan.py:78-83 + motion.py:29-30,119-120 报修未清 latch，故障梯仍驶向锁定层亮非 OUT 灯抢接乘客
+MAINT 0 C ON
+ARRIVE 0 p0 1 14 70
+ARRIVE 30 p1 15 1 70
+MAINT 34 B ON
+ARRIVE 38 p2 18 1 70

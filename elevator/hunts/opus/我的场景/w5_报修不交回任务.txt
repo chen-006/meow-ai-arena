@@ -1,0 +1,7 @@
+# 作品5：报修时不把名下厅外任务交回，另两部车修好后也不去接，乘客被饿死
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 1 p1 15 2 70
+MAINT 4 A ON
+MAINT 8 B OFF
+MAINT 8 C OFF

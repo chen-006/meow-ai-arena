@@ -1,0 +1,13 @@
+# 【原版回放】8 人同去 12 楼，总重 880 kg。A 第 23 秒仍为 5 楼上行单开门。
+# 【本地单点修正对照】r7 的下车时刻从第 63 秒提前到第 47 秒。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 r0 1 12 110
+ARRIVE 0 r1 1 12 110
+ARRIVE 0 r2 1 12 110
+ARRIVE 0 r3 1 12 110
+ARRIVE 0 r4 1 12 110
+ARRIVE 0 r5 1 12 110
+ARRIVE 0 r6 1 12 110
+ARRIVE 0 r7 1 12 110
+ARRIVE 20 next 5 8 70

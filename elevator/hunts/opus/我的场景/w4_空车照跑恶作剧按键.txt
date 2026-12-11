@@ -1,0 +1,10 @@
+# 作品4：A 送 p1 去 5 楼，车里被乱按 12/15；p1 下车后车已空，车内登记不作废，空车先跑去 12、15 开门，楼下 3、4 楼候梯的人干等
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 p1 1 5 70
+CARBTN 9 A 12
+CARBTN 9 A 15
+ARRIVE 22 p2 3 1 70
+ARRIVE 24 p3 4 1 70
+MAINT 150 B OFF
+MAINT 150 C OFF

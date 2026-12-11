@@ -1,0 +1,6 @@
+# 仅 C 梯可用：C 在 5 楼空闲时，同层下行召唤与上方任务同时存在
+MAINT 0 A ON
+MAINT 0 B ON
+ARRIVE 0 p1 1 5 60
+ARRIVE 30 p2 8 12 60
+HALLBTN 30 5 DOWN

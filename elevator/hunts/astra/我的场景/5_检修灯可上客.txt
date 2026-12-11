@@ -1,0 +1,8 @@
+# 【原版回放】A 报修期间第 18 秒在 6 楼亮 UP，原乘客下车后又在第 22 秒接到 second。
+# 【本地单点修正对照】检修卸客亮 OUT 后，第 18 秒的 STOP 改为 OUT，second 由健康的 B 接走。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 first 1 6 70
+MAINT 10 A ON
+ARRIVE 12 second 6 9 70
+MAINT 17 B OFF

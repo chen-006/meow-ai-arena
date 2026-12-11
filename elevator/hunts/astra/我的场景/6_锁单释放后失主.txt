@@ -1,0 +1,12 @@
+# 【原版回放】报修后即使另有健康电梯，wait 仍无法登梯，最终停摆。
+# 【本地单点修正对照】少了 1 名错层或未送达乘客。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 p1 1 4 70
+ARRIVE 0 p2 1 7 70
+ARRIVE 0 p3 1 10 70
+ARRIVE 0 p4 1 14 70
+ARRIVE 0 p5 1 19 70
+ARRIVE 12 wait 2 1 70
+MAINT 73 A ON
+MAINT 74 B OFF
