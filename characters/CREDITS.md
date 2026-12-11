@@ -43,5 +43,5 @@ Two outfits ("plaid-shirt veteran", "suit newcomer") with expression sheets for 
 | `Opus`、`Gemini`、`DeepSeek`、`Kimi` | `art/v2/portraits/` 里的同名立绘（正式形象 v2 / v2 art） |
 | `Astra` | `art/portraits/GPT_大_Astra.png`（第 10 集那一套 / the episode-10 set） |
 | `MiniMax` | 节目组按正式形象 v2 的体系新设计 / designed by the show following the v2 design system |
-| `阶跃` | 第 7 集《光轮对战》里用的阶跃形象 / the Step character used in episode 7 |
-| `豆包` | 豆包的官方形象 / Doubao's official character |
+| `阶跃` | 节目组自行绘制的阶跃形象，第 7 集起使用；本集的格子衫和西装差分是在它的基础上改的 / the Step character, drawn by the show itself and used since episode 7; this episode's plaid-shirt and suit expression sheets are adapted from it |
+| `豆包` | 豆包的官方形象；豆包原形象的权利属于其权利人 / Doubao's official character; the rights to Doubao's original character belong to their respective owners |
