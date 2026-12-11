@@ -1,0 +1,3 @@
+ARRIVE 0 low 1 8 80
+ARRIVE 0 high 15 1 75
+MAINT 1 C ON

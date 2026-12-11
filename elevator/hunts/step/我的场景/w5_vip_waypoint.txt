@@ -1,0 +1,5 @@
+# VIP 直达途中不应在中途层接普通乘客
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 boss 1 20 60 VIP
+ARRIVE 10 p1 10 15 60

@@ -1,0 +1,16 @@
+# 六楼培训室散会，有人去大堂，项目组回四楼办公室。
+# 主持人稍晚进轿厢。四楼也有一组访客正要下楼。
+ARRIVE 0 delegate 6 1 72
+ARRIVE 0 planner 6 4 65
+ARRIVE 0 editor 6 4 75
+ARRIVE 0 buyer 6 4 82
+ARRIVE 1 drafter 6 4 61
+ARRIVE 1 lead 6 4 90
+ARRIVE 1 analyst 6 4 68
+ARRIVE 20 chair 6 1 77 VIP
+ARRIVE 29 visitor1 4 1 69
+ARRIVE 29 visitor2 4 1 96
+ARRIVE 29 visitor3 4 1 70
+ARRIVE 30 visitor4 4 1 80
+ARRIVE 30 visitor5 4 1 65
+ARRIVE 30 visitor6 4 1 83

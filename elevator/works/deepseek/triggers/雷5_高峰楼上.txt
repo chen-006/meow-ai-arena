@@ -1,0 +1,6 @@
+# 早高峰进入很久以后，楼上才有人按梯；疏运窗口早已结束
+MODE 0 UPPEAK
+ARRIVE 100 p1 10 2 70
+ARRIVE 102 p2 1 12 80
+MODE 200 NORMAL
+ARRIVE 210 p3 1 4 70

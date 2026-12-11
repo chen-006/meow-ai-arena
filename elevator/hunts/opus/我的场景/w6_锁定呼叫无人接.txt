@@ -1,0 +1,9 @@
+# 作品6：高龄锁定的呼叫在派梯车报修被释放后仍 locked，别的车永远不接
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 1 p1 1 19 70
+ARRIVE 1 p2 1 18 70
+ARRIVE 1 p3 1 17 70
+ARRIVE 3 p4 2 1 70
+MAINT 75 A ON
+MAINT 76 B OFF

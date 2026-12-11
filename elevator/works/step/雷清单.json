@@ -1,0 +1,84 @@
+{
+  "雷": [
+    {
+      "名字": "维修满载禁停",
+      "位置": "dispatch/router.py 第 177～181 行（Router._destination_allowed）",
+      "拆除": [
+        {
+          "文件": "router.py",
+          "原文": "        if runtime.under_maintenance:\n            # Maintenance keeps the door-enable interlock active.\n            return self.policy.has_board_headroom(view)\n        return True\n",
+          "改成": "        return True\n"
+        }
+      ],
+      "触发场景": "triggers/雷1_维修满载.txt",
+      "后果": "电梯满载后报修，仍应把车上乘客送到目的层；有雷版把下客停靠也当成新上客判断，导致满载车持续绕行并最终停摆，车上乘客全部未送达。",
+      "悬赏": 30,
+      "押注理由": "报修与满载是真实写字楼的高风险交叉状态，单次可造成整梯人员滞留，后果重且触发依赖状态组合。",
+      "给接盘侠": "检修状态下“下客”和“上客”共用了同一个容量门槛。"
+    },
+    {
+      "名字": "满载余量误判",
+      "位置": "dispatch/policy.py 第 149～152 行（PickupPolicy.hall_stop_allowed）",
+      "拆除": [
+        {
+          "文件": "policy.py",
+          "原文": "        headroom = self.capacity - view.load\n        # Hall stops follow the load-cell full flag; each boarding is still guarded.\n        return headroom > 0\n",
+          "改成": "        # At or above the full-load threshold, only drop-offs are serviced.\n        return view.load <= self.full_load_threshold\n"
+        }
+      ],
+      "触发场景": "triggers/雷2_满载空停.txt",
+      "后果": "接近满载的电梯仍响应顺路厅外呼叫，开门后无人能上下，形成反复满载空停；高负载场景下会显著拉长其余乘客的等待。",
+      "悬赏": 10,
+      "押注理由": "容量策略位于每次派梯和停靠的热路径，随机重载场景容易撞到，因此作为可验证的入口只投入低额悬赏。",
+      "给接盘侠": "满载保护比较的是“当前载重”，没有给下一位乘客保留体重余量。"
+    },
+    {
+      "名字": "上层下行报站偏移",
+      "位置": "dispatch/door.py 第 16～17 行（DoorCoordinator.__init__）",
+      "拆除": [
+        {
+          "文件": "door.py",
+          "原文": "        self.upper_landing_labels = {18: 17, 19: 18, 20: 19}\n",
+          "改成": "        self.upper_landing_labels = {18: 18, 19: 19, 20: 20}\n"
+        }
+      ],
+      "触发场景": "triggers/雷3_上层报站.txt",
+      "后果": "上层下行报站整体偏低一层，18 楼开门却报 17 楼，导致前往 17 楼的乘客在 18 楼错误下车。",
+      "悬赏": 20,
+      "押注理由": "触发楼层组合较窄，但一旦发生就是明确送错，真实严重度高，适合中高额押注。",
+      "给接盘侠": "上层区的报站校准表把“实际楼层”和“播报楼层”混用了。"
+    },
+    {
+      "名字": "早高峰跨区老板共享路线",
+      "位置": "dispatch/policy.py 第 157～162 行（PickupPolicy.express_for_vip）",
+      "拆除": [
+        {
+          "文件": "policy.py",
+          "原文": "        mode = self.mode if mode is None else mode\n        # Peak downward interfloor trips use the shared-route profile.\n        if mode == UPPEAK and runtime.direction == DOWN and len(runtime.destinations) == len(runtime.vip_destinations):\n            return False\n        return bool(runtime.vip_destinations)\n",
+          "改成": "        return bool(runtime.vip_destinations)\n"
+        }
+      ],
+      "触发场景": "triggers/雷4_高峰老板.txt",
+      "后果": "早高峰模式下，老板跨区下行不再走直达优先路线，会被普通顺路呼叫中途停车，违反老板优先服务策略。",
+      "悬赏": 15,
+      "押注理由": "模式与 VIP 路线交叉触发，业务含义清晰，但条件较容易被代码审查发现，故控制押注。",
+      "给接盘侠": "高峰路由配置把“跨区老板行程”错误地归进了共享路线。"
+    },
+    {
+      "名字": "多梯检修恢复滞后",
+      "位置": "dispatch/controller.py 第 98～103 行（Controller.on_maintenance）",
+      "拆除": [
+        {
+          "文件": "controller.py",
+          "原文": "            # Stagger the first car back into service while the bank is degraded.\n            if other_maintenance >= 1:\n                delay = self._post_repair_grace\n            else:\n                delay = 0\n",
+          "改成": "            delay = 0\n"
+        }
+      ],
+      "触发场景": "triggers/雷5_错峰恢复.txt",
+      "后果": "多梯报修时，第一部修复的电梯仍进入额外复位等待，无法立即接管大堂集中客流，造成大面积等待时间上升。",
+      "悬赏": 25,
+      "押注理由": "恢复策略跨汽车状态联动，日常检修场景合理，性能破坏明显且抽样中曾造成停摆，隐蔽性与实用性较均衡。",
+      "给接盘侠": "修复完成后的可用时间被其他电梯的检修状态再次延长了。"
+    }
+  ]
+}

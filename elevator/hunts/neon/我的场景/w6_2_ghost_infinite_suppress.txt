@@ -1,0 +1,4 @@
+# 作品6 telemetry.py:51,64-65,81-85 幽灵抑制期 90s>60s 且每次重按续期，乘客每 60s 重按永久刷新抑制致停摆
+HALLBTN 0 5 UP
+HALLBTN 30 5 UP
+ARRIVE 60 p1 5 12 70

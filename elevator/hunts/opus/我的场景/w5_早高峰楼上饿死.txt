@@ -1,0 +1,5 @@
+# 作品5：UPPEAK 全程（而不是开头 60 秒疏运窗口）楼上召唤都不派梯
+MODE 0 UPPEAK
+ARRIVE 100 p1 10 2 70
+ARRIVE 400 p2 1 5 70
+MODE 500 NORMAL

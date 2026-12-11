@@ -1,0 +1,5 @@
+# 作品1 motion.py:231-243 _retire 不区分方向灯，开 UP 灯时误删同层 DOWN 呼叫，导致反向乘客空等 60 秒
+MAINT 0 C ON
+ARRIVE 0 p0 1 12 70
+ARRIVE 10 p1 5 10 70
+ARRIVE 10 p2 5 2 70

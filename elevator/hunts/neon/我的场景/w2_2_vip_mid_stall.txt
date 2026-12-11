@@ -1,0 +1,5 @@
+# 作品2 vip.py:35-38 老板在中间层(10F)下车后不核销 saw_vip_board，后续普通乘客永久被困停摆
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 b1 20 10 80 VIP
+ARRIVE 80 p1 10 4 70

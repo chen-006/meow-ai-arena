@@ -1,0 +1,7 @@
+# 报修指令到达时 A 门正开，之后 A 不应再接新客
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 p1 1 5 60
+ARRIVE 0 p2 1 6 60
+MAINT 3 A ON
+ARRIVE 10 p3 1 7 60

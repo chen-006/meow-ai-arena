@@ -1,0 +1,5 @@
+# 15 楼有人要下楼，A 梯出车去接，半路物业把 A 梯报修
+ARRIVE 0 p1 15 3 70
+MAINT 4 A ON
+ARRIVE 40 p2 1 6 80
+MAINT 300 A OFF

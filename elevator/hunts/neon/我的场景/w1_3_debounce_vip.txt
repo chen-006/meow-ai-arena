@@ -1,0 +1,3 @@
+# 作品1 callboard.py:31-33 2秒去抖丢弃 20 楼老板刷卡呼叫，导致老板空等 60 秒
+HALLBTN 0 20 DOWN
+ARRIVE 1 b1 20 1 80 VIP

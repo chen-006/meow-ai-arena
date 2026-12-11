@@ -1,0 +1,7 @@
+# 【原版回放】全场无 VIP，第 55 秒却出现 STOP A 20 ann=20。
+# 【本地单点修正对照】down 的下车时刻从第 103 秒提前到第 60 秒。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 up 10 11 70
+ARRIVE 0 down 10 1 70
+CARBTN 24 A 20

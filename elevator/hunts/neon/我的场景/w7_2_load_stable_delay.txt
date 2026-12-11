@@ -1,0 +1,12 @@
+# 作品7 loadwatch.py:36-41 需连续 8 tick 读数不变才更新可信载重，920kg满载车前 8 秒空停且刚下空车仍被判满 8 秒拒接本层客
+MAINT 0 C ON
+ARRIVE 0 p1 1 15 115
+ARRIVE 0 p2 1 15 115
+ARRIVE 0 p3 1 15 115
+ARRIVE 0 p4 1 15 115
+ARRIVE 0 p5 1 15 115
+ARRIVE 0 p6 1 15 115
+ARRIVE 0 p7 1 15 115
+ARRIVE 0 p8 1 15 115
+ARRIVE 10 p9 2 18 115
+ARRIVE 56 p10 15 1 70

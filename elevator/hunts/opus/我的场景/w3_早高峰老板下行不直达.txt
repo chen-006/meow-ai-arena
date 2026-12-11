@@ -1,0 +1,7 @@
+# 作品3：UPPEAK 模式下老板下行（车上只有老板）不再直达，途中停靠接普通乘客
+MODE 0 UPPEAK
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 1 boss1 20 1 80 VIP
+ARRIVE 30 p1 15 1 70
+ARRIVE 30 p2 10 1 70

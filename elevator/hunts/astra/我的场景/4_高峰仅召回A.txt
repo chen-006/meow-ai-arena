@@ -1,0 +1,7 @@
+# 【原版回放】B 第 35 秒在 13 楼送完客，直到第 120 秒收到大堂呼叫才下行。
+# 【本地单点修正对照】second 的下车时刻从第 173 秒提前到第 149 秒。
+MAINT 0 A ON
+MAINT 0 C ON
+MODE 0 UPPEAK
+ARRIVE 0 first 1 13 70
+ARRIVE 120 second 1 10 70

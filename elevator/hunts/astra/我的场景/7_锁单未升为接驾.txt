@@ -1,0 +1,7 @@
+# 【原版回放】已锁定 8 楼上行单并收到刷卡，A 却于第 6 秒先在 4 楼开门，第 33 秒才接老板。
+# 【本地单点修正对照】boss 的下车时刻从第 66 秒提前到第 50 秒。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 first 8 12 70
+ARRIVE 1 boss 8 20 80 VIP
+ARRIVE 3 middle 4 6 70

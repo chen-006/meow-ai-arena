@@ -1,0 +1,7 @@
+# 作品6 zoning.py:47,131 + motion.py:270 补给梯仅检查 PARKED_OUT，DRAINING 报修梯仍大堂开门保持 14 秒揽客
+MODE 0 UPPEAK
+MAINT 0 C ON
+ARRIVE 2 p1 1 10 70
+MAINT 6 A ON
+ARRIVE 9 p2 1 12 70
+ARRIVE 12 p3 1 14 70

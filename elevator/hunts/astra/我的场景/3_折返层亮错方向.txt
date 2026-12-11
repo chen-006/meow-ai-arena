@@ -1,0 +1,5 @@
+# 【本地单点修正对照】old 的下车时刻从第 59 秒提前到第 51 秒。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 old 8 1 80
+ARRIVE 1 along 4 8 70

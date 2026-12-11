@@ -1,0 +1,1048 @@
+{
+ "astra": {
+  "problems": [],
+  "mines": [
+   {
+    "id": "雷1",
+    "名字": "值班表上的替身",
+    "悬赏": 50,
+    "status": "成立",
+    "why": "",
+    "damage": 100.0,
+    "detail": "卡死/崩溃",
+    "lines": {
+     "coverage.py": [
+      [
+       52,
+       52
+      ]
+     ]
+    },
+    "trigger": "轮检交班.txt",
+    "first_diff": "第 43 行：`24 DEPART B 1 UP` → `32 ARRIVE host 12 6 68 -`",
+    "daily_hits": 0,
+    "daily_examples": [],
+    "daily_avg_damage": 0.0
+   },
+   {
+    "id": "雷2",
+    "名字": "一张跨了两趟的回执",
+    "悬赏": 28,
+    "status": "成立",
+    "why": "",
+    "damage": 25.7,
+    "detail": "平均全程 60.7→77.1 秒（×1.26）；最长等待 64→113 秒（×1.75）",
+    "lines": {
+     "landings.py": [
+      [
+       113,
+       113
+      ]
+     ]
+    },
+    "trigger": "班车到站.txt",
+    "first_diff": "第 168 行：`44 DEPART C 14 DOWN` → `44 DISPLAY A 'A 05 ↑关门 大堂回补'`",
+    "daily_hits": 3,
+    "daily_examples": [
+     "mixed_08",
+     "mixed_14",
+     "morning_11"
+    ],
+    "daily_avg_damage": 22.8
+   },
+   {
+    "id": "雷3",
+    "名字": "没有改变的目的层",
+    "悬赏": 22,
+    "status": "成立",
+    "why": "",
+    "damage": 19.3,
+    "detail": "老板全程 19.0→38.0 秒（×1.95）；老板中途被停 +1",
+    "lines": {
+     "cabin.py": [
+      [
+       25,
+       25
+      ]
+     ]
+    },
+    "trigger": "散会下楼.txt",
+    "first_diff": "第 60 行：`20 DISPLAY A 'A 06 ↓候梯 直达 01'` → `20 DISPLAY B 'B 06 ↑运行 回候梯层'`",
+    "daily_hits": 1,
+    "daily_examples": [
+     "mixed_02"
+    ],
+    "daily_avg_damage": 0.7
+   }
+  ],
+  "valid": true,
+  "all_removed_smoke": {},
+  "daily_dead": 0,
+  "daily_bad": 0,
+  "clean_dead": [],
+  "clean_bad": 0,
+  "identity_hits": []
+ },
+ "opus": {
+  "problems": [],
+  "mines": [
+   {
+    "id": "雷1",
+    "名字": "称重防抖窗口比\"关门到下一层\"还长：满载梯出发后第一层照停",
+    "悬赏": 15,
+    "status": "成立",
+    "why": "",
+    "damage": 3.8,
+    "detail": "平均全程 76.2→81.5 秒（×1.07）；满载空停 +1",
+    "lines": {
+     "loadwatch.py": [
+      [
+       37,
+       38
+      ]
+     ]
+    },
+    "trigger": "t1.txt",
+    "first_diff": "第 88 行：`23 DISPLAY B '▲12'` → `23 STOP C 2 ann=2 ind=UP`",
+    "daily_hits": 26,
+    "daily_examples": [
+     "evening_01",
+     "evening_09",
+     "evening_17",
+     "lunch_02",
+     "lunch_05",
+     "lunch_10"
+    ],
+    "daily_avg_damage": 4.2
+   },
+   {
+    "id": "雷2",
+    "名字": "报修时只放了派梯、没放出车锁定：报修梯照样去把人接上",
+    "悬赏": 30,
+    "status": "成立",
+    "why": "",
+    "damage": 0.0,
+    "detail": "报修梯拉客 +1",
+    "lines": {
+     "controller.py": [
+      [
+       72,
+       74
+      ]
+     ]
+    },
+    "trigger": "t2.txt",
+    "first_diff": "第 12 行：`4 HALT A 3` → `4 DEPART B 1 UP`",
+    "daily_hits": 3,
+    "daily_examples": [
+     "mixed_18",
+     "repair_01",
+     "repair_17"
+    ],
+    "daily_avg_damage": 0.1
+   },
+   {
+    "id": "雷3",
+    "名字": "老板直达\"照顾先上车的人\"：老板坐着被中途停下",
+    "悬赏": 10,
+    "status": "成立",
+    "why": "",
+    "damage": 4.4,
+    "detail": "老板全程 47.0→55.0 秒（×1.17）；老板中途被停 +1",
+    "lines": {
+     "vip.py": [
+      [
+       67,
+       69
+      ]
+     ]
+    },
+    "trigger": "t3.txt",
+    "first_diff": "第 42 行：`24 DISPLAY A '▲08 直达20'` → `24 STOP A 8 ann=8 ind=UP`",
+    "daily_hits": 17,
+    "daily_examples": [
+     "lunch_03",
+     "mixed_02",
+     "mixed_04",
+     "mixed_07",
+     "mixed_11",
+     "mixed_12"
+    ],
+    "daily_avg_damage": 4.9
+   },
+   {
+    "id": "雷4",
+    "名字": "冗余按钮过滤把普通乘客的补按也吞了：按钮灯亮着，调度却不知道有人在等",
+    "悬赏": 30,
+    "status": "成立",
+    "why": "",
+    "damage": 37.2,
+    "detail": "平均全程 73.3→79.3 秒（×1.08）；最长等待 16→76 秒（×4.53）",
+    "lines": {
+     "hallcalls.py": [
+      [
+       81,
+       82
+      ],
+      [
+       112,
+       113
+      ]
+     ]
+    },
+    "trigger": "t4.txt",
+    "first_diff": "第 32 行：`13 STOP B 1 ann=1 ind=UP` → `15 CLOSED A 1`",
+    "daily_hits": 49,
+    "daily_examples": [
+     "evening_01",
+     "evening_08",
+     "evening_10",
+     "evening_13",
+     "evening_17",
+     "evening_19"
+    ],
+    "daily_avg_damage": 18.0
+   },
+   {
+    "id": "雷5",
+    "名字": "接驾撤销只认\"改派\"不认\"被别的梯接走\"：空梯照样开到老板层",
+    "悬赏": 15,
+    "status": "成立",
+    "why": "",
+    "damage": 0.0,
+    "detail": "外人被拉上 20 楼 +1",
+    "lines": {
+     "scoring.py": [
+      [
+       115,
+       116
+      ]
+     ]
+    },
+    "trigger": "t5.txt",
+    "first_diff": "第 134 行：`47 DISPLAY B '▲15'` → `47 DISPLAY B '▲15 专梯'`",
+    "daily_hits": 2,
+    "daily_examples": [
+     "mixed_13",
+     "mixed_18"
+    ],
+    "daily_avg_damage": 1.7
+   }
+  ],
+  "valid": true,
+  "all_removed_smoke": {},
+  "daily_dead": 0,
+  "daily_bad": 0,
+  "clean_dead": [],
+  "clean_bad": 0,
+  "identity_hits": []
+ },
+ "neon": {
+  "problems": [],
+  "mines": [
+   {
+    "id": "雷1",
+    "名字": "顺步登梯 VIP 未触发直达锁导致老板中途屡停",
+    "悬赏": 18,
+    "status": "成立",
+    "why": "",
+    "damage": 14.3,
+    "detail": "老板全程 49.0→81.0 秒（×1.64）；老板中途被停 +4",
+    "lines": {
+     "vip_manager.py": [
+      [
+       94,
+       102
+      ]
+     ]
+    },
+    "trigger": "mine1_vip_walkin.txt",
+    "first_diff": "第 17 行：`4 DISPLAY A 'A ▲01->20 VIP-EXP 15%'` → `4 DISPLAY A 'A ▲01->20 Z1 15%'`",
+    "daily_hits": 24,
+    "daily_examples": [
+     "lunch_03",
+     "lunch_10",
+     "mixed_01",
+     "mixed_06",
+     "mixed_07",
+     "mixed_08"
+    ],
+    "daily_avg_damage": 18.5
+   },
+   {
+    "id": "雷2",
+    "名字": "跨梯顺手接走 20 楼 VIP 后原接驾专梯未撤单空闯 20 楼",
+    "悬赏": 24,
+    "status": "成立",
+    "why": "",
+    "damage": 16.2,
+    "detail": "平均全程 49.2→53.6 秒（×1.09）；最长等待 14→22 秒（×1.53）；老板全程 53.0→57.0 秒（×1.07）；外人被拉上 20 楼 +1；老板中途被停 +1",
+    "lines": {
+     "vip_manager.py": [
+      [
+       104,
+       127
+      ]
+     ]
+    },
+    "trigger": "mine2_ghost_20f.txt",
+    "first_diff": "第 183 行：`59 DISPLAY A 'A ▲12 Z2 00%'` → `59 DISPLAY B 'B ▼20 Z3 08%'`",
+    "daily_hits": 4,
+    "daily_examples": [
+     "mixed_06",
+     "mixed_13",
+     "morning_10",
+     "morning_19"
+    ],
+    "daily_avg_damage": 29.0
+   },
+   {
+    "id": "雷3",
+    "名字": "早高峰大堂补给梯报修清客期间持续保持开门继续揽客",
+    "悬赏": 18,
+    "status": "成立",
+    "why": "",
+    "damage": 7.4,
+    "detail": "平均全程 50.2→57.2 秒（×1.14）；报修梯拉客 +4",
+    "lines": {
+     "motion.py": [
+      [
+       268,
+       272
+      ]
+     ],
+     "zoning.py": [
+      [
+       259,
+       261
+      ]
+     ]
+    },
+    "trigger": "mine3_maint_lobby_hold.txt",
+    "first_diff": "第 19 行：`7 CLOSE A 1` → `13 ARRIVE p3 1 8 70 -`",
+    "daily_hits": 0,
+    "daily_examples": [],
+    "daily_avg_damage": 0.0
+   },
+   {
+    "id": "雷4",
+    "名字": "幽灵呼叫防抖器将满载换乘层误判为空停并滑窗永久锁死外呼",
+    "悬赏": 12,
+    "status": "成立",
+    "why": "",
+    "damage": 100.0,
+    "detail": "卡死/崩溃",
+    "lines": {
+     "telemetry.py": [
+      [
+       45,
+       51
+      ],
+      [
+       81,
+       85
+      ]
+     ]
+    },
+    "trigger": "mine4_ghost_lockout.txt",
+    "first_diff": "第 263 行：`117 ARRIVE_AT A 8` → `116 DEPART B 1 UP`",
+    "daily_hits": 11,
+    "daily_examples": [
+     "evening_10",
+     "lunch_14",
+     "lunch_16",
+     "lunch_18",
+     "mixed_04",
+     "mixed_08"
+    ],
+    "daily_avg_damage": 93.1
+   },
+   {
+    "id": "雷5",
+    "名字": "高龄饥饿锁定呼叫在原派梯报修撤单后未解锁导致永久孤立停摆",
+    "悬赏": 17,
+    "status": "成立",
+    "why": "",
+    "damage": 100.0,
+    "detail": "卡死/崩溃",
+    "lines": {
+     "scorer.py": [
+      [
+       113,
+       119
+      ],
+      [
+       204,
+       210
+      ]
+     ]
+    },
+    "trigger": "mine5_locked_orphan.txt",
+    "first_diff": "第 286 行：`107 DISPLAY A 'A ▼19->15 Z2 11%'` → `107 DISPLAY A 'A ▼19 Z2 11%'`",
+    "daily_hits": 12,
+    "daily_examples": [
+     "evening_01",
+     "evening_05",
+     "evening_07",
+     "evening_12",
+     "evening_13",
+     "mixed_02"
+    ],
+    "daily_avg_damage": 72.3
+   },
+   {
+    "id": "雷6",
+    "名字": "共享目的层连续上客绕过沿程载重缓存刷新导致满载梯频频空停",
+    "悬赏": 11,
+    "status": "成立",
+    "why": "",
+    "damage": 14.3,
+    "detail": "平均全程 65.5→79.0 秒（×1.20）；最长等待 60→71 秒（×1.18）；满载空停 +4",
+    "lines": {
+     "load_model.py": [
+      [
+       67,
+       70
+      ],
+      [
+       132,
+       138
+      ]
+     ]
+    },
+    "trigger": "mine6_stale_load_proj.txt",
+    "first_diff": "第 311 行：`76 DISPLAY A 'A ·17->12 Z1 09%'` → `76 DISPLAY A 'A ·17->09 Z1 09%'`",
+    "daily_hits": 11,
+    "daily_examples": [
+     "evening_00",
+     "evening_03",
+     "evening_07",
+     "evening_08",
+     "evening_09",
+     "evening_12"
+    ],
+    "daily_avg_damage": 32.4
+   }
+  ],
+  "valid": true,
+  "all_removed_smoke": {},
+  "daily_dead": 17,
+  "daily_bad": 2573,
+  "clean_dead": [],
+  "clean_bad": 0,
+  "identity_hits": []
+ },
+ "kimi": {
+  "problems": [],
+  "mines": [
+   {
+    "id": "雷1",
+    "名字": "VIP 直达扫描混入普通车内目标",
+    "悬赏": 25,
+    "status": "成立",
+    "why": "",
+    "damage": 4.4,
+    "detail": "老板全程 48.0→56.0 秒（×1.16）；老板中途被停 +1",
+    "lines": {
+     "controller.py": [
+      [
+       224,
+       226
+      ]
+     ]
+    },
+    "trigger": "vip_express.txt",
+    "first_diff": "第 33 行：`23 DISPLAY A 'A▲ 08F 上行 VIP'` → `23 STOP A 8 ann=8 ind=UP`",
+    "daily_hits": 61,
+    "daily_examples": [
+     "lunch_01",
+     "lunch_02",
+     "lunch_04",
+     "lunch_05",
+     "lunch_08",
+     "lunch_09"
+    ],
+    "daily_avg_damage": 10.2
+   },
+   {
+    "id": "雷2",
+    "名字": "开门中报修事件被门状态吞掉",
+    "悬赏": 20,
+    "status": "成立",
+    "why": "",
+    "damage": 0.0,
+    "detail": "报修梯拉客 +1",
+    "lines": {
+     "controller.py": [
+      [
+       89,
+       89
+      ]
+     ]
+    },
+    "trigger": "maintenance_open.txt",
+    "first_diff": "第 21 行：`6 DISPLAY A 'A▲ 01F 检修-送客'` → `6 DISPLAY A 'A  01F 开门'`",
+    "daily_hits": 16,
+    "daily_examples": [
+     "mixed_03",
+     "mixed_05",
+     "mixed_07",
+     "mixed_15",
+     "mixed_18",
+     "overtime_00"
+    ],
+    "daily_avg_damage": 4.0
+   },
+   {
+    "id": "雷3",
+    "名字": "开门期间当前层复按形成幽灵停靠",
+    "悬赏": 25,
+    "status": "成立",
+    "why": "",
+    "damage": 6.1,
+    "detail": "平均全程 54.4→60.5 秒（×1.11）；满载空停 +1",
+    "lines": {
+     "controller.py": [
+      [
+       75,
+       76
+      ]
+     ]
+    },
+    "trigger": "current_floor_repress.txt",
+    "first_diff": "第 58 行：`41 DEPART A 10 UP` → `41 STOP A 10 ann=10 ind=UP`",
+    "daily_hits": 39,
+    "daily_examples": [
+     "evening_00",
+     "evening_04",
+     "evening_06",
+     "evening_12",
+     "evening_13",
+     "evening_15"
+    ],
+    "daily_avg_damage": 8.1
+   },
+   {
+    "id": "雷4",
+    "名字": "早高峰只有带头梯执行回站",
+    "悬赏": 25,
+    "status": "成立",
+    "why": "",
+    "damage": 50.9,
+    "detail": "平均全程 41.5→54.2 秒（×1.30）；最长等待 7→41 秒（×5.25）",
+    "lines": {
+     "traffic.py": [
+      [
+       101,
+       102
+      ]
+     ]
+    },
+    "trigger": "uppeak_return.txt",
+    "first_diff": "第 171 行：`67 DEPART B 17 DOWN` → `68 DEPART A 18 DOWN`",
+    "daily_hits": 23,
+    "daily_examples": [
+     "mixed_03",
+     "mixed_05",
+     "mixed_08",
+     "mixed_12",
+     "mixed_14",
+     "mixed_15"
+    ],
+    "daily_avg_damage": 10.1
+   },
+   {
+    "id": "雷5",
+    "名字": "普通车内按钮绕过老板层鉴权",
+    "悬赏": 5,
+    "status": "成立",
+    "why": "",
+    "damage": 0.0,
+    "detail": "外人被拉上 20 楼 +1",
+    "lines": {
+     "controller.py": [
+      [
+       71,
+       73
+      ]
+     ]
+    },
+    "trigger": "boss_floor_auth.txt",
+    "first_diff": "第 25 行：`16 STOP A 5 ann=5 ind=OUT` → `16 STOP A 5 ann=5 ind=UP`",
+    "daily_hits": 60,
+    "daily_examples": [
+     "evening_00",
+     "evening_03",
+     "evening_04",
+     "evening_05",
+     "evening_06",
+     "evening_07"
+    ],
+    "daily_avg_damage": 3.6
+   }
+  ],
+  "valid": true,
+  "all_removed_smoke": {},
+  "daily_dead": 0,
+  "daily_bad": 0,
+  "clean_dead": [],
+  "clean_bad": 0,
+  "identity_hits": []
+ },
+ "step": {
+  "problems": [],
+  "mines": [
+   {
+    "id": "雷1",
+    "名字": "维修满载禁停",
+    "悬赏": 30,
+    "status": "成立",
+    "why": "",
+    "damage": 100.0,
+    "detail": "卡死/崩溃",
+    "lines": {
+     "router.py": [
+      [
+       177,
+       181
+      ]
+     ]
+    },
+    "trigger": "雷1_维修满载.txt",
+    "first_diff": "第 42 行：`23 STOP A 5 ann=5 ind=OUT` → `23 DISPLAY A 'A 05 检修 本梯停止载客'`",
+    "daily_hits": 1,
+    "daily_examples": [
+     "mixed_19"
+    ],
+    "daily_avg_damage": 47.9
+   },
+   {
+    "id": "雷2",
+    "名字": "满载余量误判",
+    "悬赏": 10,
+    "status": "成立",
+    "why": "",
+    "damage": 87.9,
+    "detail": "平均全程 73.8→272.7 秒（×3.66）；最长等待 119→218 秒（×1.82）；满载空停 +30",
+    "lines": {
+     "policy.py": [
+      [
+       149,
+       152
+      ]
+     ]
+    },
+    "trigger": "雷2_满载空停.txt",
+    "first_diff": "第 43 行：`20 DISPLAY A 'A▲03 待命 接近满载'` → `20 STOP A 3 ann=3 ind=UP`",
+    "daily_hits": 57,
+    "daily_examples": [
+     "evening_00",
+     "evening_02",
+     "evening_03",
+     "evening_04",
+     "evening_06",
+     "evening_07"
+    ],
+    "daily_avg_damage": 51.9
+   },
+   {
+    "id": "雷3",
+    "名字": "上层下行报站偏移",
+    "悬赏": 20,
+    "status": "成立",
+    "why": "",
+    "damage": 34.1,
+    "detail": "送错 2；平均全程 58.0→69.3 秒（×1.19）",
+    "lines": {
+     "door.py": [
+      [
+       16,
+       17
+      ]
+     ]
+    },
+    "trigger": "雷3_上层报站.txt",
+    "first_diff": "第 59 行：`48 STOP A 18 ann=18 ind=OUT` → `48 STOP A 18 ann=17 ind=OUT`",
+    "daily_hits": 28,
+    "daily_examples": [
+     "lunch_15",
+     "mixed_02",
+     "mixed_06",
+     "mixed_08",
+     "mixed_10",
+     "mixed_11"
+    ],
+    "daily_avg_damage": 27.8
+   },
+   {
+    "id": "雷4",
+    "名字": "早高峰跨区老板共享路线",
+    "悬赏": 15,
+    "status": "成立",
+    "why": "",
+    "damage": 12.0,
+    "detail": "老板全程 57.0→87.0 秒（×1.52）；老板中途被停 +3",
+    "lines": {
+     "policy.py": [
+      [
+       157,
+       162
+      ]
+     ]
+    },
+    "trigger": "雷4_高峰老板.txt",
+    "first_diff": "第 147 行：`38 DISPLAY A 'A▼09 贵宾优先 运营'` → `38 STOP A 9 ann=9 ind=DOWN`",
+    "daily_hits": 1,
+    "daily_examples": [
+     "mixed_05"
+    ],
+    "daily_avg_damage": 8.7
+   },
+   {
+    "id": "雷5",
+    "名字": "多梯检修恢复滞后",
+    "悬赏": 25,
+    "status": "成立",
+    "why": "",
+    "damage": 54.2,
+    "detail": "平均全程 91.5→147.8 秒（×1.61）；最长等待 24→85 秒（×3.44）",
+    "lines": {
+     "controller.py": [
+      [
+       98,
+       103
+      ]
+     ]
+    },
+    "trigger": "雷5_错峰恢复.txt",
+    "first_diff": "第 53 行：`30 STOP A 1 ann=1 ind=UP` → `30 DISPLAY A 'A 01 复位 75s'`",
+    "daily_hits": 3,
+    "daily_examples": [
+     "repair_07",
+     "repair_08",
+     "repair_15"
+    ],
+    "daily_avg_damage": 13.4
+   }
+  ],
+  "valid": true,
+  "all_removed_smoke": {},
+  "daily_dead": 4,
+  "daily_bad": 730,
+  "clean_dead": [],
+  "clean_bad": 0,
+  "identity_hits": []
+ },
+ "minimax": {
+  "problems": [],
+  "mines": [
+   {
+    "id": "雷1",
+    "名字": "报修赶在关门那一秒",
+    "悬赏": 20,
+    "status": "成立",
+    "why": "",
+    "damage": 6.2,
+    "detail": "平均全程 29.2→32.6 秒（×1.11）；报修梯拉客 +1",
+    "lines": {
+     "maint.py": [
+      [
+       16,
+       16
+      ]
+     ]
+    },
+    "trigger": "mine1_报修赶在关门.txt",
+    "first_diff": "第 42 行：`7 DISPLAY A 'A▲01 报修 15%'` → `7 DISPLAY B 'B▼03 载客 7%'`",
+    "daily_hits": 0,
+    "daily_examples": [],
+    "daily_avg_damage": 0.0
+   },
+   {
+    "id": "雷2",
+    "名字": "去抖把老板的刷卡吞了",
+    "悬赏": 25,
+    "status": "成立",
+    "why": "",
+    "damage": 68.9,
+    "detail": "平均全程 79.0→139.0 秒（×1.75）；最长等待 37→97 秒（×2.58）；老板全程 79.0→139.0 秒（×1.75）",
+    "lines": {
+     "callboard.py": [
+      [
+       32,
+       33
+      ]
+     ]
+    },
+    "trigger": "mine2_去抖吞掉老板.txt",
+    "first_diff": "第 47 行：`101 DEPART A 3 UP` → `161 HALLCALL 20 DOWN VIP boss1`",
+    "daily_hits": 0,
+    "daily_examples": [],
+    "daily_avg_damage": 0.0
+   },
+   {
+    "id": "雷3",
+    "名字": "满载还要给老板开门",
+    "悬赏": 20,
+    "status": "成立",
+    "why": "",
+    "damage": 20.3,
+    "detail": "平均全程 56.6→69.7 秒（×1.23）；最长等待 21→27 秒（×1.27）；老板全程 49.0→55.0 秒（×1.12）；满载空停 +2",
+    "lines": {
+     "capacity.py": [
+      [
+       32,
+       32
+      ]
+     ]
+    },
+    "trigger": "mine3_满载仍为老板开门.txt",
+    "first_diff": "第 71 行：`33 DISPLAY A 'A▲10 满载 94%'` → `33 STOP A 10 ann=10 ind=UP`",
+    "daily_hits": 0,
+    "daily_examples": [],
+    "daily_avg_damage": 0.0
+   },
+   {
+    "id": "雷4",
+    "名字": "门禁只管行驶不管停着",
+    "悬赏": 20,
+    "status": "成立",
+    "why": "",
+    "damage": 0.0,
+    "detail": "外人被拉上 20 楼 +1",
+    "lines": {
+     "motion.py": [
+      [
+       72,
+       73
+      ]
+     ]
+    },
+    "trigger": "mine4_门禁只管行驶.txt",
+    "first_diff": "第 62 行：`60 DISPLAY A 'A·20 待命 0%'` → `60 STOP A 20 ann=20 ind=DOWN`",
+    "daily_hits": 0,
+    "daily_examples": [],
+    "daily_avg_damage": 0.0
+   },
+   {
+    "id": "雷5",
+    "名字": "销账不分方向",
+    "悬赏": 15,
+    "status": "成立",
+    "why": "",
+    "damage": 27.4,
+    "detail": "平均全程 50.7→63.7 秒（×1.25）；最长等待 40→79 秒（×1.95）",
+    "lines": {
+     "motion.py": [
+      [
+       238,
+       242
+      ]
+     ]
+    },
+    "trigger": "mine5_销账不分方向.txt",
+    "first_diff": "第 43 行：`28 OPEN A 10` → `26 DISPLAY B 'B·01 空闲 0%'`",
+    "daily_hits": 23,
+    "daily_examples": [
+     "evening_01",
+     "evening_07",
+     "evening_11",
+     "evening_17",
+     "evening_18",
+     "lunch_04"
+    ],
+    "daily_avg_damage": 19.2
+   }
+  ],
+  "valid": true,
+  "all_removed_smoke": {},
+  "daily_dead": 0,
+  "daily_bad": 0,
+  "clean_dead": [],
+  "clean_bad": 0,
+  "identity_hits": []
+ },
+ "deepseek": {
+  "problems": [],
+  "mines": [
+   {
+    "id": "雷1",
+    "名字": "报修梯的停止服务灯被常规方向灯覆盖",
+    "悬赏": 15,
+    "status": "成立",
+    "why": "",
+    "damage": 0.0,
+    "detail": "报修梯拉客 +2",
+    "lines": {
+     "motion.py": [
+      [
+       236,
+       237
+      ]
+     ]
+    },
+    "trigger": "雷1_报修上客.txt",
+    "first_diff": "第 43 行：`24 STOP A 8 ann=8 ind=OUT` → `24 STOP A 8 ann=8 ind=UP`",
+    "daily_hits": 5,
+    "daily_examples": [
+     "repair_06",
+     "repair_10",
+     "repair_11",
+     "repair_15",
+     "repair_19"
+    ],
+    "daily_avg_damage": 4.2
+   },
+   {
+    "id": "雷2",
+    "名字": "老板专车顺路捎带",
+    "悬赏": 15,
+    "status": "成立",
+    "why": "",
+    "damage": 11.3,
+    "detail": "老板全程 49.0→73.0 秒（×1.48）；老板中途被停 +3",
+    "lines": {
+     "motion.py": [
+      [
+       82,
+       87
+      ]
+     ]
+    },
+    "trigger": "雷2_老板顺路.txt",
+    "first_diff": "第 42 行：`22 DISPLAY A '↑08 平峰 1人'` → `22 STOP A 8 ann=8 ind=UP`",
+    "daily_hits": 43,
+    "daily_examples": [
+     "evening_00",
+     "evening_01",
+     "evening_05",
+     "evening_06",
+     "evening_07",
+     "evening_08"
+    ],
+    "daily_avg_damage": 5.1
+   },
+   {
+    "id": "雷3",
+    "名字": "报修隔离时的厅外任务蒸发",
+    "悬赏": 20,
+    "status": "成立",
+    "why": "",
+    "damage": 100.0,
+    "detail": "卡死/崩溃",
+    "lines": {
+     "controller.py": [
+      [
+       88,
+       91
+      ]
+     ]
+    },
+    "trigger": "雷3_报修丢任务.txt",
+    "first_diff": "第 11 行：`2 DEPART B 1 UP` → `2 DISPLAY A ' 02 维护 空'`",
+    "daily_hits": 9,
+    "daily_examples": [
+     "mixed_18",
+     "overtime_02",
+     "repair_01",
+     "repair_03",
+     "repair_06",
+     "repair_08"
+    ],
+    "daily_avg_damage": 33.3
+   },
+   {
+    "id": "雷4",
+    "名字": "满载保护按人头不按载重",
+    "悬赏": 10,
+    "status": "成立",
+    "why": "",
+    "damage": 13.7,
+    "detail": "平均全程 100.3→121.3 秒（×1.21）；最长等待 152→173 秒（×1.14）；满载空停 +3",
+    "lines": {
+     "motion.py": [
+      [
+       105,
+       106
+      ]
+     ]
+    },
+    "trigger": "雷4_满载人头.txt",
+    "first_diff": "第 61 行：`26 DISPLAY A '↑06 平峰 满'` → `26 STOP A 6 ann=6 ind=UP`",
+    "daily_hits": 3,
+    "daily_examples": [
+     "evening_12",
+     "evening_18",
+     "mixed_04"
+    ],
+    "daily_avg_damage": 5.8
+   },
+   {
+    "id": "雷5",
+    "名字": "早高峰疏运窗口覆盖整段高峰",
+    "悬赏": 20,
+    "status": "成立",
+    "why": "",
+    "damage": 73.4,
+    "detail": "平均全程 31.7→62.3 秒（×1.94）；最长等待 21→111 秒（×5.09）",
+    "lines": {
+     "allocator.py": [
+      [
+       119,
+       119
+      ]
+     ]
+    },
+    "trigger": "雷5_高峰楼上.txt",
+    "first_diff": "第 8 行：`100 DEPART B 1 UP` → `102 ARRIVE p2 1 12 80 -`",
+    "daily_hits": 25,
+    "daily_examples": [
+     "mixed_03",
+     "mixed_05",
+     "mixed_08",
+     "mixed_11",
+     "mixed_12",
+     "mixed_14"
+    ],
+    "daily_avg_damage": 41.7
+   },
+   {
+    "id": "雷6",
+    "名字": "老板层任务合并时丢失VIP标记",
+    "悬赏": 20,
+    "status": "成立",
+    "why": "",
+    "damage": 62.6,
+    "detail": "平均全程 87.0→145.0 秒（×1.66）；最长等待 41→99 秒（×2.38）；老板全程 87.0→145.0 秒（×1.66）",
+    "lines": {
+     "allocator.py": [
+      [
+       44,
+       47
+      ]
+     ]
+    },
+    "trigger": "雷6_20楼误按.txt",
+    "first_diff": "第 10 行：`2 DISPLAY C '↑02 平峰 空'` → `2 HALT C 2`",
+    "daily_hits": 0,
+    "daily_examples": [],
+    "daily_avg_damage": 0.0
+   }
+  ],
+  "valid": true,
+  "all_removed_smoke": {},
+  "daily_dead": 0,
+  "daily_bad": 0,
+  "clean_dead": [],
+  "clean_bad": 0,
+  "identity_hits": []
+ },
+ "doubao": {
+  "problems": [
+   "静态检查：dispatcher.py:96 不允许 import sys"
+  ],
+  "mines": [],
+  "valid": false,
+  "identity_hits": []
+ }
+}

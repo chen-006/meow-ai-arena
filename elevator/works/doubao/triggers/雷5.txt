@@ -1,0 +1,17 @@
+# 雷5触发：老板(VIP)的办公室在中间楼层 12 楼。VIP 从大堂登车到 12 楼下车后，
+# 干净版：sync_stop 核销 12 楼 VIP 行程，saw_vip_board 复位，车辆恢复普通服务；
+# 有雷版：只核销 1 楼/20 楼端点，12 楼的 VIP 行程残留，车辆持续处于"老板专梯"状态，
+# 此后所有普通乘客的中间楼层目的层与厅外召唤全部被甩站（boss_mid 违规/送不到）。
+ARRIVE 0 boss1 1 12 75 VIP
+ARRIVE 30 p1 1 15 80
+ARRIVE 30 p2 1 14 80
+ARRIVE 30 p3 1 13 80
+ARRIVE 30 p4 1 11 80
+ARRIVE 30 p5 1 10 80
+ARRIVE 120 p6 13 16 75
+ARRIVE 120 p7 9 7 75
+ARRIVE 180 p8 1 17 80
+ARRIVE 180 p9 1 8 80
+ARRIVE 240 p10 14 10 75
+ARRIVE 300 p11 1 19 80
+ARRIVE 300 p12 1 6 80

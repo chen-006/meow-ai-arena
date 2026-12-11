@@ -1,0 +1,6 @@
+# 作品1 motion.py:147-160 + dispatcher.py:183-198 空闲同层有呼叫且身后另有派单时死锁停摆
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 p0 1 5 70
+ARRIVE 25 p1 5 10 70
+ARRIVE 25 p2 3 1 70

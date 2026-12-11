@@ -1,0 +1,6 @@
+# 两次幽灵空停触发抑制后，真实乘客的重按不断延长冷却，导致永久饥饿
+MAINT 0 B ON
+MAINT 0 C ON
+HALLBTN 0 5 UP
+HALLBTN 20 5 UP
+ARRIVE 30 p1 5 10 60

@@ -1,0 +1,13 @@
+# 作品4：早高峰 should_return_to_lobby 只让 0 号车（A）回大堂，B/C 送完人就停在高层原地待机；大堂后来的人要等高层的空车下来
+MODE 0 UPPEAK
+ARRIVE 0 a1 1 19 70
+ARRIVE 0 a2 1 18 70
+ARRIVE 1 a3 1 17 70
+ARRIVE 5 b1 1 19 70
+ARRIVE 6 b2 1 18 70
+ARRIVE 10 c1 1 19 70
+ARRIVE 11 c2 1 17 70
+ARRIVE 110 d1 1 12 70
+ARRIVE 111 d2 1 14 70
+ARRIVE 125 e1 1 15 70
+ARRIVE 140 f1 1 16 70

@@ -1,0 +1,7 @@
+# 作品4 controller.py:69-78 on_car_call 未过滤门开(OPEN)态本层按键，门开时按下当前楼层触发关门后原地二次空开门
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 p1 1 10 70
+CARBTN 4 A 1
+CARBTN 28 A 10
+ARRIVE 30 p2 12 1 70

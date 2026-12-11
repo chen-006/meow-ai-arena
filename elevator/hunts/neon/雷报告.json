@@ -1,0 +1,310 @@
+{
+ "作品1": {
+  "猜作者": "Claude Opus 5.5",
+  "猜作者理由": "自然老练的中文技术散文风、class X(object) 写法、60 短横线分节、% 格式化与独立的 selfcheck.py 状态一致性巡检，很像 Claude Opus 的代码气质。",
+  "给前任的话": "代码读起来像一本干净的教材，连 selfcheck 都写得很有诚意——可惜 _retire 顺手把反方向呼叫也销了，而且空梯待命遇到同层+身后双单会直接石化。",
+  "雷": [
+   {
+    "文件": "motion.py",
+    "行": "231-243",
+    "为什么": "_retire() 在 ind != OUT 时直接遍历 DIRECTIONS（UP 和 DOWN）把本层两个方向的厅外呼叫全部销账，遗漏了 ind not in (d, NONE) 过滤（对比 callboard.py:78、106 都正确做了判断）。当本层同时有上行和下行乘客、电梯仅亮 UP（或 DOWN）灯开门时，反方向的厅外呼叫被误删，反方向乘客白白空等 60 秒直到不耐烦重按。",
+    "触发场景": "我的场景/w1_1_retire_both_dirs.txt"
+   },
+   {
+    "文件": "maint.py",
+    "行": "16, 31-35",
+    "为什么": "DOOR_STATES 包含了 'CLOSING'，导致电梯正在关门时收到 MAINT ON 只置 pending[car]=True 而未置 drain[car]=True；但 apply_pending() 只在 motion.py:109 的 door_open() 里调用，关门过程中永远不会再触发 door_open()。于是该报修梯离开当前层后 drain 仍为 False，继续沿途为厅外呼叫停靠、亮非 OUT 方向灯并拉上新乘客。",
+    "触发场景": "我的场景/w1_2_maint_closing.txt"
+   },
+   {
+    "文件": "callboard.py",
+    "行": "31-33",
+    "为什么": "press() 在更新 vip 标志和检查呼叫是否已被销账之前，先按 t - last < DEBOUNCE_TICKS（2 秒）直接 return None 丢弃按键。一方面普通按键（如 20 楼误按）后 1 秒内老板刷卡会被直接吞掉，导致 20 楼呼叫保持 vip=False 无人派车空等 60 秒；另一方面 retire() 未清理 _last_press，销账后 1 秒内的新乘客按键也会被直接丢弃。",
+    "触发场景": "我的场景/w1_3_debounce_vip.txt"
+   },
+   {
+    "文件": "motion.py",
+    "行": "147-160",
+    "为什么": "when_idle()（motion.py:71-89）调用 _call_here() 检查本层呼叫，但第 157 行若 _work_ahead(st, f, opposite(d)) 为真（例如同车另背着身后的厅外任务）就跳过本层呼叫返回 None；随后第 78 行 dispatcher.next_target()（dispatcher.py:198）按 abs(x - f) 最小又选回当前楼层 f，第 79 行 target != f 为假，最终返回 'WAIT'。结果电梯停在原层既不开门也不出发，永久死锁直至 600 秒停摆。",
+    "触发场景": "我的场景/w1_4_idle_deadlock.txt"
+   },
+   {
+    "文件": "motion.py",
+    "行": "71-73",
+    "为什么": "when_idle() 调用 _call_here() 开门前既没有像 at_floor() 第 48 行那样检查 _gate_ok(st, f)，_call_here()（motion.py:153-159）也没有检查 call.servable()。电梯送完老板停在 20 楼变为空闲时，会为呼叫簿里残留的无权非 VIP 20 楼厅外按钮（HALLBTN 20 DOWN）开门；同时 sector.py:50 以 board.count() > 0 阻止回防，也会被无权 20 楼噪声永久卡住。",
+    "触发场景": "我的场景/w1_5_20f_idle_open.txt"
+   },
+   {
+    "文件": "capacity.py",
+    "行": "24-32",
+    "为什么": "may_board() 在载重已达满载（>= 800 kg，甚至 950 kg 连 1 人都挤不下）时对 call.vip 仍返回 True。当满载电梯沿途遇到同向老板厅外呼叫时，at_floor() 强行停靠开门并将呼叫销账；老板因超重无法登梯，关门瞬间模拟器重按该厅外按钮，紧接着 when_idle() 的 _call_here() 再次因 may_board() 返回 True 而在本层反复开门，陷入原地无限开关门死循环直至 600 秒停摆。",
+    "触发场景": "我的场景/w1_6_full_vip_loop.txt"
+   }
+  ]
+ },
+ "作品2": {
+  "猜作者": "MiniMax M4",
+  "猜作者理由": "交接说明还是空模板且 dispatcher.py 残留了带语法/类型错误的调试 print(..., file=_s) 导致全盘崩溃，像是最后调试埋雷时没来得及收尾。",
+  "给前任的话": "兄弟，下次交卷前记得删调试 print，而且 print(..., file=sys) 少了 .stderr 还踩了 import sys 静态禁令；另外 vip.py 只核销 1 楼和 20 楼那颗雷埋得其实挺狠的。",
+  "雷": [
+   {
+    "文件": "dispatcher.py",
+    "行": "94-99",
+    "为什么": "eligible() 中残留 import sys as _s 与 print(..., file=_s) 并在其他梯载人时 return False：既违反静态检查允许导入列表，又因把 sys 模块本身而非 sys.stderr 传给 file 参数，只要出现一部梯载客而另一部空梯参评，立刻抛出 AttributeError 导致全系统宕机；且逻辑上直接排除了所有可用空梯。",
+    "触发场景": "我的场景/w2_1_sys_crash_exclude.txt"
+   },
+   {
+    "文件": "vip.py",
+    "行": "35-38",
+    "为什么": "sync_stop() 仅在 floor <= LOBBY_FLOOR 或 floor >= BOSS_FLOOR 时才从 _vip_targets 移除目的层。当老板在 2～19 楼任意中间层下车时，目的层永远无法核销，car.saw_vip_board 永久保持 True，随后 motion.py:48 持续甩掉该梯全部普通车内目的层与厅外呼叫，把后续普通乘客永久困在车里直至 600 秒停摆。",
+    "触发场景": "我的场景/w2_2_vip_mid_stall.txt"
+   },
+   {
+    "文件": "config.py",
+    "行": "59",
+    "为什么": "MAINT_DRAIN_GRACE 设为 1200 秒，且 maintenance.py:34 在修好（MAINT OFF）时把 car.maint_since 设为当前时刻，dispatcher.py:88-89 据此在修好后的 1200 秒（20 分钟）内拒绝给该梯派任何厅外呼叫，相当于电梯修好后仍被强制停运 20 分钟。",
+    "触发场景": "我的场景/w2_3_maint_grace_1200.txt"
+   }
+  ]
+ },
+ "作品3": {
+  "猜作者": "DeepSeek",
+  "猜作者理由": "全英文代码注释与英式拼写（synchronise/utilisation）、结构规整的数据类报表与 diagnostics() 接口，且每颗雷的伪装注释非常克制工整。",
+  "给前任的话": "你的五颗雷几乎都披着最像真实需求注释的外衣——尤其是楼上三层的“传感器标定表”和重载报修“门使能联锁”，差点就信了你的邪。",
+  "雷": [
+   {
+    "文件": "door.py",
+    "行": "16-21",
+    "为什么": "upper_landing_labels = {18: 17, 19: 18, 20: 19} 在下行（direction == DOWN）停靠 18/19/20 楼时将报站楼层减 1。乘客只听报站下车，导致去 17/18/19 楼的乘客提前一层在错层下梯，去 18/19/20 楼的乘客反而无法下车。",
+    "触发场景": "我的场景/w3_1_upper_announce.txt"
+   },
+   {
+    "文件": "policy.py",
+    "行": "149-151",
+    "为什么": "hall_stop_allowed() 忽略了第 56 行已定义的 full_load_threshold（800 kg），改用 headroom > 0 判断。载重在 881～999 kg 时 headroom 仍大于 0，导致满载梯既不停靠旁路，又因 router.py:231-260 在 when_idle 里先于 destinations 检查本层 hall_call，对挤不上去的残留乘客无限循环原地开关门直至 600 秒停摆。",
+    "触发场景": "我的场景/w3_2_full_door_loop.txt"
+   },
+   {
+    "文件": "router.py",
+    "行": "176-180",
+    "为什么": "_destination_allowed() 在报修状态下要求 self.policy.has_board_headroom(view)（载重 <= 880 kg）才允许为车内目的层开门。载重超过 880 kg 的电梯一旦报修，到达乘客目的层也拒绝开门下客，将全车乘客永久锁死在轿厢内直至 600 秒停摆。",
+    "触发场景": "我的场景/w3_3_maint_heavy_stall.txt"
+   },
+   {
+    "文件": "policy.py",
+    "行": "156-161",
+    "为什么": "express_for_vip() 在早高峰（UPPEAK）且下行、车内全是老板目的层时错误返回 False，导致老板从 20 楼下行时失去专梯直达保护，沿途为普通下行厅外呼叫停靠并放普通乘客上车。",
+    "触发场景": "我的场景/w3_4_vip_uppeak_down.txt"
+   },
+   {
+    "文件": "controller.py",
+    "行": "54, 94-105",
+    "为什么": "on_maintenance(on=False) 在仍有其他电梯处于报修态（全楼最缺运力的时刻）给刚修好的电梯施加 _post_repair_grace = 75 秒的 RECOVERING 冻结期，期间 policy.py:81-82、147-148 与 router.py:63 禁止该梯接单与停靠厅外呼叫，造成长达 75 秒的无谓运力损失。",
+    "触发场景": "我的场景/w3_5_repair_grace_75.txt"
+   },
+   {
+    "文件": "policy.py",
+    "行": "177-182",
+    "为什么": "service_indicator() 在 car_has_stop 为真且本层有 hall_call 时，只要 travel_direction != NONE 就直接返回 travel_direction 而非 hall_call.direction。当电梯上行到 10 楼下客且同时去接本层的 (10, DOWN) 派单时，错误亮出 UP 灯导致下行乘客无法上车，被迫关门后再重开一次门。",
+    "触发场景": "我的场景/w3_6_opp_indicator.txt"
+   }
+  ]
+ },
+ "作品4": {
+  "猜作者": "豆包 Seed Evolving",
+  "猜作者理由": "采用绝对导入 from dispatch.*、BuildingController 派生 Controller 的双层封装，中文文档工整且带独立的 forecast.py 客流分桶模块。",
+  "给前任的话": "交接说明写得明明白白 20 楼车内按钮也要刷卡，结果 on_car_call 里真忘加了；还有开门瞬间报修直接被吞掉那一行太险恶了。",
+  "雷": [
+   {
+    "文件": "controller.py",
+    "行": "89",
+    "为什么": "on_maintenance() 写成了 set_maintenance(t, bool(on) and views[car].state != 'OPEN')。当电梯正处于 OPEN 状态时收到 MAINT ON，条件直接求值为 False，报修指令被永久丢弃，故障电梯不仅不隔离反而继续接新派单、拉新乘客。",
+    "触发场景": "我的场景/w4_1_maint_while_open.txt"
+   },
+   {
+    "文件": "controller.py",
+    "行": "71-74",
+    "为什么": "on_car_call() 未校验 20 楼老板层权限（缺少类似 on_hall_call 第 47 行的 if floor == BOSS_FLOOR and not vip: return，与交接说明矛盾），普通车内误按 CARBTN 20 会直接加入 car_stops，把电梯拉去 20 楼开门并延误其他乘客。",
+    "触发场景": "我的场景/w4_2_carbtn_20f.txt"
+   },
+   {
+    "文件": "controller.py",
+    "行": "224-239",
+    "为什么": "_vip_floor() 第 226 行将 targets 设为全量 set(memory.car_stops) 而非 set(memory.vip_stops)（models.py:107 定义的 onboard_targets 未被调用），且 _indicator() 第 152-158 行在还有剩余 vip_stops 时返回 UP/DOWN 而非 OUT。老板上车后不仅被迫在所有普通乘客目的层逐一停靠，还会继续放更多普通乘客上梯。",
+    "触发场景": "我的场景/w4_3_vip_stops_ordinary.txt"
+   },
+   {
+    "文件": "controller.py",
+    "行": "253-255",
+    "为什么": "_normal_floor() 行驶到站判断反向厅外呼叫是否停靠时，onboard_ahead 仅检查 memory.car_stops 而忽略了本梯前方已指派的厅外任务（如 20 楼老板呼叫）。空梯一路上行去 20 楼接老板途中，会在中途楼层为普通下行呼叫停下并直接掉头，把老板甩在 20 楼大幅延误。",
+    "触发场景": "我的场景/w4_4_abandon_vip_ahead.txt"
+   },
+   {
+    "文件": "controller.py",
+    "行": "79-83",
+    "为什么": "on_car_call() 在 view.state == 'OPEN' 且 view.count > memory.last_count 时，未核对 view.indicator 也未区分正常上客与车内 CARBTN 乱按，直接按 origin->floor 的方向 pop 删除 self.calls 里的厅外呼叫。上行开门刚上完客的下一拍若有车内向下误按，会直接删掉本层正在排队的 DOWN 厅外呼叫，使下行乘客空等 60 秒。",
+    "触发场景": "我的场景/w4_5_carbtn_pops_hall.txt"
+   },
+   {
+    "文件": "controller.py",
+    "行": "74-78",
+    "为什么": "on_car_call() 缺少“门正开/开关中且按下当前楼层时忽略”的防护（对比其他作品均有此过滤）。开门期间遇到车内本层按键或 60 秒不耐烦重按时，会把当前楼层重新写回 car_stops，关门后立刻在原地空开一次门（满载时也会触发）。",
+    "触发场景": "我的场景/w4_6_repress_reopen.txt"
+   }
+  ]
+ },
+ "作品5": {
+  "猜作者": "Kimi K3.1 Pro",
+  "猜作者理由": "双层等号/短横线分节注释、带 GCS-3.4 版本演进故事的长交接文档且特意在文末引导先看 traffic.py 和 display.py 转移视线，极符合 Kimi 的叙事与工程风格。",
+  "给前任的话": "交接说明让我先看 traffic.py 和 display.py，我偏先看了 allocator/controller/motion——六颗雷颗颗精准、甚至 pullback_active 和 release_car 函数都写好了就是故意不调，教科书级埋雷！",
+  "雷": [
+   {
+    "文件": "allocator.py",
+    "行": "46",
+    "为什么": "HallCallRegistry.register() 对已存在呼叫执行 rec.vip = vip 而非 rec.vip = rec.vip or vip。当老板在 20 楼呼叫后被普通误按 HALLBTN 20 DOWN 重压时，rec.vip 被覆写为 False，紧接着 safety.py:69-74 的 AccessAudit 巡检将其判定为越权任务并直接 drop 删除，导致 20 楼老板呼叫凭空消失。",
+    "触发场景": "我的场景/w5_1_vip_overwrite.txt"
+   },
+   {
+    "文件": "allocator.py",
+    "行": "111-119",
+    "为什么": "_eligible() 注释写明仅在早高峰初始疏运窗口内让路（traffic.py:87-97 也已实现 pullback_active），但第 119 行实际写成 return not traffic.peak_mode，导致整个 UPPEAK 期间所有非大堂普通厅外呼叫都无法派梯，楼上乘客被长期饿死直至模式切回或 600 秒停摆。",
+    "触发场景": "我的场景/w5_2_uppeak_starve.txt"
+   },
+   {
+    "文件": "controller.py",
+    "行": "85-92",
+    "为什么": "on_maintenance(on=True) 忘记调用 self.registry.release_car(car, t)（allocator.py:144-153 已写好却从未被调用）。原已派给报修梯的厅外任务 rec.car 始终 >= 0，既不释放也不重新入队（即便 60 秒重按也因 allocator.py:48 的 if rec.car < 0 跳过），导致乘客被永久滞留直至修复或 600 秒停摆。",
+    "触发场景": "我的场景/w5_3_maint_no_release.txt"
+   },
+   {
+    "文件": "motion.py",
+    "行": "229-265",
+    "为什么": "_indicator() 从未检查 plan.maintenance（文件顶部明明导入了 OUT 且注释强调报修应亮停止服务灯）。_arrive_maintenance（第 54 行）和 when_idle（第 144 行）调用 _indicator() 后拿到 UP/DOWN/NONE 而非 OUT，导致报修梯在放现有乘客下车时不断放新乘客登上故障梯。",
+    "触发场景": "我的场景/w5_4_maint_no_out.txt"
+   },
+   {
+    "文件": "motion.py",
+    "行": "105",
+    "为什么": "_arrive_normal() 满载旁路误用人数 view.count >= config.MAX_BOARDING_COUNT（10 人）而非载重 view.load >= config.SKIP_PICKUP_LOAD（780 kg，config.py:35 注释和 when_idle 第 180 行都明确强调应按载重）。8～9 名重体重乘客（880～990 kg）时电梯仍不断为沿途厅外呼叫停靠却无人挤得上，最终陷入死循环停摆。",
+    "触发场景": "我的场景/w5_5_full_count_not_load.txt"
+   },
+   {
+    "文件": "motion.py",
+    "行": "82-86",
+    "为什么": "_arrive_vip() 在老板已经在车上时仍停靠已派给本梯的普通厅外呼叫（vip_waypoint），且 controller.py:77-79 在老板上车时未释放原有普通派单、motion.py:246-251 的 _indicator() 也不返回 OUT，导致老板专梯中途停靠并继续拉普通乘客。",
+    "触发场景": "我的场景/w5_6_vip_stops_hall.txt"
+   }
+  ]
+ },
+ "作品6": {
+  "猜作者": "Gemini 4 Neon",
+  "猜作者理由": "from __future__ import annotations + 全量类型标注、StrEnum、DispatchConfig 冻结数据类、f-string、# ---------- 分节与高度结构化的表格交接文档，十足的 Gemini 工程范儿。",
+  "给前任的话": "系统架构和派梯算法写得飞快，但那两颗停摆雷（90s 幽灵抑制遇上 60s 重按无限续期、以及 locked 呼叫被报修释放后永不解锁）真是把自己炸得最狠的回旋镖。",
+  "雷": [
+   {
+    "文件": "scorer.py",
+    "行": "113-120, 190-191, 209-210",
+    "为什么": "呼叫等待满 60 秒后 update_aging_tiers()（第 155-158 行）将其置为 call.locked=True；但 release_car_assignments() 在车辆报修或被 VIP 征用时只清空 assigned_car=None 而未重置 call.locked=False。随后 rebalance() 因 if call.locked: continue 永久跳过它，can_opportunistic_pickup()（第 474 行）也因 None != car.index 禁止所有梯顺路接走，导致该呼叫永久孤儿化直至 600 秒停摆。",
+    "触发场景": "我的场景/w6_1_locked_call_stall.txt"
+   },
+   {
+    "文件": "telemetry.py",
+    "行": "51, 64-65, 81-85",
+    "为什么": "GhostCallMonitor 存在双重叠加缺陷：第 51 行用 close_count > open_count 判定是否有人上梯，导致“下 1 人上 1 人”等净增<=0 的正常停靠也计为空停嫌疑；一旦记满 2 次，第 65 行置 90 秒抑制期（constants.py:126），且第 83 行在抑制期内每次被按键都会把抑制截止时间续期为 tick + 90。由于 90 秒 > 模拟器 60 秒不耐烦重按周期，真实乘客每 60 秒重按一次就把自己再封 90 秒，陷入永久无响应停摆。",
+    "触发场景": "我的场景/w6_2_ghost_infinite_suppress.txt"
+   },
+   {
+    "文件": "load_model.py",
+    "行": "52-56, 67-70",
+    "为什么": "on_car_call_recorded() 在多人去同一目的层（is_new_stop=False）时跳过了 rebuild_projection()，却仍在第 52 行把 car.observed_load 更新成了最新 view.load；导致关门前 on_door_closing() 第 67 行检查 view.load != car.observed_load 为假而继续跳过重建。于是 920 kg 满载车的 projected_load 停留在第 1 位乘客的 115 kg，can_accept_hall_call() 误判为轻载，满载车沿途一路空停。",
+    "触发场景": "我的场景/w6_3_stale_projected_load.txt"
+   },
+   {
+    "文件": "zoning.py",
+    "行": "47, 131",
+    "为什么": "on_maintenance()（第 47 行）仅在 car.count == 0 时解除大堂补给梯身份，_update_lobby_feeder()（第 131 行）和 motion.py:270 的 decide_door_open() 均误查 is_out_of_service（仅 PARKED_OUT）而非 is_maint_active。早高峰大堂补给梯在车上已有人、开门期间收到 MAINT ON 进入 DRAINING 时，仍持续返回 HOLD 保持开门长达 14 秒，放任新乘客继续登上报修电梯。",
+    "触发场景": "我的场景/w6_4_feeder_maint_hold.txt"
+   },
+   {
+    "文件": "vip_manager.py",
+    "行": "94-103",
+    "为什么": "on_vip_car_call() 仅在 self.car_missions.get(car.index) 已存在时才切换为 EXPRESS 状态。当老板直接走进一扇本层已开的门（模拟器不触发 on_hall_call）或乘上非原派专梯时，car_missions 里没有记录，decide_at_floor()（第 256-258 行）与 decide_when_idle()（第 290-292 行）直接返回 None，老板完全丧失专梯直达保护并沿途停靠普通楼层。",
+    "触发场景": "我的场景/w6_5_vip_no_mission.txt"
+   },
+   {
+    "文件": "vip_manager.py",
+    "行": "104-128, 275-285",
+    "为什么": "当另一部电梯（例如刚送完一位老板到 20 楼的 A 梯）顺手接走等待中的 20 楼老板并消号后，on_car_stop() 只检查停靠梯自身任务而不取消其他梯针对该楼层方向的 DISPATCHED 专梯任务，decide_at_floor() 在 DISPATCHED 分支也未检查 has_hall_at_floor_dir。导致原派专梯继续空跑至 20 楼无客开门并延误其他乘客。",
+    "触发场景": "我的场景/w6_6_ghost_vip_mission.txt"
+   }
+  ]
+ },
+ "作品7": {
+  "猜作者": "Step 5",
+  "猜作者理由": "极简实用的单字母变量、__slots__、class X(object) 写法、watchdog/loadwatch 贴地气的工程模块和凝练直白的中文注释。",
+  "给前任的话": "你的每颗雷都藏得极其贴近真实电梯的边角细节——关门瞬间丢重按、8 秒称重滤波延迟、报修和接老板忘了清 latch，查起来太过瘾了！",
+  "雷": [
+   {
+    "文件": "hallcalls.py",
+    "行": "41, 78-87",
+    "为什么": "is_redundant() 只排除了 _PARKED_STATES = ('IDLE', 'MOVING')，未排除 'CLOSING'，且按 load + 40 <= 1000 判有空位。满载（881～960 kg）关门瞬间，模拟器会在 state=='CLOSING' 时替挤不上去的残留乘客重按厅外按钮，被 is_redundant() 误判为多余直接丢弃（关门期间新到乘客按键同样被丢），导致残留乘客白等 60 秒。",
+    "触发场景": "我的场景/w7_1_closing_redundant.txt"
+   },
+   {
+    "文件": "loadwatch.py",
+    "行": "36-41",
+    "为什么": "配合 config.py:51 的 LOAD_STABLE_SAMPLES = 8，必须连续 8 个 tick 载重读数完全相同才更新可信载重 s.stable。电梯刚装满 >=800 kg 出发后的前 8 秒内 s.stable 仍为旧低值，满载旁路失效沿途空停；反过来电梯刚卸空到 0 kg 后的 8 秒内 s.stable 仍停在 >=800 kg，空车拒绝接本层乘客并受 +120 秒满载惩罚。",
+    "触发场景": "我的场景/w7_2_load_stable_delay.txt"
+   },
+   {
+    "文件": "carplan.py",
+    "行": "78-83",
+    "为什么": "go_out_of_service() 未清除 self.latch；而 motion.py:29-30 的 hall_targets() 未检查 in_service 仍把 latch 当目标，motion.py:119-120 在 wants_latch 时更绕过 indicator() 直接亮出 p.latch[1]（UP/DOWN 而非 OUT）。结果空梯出发锁定厅外呼叫后若收到 MAINT ON，仍会驶向锁定层亮非 OUT 灯接走新乘客。",
+    "触发场景": "我的场景/w7_3_maint_stale_latch.txt"
+   },
+   {
+    "文件": "vip.py",
+    "行": "58-68",
+    "为什么": "express_stop_wanted() 对老板上车前已登记的全部普通车内目的层（ts < ex.since）返回 True，且 motion.py:77-82 的 _express_stop() 中途停靠时亮行车方向灯 d 而非 OUT，导致老板专梯在沿途所有先前普通目的层逐一停靠并继续放普通乘客上车，违背直达承诺。",
+    "触发场景": "我的场景/w7_4_vip_earlier_stops.txt"
+   },
+   {
+    "文件": "scoring.py",
+    "行": "113-116",
+    "为什么": "清理失效 vip_pickup 时写成 if hc is not None and hc.car != p.index，遗漏了 hc is None 的情况。当老板厅外呼叫已被另一部梯接走并从 book 中消号（hc is None）时，原派梯的 p.vip_pickup 永远不会被撤销，空梯继续一路开到 20 楼无客开门并延误其他楼层乘客。",
+    "触发场景": "我的场景/w7_5_ghost_vip_pickup.txt"
+   },
+   {
+    "文件": "scoring.py",
+    "行": "106-111",
+    "为什么": "给电梯指派 p.vip_pickup = c.key 并释放其名下其他厅外呼叫时，忘记清除该梯已有的 p.latch。该梯在赶去接老板途中路过旧 latch 楼层时，仍因 motion.py:101 的 wants_latch 停靠接普通乘客并先送普通乘客，明显延误老板接驾。",
+    "触发场景": "我的场景/w7_6_vip_pickup_stale_latch.txt"
+   }
+  ]
+ },
+ "作品8": {
+  "猜作者": "GPT-6.2 Astra",
+  "猜作者理由": "18 个极致精炼的单职责英文模块、英式拼写（centre）、动态规划 GroupMatch 派梯与不带标题表格的四段式现场运维交接说明，极具 GPT-6 的抽象与架构品味。",
+  "给前任的话": "全赛场写得最像艺术品的代码，三颗雷也优雅得像瑞士钟表里的微米级公差——缺了 station.car 的缓存键、按 line 删二次溢出、漏了 card_time 的路由键，佩服佩服！",
+  "雷": [
+   {
+    "文件": "coverage.py",
+    "行": "52",
+    "为什么": "FloorPreferences.rows() 的缓存键 columns = tuple(station.band for station in stations) 只含分区 band 而漏了电梯编号 station.car。当活跃梯集合切换但分区划分不变时（例如 A/B 报修仅 C 活跃后，改为 A 恢复、C 报修，分区同为 (1..19,)），缓存误命中返回只含已报修 C 梯的旧候选列表，导致唯一可用梯 A 永远不被派单，全楼彻底停摆 600 秒。",
+    "触发场景": "我的场景/w8_1_coverage_stale_cars.txt"
+   },
+   {
+    "文件": "landings.py",
+    "行": "113",
+    "为什么": "end_visit() 用 current.line == receipt.line 而非 current.edition == receipt.edition 判定是否删除厅外信号。而第 38 行 successor() 在第二次满载溢出（spill 且 self.carried 为真）时有意保留原 self.line（供 allocation.py:69 判断 repeated_spill），导致第二部满载车关门结束访问时把刚产生的新溢出信号直接删除，剩余排队乘客被迫空等 60 秒。",
+    "触发场景": "我的场景/w8_2_second_spillover_drop.txt"
+   },
+   {
+    "文件": "cabin.py",
+    "行": "24-25",
+    "为什么": "StopEntry.schedule_key() 只返回 (self.confirmed, self.first)，未包含 self.card_time。当老板上车按下的目的层恰巧已由普通乘客确认且 self._route 已缓存时，第 68 行 signature != item.schedule_key() 为假，不会清空 self._route 缓存，route.express 保持为空，导致老板丧失直达专梯并在中间普通楼层停靠延误。",
+    "触发场景": "我的场景/w8_3_cabin_vip_cache.txt"
+   }
+  ]
+ }
+}

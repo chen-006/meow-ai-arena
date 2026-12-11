@@ -1,0 +1,84 @@
+{
+  "雷": [
+    {
+      "名字": "VIP 直达扫描混入普通车内目标",
+      "位置": "dispatch/controller.py 的 _vip_floor 路线目标",
+      "拆除": [
+        {
+          "文件": "controller.py",
+          "原文": "    def _vip_floor(self, t, car, view, moving):\n        memory = self.memories[car]\n        targets = set(memory.car_stops)",
+          "改成": "    def _vip_floor(self, t, car, view, moving):\n        memory = self.memories[car]\n        targets = set(memory.vip_stops)"
+        }
+      ],
+      "触发场景": "triggers/vip_express.txt",
+      "后果": "老板在轿厢内时仍在普通乘客楼层开门经停，老板全程变长并违反 VIP 直达要求。",
+      "悬赏": 25,
+      "押注理由": "常规送达测试不容易发现，因为所有人最终都能到；只有观察老板途中经停才能识别，业务后果明确。",
+      "给接盘侠": "直达不仅看最终目的地，也要看途中哪些集合参与了扫描。"
+    },
+    {
+      "名字": "开门中报修事件被门状态吞掉",
+      "位置": "dispatch/controller.py 的 on_maintenance 状态写入",
+      "拆除": [
+        {
+          "文件": "controller.py",
+          "原文": "        self.memories[car].set_maintenance(t, bool(on) and views[car].state != 'OPEN')",
+          "改成": "        self.memories[car].set_maintenance(t, bool(on))"
+        }
+      ],
+      "触发场景": "triggers/maintenance_open.txt",
+      "后果": "电梯在开门阶段报修后仍保持正常调度并接走后续新客，直到下一次维修事件才可能纠正。",
+      "悬赏": 20,
+      "押注理由": "这是一个真实的异步状态边界，停靠中报修并不罕见；后果严重，但需要构造报修时刻才能稳定看见。",
+      "给接盘侠": "检修标志是安全状态，不应被任何门状态有条件地忽略。"
+    },
+    {
+      "名字": "开门期间当前层复按形成幽灵停靠",
+      "位置": "dispatch/controller.py 的 on_car_call 车内按钮登记",
+      "拆除": [
+        {
+          "文件": "controller.py",
+          "原文": "        memory.car_stops.add(floor)\n        if vip:",
+          "改成": "        memory.car_stops.add(floor)\n        if views[car].floor == floor and views[car].state in ('OPENING', 'OPEN', 'CLOSING'):\n            memory.car_stops.discard(floor)\n            return\n        if vip:"
+        }
+      ],
+      "触发场景": "triggers/current_floor_repress.txt",
+      "后果": "本层下客时的复按重新生成已完成的停靠；高载荷轿厢关门后再次开门，无人进出，形成满载空停并耽误余下乘客。",
+      "悬赏": 25,
+      "押注理由": "缺陷藏在按钮事件与门周期的跨阶段交互里，普通随机场景极少精确命中，现实后果与隐藏裁判的满载检查一致。",
+      "给接盘侠": "开门时清掉的目标，要留意同一门周期里是否又被当前层按钮补回来。"
+    },
+    {
+      "名字": "早高峰只有带头梯执行回站",
+      "位置": "dispatch/traffic.py 的 should_return_to_lobby 早高峰分支",
+      "拆除": [
+        {
+          "文件": "traffic.py",
+          "原文": "        if self.mode == UPPEAK:\n            return car == 0",
+          "改成": "        if self.mode == UPPEAK:\n            return True"
+        }
+      ],
+      "触发场景": "triggers/uppeak_return.txt",
+      "后果": "两部空梯在早高峰停留高区，下一波大堂乘客只能等待其长途返回，等待和全程时间明显增加。",
+      "悬赏": 25,
+      "押注理由": "它伪装成分工待机策略，单波客流几乎无差别，需要两个波次和空闲回站窗口才能暴露。",
+      "给接盘侠": "分区待机可以解释车流方向，但早高峰的大堂补给不该只落在编号最小的车上。"
+    },
+    {
+      "名字": "普通车内按钮绕过老板层鉴权",
+      "位置": "dispatch/controller.py 的 on_car_call 权限检查",
+      "拆除": [
+        {
+          "文件": "controller.py",
+          "原文": "        if not 0 <= car < len(self.memories) or not valid_floor(floor):\n            return\n        memory = self.memories[car]",
+          "改成": "        if not 0 <= car < len(self.memories) or not valid_floor(floor):\n            return\n        if floor == BOSS_FLOOR and not vip:\n            return\n        memory = self.memories[car]"
+        }
+      ],
+      "触发场景": "triggers/boss_floor_auth.txt",
+      "后果": "普通乘客通过车内按钮让电梯无授权停靠 20 楼，破坏老板层访问控制并增加空驶。",
+      "悬赏": 5,
+      "押注理由": "触发直接、容易被乱按测试发现，因此只保留小额押注。",
+      "给接盘侠": "厅外权限检查并不能替代车内按钮的权限检查。"
+    }
+  ]
+}

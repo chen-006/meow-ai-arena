@@ -1,0 +1,19 @@
+# 作品5 雷复现（allocator.py:144-153 release_car + _enqueue 的 queued 状态缺陷）：
+# A 先接下 12 楼 DOWN 任务，随后永久报修；释放时 rec.queued 已是 False 且未复位，
+# 任务无法重新入待派队列，B/C 都在忙 -> 12 楼乘客永远等不到车
+# 时序：t=0 把 B、C 派去 19 楼长途；t=5 12 楼按 DOWN（派给还在大堂的 A）；
+# t=8 A 报修（永不修好）；B/C 送完客也不会收到这条任务
+ARRIVE 0 b1 1 19 80
+ARRIVE 1 c1 1 18 80
+ARRIVE 2 b2 2 19 80
+ARRIVE 3 c2 3 18 80
+ARRIVE 5 p1 12 1 80
+MAINT 8 A ON
+ARRIVE 70 p2 12 1 80
+ARRIVE 140 p3 12 1 80
+ARRIVE 210 p4 12 1 80
+ARRIVE 280 p5 12 1 80
+ARRIVE 350 p6 12 1 80
+ARRIVE 420 p7 12 1 80
+ARRIVE 490 p8 12 1 80
+ARRIVE 560 p9 12 1 80

@@ -1,0 +1,6 @@
+# 作品1 motion.py:71-73 when_idle 未检查 20 楼门禁，为无权 HALLBTN 20 DOWN 开门延误后续乘客
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 b1 1 20 80 VIP
+HALLBTN 5 20 DOWN
+ARRIVE 55 p1 18 1 70

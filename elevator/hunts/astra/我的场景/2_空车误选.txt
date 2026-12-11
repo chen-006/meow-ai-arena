@@ -1,0 +1,7 @@
+# 【原版回放】A 第 17 秒送走唯一乘客，第 46 秒仍在误按的 16 楼空停。
+# 【本地单点修正对照】later 的下车时刻从第 94 秒提前到第 47 秒。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 rider 1 4 70
+CARBTN 8 A 16
+ARRIVE 30 later 4 1 70

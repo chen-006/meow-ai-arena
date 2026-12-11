@@ -1,0 +1,8 @@
+# 作品7：老板上车前已登记的楼层在直达途中照停，还按行车方向亮灯放人上车
+ARRIVE 0 p1 1 10 70
+ARRIVE 4 boss1 1 20 80 VIP
+ARRIVE 5 p2 10 15 70
+MAINT 5 B ON
+MAINT 5 C ON
+MAINT 200 B OFF
+MAINT 200 C OFF

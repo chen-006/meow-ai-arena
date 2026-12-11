@@ -1,0 +1,7 @@
+# 作品4 controller.py:79-83 开门上客后车内按反向楼层误删本层反向厅外呼叫，反向乘客空等 60 秒
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 p0 1 10 70
+ARRIVE 10 p1 5 12 70
+ARRIVE 10 p2 5 2 70
+CARBTN 20 A 2

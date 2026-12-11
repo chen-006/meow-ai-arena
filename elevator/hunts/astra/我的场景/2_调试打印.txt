@@ -1,0 +1,4 @@
+# 【原版回放】第二个外呼触发 on_tick 的 AttributeError，两人都未送达。
+# 【本地单点修正对照】少了 2 名错层或未送达乘客。
+ARRIVE 0 first 1 12 70
+ARRIVE 8 second 5 7 70

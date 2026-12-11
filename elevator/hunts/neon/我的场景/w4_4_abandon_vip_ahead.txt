@@ -1,0 +1,7 @@
+# 作品4 controller.py:253-255 _normal_floor 仅检查车内目标而忽略前方已派 20 楼老板呼叫，半路折返甩掉老板
+MODE 0 UPPEAK
+ARRIVE 0 b1 20 1 80 VIP
+ARRIVE 15 p1 16 1 70
+ARRIVE 15 p2 12 1 70
+ARRIVE 15 p3 8 1 70
+ARRIVE 15 p4 4 1 70

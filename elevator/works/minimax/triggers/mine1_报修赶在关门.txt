@@ -1,0 +1,7 @@
+# 雷1：报修信号到的时候，A 梯正好在关门
+ARRIVE 0 p1 1 8 70
+ARRIVE 0 p5 3 1 70
+ARRIVE 0 p6 4 2 65
+ARRIVE 1 p2 1 9 80
+MAINT 7 A ON
+ARRIVE 12 p3 5 12 65

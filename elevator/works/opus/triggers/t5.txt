@@ -1,0 +1,6 @@
+# 一位老板从大堂上 20 楼；大堂几位员工去高层；老板快到 20 楼时，另一位老板在 20 楼叫梯下楼
+ARRIVE 0 boss1 1 20 85 VIP
+ARRIVE 10 p1 1 19 70
+ARRIVE 10 p2 1 18 75
+ARRIVE 12 p3 6 2 70
+ARRIVE 30 boss2 20 1 80 VIP

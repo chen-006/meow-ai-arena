@@ -1,0 +1,7 @@
+# 【原版回放】同秒更换唯一在线车辆后，处于正常服务的 B 一直不接单，乘客等到停摆。
+# 【本地单点修正对照】少了 1 名错层或未送达乘客。
+MAINT 0 B ON
+MAINT 0 C ON
+MAINT 12 A ON
+MAINT 12 B OFF
+ARRIVE 15 rider 7 11 70

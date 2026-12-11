@@ -1,0 +1,6 @@
+# 早高峰 60 秒疏运窗口后，楼上呼叫应恢复派梯
+MAINT 0 B ON
+MAINT 0 C ON
+MODE 0 UPPEAK
+ARRIVE 100 p1 10 1 60
+MODE 200 NORMAL

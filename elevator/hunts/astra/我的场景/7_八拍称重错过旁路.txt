@@ -1,0 +1,12 @@
+# 【原版回放】A 带着 840 kg 乘客出发，第 16 秒仍在 2 楼为纯厅呼开门。
+# 【本地单点修正对照】r6 的下车时刻从第 61 秒提前到第 45 秒。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 r0 1 12 120
+ARRIVE 0 r1 1 12 120
+ARRIVE 0 r2 1 12 120
+ARRIVE 0 r3 1 12 120
+ARRIVE 0 r4 1 12 120
+ARRIVE 0 r5 1 12 120
+ARRIVE 0 r6 1 12 120
+ARRIVE 12 next 2 7 80

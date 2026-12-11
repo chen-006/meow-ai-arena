@@ -1,0 +1,5 @@
+# 作品7 scoring.py:113-116 老板已被他梯接走消号(hc is None)后未清除原派梯 vip_pickup，空梯白跑 20 楼开门
+MAINT 0 C ON
+ARRIVE 0 b1 1 20 80 VIP
+ARRIVE 25 b2 20 1 80 VIP
+ARRIVE 50 p1 2 10 70

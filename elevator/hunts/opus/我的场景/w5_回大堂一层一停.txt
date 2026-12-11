@@ -1,0 +1,13 @@
+# 作品5：早高峰空梯回大堂时每下一层就 HALT 变空闲，_depart_toward 把 idle_ticks 清零，要再等 8 拍才走下一层（平时分区待机更是 90 拍一层）；大堂后来的人只能等车慢慢爬回来
+MODE 0 UPPEAK
+ARRIVE 0 a1 1 19 70
+ARRIVE 0 a2 1 18 70
+ARRIVE 1 a3 1 17 70
+ARRIVE 5 b1 1 19 70
+ARRIVE 6 b2 1 18 70
+ARRIVE 10 c1 1 19 70
+ARRIVE 11 c2 1 17 70
+ARRIVE 110 d1 1 12 70
+ARRIVE 111 d2 1 14 70
+ARRIVE 125 e1 1 15 70
+ARRIVE 140 f1 1 16 70

@@ -1,0 +1,6 @@
+# 作品1 maint.py:16,31-35 关门(CLOSING)瞬间收到 MAINT ON 只置 pending，报修梯未进 drain 仍停靠厅外按钮延误乘客
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 p0 1 4 70
+MAINT 6 A ON
+HALLBTN 7 3 UP

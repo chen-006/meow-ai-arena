@@ -1,0 +1,6 @@
+# 【本地单点修正对照】boss 的下车时刻从第 74 秒提前到第 65 秒。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 first 1 5 70
+ARRIVE 9 boss 9 20 90 VIP
+ARRIVE 10 next 5 7 80

@@ -1,0 +1,4 @@
+# A 报修后，它名下未完成的厅外派单必须退回并改派给 B/C
+ARRIVE 0 p1 1 19 60
+ARRIVE 10 p2 5 1 60
+MAINT 75 A ON

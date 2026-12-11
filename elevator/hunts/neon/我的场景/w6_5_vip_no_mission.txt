@@ -1,0 +1,7 @@
+# 作品6 vip_manager.py:94-103 老板直接步入已开门电梯时无 VipMission，完全丧失专梯直达保护
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 p1 1 4 70
+ARRIVE 0 p2 1 7 70
+ARRIVE 0 p3 1 11 70
+ARRIVE 2 b1 1 20 80 VIP

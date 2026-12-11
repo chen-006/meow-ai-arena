@@ -1,0 +1,7 @@
+# 作品3 controller.py:54,94-105 仍有他梯报修时，刚修好的梯被强制锁定 75 秒不接客
+MAINT 0 A ON
+MAINT 0 B ON
+MAINT 0 C ON
+MAINT 5 A OFF
+ARRIVE 10 p1 5 12 70
+ARRIVE 15 p2 10 2 70

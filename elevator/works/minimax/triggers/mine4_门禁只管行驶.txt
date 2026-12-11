@@ -1,0 +1,3 @@
+# 雷4：老板刚下电梯，20 楼就有人误按
+ARRIVE 0 boss1 1 20 80 VIP
+HALLBTN 60 20 DOWN

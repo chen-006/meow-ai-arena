@@ -1,0 +1,10 @@
+# 【本地单点修正对照】使用已有的客流判定后，probe 的上车时刻从第 131 秒提前到第 115 秒。
+ARRIVE 0 r0 1 3 70
+ARRIVE 12 r1 1 2 70
+ARRIVE 24 r2 1 9 70
+ARRIVE 36 r3 1 3 70
+ARRIVE 48 r4 1 9 70
+ARRIVE 60 r5 1 2 70
+ARRIVE 72 r6 1 5 70
+ARRIVE 84 r7 1 2 70
+ARRIVE 112 probe 1 3 70

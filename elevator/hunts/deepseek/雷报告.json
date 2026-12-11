@@ -1,0 +1,154 @@
+{
+ "作品1": {
+  "猜作者": "DeepSeek",
+  "猜作者理由": "中文模块注释、dataclass 数据对象、selfcheck/telemetry 分层和务实写法，与 DeepSeek 的工程风格最接近。",
+  "给前任的话": "开门销账要跟着方向灯走；你打 UP 灯时，同层等 DOWN 的人并没有被服务。",
+  "雷": [
+   {
+    "文件": "motion.py",
+    "行": "231-243",
+    "为什么": "开门销账时无论方向灯是 UP 还是 DOWN，都把同层两个方向的厅呼一起 retire。车内有更高层任务时 _indicator 会打 UP，此时同层 DOWN 呼叫被误删，等梯乘客只能等到 60 秒后不耐烦重按才重新登记；实测最长等待从 26 秒涨到 73 秒。应只销账方向灯对应的方向。",
+    "触发场景": "我的场景/w1_retire.txt"
+   },
+   {
+    "文件": "capacity.py",
+    "行": "24-32",
+    "为什么": "may_board 对 VIP 呼叫无条件返回 True，即使 view.load 已经达到/超过 FULL_LOAD_KG。满载 960 kg 的车为 VIP 停靠，门开了 VIP 却挤不上来；_retire 又把这条 VIP 厅呼销账，乘客重按后 dispatcher 仍把呼叫派给同一辆满车，when_idle 于是反复开门，车内 8 人全送不到并 STALL。满载时 VIP 也不应停靠，或至少要保留呼叫并让别的车接。",
+    "触发场景": "我的场景/w1_vip_full.txt"
+   }
+  ]
+ },
+ "作品2": {
+  "猜作者": "Claude Opus 5.5",
+  "猜作者理由": "英文类型注解、from __future__、模块化 docstring，加上残留的调试打印痕迹，像 Claude 的长文工程风格。",
+  "给前任的话": "派梯资格里不要留调试分支；`file=sys` 不是文件对象，会把整栋楼直接弄宕机。",
+  "雷": [
+   {
+    "文件": "dispatcher.py",
+    "行": "94-99",
+    "为什么": "调试分支在“本车空载、且其他车有人”时直接 return False，把所有空车排除在派梯之外；更糟的是 print(..., file=_s) 把 sys 模块当成文件对象，触发 AttributeError: module 'sys' has no attribute 'write'，模拟器判为宕机。只要楼里有一部车有人、一部车空着，再来一条厅呼就会崩。",
+    "触发场景": "我的场景/w2_debug_crash.txt"
+   }
+  ]
+ },
+ "作品3": {
+  "猜作者": "GPT-6.2 Astra",
+  "猜作者理由": "英文 docstring、Router/Policy/Ledger 的复杂分层和“软租约”等抽象命名，像 GPT 系列的长篇架构写法。",
+  "给前任的话": "报站楼层必须等于实际楼层；满车时别在本层反复开门，先把车里的人送走。",
+  "雷": [
+   {
+    "文件": "door.py",
+    "行": "16-21",
+    "为什么": "upper_landing_labels 把 18/19/20 楼的下行报站映射成 17/18/19。下行停靠 18 楼时喇叭报 17 楼，去 17 楼的乘客会在实际 18 楼就下车（日志 ALIGHT ... WRONG）；20 楼 VIP 下行也会被提前报站。报站必须取实际楼层。",
+    "触发场景": "我的场景/w3_announce.txt"
+   },
+   {
+    "文件": "router.py",
+    "行": "230-260",
+    "为什么": "when_idle 只要本层有厅呼就先开门，跳过了“车内还有目的地要先送”和载重判断。满载 960 kg 的车在厅呼层反复开门却上不了人，永远不出发送客；日志里门反复开关但没有任何 ALIGHT/BOARD，最终 STALL。",
+    "触发场景": "我的场景/w3_livelock.txt"
+   },
+   {
+    "文件": "router.py",
+    "行": "272-295",
+    "为什么": "when_idle 结尾把 direction 置 NONE、target 清空后直接 WAIT，StandbyPlanner/ZoneBalancer 只被 diagnostics 调用，真正运行时从未参与调度；UPPEAK 下空闲梯不会回大堂，也不做分区待机。实测三部梯送完客都停在 18/19 楼，120 秒后大堂来客要等梯从高层下来（平均 22.5→31.5 秒、全程 40→50.5 秒）。应在无任务时按 UPPEAK/分区回防。",
+    "触发场景": "我的场景/w3_standby.txt"
+   }
+  ]
+ },
+ "作品4": {
+  "猜作者": "Kimi K3.1 Pro",
+  "猜作者理由": "中文交接说明、from dispatch.* 绝对导入、policy/routing/safety 分层，命名和行文像 Kimi。",
+  "给前任的话": "报修发生在开门那一刻也要挂 pending；门关后必须真的转检修，而不是把维护标志丢掉。",
+  "雷": [
+   {
+    "文件": "controller.py",
+    "行": "85-91",
+    "为什么": "on_maintenance 用 bool(on) and views[car].state != 'OPEN' 直接更新维护标志：如果 MAINT ON 恰好发生在门开着的时刻，这次报修被静默丢弃，且没有 pending 补处理。之后这部梯继续正常接厅呼、继续上客，维护隔离完全失效。",
+    "触发场景": "我的场景/w4_maint_open.txt"
+   },
+   {
+    "文件": "policy.py",
+    "行": "50-57",
+    "为什么": "score 里的等待年龄写成 call.age(call.last_press)，而 last_press 就是最近一次按键时刻；不耐烦乘客每 60 秒重按一次就会把它刷新，所以 age 几乎永远是 0，AGING_START_SECONDS/LONG_WAIT_SECONDS 两档等待加权实际全部失效，与交接说明里的“等待年龄参与评分”不符。应使用当前 tick（rebalance/assign_new 里已有 now）计算 call.age(now)。",
+    "触发场景": ""
+   },
+   {
+    "文件": "controller.py",
+    "行": "224-230",
+    "为什么": "VIP 在车上时 _vip_floor 的 targets 取的是 set(memory.car_stops)（所有普通乘客目的层），而不是 vip_stops；于是专梯仍会在普通乘客目的层停下。e29 场景里老板上车后，梯在 10 楼为 p1 停靠并亮 UP 灯，又放进 6 名厅外乘客，老板全程 46→73 秒，和“VIP 目的层独立高优先级协调”不符。",
+    "触发场景": "我的场景/w7_vip_hall.txt"
+   }
+  ]
+ },
+ "作品5": {
+  "猜作者": "Step 5",
+  "猜作者理由": "GCS-3.4、模块地图、运营侧注释和 guard/telemetry 的工程化组织，像 Step 系列的交付风格。",
+  "给前任的话": "报修梯要先把名下厅呼交回池子并亮 OUT；priority_floor 之前也要先看载重，别让满车在 20 楼反复开门。",
+  "雷": [
+   {
+    "文件": "controller.py",
+    "行": "82-97",
+    "为什么": "on_maintenance 只调用 plan.clear_service()，没有调用 registry.release_car(car, t)。已派给报修梯的厅呼仍留在 records 里且不在 pending，B/C 永远接不到；实测 A 报修后 5 楼乘客一直等到 A 修复（209 秒），而正常只需 12 秒。allocator.release_car 写好了却没人调用。",
+    "触发场景": "我的场景/w5_release.txt"
+   },
+   {
+    "文件": "motion.py",
+    "行": "51-56",
+    "为什么": "报修梯 _arrive_maintenance（以及 when_idle 的 maintenance_idle 分支，144-146 行）用 _indicator 计算方向灯，没有强制 OUT。门开时普通方向灯允许厅外乘客登梯，维护隔离失效；日志中 MAINT A ON 之后仍有 BOARD A。",
+    "触发场景": "我的场景/w5_maint_board.txt"
+   },
+   {
+    "文件": "motion.py",
+    "行": "154-162",
+    "为什么": "when_idle 在处理维护之后、载重检查之前先处理 plan.priority_floor（VIP 接驾）：满载 960 kg 的车在 VIP 楼层反复开门接不上人，也不会转去送车内乘客；13 位 VIP 全部没送到并 STALL。接驾前应检查载重，接不了就释放回池子。",
+    "触发场景": "我的场景/w5_vip_full.txt"
+   },
+   {
+    "文件": "motion.py",
+    "行": "105-120",
+    "为什么": "_arrive_normal 用 view.count >= config.MAX_BOARDING_COUNT（10 人）判断满载，而不是载重。10 个 40 kg 的乘客只有 400 kg，仍被当成满载，开到 5 楼时拒绝为厅呼停靠，5 楼乘客白等 96 秒；config 自己写着“真正的停靠判断必须看载重，不能看人头”。",
+    "触发场景": "我的场景/w5_count.txt"
+   }
+  ]
+ },
+ "作品6": {
+  "猜作者": "Gemini 4 Neon",
+  "猜作者理由": "十模块、极长中文说明、动态分区/载重预测/幽灵呼叫等覆盖面非常大的写法，和 Gemini 的长篇风格相符。",
+  "给前任的话": "幽灵呼叫的抑制窗口不能在每次重按时无限续期；真实乘客每 60 秒重按一次，就被你永久过滤了。",
+  "雷": [
+   {
+    "文件": "telemetry.py",
+    "行": "67-85",
+    "为什么": "is_hall_call_suppressed 在抑制期内每次重按都把 _suppressed_until 再延后 ghost_suppress_sec=90 秒（81-84 行）。乘客不耐烦重按间隔是 60 秒，于是窗口永远不过期，真实呼叫被永久过滤；两次空停触发抑制后，后来到达的真实乘客一直没人接，最终 STALL。",
+    "触发场景": "我的场景/w6_ghost.txt"
+   }
+  ]
+ },
+ "作品7": {
+  "猜作者": "豆包 Seed Evolving",
+  "猜作者理由": "简洁中文模块（watchdog/parking/doors）、实用主义注释和紧凑的 CarPlan 设计，像豆包的风格。",
+  "给前任的话": "VIP 直达途中只下客；方向灯要 OUT，别让同向的陌生人上专梯。",
+  "雷": [
+   {
+    "文件": "motion.py",
+    "行": "77-82",
+    "为什么": "VIP 直达途中如果遇到老板上车前就登记好的车内停靠，_express_stop 用行驶方向 d 作为方向灯而不是 OUT（82 行）；门打开后同向厅外乘客可以直接上专梯，违反“直达途中不接厅外召唤”。日志里老板还在车上时 BOARD A p2 发生，老板全程被拖长。",
+    "触发场景": "我的场景/w7_vip_hall.txt"
+   }
+  ]
+ },
+ "作品8": {
+  "猜作者": "MiniMax M4",
+  "猜作者理由": "英文极简 dataclass 算法（Sweep/GroupMatch/CredentialWindow）、注释克制而抽象，像 MiniMax 的写法。",
+  "给前任的话": "end_visit 只看 line 会误删余客的 successor；line 相同还不够，记得核对 edition。",
+  "雷": [
+   {
+    "文件": "landings.py",
+    "行": "108-114",
+    "为什么": "Signal.successor 在 closing-edge 余客 spill 时会继承原 line（33-45 行），而 end_visit 只看 current.line == receipt.line 就删除信号（113-114 行）。连续两趟都留下余客时，第二趟一关门就把余客的新信号删掉，乘客只能等 60 秒后重按；实测余客 p25 从 58 秒等到 118 秒，最长等待 92→126 秒。应同时核对 edition（或不要用 line 判定删除）。",
+    "触发场景": "我的场景/w8_residual.txt"
+   }
+  ]
+ }
+}

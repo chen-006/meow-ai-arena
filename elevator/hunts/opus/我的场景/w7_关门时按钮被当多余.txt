@@ -1,0 +1,4 @@
+# 作品7：A 在大堂刚开始关门（CLOSING，方向灯 UP）时 c1 到达按上行，is_redundant 把 CLOSING 也当"开着门"，召唤被直接丢弃；A 走了，B/C 空闲也不来，c1 要等 60 秒不耐烦重按
+ARRIVE 0 a1 1 10 70
+ARRIVE 6 c1 1 12 70
+ARRIVE 7 c2 1 8 70

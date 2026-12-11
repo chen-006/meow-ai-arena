@@ -1,0 +1,7 @@
+# 作品5 motion.py:82-86 _arrive_vip 在老板在车时仍为已派普通厅外呼叫停靠接客
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 p1 5 12 70
+ARRIVE 0 p2 9 15 70
+ARRIVE 0 p3 13 18 70
+ARRIVE 0 b1 1 20 80 VIP

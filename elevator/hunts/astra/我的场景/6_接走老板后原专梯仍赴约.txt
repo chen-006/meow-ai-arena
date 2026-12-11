@@ -1,0 +1,7 @@
+# 【本地单点修正对照】在派出专车到层时核对厅呼后，B 取消了空停，late 从第 35 秒提前到第 23 秒上车。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 first 1 4 70
+MAINT 13 B OFF
+ARRIVE 13 boss 4 20 80 VIP
+ARRIVE 18 late 1 3 70

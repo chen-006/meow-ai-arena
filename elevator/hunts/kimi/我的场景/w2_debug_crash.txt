@@ -1,0 +1,2 @@
+ARRIVE 0 first 1 10 80
+ARRIVE 4 second 2 6 70

@@ -1,0 +1,9 @@
+# 【原版回放】第 4 秒报修，第 5 秒已可关门。A 仍等到第 10 秒接走 later。
+# 【本地单点修正对照】移除报修车的延长开门资格后，A 第 5 秒关门，later 由恢复服务的另一台车承运。
+MAINT 0 B ON
+MAINT 0 C ON
+MODE 0 UPPEAK
+ARRIVE 0 first 1 9 70
+MAINT 4 A ON
+ARRIVE 10 later 1 6 70
+MAINT 25 B OFF

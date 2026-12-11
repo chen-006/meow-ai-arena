@@ -1,0 +1,9 @@
+# 两台梯轮检，B 验收交还几秒后，检修班才接走 A。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 clerk 1 4 71
+MAINT 15 B OFF
+MAINT 18 A ON
+ARRIVE 24 courier 7 1 83
+ARRIVE 32 host 12 6 68
+ARRIVE 48 guest 3 9 76

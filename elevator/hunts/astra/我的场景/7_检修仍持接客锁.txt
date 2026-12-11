@@ -1,0 +1,7 @@
+# 【原版回放】A 行驶中报修，第 14 秒仍在 8 楼亮 UP，第 17 秒接客。
+# 【本地单点修正对照】报修时一并释放出车锁后，A 不再去 8 楼，修好的 B 接走 rider。
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 0 rider 8 12 70
+MAINT 1 A ON
+MAINT 45 B OFF

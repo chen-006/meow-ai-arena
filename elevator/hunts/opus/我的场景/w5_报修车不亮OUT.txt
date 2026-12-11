@@ -1,0 +1,8 @@
+# 作品5：报修车送客停靠时按普通方向灯开门，候梯乘客上了报修车
+ARRIVE 0 p1 1 15 70
+MAINT 0 B ON
+MAINT 0 C ON
+ARRIVE 5 p2 15 3 70
+MAINT 10 A ON
+MAINT 120 B OFF
+MAINT 120 C OFF
