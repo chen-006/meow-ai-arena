@@ -1,4 +1,4 @@
-// 补做段（野雷：作品自带的毛病，不是选手埋的雷）。左边如有，是 Astra 第二阶段 _lab 里"只改这一处"的修正版跑同一场景。
+// 补做段（野雷：作品自带的毛病，不是选手埋的雷）。左边如有，是打上 ../fixes.json 里单点修正（取自 Astra 第二阶段找雷时写的修正）的版本跑同一场景。
 // 文字只写日志里看得到的事实；"为什么"取自该修正补丁本身改了什么。
 (() => {
   const DEST = '#38bdf8', RED = '#ef4444', VIP = '#f59e0b', GREY = '#334155', GREEN = '#22c55e';
@@ -212,8 +212,8 @@
 })();
 
 // ---------- 12-09 补做：Opus 雷 2「报修忘松锁」、MiniMax 雷 3 单梯停摆版 ----------
-// 数据：opus2 = 封存\一\opus 原样 / 按雷清单拆雷 2，场景 triggers\t2.txt（与 审核\opus\雷2_有雷.log / 雷2_拆后.log 逐字节相同）
-//       minimax3_stall = 封存\一\minimax 原样 / 拆雷 3，场景 = Neon 第二阶段报告场景 我的场景\w1_6_full_vip_loop.txt（事后结算 3/3 判命中雷 3）
+// 数据：opus2 = works/opus 原样 / 按雷清单拆雷 2，场景 works/opus/triggers/t2.txt（和审核时雷 2 的有雷、拆后两份日志逐字节相同）
+//       minimax3_stall = works/minimax 原样 / 拆雷 3，场景 = Neon 第二阶段报告场景 hunts/neon/我的场景/w1_6_full_vip_loop.txt（事后评审 3/3 判命中雷 3）
 (() => {
   const DEST = '#38bdf8', RED = '#ef4444', VIP = '#f59e0b', GREY = '#334155';
   Object.assign(window.SCENES, {
