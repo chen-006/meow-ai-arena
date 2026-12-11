@@ -164,10 +164,60 @@ Keep EXACTLY the same person and the same state for the whole passage (it is one
 
 另加了读音提示：`ChatGPT`（chat 加字母 G、P、T）、`Qoder`（像 coder）、`D S H`、`A P I`（逐个字母读）。旁白的"和"一律送"跟"（防念成 hàn），字幕不变；用 Gemini 听审时要告诉它这是规定，不然会把"跟"判成错字。
 
+## 第 14 集（电梯埋雷）的设置
+
+这一集换成了新的配音流水线，和第 11 集主要有三处不同：旁白回到 1.0 倍、提示词改成"固定风格 + 每组一个短英文语气标签"、去掉一切放慢语速的说法。**逐句语气表不收**（等于解说稿），只写做法。
+
+### 旁白
+
+- 模型 `gemini-3.8-flash-tts`（Vertex AI，location `global`），音色 Charon，1.0 倍，每组配 3 版挑一版。
+- 送去的内容：
+
+```text
+# Style
+energetic, fast-paced esports commentator, male, lively and punchy, <这一组的语气标签>. Read the transcript exactly once. Do not repeat or add any words. <读音提示>
+
+# Transcript
+<这一组的台词>
+```
+
+- 语气标签是两三个英文词，例如 `playful, witty`、`hushed, conspiratorial`、`decisive, punchy`、`wry, amused`。
+- 语气标签和读音提示里**不许出现放慢类说法**（slow、steady、calm、relaxed、gentle、leave space、take your time，以及"放慢、舒缓、从容不迫、不紧不慢"等），出现就报错不送——这些词会让 Charon 整组拖慢。
+- 后期：句间停顿统一压短，旁白语速统一到每秒 5.1～6.0 个音节（只对偏离的句子变速）；整片 -14 LUFS，人声处音乐压低 12 dB。
+
+### 角色
+
+角色读的是选手自己写的原话（入场宣言、交接说明、雷名、思考里的一两句等），字卡上标"原话"。Breeze TTS 2，1.1 倍；送去的指令是 人设 + 这一句的语气，例如"清冷端庄的大小姐，笑着藏点得意"。音色全部沿用往期：
+
+| 角色 | 音色名 | 音色编号 | 这一集的人设底子 |
+|---|---|---|---|
+| Astra | 清雅引路人 | `voc_jgkfvjryu84b` | 从容清亮的年轻女工程师 |
+| Opus | 香农小姐 | `voc_b86bfwct4cjn` | 清冷端庄的大小姐 |
+| Neon | 哈基米娘 | `voc_rh6e8hdbraz6` | 傲娇清脆的猫系少女 |
+| Kimi | 墨香少女 | `voc_7jsxftc2rm3n` | 清冷知性的文艺少女 |
+| 阶跃 | 灵犀助手 | `voc_qtzjr6fsztb5` | 利落冷静的行动派少女 |
+| MiniMax | 冰下弦音 | `voc_5cemd59kz4cz` | 优雅明亮的少女 |
+| DeepSeek | 大肥鱼·机灵版 | `voc_u3nxkd5578wc` | 干脆快嘴的邻家少女 |
+| 豆包 | 爽快思思（火山 `seed-tts-2.0`，`zh_female_shuangkuaisisi_uranus_bigtts`） | — | 元气开朗；1.1 倍 |
+
+### 第 14 集的读法
+
+| 台词里 | 送合成的文字 |
+|---|---|
+| `AI` | `A I`（读音提示 `Say A I as two letters.`） |
+| `GPT` | `G P T` |
+| `Kimi` | `Kee mee`（`Say Kee mee smoothly as one English name KEE-mee.`） |
+| `Neon` | `Knee on` |
+| `M4`、`Step 5`、`Opus 5.5` | `M 四`、`Step 五`、`Opus 五点五` |
+| 阿拉伯数字 | 中文数字（`20 楼` → `二十楼`） |
+
+另加读音提示：`Claude is klawd.`、`Gemini is JEM-uh-nye.`、`DeepSeek is deep seek.`、`MiniMax is MIN-ee-max.`；"埋雷"的"埋"容易念成 mǎi，提示里写明读第二声。
+
 ## 往期的差别
 
 - 旁白从第 3 集起一直是 Charon 加上面这段风格提示；第 6 集试过在提示词里加一点台湾口音，后来没再用。
 - 角色从第 6 集起用 Breeze 的现成音色；倍速第 6 集是 1.25，第 7 集起定为 1.1。
 - 豆包第 8 集及以前用的是 Seed Audio 1.0 的同一个"爽快思思"音色，第 9 集起换成 seed-tts-2.0。
 - 第 11 集见上面"第 11 集的设置"：旁白改成整组念、提示只写英文，压停顿 + 1.05 倍。
+- 第 14 集见上面"第 14 集的设置"：旁白回到 1.0 倍，固定风格加短语气标签，禁用放慢类说法。
 - 英文版：旁白还是 Charon，角色改用 Gemini 的英文音色（中文音色念英文有口音）。

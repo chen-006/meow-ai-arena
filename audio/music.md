@@ -15,11 +15,11 @@
 
 | 曲名 | 作者 | 编号 | 用在哪 |
 |---|---|---|---|
-| Funky Martian | Michael Ramir C. | 1029 | 正片主曲：第 2～5、7～10 集 |
+| Funky Martian | Michael Ramir C. | 1029 | 正片主曲：第 2～5、7～10、14 集 |
 | Unforgiven | Michael Ramir C. | 890 | 开场悬疑段：第 1～4、6、7、8 集 |
 | Bold and Brash | Ahjay Stelino | 62 | 排名揭晓段：第 4、6、7、8、9、10 集 |
 | Cyberpunk City | Alejandro Magaña (A. M.) | 140 | 第 4、7、8 集；第 8、9、10 集纯享版 |
-| Funkee Monkeee | Michael Ramir C. | 1140 | 第 4 集；第 8、9 集片头 |
+| Funkee Monkeee | Michael Ramir C. | 1140 | 第 4 集；第 8、9 集片头；第 14 集片头和下半场主曲 |
 | Bob | Michael Ramir C. | 824 | 第 6 集主曲；第 8、9、10 集纯享版 |
 | Karma | Michael Ramir C. | 1183 | 第 6 集；第 8、9、10 集纯享版 |
 | Gummies | Michael Ramir C. | 1142 | 第 9、10 集正片；第 9、10 集纯享版 |
@@ -64,6 +64,31 @@
 - 主曲 Funky Martian 从开头一直铺到四人混战结束，片头那几秒压低。
 - 采访段换 Gummies，排名揭晓换 Bold and Brash，赛后采访和复盘回到 Gummies，结尾回到主曲。
 - 换曲用 2 秒交叉淡化；有人说话的地方音乐自动压低；整片响度约 -13 LUFS。
+
+## 第 14 集（电梯埋雷）
+
+这一集用了 1 首 CC BY 4.0 的曲子（必须署名）和 6 首 Mixkit 曲子。简介里的声明原文：
+
+```text
+背景音乐：
+"Local Forecast - Elevator" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+
+其余背景音乐（Mixkit Stock Music Free License，mixkit.co/license）：
+- Funky Martian (1029) — Michael Ramir C.
+- Funkee Monkeee (1140) — Michael Ramir C.
+- Sounds Good (1077) — Michael Ramir C.
+- Greed (404) — Arulo
+- Playboi (452) — Arulo
+- Drawing the Sky (606) — Eugenio Mininni
+
+音效：Mixkit Sound Effects Free License。
+```
+
+- 上半场主曲 Funky Martian、下半场主曲 Funkee Monkeee，连续铺底；其余几首按段落挑。
+- "Local Forecast - Elevator" 来自 [incompetech.com](https://incompetech.com)，许可是 CC BY 4.0；同样不放文件，到原站下载。
+- 混音：人声处音乐压低 12 dB，整片 -14 LUFS。
 
 ## 音效
 
