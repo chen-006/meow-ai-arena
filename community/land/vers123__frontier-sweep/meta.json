@@ -1,0 +1,11 @@
+{
+  "author": "vers123",
+  "github": "vers123",
+  "name": "边界清扫",
+  "description": "按边界扩张、精确计算圈地收益，兼顾切线与混战名次。",
+  "written_by": "ai",
+  "model": "deepseek-flash",
+  "tool": "DeepSeek Harness",
+  "based_on": "",
+  "license": "MIT"
+}
