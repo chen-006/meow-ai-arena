@@ -1,0 +1,13 @@
+{
+  "ringer": {
+    "lead": []
+  },
+  "duet": {
+    "lead": ["blade", "heavyplate", "heart", "backpack", "chicken", "scroll_fear"],
+    "partner": ["heavyplate", "blade"]
+  },
+  "relay": {
+    "lead": [],
+    "partner": []
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "ringer": {
+    "lead": [
+      "blade",
+      "platemail",
+      "cheese"
+    ]
+  },
+  "duet": {
+    "lead": [
+      "chainmail",
+      "chicken"
+    ],
+    "partner": [
+      "whip",
+      "armor"
+    ]
+  },
+  "relay": {
+    "lead": [
+      "blade",
+      "platemail",
+      "backpack",
+      "chicken",
+      "scroll_fear"
+    ],
+    "partner": [
+      "whip",
+      "armor"
+    ]
+  }
+}
