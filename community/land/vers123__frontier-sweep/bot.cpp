@@ -268,7 +268,7 @@ bool simLegs(int d1, int a, int s, int b, LegStat& st, vector<int>* path) {
             if (T > TMAX - turnNo) return false;
         }
     }
-    if (!closed || T <= 0) return false;
+    if (!closed || T <= 0 || T > TMAX - turnNo) return false;
 
     uint64_t freeRow[MAXR], reach[MAXR];
     for (int yy = 0; yy < H; yy++) {
@@ -656,7 +656,8 @@ int tmpStampM = 1, tmpStampS = 1;
 
 // Estimates how much area opponent e captures if it returns home now, in the
 // same weighted units as our own captures.  enemyHomeDist[e] is filled too.
-int evalEnemyExcursion(int e) {
+int evalEnemyExcursion(int e, int& enclosedOut) {
+    enclosedOut = 0;
     enemyHomeDist[e] = INF;
     if (pl[e].tl == 0 || enemyOut[e]) return 0;
     // shortest path from the head to its own territory, own trail blocked
@@ -735,11 +736,16 @@ int evalEnemyExcursion(int e) {
     }
     int gain = 0;
     for (int k = 0; k < S; k++) {
-        if (tmpMark[k] == tmpStampM || tmpSeen[k] == tmpStampS) continue;
+        if (own[k] == e) continue;
+        // trail and the planned return path become territory on capture; only
+        // cells already owned by e are not a gain, and border-reachable cells
+        // are not enclosed
+        bool captured = (tmpMark[k] == tmpStampM) || (tmpSeen[k] != tmpStampS);
+        if (!captured) continue;
         if (prot[k] != -1 && prot[k] != e) continue;
-        if (own[k] == ME) gain += 300;
-        else if (own[k] >= 0) gain += 160;
-        else gain += 100;
+        int w = (own[k] == ME) ? 300 : (own[k] >= 0 ? 160 : 100);
+        gain += w;
+        if (tmpMark[k] != tmpStampM) enclosedOut += w;
     }
     return gain;
 }
@@ -964,7 +970,8 @@ int decide() {
         if (e == ME) continue;
         enemyCutVal[e] = 0;
         if (enemyOut[e]) continue;
-        int gain = evalEnemyExcursion(e);
+        int enclosedGain = 0;
+        int gain = evalEnemyExcursion(e, enclosedGain);
         // denying this excursion is worth the area we would otherwise lose plus a
         // tempo bonus for forcing a respawn
         int imp = 100;
@@ -972,7 +979,11 @@ int decide() {
             int diff = pl[e].area - pl[ME].area;
             imp = 100 + max(-30, min(60, diff / 4));
         }
-        enemyCutVal[e] = (int)(gain * CUT_SCALE * imp / 100.0) + 100;
+        // Melee deliberately uses only the enclosed area for the hunt value:
+        // with three opponents, over-committing to a chase costs more than the
+        // extra trail denial is worth.  Duels use the corrected total.
+        int useGain = (N == 2) ? gain : enclosedGain;
+        enemyCutVal[e] = (int)(useGain * CUT_SCALE * imp / 100.0) + 100;
     }
 
     int limit = (N == 2) ? 18 : 16;
