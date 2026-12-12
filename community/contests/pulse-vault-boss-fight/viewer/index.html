@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>脉冲地宫·双人首领赛 · 终场精选</title>
+<style>
+:root{color-scheme:dark;--bg:#100e14;--paper:#f9efe0;--quiet:#c8bcb7;--line:#3d333d;--gold:#ffd087;--panel:#1c1720;--serif:"Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif;background:var(--bg);color:var(--paper);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(70% 32rem at 2% 0,#30201e,transparent),radial-gradient(60% 27rem at 94% 0,#302339,transparent),var(--bg)}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:.22em}
+a:focus-visible,.table-wrap:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+main{max-width:1240px;margin:auto;padding:22px clamp(18px,5vw,64px) 54px}
+.masthead,.seat-head,.game-meta,.feature,.data-links{display:flex;align-items:center}
+.masthead{justify-content:space-between;gap:8px 20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.masthead span{font-size:.79rem;font-weight:700;letter-spacing:.13em;color:var(--gold)}
+.masthead a,.data-links a{color:var(--paper);font-size:.85rem}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,1fr);gap:clamp(22px,5vw,72px);align-items:center;padding:clamp(30px,6vw,72px) 0 clamp(23px,4vw,44px)}
+.hero h1{font:bold clamp(2.55rem,6vw,5.45rem)/1.08 var(--serif);letter-spacing:.06em;margin:0 0 .24em}
+.hero p{margin:0;max-width:34em;color:var(--quiet);line-height:1.72}
+.feature-grid{display:grid;gap:8px}
+.feature{min-width:0;gap:14px;background:linear-gradient(98deg,color-mix(in srgb,var(--seat) 12%,var(--panel)),var(--panel) 72%);border:1px solid var(--line);border-left:3px solid var(--seat);border-radius:7px;padding:8px 12px 8px 8px}
+.feature:hover{border-color:var(--seat);text-decoration:none}
+.feature span{min-width:0}
+.feature small,.feature-jump{display:block;color:var(--seat);font-size:.73rem}
+.feature strong{display:block;font-size:.99rem;margin:2px 0}
+.feature .portrait{width:61px}
+.portrait{display:block;flex:none;width:52px;aspect-ratio:1;background-color:#201923;background-repeat:no-repeat;border-radius:4px;box-shadow:0 0 0 1px color-mix(in srgb,var(--seat) 32%,transparent) inset}
+.nav{display:flex;gap:3px 16px;flex-wrap:wrap;border-block:1px solid var(--line);padding:8px 0;color:var(--quiet)}
+.nav a{display:inline-flex;align-items:center;min-height:32px;padding-inline:8px;font-size:.88rem}
+.nav a:hover{color:var(--gold)}
+.seat{margin-top:38px;scroll-margin-top:16px}
+.seat-head{gap:13px;margin-bottom:10px}
+.seat-head h2,.stats h2{font:700 1.8rem/1.1 var(--serif);margin:1px 0 0}
+.seat-head small{font-size:.76rem;color:var(--seat);font-weight:700;letter-spacing:.03em}
+.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.game{display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid var(--line);border-top:2px solid color-mix(in srgb,var(--seat) 60%,var(--line));border-radius:7px;padding:13px 14px 12px}
+.game-meta{justify-content:space-between;gap:2px 9px;flex-wrap:wrap;color:var(--seat);font-size:.73rem;font-variant-numeric:tabular-nums}
+.game h3{margin:8px 0 5px;font-size:1.08rem;line-height:1.38}
+.game h3 a{display:flex;justify-content:space-between;gap:6px}
+.game h3 a span{color:var(--seat)}
+.game p{margin:0 0 11px;color:var(--quiet);font-size:.84rem;line-height:1.62}
+.jumps{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+.jumps a{display:flex;flex-direction:column;justify-content:center;color:var(--paper);border:1px solid var(--line);background:#251f2a;border-radius:5px;padding:3px 7px;min-height:42px;font-size:.72rem}
+.jumps a:hover{border-color:var(--seat);text-decoration:none}
+.jumps small{font-size:.64rem;color:var(--seat);font-variant-numeric:tabular-nums}
+.stats{margin-top:46px;border-top:1px solid var(--line);padding-top:24px}
+.stats p,.stats caption,.data-links span{font-size:.82rem;color:var(--quiet)}
+.stats p{margin:8px 0 12px}
+.table-wrap{max-width:100%;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:7px;margin:10px 0 16px}
+table{border-collapse:collapse;min-width:max-content;width:100%;font-size:.82rem;font-variant-numeric:tabular-nums}
+table caption{padding:9px 12px;text-align:left;background:#2c2230}
+td,th{padding:8px 12px;text-align:left;white-space:nowrap}
+table small{display:block;font-size:.66rem;font-weight:400;color:var(--quiet)}
+thead th{color:var(--quiet);font-weight:500}
+tbody tr{border-top:1px solid var(--line)}
+tbody .supplement{background:#1f2330;border-top:2px solid #597a93}
+.data-links{margin-top:24px;gap:6px 16px;flex-wrap:wrap}
+.data-links a{color:var(--gold)}
+@media(max-width:920px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.hero{grid-template-columns:1fr}.feature .portrait{width:47px}.nav{gap:2px 6px}.nav a{padding-inline:5px}}
+@media(max-width:480px){.game-grid{grid-template-columns:1fr}.seat{margin-top:28px}.feature{gap:10px}.masthead{padding-bottom:9px}}
+</style>
+<script defer src="assets/atlas.js"></script>
+</head>
+<body><main>
+  <div class="masthead"><span>脉冲地宫·双人首领赛 · v0.9.7</span><a href="art-showcase.html">美术与抬手图鉴 ↗</a></div>
+  <header class="hero">
+    <div><h1>终场精选</h1><p>12 局来自两场同图评测。12 月 11 日为三人正式赛，12 月 12 日为 Astra 6.3 独立补测。 点标题看整局，点拍数看转折。</p></div>
+    <div class="feature-grid" aria-label="推荐片段"><a class="feature" style="--seat:#ffca70" href="replays/sol-relay-496.html#step=300">
+          <span class="portrait" aria-hidden="true" style="background-size:561.66667% 213.33333%;background-position:98.37545% 20.58824%"></span>
+          <span><small>Sol · 连战 #496</small><strong>一刀穿两敌，残血撑到底</strong>
+          <span class="feature-jump">第 300 拍 · 残血自救 <span aria-hidden="true">↗</span></span></span>
+        </a><a class="feature" style="--seat:#9bdcff" href="replays/astra63-relay-187.html#step=300">
+          <span class="portrait" aria-hidden="true" style="background-size:591.22807% 224.56140%;background-position:70.00000% 5.63380%"></span>
+          <span><small>Astra 6.3 · 连战 #187</small><strong>冰封、被抓，仍然无伤</strong>
+          <span class="feature-jump">第 300 拍 · 搭档挣脱 <span aria-hidden="true">↗</span></span></span>
+        </a></div>
+  </header>
+  <nav class="nav" aria-label="跳到选手或榜单">
+    <a href="#astra62">Astra 6.2</a><a href="#sol">Sol</a><a href="#neon">Neon</a><a href="#astra63">Astra 6.3</a><a href="#results">终场成绩</a>
+  </nav>
+  <section class="seat" id="astra62" style="--seat:#89eabe" aria-labelledby="name-astra62">
+          <header class="seat-head"><span class="portrait" aria-hidden="true" style="background-size:591.22807% 224.56140%;background-position:70.00000% 5.63380%"></span>
+          <div><small>12 月 11 日 · 三人正式赛</small><h2 id="name-astra62">Astra 6.2</h2></div>
+          </header><div class="game-grid"><article class="game">
+          <div class="game-meta"><span>单人战 #282</span>
+            <span>62 拍 · 通关</span></div>
+          <h3><a href="replays/astra62-ringer-282.html">冰封之后，七格飞刀<span aria-hidden="true">↗</span></a></h3>
+          <p>第 51 拍蓝龙冻住主角。第 60 拍守钟人第二次撞锣，两拍后 Astra 向右掷刀，隔七格收场。</p>
+          <div class="jumps" aria-label="关键拍"><a href="replays/astra62-ringer-282.html#step=48"><small>第 48 拍</small>冰息前夕</a><a href="replays/astra62-ringer-282.html#step=58"><small>第 58 拍</small>掷刀收场</a></div>
+        </article><article class="game">
+          <div class="game-meta"><span>双人战 #257</span>
+            <span>140 拍 · 通关</span></div>
+          <h3><a href="replays/astra62-duet-257.html">一颗苹果换来的追击<span aria-hidden="true">↗</span></a></h3>
+          <p>双人只花 25 金。第 90 拍吃掉唯一的苹果，最后一拍琴声同时击倒红蝙蝠和指挥家。</p>
+          <div class="jumps" aria-label="关键拍"><a href="replays/astra62-duet-257.html#step=82"><small>第 82 拍</small>夺琴遇险</a><a href="replays/astra62-duet-257.html#step=136"><small>第 136 拍</small>最后一击</a></div>
+        </article><article class="game">
+          <div class="game-meta"><span>连战 #194</span>
+            <span>226 拍 · 通关</span></div>
+          <h3><a href="replays/astra62-relay-194.html">226 拍，两场首领<span aria-hidden="true">↗</span></a></h3>
+          <p>第 64、86 拍两次撞锣。第 88 拍掷刀转场，第 171 拍拿琴，再用 55 拍结束连战。</p>
+          <div class="jumps" aria-label="关键拍"><a href="replays/astra62-relay-194.html#step=84"><small>第 84 拍</small>投掷转场</a><a href="replays/astra62-relay-194.html#step=168"><small>第 168 拍</small>拿琴与火息</a></div>
+        </article></div>
+        </section><section class="seat" id="sol" style="--seat:#ffca70" aria-labelledby="name-sol">
+          <header class="seat-head"><span class="portrait" aria-hidden="true" style="background-size:561.66667% 213.33333%;background-position:98.37545% 20.58824%"></span>
+          <div><small>12 月 11 日 · 三人正式赛</small><h2 id="name-sol">Sol</h2></div>
+          </header><div class="game-grid"><article class="game">
+          <div class="game-meta"><span>单人战 #489</span>
+            <span>173 拍 · 通关</span></div>
+          <h3><a href="replays/sol-ringer-489.html">向上六格，向右四格<span aria-hidden="true">↗</span></a></h3>
+          <p>第 78 拍掷刀命中守钟人。第 143 拍吃奶酪、154 拍捡回武器，最后向右掷出致胜一刀。</p>
+          <div class="jumps" aria-label="关键拍"><a href="replays/sol-ringer-489.html#step=75"><small>第 75 拍</small>第一刀</a><a href="replays/sol-ringer-489.html#step=151"><small>第 151 拍</small>捡回武器</a><a href="replays/sol-ringer-489.html#step=169"><small>第 169 拍</small>第二刀</a></div>
+        </article><article class="game">
+          <div class="game-meta"><span>双人战 #136</span>
+            <span>227 拍 · 通关</span></div>
+          <h3><a href="replays/sol-duet-136.html">火线下只剩 1 HP<span aria-hidden="true">↗</span></a></h3>
+          <p>第 120 拍龙息扫倒两只敌人，重牛头人同时把 Sol 撞到 1 HP。下一拍吃鸡回 6 HP，第 227 拍反胜。</p>
+          <div class="jumps" aria-label="关键拍"><a href="replays/sol-duet-136.html#step=116"><small>第 116 拍</small>龙息与冲撞</a><a href="replays/sol-duet-136.html#step=223"><small>第 223 拍</small>反胜</a></div>
+        </article><article class="game">
+          <div class="game-meta"><span>连战 #496</span>
+            <span>404 拍 · 通关</span></div>
+          <h3><a href="replays/sol-relay-496.html">一刀穿两敌，残血撑到底<span aria-hidden="true">↗</span></a></h3>
+          <p>第 78 拍一刀贯穿骷髅、命中守钟人。第 247 拍主角被抓，第 303 拍只剩 1 HP，靠一份鸡肉撑到第 404 拍。</p>
+          <div class="jumps" aria-label="关键拍"><a href="replays/sol-relay-496.html#step=74"><small>第 74 拍</small>投掷贯穿</a><a href="replays/sol-relay-496.html#step=244"><small>第 244 拍</small>被抓与挣脱</a><a href="replays/sol-relay-496.html#step=300"><small>第 300 拍</small>残血自救</a></div>
+        </article></div>
+        </section><section class="seat" id="neon" style="--seat:#c9b3ff" aria-labelledby="name-neon">
+          <header class="seat-head"><span class="portrait" aria-hidden="true" style="background-size:654.36893% 248.54369%;background-position:7.53065% 11.11111%"></span>
+          <div><small>12 月 11 日 · 三人正式赛</small><h2 id="name-neon">Neon</h2></div>
+          </header><div class="game-grid"><article class="game">
+          <div class="game-meta"><span>双人战 #005</span>
+            <span>420 拍 · 通关</span></div>
+          <h3><a href="replays/neon-duet-005.html">最后一拍才分胜负<span aria-hidden="true">↗</span></a></h3>
+          <p>第 75 拍用掉恐惧卷轴，第 247 拍拿到金琴。一直追到双人战的第 420 拍，指挥家终于倒下。</p>
+          <div class="jumps" aria-label="关键拍"><a href="replays/neon-duet-005.html#step=72"><small>第 72 拍</small>恐惧卷轴</a><a href="replays/neon-duet-005.html#step=244"><small>第 244 拍</small>拿琴</a><a href="replays/neon-duet-005.html#step=414"><small>第 414 拍</small>压哨通关</a></div>
+        </article><article class="game">
+          <div class="game-meta"><span>双人战 #412</span>
+            <span>345 拍 · 通关</span></div>
+          <h3><a href="replays/neon-duet-412.html">搭档只剩 1 HP<span aria-hidden="true">↗</span></a></h3>
+          <p>第 301 拍搭档剩下最后 1 HP。主角第 335 拍进食，十拍后通关。12 月 11 日三人赛里只有 Neon 赢了这张双人图。</p>
+          <div class="jumps" aria-label="关键拍"><a href="replays/neon-duet-412.html#step=297"><small>第 297 拍</small>搭档残血</a><a href="replays/neon-duet-412.html#step=332"><small>第 332 拍</small>进食抢攻</a></div>
+        </article><article class="game">
+          <div class="game-meta"><span>单人战 #033</span>
+            <span>227 拍 · 阵亡</span></div>
+          <h3><a href="replays/neon-ringer-033.html">两次撞锣，首领依然满血<span aria-hidden="true">↗</span></a></h3>
+          <p>第 82、177 拍先后撞锣，却没能打掉守钟人一点血。最后一拍冰息和食人魔挥击同时出现，致命一击来自黑骷髅。</p>
+          <div class="jumps" aria-label="关键拍"><a href="replays/neon-ringer-033.html#step=79"><small>第 79 拍</small>第一次撞锣</a><a href="replays/neon-ringer-033.html#step=174"><small>第 174 拍</small>第二次撞锣</a><a href="replays/neon-ringer-033.html#step=221"><small>第 221 拍</small>致命夹击</a></div>
+        </article></div>
+        </section><section class="seat" id="astra63" style="--seat:#9bdcff" aria-labelledby="name-astra63">
+          <header class="seat-head"><span class="portrait" aria-hidden="true" style="background-size:591.22807% 224.56140%;background-position:70.00000% 5.63380%"></span>
+          <div><small>12 月 12 日 · 独立同图补测</small><h2 id="name-astra63">Astra 6.3</h2></div>
+          </header><div class="game-grid"><article class="game">
+          <div class="game-meta"><span>单人战 #154</span>
+            <span>134 拍 · 通关</span></div>
+          <h3><a href="replays/astra63-ringer-154.html">134 拍，没有一次等待<span aria-hidden="true">↗</span></a></h3>
+          <p>零花费，四次引守钟人撞锣。全局没下过 WAIT 指令，也没掉血。最后向右掷出初始匕首，隔七格结束战斗。</p>
+          <div class="jumps" aria-label="关键拍"><a href="replays/astra63-ringer-154.html#step=45"><small>第 45 拍</small>首次撞锣</a><a href="replays/astra63-ringer-154.html#step=128"><small>第 128 拍</small>第四锣与飞刀</a></div>
+        </article><article class="game">
+          <div class="game-meta"><span>双人战 #323</span>
+            <span>138 拍 · 通关</span></div>
+          <h3><a href="replays/astra63-duet-323.html">两人满血，六次琴击<span aria-hidden="true">↗</span></a></h3>
+          <p>第 72 拍踩完四组踏板，第 81 拍拿琴。第 93 拍第一次击中指挥家，第 138 拍打出第六击，两人全程无伤。</p>
+          <div class="jumps" aria-label="关键拍"><a href="replays/astra63-duet-323.html#step=69"><small>第 69 拍</small>最后一组踏板</a><a href="replays/astra63-duet-323.html#step=90"><small>第 90 拍</small>第一击</a><a href="replays/astra63-duet-323.html#step=134"><small>第 134 拍</small>第六击</a></div>
+        </article><article class="game">
+          <div class="game-meta"><span>连战 #187</span>
+            <span>315 拍 · 通关</span></div>
+          <h3><a href="replays/astra63-relay-187.html">冰封、被抓，仍然无伤<span aria-hidden="true">↗</span></a></h3>
+          <p>第 162 拍掷刀转场，第 271 拍主角被冻，第 303 拍搭档被抓。三拍挣脱，两人满血过关。同图四份终稿中只有这一份赢下连战。</p>
+          <div class="jumps" aria-label="关键拍"><a href="replays/astra63-relay-187.html#step=158"><small>第 158 拍</small>掷刀转场</a><a href="replays/astra63-relay-187.html#step=268"><small>第 268 拍</small>主角被冻</a><a href="replays/astra63-relay-187.html#step=300"><small>第 300 拍</small>搭档挣脱</a></div>
+        </article></div>
+        </section>
+  <section class="stats" id="results" aria-labelledby="result-heading">
+    <h2 id="result-heading">终场成绩</h2>
+    <p>每份终稿按相同顺序完成 500 个种子、每个种子三关。总分计入通关与省钱奖励，连战胜场按双倍计入加权通过率。「三关全胜」指同一序号对应的三关全部通关。</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="正式赛及补测成绩表">
+      <table>
+        <caption>12 月 11 日三人正式赛 · 12 月 12 日独立同图补测</caption>
+        <thead><tr><th scope="col">终稿</th><th scope="col">总分</th><th scope="col">总胜场</th><th scope="col">加权通过率</th><th scope="col">单人战</th><th scope="col">双人战</th><th scope="col">连战</th><th scope="col">花费（金）</th><th scope="col">三关全胜</th></tr></thead>
+        <tbody><tr class="official"><th scope="row">Astra 6.2<small>正式赛第 1 名</small></th><td>4960.9841</td><td>1393 / 1500</td><td>92.65%</td><td>463 / 500</td><td>470 / 500</td><td>460 / 500</td><td>538</td><td>419</td></tr><tr class="official"><th scope="row">Sol<small>正式赛第 2 名</small></th><td>2762.4136</td><td>1044 / 1500</td><td>68.80%</td><td>366 / 500</td><td>346 / 500</td><td>332 / 500</td><td>1978</td><td>175</td></tr><tr class="official"><th scope="row">Neon<small>正式赛第 3 名</small></th><td>826.4264</td><td>413 / 1500</td><td>20.65%</td><td>0 / 500</td><td>413 / 500</td><td>0 / 500</td><td>1990</td><td>0</td></tr><tr class="supplement"><th scope="row">Astra 6.3<small>独立同图补测</small></th><td>5872.5120</td><td>1478 / 1500</td><td>98.40%</td><td>497 / 500</td><td>491 / 500</td><td>490 / 500</td><td>0</td><td>481</td></tr></tbody>
+      </table>
+    </div>
+    <p>「独胜」逐一比较同一关卡、同一张地图上的胜负。下表以 12 月 11 日的三份正式赛终稿为范围。</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="12 月 11 日三人正式赛独胜表">
+      <table>
+        <caption>12 月 11 日三人正式赛 · 同图独胜</caption>
+        <thead><tr><th scope="col">终稿</th><th scope="col">单人独胜</th><th scope="col">双人独胜</th><th scope="col">连战独胜</th></tr></thead>
+        <tbody><tr><th scope="row">Astra 6.2</th><td>122</td><td>23</td><td>152</td></tr><tr><th scope="row">Sol</th><td>25</td><td>3</td><td>24</td></tr><tr><th scope="row">Neon</th><td>0</td><td>8</td><td>0</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <footer class="data-links"><a href="highlights.json">逐局数据与复验哈希（JSON）↗</a><span>解压后打开此页即可离线观看。回放使用合成配乐与音效。</span></footer>
+</main></body>
+</html>

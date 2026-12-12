@@ -1,0 +1,13 @@
+{
+  "ringer": {
+    "lead": ["blade", "chainmail", "apple", "bomb"]
+  },
+  "duet": {
+    "lead": ["longsword", "chainmail", "throwing_stars"],
+    "partner": ["broadsword", "armor"]
+  },
+  "relay": {
+    "lead": ["blade", "chainmail", "backpack", "scroll_fireball", "scroll_fear"],
+    "partner": ["whip", "armor"]
+  }
+}

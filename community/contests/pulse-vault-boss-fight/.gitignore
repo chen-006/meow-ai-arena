@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+*.exe
+*.o
+build/
+.runs/

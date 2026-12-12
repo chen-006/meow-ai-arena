@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>双人首领赛 · 美术与 Boss 抬手图鉴 (v1)</title>
+<style>
+:root{--accent:#ffca66;--paper:#f6efe4;--muted:#a9b4c7;--line:#2a3348;font:14px/1.45 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--paper);background:#080b12}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,rgba(255,202,102,0.16),transparent 45%),#080b12}
+main{width:min(1380px,100%);margin:auto;padding:18px clamp(12px,2vw,28px) 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line)}
+h1{margin:2px 0;font-size:26px;color:#fff5e0}
+h2{margin:22px 0 10px;font-size:16px;color:var(--accent);letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+p{margin:4px 0;color:var(--muted);font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:#192235;border:1px solid #35425e;color:var(--paper);text-decoration:none;cursor:pointer;font:inherit}
+.btn:hover{border-color:var(--accent);background:#24314a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}
+.card{background:linear-gradient(180deg,#151d2e,#0f1522);border:1px solid var(--line);border-radius:11px;padding:10px;text-align:center}
+.card canvas{display:block;width:136px;height:136px;margin:0 auto 7px;border-radius:8px;border:1px solid #2b3650;image-rendering:pixelated}
+.card strong{display:block;font-size:13px;color:#fff4df}
+.card small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div style="font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.08em">双人首领赛 · 第一版高精度像素美术审阅</div>
+      <h1>Boss 抬手动画 &amp; 重绘怪物图鉴</h1>
+      <p>64×64 精细像素矢量工艺，重点重绘红龙/蓝龙/绿龙、巨蝠/红蝙蝠，以及守钟人 4 姿态与指挥家全套施法抬手。</p>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="toggle-beat" type="button">切换节拍帧（当前：偶拍 0）</button>
+      <a class="btn" href="index.html">返回回放目录 ↗</a>
+    </div>
+  </header>
+  <div id="sections"></div>
+</main>
+<script defer src="assets/atlas.js"></script>
+<script defer src="assets/art.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{
+  "ringer": {"lead": ["blade", "armor"]},
+  "duet": {"lead": ["apple"], "partner": []},
+  "relay": {"lead": ["blade", "armor", "cheese"], "partner": []}
+}
