@@ -70,11 +70,14 @@ def checked_replay(root, row, game, opening_digests):
     if (not game["replay_verified"] or not game["cleared"] or game["depth"] != 3
             or game["exit_reason"] != "STAIRS" or game["start_floor"] != 1 or game["timeouts"]):
         raise ValueError(f"{label}: expected a replay-verified three-floor clear without timeouts")
+    expected_digest = game.get("replay_sha256")
     if "replay" in game:
         data = archive_path(root, game["replay"]).read_bytes()
     elif "replay_gzip" in game:
         data = gzip.decompress(archive_path(root, game["replay_gzip"]).read_bytes())
     else:
+        if not isinstance(expected_digest, str) or re.fullmatch(r"[0-9a-f]{64}", expected_digest) is None:
+            raise ValueError(f"{label}: action-only replay requires a valid replay_sha256 in scores.json")
         opening = registered_openings().get(opening_id)
         if opening is None or opening.digest != opening_digests.get(opening_id):
             raise ValueError(f"{label}: opening SHA-256 differs from scores.json")
@@ -82,7 +85,8 @@ def checked_replay(root, row, game, opening_digests):
                                     rules_version=game["rules_version"], yellow_to_black=game.get("yellow_to_black"))
         play_action_tape(simulator, archive_path(root, game["actions"]))
         data = simulator.replay_bytes()
-    if sha256(data).hexdigest() != game["replay_sha256"]:
+    digest = sha256(data).hexdigest()
+    if "replay_sha256" in game and digest != expected_digest:
         raise ValueError(f"{label}: replay SHA-256 differs from scores.json")
     replay = json.loads(data)
     meta = replay["meta"]
@@ -91,7 +95,7 @@ def checked_replay(root, row, game, opening_digests):
             raise ValueError(f"{label}: {name} differs from scores.json")
     if meta["bot_name"] != bot or meta["opening_id"] != opening_id:
         raise ValueError(f"{label}: replay entrant or opening differs from scores.json")
-    return replay
+    return replay, digest
 
 
 def compact_replay(replay):
@@ -290,10 +294,11 @@ def main():
             games = {game["opening_id"]: game for game in row["games"]}
             for number in dict.fromkeys(RECORDS[bot]):
                 game = games[f"fresh-{number:03}"]
-                record = compact_replay(checked_replay(path.parent, row, game, opening_digests))
+                replay, digest = checked_replay(path.parent, row, game, opening_digests)
+                record = compact_replay(replay)
                 title = html.escape(f"{bot} #{number:03} · 脉冲地宫")
                 content = (page.replace("{{TITLE}}", title)
-                           .replace("{{SHA256}}", game["replay_sha256"])
+                           .replace("{{SHA256}}", digest)
                            .replace("{{DATA}}", packed_payload(record)))
                 outputs.append((f"{bot.lower()}-{number:03}.html", content, record["meta"]))
 
