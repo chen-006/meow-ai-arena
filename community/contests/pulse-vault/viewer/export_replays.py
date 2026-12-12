@@ -1,4 +1,4 @@
-"""Export the ten public record replays from the official final scores.json."""
+"""Export the public record replays from one or more official final archives."""
 
 import argparse
 import base64
@@ -7,6 +7,8 @@ import html
 import json
 import re
 import sys
+from functools import lru_cache
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -15,7 +17,10 @@ HERE = Path(__file__).resolve().parent
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(HERE.parent / "organizer"))
 
+from referee.classic_simulator.arena_clean import make_arena_game
 from referee.classic_simulator.spectator import export_native_html
+from referee.classic_simulator.standalone import play_action_tape
+from tournament.run_classic_tournament import _load_openings, _stage_manifest
 
 
 RECORDS = {
@@ -23,6 +28,7 @@ RECORDS = {
     "Astra": (217, 93, 44),
     "Neon": (159, 165, 165),
     "Hydrogen": (123, 182, 182),
+    "Carbon": (148, 165, 181),
 }
 WORLD_FIELDS = (
     "active_bombs", "chests", "enemies", "ground_items", "player",
@@ -45,16 +51,46 @@ def world(snapshot):
     }
 
 
-def checked_replay(root, row, game):
-    replay = json.loads((root / game["replay"]).read_bytes())
+@lru_cache(maxsize=1)
+def registered_openings():
+    return {opening.opening_id: opening for opening in _load_openings(_stage_manifest("final"))}
+
+
+def archive_path(root, relative):
+    path = (root / relative).resolve()
+    if not path.is_relative_to(root.resolve() / "replays"):
+        raise ValueError("Replay source is outside the archive's replays directory")
+    return path
+
+
+def checked_replay(root, row, game, opening_digests):
+    bot = row["bot_name"]
+    opening_id = game["opening_id"]
+    label = f"{bot} {opening_id}"
+    if (not game["replay_verified"] or not game["cleared"] or game["depth"] != 3
+            or game["exit_reason"] != "STAIRS" or game["start_floor"] != 1 or game["timeouts"]):
+        raise ValueError(f"{label}: expected a replay-verified three-floor clear without timeouts")
+    if "replay" in game:
+        data = archive_path(root, game["replay"]).read_bytes()
+    elif "replay_gzip" in game:
+        data = gzip.decompress(archive_path(root, game["replay_gzip"]).read_bytes())
+    else:
+        opening = registered_openings().get(opening_id)
+        if opening is None or opening.digest != opening_digests.get(opening_id):
+            raise ValueError(f"{label}: opening SHA-256 differs from scores.json")
+        simulator = make_arena_game(opening.source, bot_name=bot, start_floor=1, stage="final",
+                                    rules_version=game["rules_version"], yellow_to_black=game.get("yellow_to_black"))
+        play_action_tape(simulator, archive_path(root, game["actions"]))
+        data = simulator.replay_bytes()
+    if sha256(data).hexdigest() != game["replay_sha256"]:
+        raise ValueError(f"{label}: replay SHA-256 differs from scores.json")
+    replay = json.loads(data)
     meta = replay["meta"]
     for name in ("cleared", "depth", "exit_reason", "final_coins", "reason", "total_beats", "total_kills"):
         if game[name] != meta[name]:
-            raise ValueError(f"{row['bot_name']} {game['opening_id']}: {name} differs from scores.json")
-    if meta["bot_name"] != row["bot_name"] or meta["opening_id"] != game["opening_id"]:
-        raise ValueError("Replay filename and recorded entrant/opening differ")
-    if not game["replay_verified"] or not game["cleared"] or game["depth"] != 3 or game["timeouts"]:
-        raise ValueError("Expected replay-verified three-floor clear without timeouts")
+            raise ValueError(f"{label}: {name} differs from scores.json")
+    if meta["bot_name"] != bot or meta["opening_id"] != opening_id:
+        raise ValueError(f"{label}: replay entrant or opening differs from scores.json")
     return replay
 
 
@@ -93,6 +129,11 @@ def compact_replay(replay):
 
 
 def packed_payload(replay):
+    # Validate before compression so resource references cannot be hidden inside the payload.
+    content = json.dumps(replay, ensure_ascii=False)
+    if re.search(r'data:audio|file:/|[A-Za-z]:[\\/]|"\\\\\\\\', content, re.I):
+        raise ValueError("Unexpected audio or absolute local path in the public replay data")
+
     # Intern equal lists and dictionaries before compressing. The map and visibility
     # lists repeat across beats, frequently with a few changed coordinates.
     nodes = []
@@ -178,7 +219,9 @@ def release_template():
     page = replace_once(page, "<title>节奏地牢 · 观战回放</title>", "<title>{{TITLE}}</title>")
     page = replace_once(page, '<h1>节奏地牢</h1>', '<h1>脉冲地宫</h1>')
     page = re.sub(r'<p class="subtitle">.*?</p>', '<p class="subtitle">v1.9.9 终场观战</p>', page, count=1)
-    page = re.sub(r'<label class="file-button">打开回放.*?</label>', '<a class="back" href="../index.html">返回十局目录</a>', page, count=1)
+    page = re.sub(r'<label class="file-button">打开回放.*?</label>', '<a class="back" href="../index.html">返回回放目录</a>', page, count=1)
+    page = replace_once(page, '<title>{{TITLE}}</title>',
+                        '<title>{{TITLE}}</title>\n  <meta name="pulse-vault-replay-sha256" content="{{SHA256}}">')
     page = replace_once(page, '<p id="replay-details"></p>', '<p id="replay-details"></p><p id="record-totals"></p>')
     page = replace_once(page, '<strong>打开一份 v1.2、v1.3 或 v1.4 回放</strong>\n            <span>选择 JSON 文件，或把文件拖到窗口里。</span>',
                         '<strong>正在读取本局回放</strong><span>回放数据随页面附带。</span>')
@@ -227,27 +270,41 @@ def release_template():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("scores", type=Path, help="The verified v1.9.9 final scores.json")
+    parser.add_argument("scores", type=Path, nargs="+", help="One or more verified v1.9.9 final scores.json files")
+    parser.add_argument("--output", type=Path, default=HERE, help="Viewer directory for the generated assets")
     args = parser.parse_args()
-    scores = json.loads(args.scores.read_bytes())
-    if not scores["official_valid"] or scores["stage"] != "final" or scores["rules_version"] != "classic-hidden-encounters/v17" or scores["official_count"] != 250:
-        raise ValueError("Expected the verified 250-map v1.9.9 final")
     page, css, script = release_template()
-    (HERE / "replay.css").write_text(css, encoding="utf-8", newline="\n")
-    (HERE / "replay.js").write_text(script, encoding="utf-8", newline="\n")
-    directory = HERE / "replays"
-    directory.mkdir(exist_ok=True)
-    for row in scores["rows"]:
-        bot = row["bot_name"]
-        for number in dict.fromkeys(RECORDS[bot]):
-            opening_id = f"fresh-{number:03}"
-            game = next(game for game in row["games"] if game["opening_id"] == opening_id)
-            record = compact_replay(checked_replay(args.scores.parent, row, game))
-            title = html.escape(f"{bot} #{number:03} · 脉冲地宫")
-            output = directory / f"{bot.lower()}-{number:03}.html"
-            output.write_text(page.replace("{{TITLE}}", title).replace("{{DATA}}", packed_payload(record)),
-                              encoding="utf-8", newline="\n")
-            print(output.name, output.stat().st_size, record["meta"], flush=True)
+    outputs = []
+    exported = set()
+    for path in args.scores:
+        scores = json.loads(path.read_bytes())
+        if (not scores["official_valid"] or scores["stage"] != "final" or scores["official_count"] != 250
+                or scores["rules_version"] != "classic-hidden-encounters/v17"):
+            raise ValueError(f"{path.name}: expected the verified 250-map v1.9.9 final")
+        opening_digests = {opening["opening_id"]: opening["sha256"] for opening in scores["openings"]}
+        for row in scores["rows"]:
+            bot = row["bot_name"]
+            if bot not in RECORDS or bot in exported:
+                raise ValueError(f"Unexpected or duplicate entrant in the supplied final archives: {bot}")
+            exported.add(bot)
+            games = {game["opening_id"]: game for game in row["games"]}
+            for number in dict.fromkeys(RECORDS[bot]):
+                game = games[f"fresh-{number:03}"]
+                record = compact_replay(checked_replay(path.parent, row, game, opening_digests))
+                title = html.escape(f"{bot} #{number:03} · 脉冲地宫")
+                content = (page.replace("{{TITLE}}", title)
+                           .replace("{{SHA256}}", game["replay_sha256"])
+                           .replace("{{DATA}}", packed_payload(record)))
+                outputs.append((f"{bot.lower()}-{number:03}.html", content, record["meta"]))
+
+    directory = args.output / "replays"
+    directory.mkdir(parents=True, exist_ok=True)
+    (args.output / "replay.css").write_text(css, encoding="utf-8", newline="\n")
+    (args.output / "replay.js").write_text(script, encoding="utf-8", newline="\n")
+    for name, content, meta in outputs:
+        output = directory / name
+        output.write_text(content, encoding="utf-8", newline="\n")
+        print(name, output.stat().st_size, meta, flush=True)
 
 
 if __name__ == "__main__":

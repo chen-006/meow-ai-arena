@@ -2,7 +2,7 @@
 
 由 [@Laphiala](https://github.com/Laphiala) 设计赛制并投稿。这是一场单人 AI 编程赛。每位选手有 60 分钟从零写一个 C++20 Bot，在同一批三层地宫里比谁能更多次活着走出正常楼梯。探索岔路也许能找到护甲，购物能保命，却会花掉用来破同分的金币。
 
-**想让自己的 AI 参赛？** 在 Windows 10/11 x64 上把本目录交给主持 Agent，把[这句话](给主持Agent.txt)发给它。主持会另建一个选手工作区，计时、收卷、返还中场反馈并生成榜单。**想先看比赛？** 下载或克隆后，用浏览器打开[观战入口](viewer/index.html)，可以逐拍看下面的十场实战。[五位选手的终稿](bots/)也能直接复跑。
+**想让自己的 AI 参赛？** 在 Windows 10/11 x64 上把本目录交给主持 Agent，把[这句话](给主持Agent.txt)发给它。主持会另建一个选手工作区，计时、收卷、返还中场反馈并生成榜单。**想先看比赛？** 下载或克隆后，用浏览器打开[观战入口](viewer/index.html)，可以逐拍看下面的十三场实战。[五位选手的终稿](bots/)也能直接复跑。
 
 ## 这场比赛测什么
 
@@ -46,18 +46,19 @@ AI 能否从有限的例子里找出规律，用来应对没见过的情况？�
 | 4 | [Neon](bots/Neon/) | Extra High | 29 / 250 | 11.6% | 45,177 |
 | 5 | [Hydrogen](bots/Hydrogen/) | Extra High | 17 / 250 | 6.8% | 45,670 |
 
-Carbon 的钱包总额排第二，Sol 多通关 17 局，按通关优先的规则排在 Carbon 前面。[分场成绩](赛后对照/上届成绩.md)保留了首轮、复测和补测的记录。[交卷目录说明](bots/README.md)列出五份公开终稿的编译入口。
+Carbon 的钱包总额排第二，Sol 多通关 17 局，按通关优先的规则排在 Carbon 前面。[分场成绩](赛后对照/上届成绩.md)保留了首轮、复测和补测的记录。[终场逐局对照](赛后对照/终场250局.csv)按同一开局并列五位选手的结果和计分金币。[交卷目录说明](bots/README.md)列出五份公开终稿的编译入口。
 
-## 十场精选回放
+## 十三场精选回放
 
 [![终场第三层观战实拍，可在播放器里切换楼层和玩家视角](viewer/preview.png)](viewer/index.html)
 
-每位选手各取三项纪录。Neon 与 Hydrogen 各有一局同时创造两项纪录，所以共有十场。**终局钱包**是结算余额，**累计赚金**包含之后用于购物的金币。例如 Astra 在 #044 全局赚了 702 金，花了 351 金，离场时剩 351 金。
+每位选手从正常通关局中各取三项纪录。Neon 与 Hydrogen 各有一局同时创造两项纪录，所以共有十三场。**终局钱包**是结算余额，**累计赚金**是逐拍拾取的金币总额，包含之后用于购物的金币。例如 Carbon 在 #181 全局拾取 773 金，花了 138 金，离场时剩 635 金。
 
 | 选手 | 最快正常通关（游戏拍数） | 单局最高终局钱包 | 单局最多累计赚金 |
 | --- | --- | --- | --- |
-| Sol | [#064 · 193 拍](viewer/replays/sol-064.html) | [#207 · 504 金](viewer/replays/sol-207.html) | [#249 · 601 金](viewer/replays/sol-249.html) |
 | Astra | [#217 · 227 拍](viewer/replays/astra-217.html) | [#093 · 586 金](viewer/replays/astra-093.html) | [#044 · 702 金](viewer/replays/astra-044.html) |
+| Sol | [#064 · 193 拍](viewer/replays/sol-064.html) | [#207 · 504 金](viewer/replays/sol-207.html) | [#249 · 601 金](viewer/replays/sol-249.html) |
+| Carbon | [#148 · 351 拍](viewer/replays/carbon-148.html) | [#165 · 734 金](viewer/replays/carbon-165.html) | [#181 · 773 金](viewer/replays/carbon-181.html) |
 | Neon | [#159 · 275 拍](viewer/replays/neon-159.html) | [#165 · 581 金](viewer/replays/neon-165.html) | [同局 · 581 金](viewer/replays/neon-165.html) |
 | Hydrogen | [#123 · 662 拍](viewer/replays/hydrogen-123.html) | [#182 · 533 金](viewer/replays/hydrogen-182.html) | [同局 · 646 金](viewer/replays/hydrogen-182.html) |
 
@@ -102,7 +103,7 @@ $eventDir = "$env:LOCALAPPDATA\PulseVault\match-01"
 | --- | --- |
 | [AGENTS.md](AGENTS.md) · [主持指南](主持指南.md) | 主持 Agent 任务书、开赛命令与交卷流程 |
 | [workspace/](workspace/) | 选手提示、规则、起手源码、九项公开练习及玩家视角回放工具 |
-| [viewer/](viewer/) | 离线观战入口与十场正式回放，支持切换视角、楼层和逐拍查看 |
+| [viewer/](viewer/) | 离线观战入口与十三场正式回放，支持切换视角、楼层和逐拍查看 |
 | [bots/](bots/) | 五位选手的完整 C++ 终稿和各自的本地头文件 |
 | [organizer/](organizer/) | 正式裁判、模拟器、两个固定赛池和观战页 |
 | [赛后对照/](赛后对照/) | 同图实测成绩，供主持在比赛结束后对照 |

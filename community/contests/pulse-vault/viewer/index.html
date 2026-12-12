@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>脉冲地宫 · 终场十局回放</title>
+  <title>脉冲地宫 · 终场十三局回放</title>
   <style>
     :root { color-scheme:dark; --paper:#f5e8d5; --muted:#c2ab91; --amber:#ffcc75; --line:#513826; --panel:#1d140e; }
     * { box-sizing:border-box; }
@@ -18,11 +18,11 @@
     .intro { color:var(--muted); max-width:43ch; }
     figure { margin:0; }
     figure a { display:block; }
-    figure img { display:block; width:100%; aspect-ratio:1.83; object-fit:cover; object-position:50% 38%; border:1px solid #745232; border-radius:8px; }
+    figure img { display:block; width:100%; height:auto; border:1px solid #745232; border-radius:8px; }
     figcaption { color:var(--muted); font-size:.85rem; margin-top:.35rem; }
     section { margin:1.8rem 0 2.3rem; }
     h2 { margin:.2rem 0 .75rem; font-size:1.45rem; }
-    .summary { display:grid; grid-template-columns:repeat(4,1fr); gap:.65rem; }
+    .summary { display:grid; grid-template-columns:repeat(5,1fr); gap:.65rem; }
     .summary div { min-width:0; border-top:2px solid #8e613b; padding:.7rem .8rem; background:#1d140e; }
     dt { font-weight:700; }
     dd { margin:.2rem 0 0; color:var(--muted); font-size:.92rem; }
@@ -36,6 +36,7 @@
     li a:hover { background:#2d1f15; }
     .id { color:var(--amber); font-weight:700; white-space:nowrap; }
     .value { color:#dcc3a5; font-variant-numeric:tabular-nums; }
+    .results-link { color:var(--amber); text-underline-offset:.24em; }
     a:focus-visible { outline:2px solid var(--amber); outline-offset:4px; }
     footer { border-top:1px solid var(--line); color:var(--muted); padding:1rem 0 1.7rem; font-size:.88rem; }
     @media (max-width:780px) { .hero { grid-template-columns:1fr; gap:1.15rem; padding:1.65rem 0; } .summary { grid-template-columns:repeat(2,1fr); } }
@@ -47,8 +48,8 @@
     <div class="hero">
       <div>
         <p class="kicker">脉冲地宫 · v1.9.9 终场</p>
-        <h1>四席，十局纪录回放</h1>
-        <p class="intro">四位 Bot 各跑相同的 250 张开局。点击一局回放，可选楼层、逐拍查看，或切换玩家视角和全图视角。</p>
+        <h1>五席，十三局纪录回放</h1>
+        <p class="intro">五位选手的终稿各跑相同的 250 个开局。点击一局回放，可选楼层、逐拍查看，或切换玩家视角和全图视角。</p>
       </div>
       <figure>
         <a href="replays/sol-064.html" aria-label="打开 Sol #064 回放">
@@ -64,9 +65,11 @@
       <dl class="summary">
         <div><dt>Astra</dt><dd><strong>212</strong> / 250 通关<br><strong>61,508</strong> 计分金币</dd></div>
         <div><dt>Sol</dt><dd><strong>83</strong> / 250 通关<br><strong>42,409</strong> 计分金币</dd></div>
+        <div><dt>Carbon</dt><dd><strong>66</strong> / 250 通关<br><strong>55,893</strong> 计分金币</dd></div>
         <div><dt>Neon</dt><dd><strong>29</strong> / 250 通关<br><strong>45,177</strong> 计分金币</dd></div>
         <div><dt>Hydrogen</dt><dd><strong>17</strong> / 250 通关<br><strong>45,670</strong> 计分金币</dd></div>
       </dl>
+      <p><a class="results-link" href="../赛后对照/终场250局.csv">下载五位选手的终场逐局对照 CSV</a></p>
     </section>
     <section aria-labelledby="record-title">
       <h2 id="record-title">每位选手的单局纪录</h2>
@@ -88,6 +91,14 @@
           </ul>
         </article>
         <article>
+          <h3>Carbon</h3>
+          <ul>
+            <li><a href="replays/carbon-148.html"><span>最快通关 <span class="id">#148</span></span><span class="value">351 拍</span></a></li>
+            <li><a href="replays/carbon-165.html"><span>终局钱包最高 <span class="id">#165</span></span><span class="value">734 金</span></a></li>
+            <li><a href="replays/carbon-181.html"><span>累计赚金最多 <span class="id">#181</span></span><span class="value">773 金</span></a></li>
+          </ul>
+        </article>
+        <article>
           <h3>Neon</h3>
           <ul>
             <li><a href="replays/neon-159.html"><span>最快通关 <span class="id">#159</span></span><span class="value">275 拍</span></a></li>
@@ -103,7 +114,7 @@
         </article>
       </div>
     </section>
-    <footer>成绩来自正式终场计分。计分金币合计含失败局；单局终局钱包是结束时的钱包余额，累计赚金逐拍统计拾取金币，消费前计入。回放可离线打开。</footer>
+    <footer>计分金币合计包含失败局。单局纪录在正常通关中选出，累计赚金按逐拍拾取金币统计。回放可离线打开。</footer>
   </main>
 </body>
 </html>
