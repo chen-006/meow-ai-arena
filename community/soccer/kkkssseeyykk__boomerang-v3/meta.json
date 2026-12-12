@@ -1,0 +1,11 @@
+{
+  "author": "kkkssseeyykk",
+  "github": "kkkssseeyykk",
+  "name": "回旋镖 V3",
+  "description": "动态攻防、反弹射门、轨迹预测和自传球。",
+  "written_by": "ai",
+  "model": "GPT-6.3 Astra",
+  "tool": "ChatGPT Work / Codex",
+  "based_on": "自制回旋镖 V2，参考官方模板和 team4_a 的防守思路",
+  "license": "MIT"
+}
