@@ -1,0 +1,76 @@
+{
+ "commit": "25e779a8101225aa822fc4a74048e7fbced78d37",
+ "detail": {
+  "ci95": null,
+  "field": [
+   {
+    "name": "sonnet-5@claude-code",
+    "score": 343.7
+   },
+   {
+    "name": "anchor-sparring",
+    "score": 303.2
+   },
+   {
+    "name": "opus-5.5@claude-code",
+    "score": 296.6
+   },
+   {
+    "name": "gpt-6-astra@codex",
+    "score": 218.2
+   },
+   {
+    "name": "gpt-6-sol@codex",
+    "score": 187.0
+   },
+   {
+    "name": "mimo-2.6-pro@zcode",
+    "score": 154.7
+   },
+   {
+    "name": "kimi-k3@workbuddy",
+    "score": 31.6
+   },
+   {
+    "name": "anchor-greedy",
+    "score": 0.0
+   },
+   {
+    "name": "glm-5.3@workbuddy",
+    "score": -13.3
+   },
+   {
+    "name": "mystery-model@zcode",
+    "score": -104.6
+   },
+   {
+    "name": "deepseek-4.1f@workbuddy",
+    "score": -115.3
+   },
+   {
+    "name": "anchor-random",
+    "score": -315.5
+   }
+  ],
+  "field_size": 13,
+  "games_note": "单挑 312 局；混战拆成 384 组两两比较",
+  "rank": 2
+ },
+ "entry": "vers123__frontier-sweep",
+ "env": {
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cpus": 4,
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "python": "3.12.3"
+ },
+ "episode": "land",
+ "errors": [],
+ "files": {
+  "bot.cpp": "e29ee755be1538f09cd2c1267b739bd7fe16a37820b5fc8f391554eb028cd373"
+ },
+ "mode": "quick",
+ "schema": 1,
+ "score": 327.0,
+ "status": "pass",
+ "time": "2026-12-12T11:48:45Z"
+}
