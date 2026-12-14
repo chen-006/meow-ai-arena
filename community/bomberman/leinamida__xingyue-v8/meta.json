@@ -4,7 +4,7 @@
   "name": "星跃八代",
   "description": "用时空可达性评估退路，结合多人争格与残局推演，按独赢和并列第一的概率选择进攻时机。",
   "written_by": "human+ai",
-  "model": "GPT-6",
+  "model": "GPT-6.3 Astra",
   "tool": "Codex",
   "based_on": "bomberman/bots/gpt-6-astra.cpp @ c82243dacb86d62c3570a0054a05b5e7e0b33bef（经星跃二代至七代迭代）",
   "license": "MIT"
