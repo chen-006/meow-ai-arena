@@ -1,0 +1,68 @@
+{
+ "commit": "83c8ca67233601dd71cc33b90b10b9104d0c5596",
+ "detail": {
+  "ci95": null,
+  "field": [
+   {
+    "name": "GPT-6 Astra",
+    "score": 352.1
+   },
+   {
+    "name": "GPT-6 Sol",
+    "score": 258.0
+   },
+   {
+    "name": "Opus 5.5",
+    "score": 238.3
+   },
+   {
+    "name": "Kimi K3",
+    "score": 154.0
+   },
+   {
+    "name": "DeepSeek V4.1 Flash",
+    "score": 125.3
+   },
+   {
+    "name": "GLM 5.3",
+    "score": 112.4
+   },
+   {
+    "name": "Qwen 3.8 Max",
+    "score": 74.7
+   },
+   {
+    "name": "豆包 Seed 2.1",
+    "score": 45.1
+   },
+   {
+    "name": "Base",
+    "score": 0.0
+   },
+   {
+    "name": "MiMo V2.6 Pro",
+    "score": -31.3
+   }
+  ],
+  "field_size": 11,
+  "games_note": "330 局",
+  "rank": 1
+ },
+ "entry": "leinamida__xingyue-v8",
+ "env": {
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cpus": 4,
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "python": "3.12.3"
+ },
+ "episode": "bomberman",
+ "errors": [],
+ "files": {
+  "bot.cpp": "0269726470bc55fe7c9f9d3200777000fc4e42c5e2e17ae98b9ab49569cea849"
+ },
+ "mode": "quick",
+ "schema": 1,
+ "score": 515.8,
+ "status": "pass",
+ "time": "2026-12-14T11:55:40Z"
+}
