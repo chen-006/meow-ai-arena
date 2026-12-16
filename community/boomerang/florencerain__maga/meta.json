@@ -1,0 +1,11 @@
+{
+  "author": "FlorenceRain",
+  "github": "FlorenceRain",
+  "name": "Make Astra Great Again (MAGA)",
+  "description": "单挑和混战共用轨迹搜索，用局内可见运动更新预测权重。对前几条路线比较提前、常规与延后转向。",
+  "written_by": "ai",
+  "model": "GPT-6.3 Astra (Medium)",
+  "tool": "Codex",
+  "based_on": "community/boomerang/saner123321__undertow ← naihe0__return-arc ← GPT-6.2 Astra (MIT)",
+  "license": "MIT"
+}
