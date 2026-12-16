@@ -1,0 +1,11 @@
+{
+  "author": "FlorenceRain",
+  "github": "FlorenceRain",
+  "name": "Make Astra Great Again (MAGA)",
+  "description": "单挑时从延迟观测重建对方视角，用三种公开策略预测动作，按后续观测误差选择可信轨迹。四人局沿用 Undertow。",
+  "written_by": "ai",
+  "model": "GPT-6.3 Astra (Medium)",
+  "tool": "Codex",
+  "based_on": "saner123321__undertow ← naihe0__return-arc ← Astra；boomerang/bots/{gpt-6.2-astra,claude-fable-5.2,glm-5.3} (MIT)",
+  "license": "MIT"
+}
