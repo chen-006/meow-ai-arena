@@ -1,0 +1,11 @@
+{
+  "author": "Bill02Chen",
+  "github": "bill02chen",
+  "name": "V4 Siamese NNUE + PUCT",
+  "description": "单文件自训稀疏 Siamese NNUE 与分车 PUCT 坦克 bot；特征与网络独立实现，搜索骨架局部沿用官方 sparring。",
+  "written_by": "human+ai",
+  "model": "DeepSeek V4.1 Flash + Gemini 4 Neon",
+  "tool": "DeepSeek Harness + Google Antigravity",
+  "based_on": "官方 tank.hpp（MIT）；tank/tournament/sparring.cpp（MIT，PUCT 骨架局部沿用）",
+  "license": "MIT"
+}
