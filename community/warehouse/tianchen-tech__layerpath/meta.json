@@ -1,0 +1,11 @@
+{
+  "author": "Tianchen-tech",
+  "github": "Tianchen-tech",
+  "name": "分层寻路 LayerPath",
+  "description": "按绕路步数分层，用位图批量求最短路，封路后局部修复充电距离，保持原版输出。",
+  "written_by": "ai",
+  "model": "GPT-6",
+  "tool": "Codex",
+  "based_on": "warehouse/workspace/baseline/；参考 community/warehouse/genshinkleenahida__steadyflow/ 的位图寻路和增量更新思路",
+  "license": "MIT"
+}
