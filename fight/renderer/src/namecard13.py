@@ -20,10 +20,10 @@ import voxchars
 
 def card(prog, out):
     key, name, pf = J.resolve(prog)
-    fd = dict(key=key, name=name, model=pf["name"] if not (pf.get("masked") and not J.unmasked()) else name,
+    fd = dict(key=key, name=name, model=pf["name"] if not (pf.get("masked") and not J.unmasked(prog)) else name,
               title=pf["title"], weapon=pf["weapon"], intro=pf["intro"], masked=J.is_masked(prog),
               color=voxchars.color(key), skill_name="")
-    if J.unmasked() and pf.get("masked"):
+    if J.unmasked(prog) and pf.get("masked"):
         fd["model"] = pf["real_name"]
     W, H = 1920, 1080
     col = JH.rgb(fd["color"])

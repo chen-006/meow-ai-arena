@@ -182,7 +182,7 @@ def name_card(fd, s, compact=True, age=99, team_col=None, bare=False, width=None
     edge = team_col or col
     title = fd.get("title") or fd.get("name", "")
     masked = fd.get("masked")
-    sub = "蒙面高手" if masked else (fd.get("model") or fd.get("name", ""))
+    sub = "神秘模型" if fd.get("key") == "mask_fish" else "蒙面高手" if masked else (fd.get("model") or fd.get("name", ""))
     W = int(width) if width else int((700 if compact else 1500) * s)
     tsz = (128 if compact else 230) * s
     pad = int((34 if compact else 70) * s)

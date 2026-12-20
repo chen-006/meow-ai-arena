@@ -516,7 +516,7 @@ def add_sun(col, energy, az, el, rim_col, rim_energy, rim_az=60.0, rim_el=30.0, 
 
 # 第四轮：人物专用灯光（灯光链接，只照人）。(背后轮廓光强度, 正面补光强度)；暗场景加大。
 CHAR_LIGHT = {"rain": (3.5, 1.3), "rainnight": (4.0, 1.5), "moon": (3.6, 1.3), "misty": (3.2, 1.2), "dusk": (3.2, 1.1),
-              "snow": (2.6, 0.9), "sunny": (3.0, 1.0), "morning": (2.8, 0.9), "autumn": (2.8, 0.9), "crown": (4.6, 1.3)}   # 12-16 小修：crown 3.4/1.2 → 4.6/1.3
+              "snow": (2.6, 0.9), "sunny": (3.0, 1.0), "morning": (2.8, 0.9), "autumn": (2.8, 0.9), "crown": (4.6, 1.3), "crownrain": (4.6, 1.3)}   # 12-16 小修：crown 3.4/1.2 → 4.6/1.3
 
 
 def char_lights(coll, objs, stage):

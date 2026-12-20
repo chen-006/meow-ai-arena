@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""主题场地"道场"（第三轮·场景 11-30 重写，照概念图 dojo_1 / 2 / 3）。
+"""预设 crown 为王冠庭院暮色，crownrain 为王冠庭院雨夜。
+主题场地"道场"（第三轮·场景 11-30 重写，照概念图 dojo_1 / 2 / 3）。
 构图层次：前景 = 打磨发亮的木地板（屏幕空间反射照出人和光斑）+ 台前一道朱漆横梁（金色方饰）；
 中景 = 一排朱漆方柱（石础、金箍）+ 头顶斗拱和格窗 + 两端障子；柱间是大开口，望出去是庭院：红枫、池塘、石岸、
 修剪成团的松、远处的楼阁（窗里亮灯）；远景 = 一层层松林山、雾里的远山。光 = 左上斜射进来的暖光束 + 浮尘 + 飘落的枫叶。
@@ -478,7 +479,8 @@ def build_palace_floor(coll, rng, hw, P):
     W = P["wood"]
     vb = VoxB()
     pal = [C(c) for c in W["floor"]]
-    path = [C("#D8D2C6"), C("#CEC8BC"), C("#DCD6CA")]
+    wet = P.get("palace_rain", False)
+    path = [C("#69849B"), C("#657D91"), C("#5D7187")] if wet else [C("#D8D2C6"), C("#CEC8BC"), C("#DCD6CA")]
     X0, X1 = -hw - 30, hw + 30
     y = -2.6
     while y < 12.0:
@@ -509,7 +511,7 @@ def build_palace_floor(coll, rng, hw, P):
         for dx in (-0.85, 0.85):                                                                         # 束腰浮雕
             vb.box(x + dx - 0.4, x + dx + 0.4, -2.72, -2.7, -1.25, -0.6, mb2 * 0.9)
     m = K.mat_px("M_pfloor", texel=0.05, var=0.06, near=6.0, far=40.0, amount=0.3, rough=P["floor_rough"], spec=0.55,
-                 wet=0.0, streak=0.12)
+                 wet=P["floor_wet"], wet_scale=0.54, wet_rough=0.045, streak=0.035 if wet else 0.12)
     return vb.build("pfloor", [m], coll)
 
 
@@ -668,6 +670,17 @@ def build_palace(coll, rng, hw, H, P):
     return obs
 
 
+# 宫门、平台和碰撞几何与暮色场地相同。雨层在殿外、人物身后和镜头前分开移动。
+PRESETS["crownrain"] = dict(
+    PRESETS["crown"], sky=("#304860", "#192D45", "#091429"), fog="#355271", amb=("#7C96B0", 0.60),
+    sun=((0.52, 0.69, 1.0), 1.82, 215.0, 52.0), rim=((0.60, 0.83, 1.0), 2.35, 40.0, 28.0),
+    wood=dict(PRESETS["crown"]["wood"], floor=["#536374", "#47576B", "#51667A", "#44556A"]),
+    floor_rough=0.19, floor_wet=1.0, wet=1.0, body_dim=0.32, body_sat=0.60, rain=True, palace_rain=True,
+    glow_e=1.65, dust=None, fall=None, fall_n=0, shafts=((0.64, 0.78, 1.0), 0.0, -1), char_rim=(0.62, 0.86, 1.0),
+    comp=dict(glare=0.90, thr=0.69, gain=(0.96, 1.0, 1.03), lift=(0.94, 0.99, 1.05),
+              vignette=0.32, sat=1.00, contrast=5.0))
+
+
 def build(stage, coll=None, seed=21):
     coll = coll or bpy.context.scene.collection
     rng = random.Random(seed)
@@ -732,6 +745,16 @@ def build(stage, coll=None, seed=21):
     if P.get("rain"):          # 雨只下在殿外（开口后面）+ 檐下滴水
         layers.append((K.build_layer(coll, "drain", int(1400 * hw / 16), -hw - 30, hw + 30, 7.6, 40.0, -1.0, 22.0, (0.02, 0, 0.7),
                                      (0.75, 0.85, 1.0), rng, K.mat_alpha_plane("M_drain", 1.5), alpha=0.35, tilt=0.05), 14.0, 0.0, 0.0))
+    if P.get("palace_rain"):
+        streak = K.mat_alpha_plane("M_storm", 1.55)
+        for name, n, y1, y2, w, h, alpha, speed in (
+                ("court_rain", 1650, 0.58, 6.2, 0.013, 0.59, 0.42, 14.0),
+                ("near_rain", 540, -3.5, -0.44, 0.014, 0.52, 0.25, 16.0)):
+            drops = K.build_layer(coll, name, n, -hw - 5, hw + 5, y1, y2, -0.01, 18.0, (w, 0, h),
+                                  (0.48, 0.74, 1.0), rng, streak, alpha=alpha, tilt=0.19)
+            layers.append((drops, speed, 0.0, 0.0))
+        for x in (-11, -6, -2, 2, 6, 11):
+            K.add_point("rain_reflect", (x, 1.35, 0.65), K.C("#FF9440"), 18.0, radius=0.33, coll=coll)
     if P.get("snowfall"):
         layers.append((K.build_layer(coll, "dsnow", int(900 * hw / 16), -hw - 30, hw + 30, -2.0, 30.0, -1.0, 18.0, (0.05, 0, 0.05),
                                      (1.0, 1.0, 1.0), rng, K.mat_alpha_plane("M_dsnow", 1.3), alpha=0.85), 0.9, 0.25, 1.2))

@@ -40,6 +40,8 @@ ART_ABS = {"astra": os.path.join(PATHS.ART, "portraits", "GPT_大_Astra.png"), "
            "doubao": os.path.join(PATHS.AVATARS, "豆包.png"), "mistral": os.path.join(PATHS.AVATARS, "Mistral.png"),
            "step": os.path.join(PATHS.AVATARS, "阶跃.png")}
 # 立绘上半身 / 头像的中心横坐标（占不透明区域宽度的比例）：头顶一带被马尾、围巾拉偏时用它指定脸的位置
+ART_ABS["opus56"] = ART_ABS["opus"]
+ART_FILES["helium"] = ART_FILES["gemini"]
 ART_CX = {}                                        # 开源版带的是已经裁过的头像图，不用另指脸的位置
 
 
@@ -75,6 +77,8 @@ def mask_file(key, kind):
 def art_path(key):
     """大招切立绘用的透明全身立绘。12-01：Astra / Sol / 豆包 / 小 Gemini 没有 立绘_透明（GPT 家和豆包沿用旧版，小 Gemini 只有
     头像源），改用 渲染器头像源 里同一张透明全身图（portrait() 按不透明区域裁上半身，横版大画布也能用）。"""
+    if key == "mask_fish":
+        return None
     if key.startswith("mask_") or key == "rain_open":
         return mask_file(key, "立绘")
     p = ART_ABS.get(key)
@@ -129,6 +133,17 @@ def avatar(key, size):
     k = (key, size)
     if k in _AV:
         return _AV[k]
+    if key == "opus56":
+        with Image.open(os.path.join(PATHS.AVATARS, "opus56.png")) as src:
+            _AV[k] = src.convert("RGBA").resize((size, size), Image.LANCZOS)
+        return _AV[k]
+    if key == "mask_fish":
+        tile = Image.new("RGBA", (size, size))
+        draw = ImageDraw.Draw(tile)
+        draw.rounded_rectangle((0, 0, size - 1, size - 1), int(size * .22), fill=(39, 50, 64))
+        draw.text((size * .5, size * .45), "?", font=font(size * .83, "Black"), fill=(255, 249, 223), anchor="mm")
+        _AV[k] = tile
+        return tile
     mf = mask_file(key, "头像")
     if mf:                                             # 12-16 美化：蒙面高手的头像是方图，直接缩放、切圆角
         im = Image.open(mf).convert("RGBA").resize((size * 3, size * 3), Image.LANCZOS)
@@ -292,7 +307,7 @@ class Composer:
         self.sup = tl.supers
         self.ko_out = {e["who"]: e for e in self.ko}
         sh = getattr(m, "shrink", (600, 1350))[0]
-        self.shrink_f = tl.frame_of(sh) if m.wall and m.n > sh else None
+        self.shrink_f = tl.frame_of(sh) if m.wall and (m.end_step if m.end_step is not None else m.n - 1) >= sh else None
         # 第八轮（12-16）：队伍颜色、误伤、台词
         self.layout = getattr(tl, "layout", "quad" if F > 2 else "duel")
         self.tcol = [rgb(TL.team_hex(m, k)) if TL.team_hex(m, k) else None for k in range(F)]
@@ -742,7 +757,7 @@ class Composer:
         # 结界开始收缩（v2 第38局避开底部字幕，挪到总血条下方 y=210*s）
         if self.shrink_f is not None and 0 <= i - self.shrink_f < 75:
             age = i - self.shrink_f
-            y_sh = (210 * s) if self.g38 else (H - 160 * s + (1 - min(1.0, age / 6.0)) * 30 * s)
+            y_sh = (210 if self.g38 else 178) * s
             self.banner(cv, s, "结界开始收缩", "两侧往中间推，45 秒只剩 3 米", (176, 76, 255), 1.0, y_sh,
                         ex=max(0.0, 1 - age / 6.0, (age - 67) / 8.0))   # 12-16 小修：同上，展开进场、收扁退场
         for e in self.beam:
@@ -1054,7 +1069,7 @@ class Composer:
         left, right = ch_[:nl], ch_[nl:]
         bw_, bh_ = 640 * s, 98 * s
         gap = 10 * s
-        cw = min(262 * s, (W - 48 * s - bw_ - 2 * 18 * s - max(0, len(ch_) - 2) * gap) / max(1, len(ch_)))
+        cw = min(290 * s, (W - 48 * s - bw_ - 2 * 18 * s - max(0, len(ch_) - 2) * gap) / max(1, len(ch_)))
         ch = 82 * s
         y0 = 12 * s
         bx = W / 2 - bw_ / 2
@@ -1095,7 +1110,7 @@ class Composer:
         mx = m.hpmax(b)
         hpv = self.hp[i, b]
         mult = m.boss_pct / 100.0
-        d.text((bx + bw_ - 18 * s, y0 + 23 * s), "%d / %d" % (int(round(hpv)), mx), font=font(19 * s, "Bold"), fill=(255, 236, 214), anchor="rm")
+        d.text((bx + bw_ - 18 * s, y0 + 23 * s), "%d / %d" % (int(round(hpv)), mx), font=font(23 * s, "Bold"), fill=(255, 236, 214), anchor="rm")
         x0b, x1b = tx, bx + bw_ - 18 * s
         yb, hb = y0 + 44 * s, 28 * s
         d.rounded_rectangle((x0b, yb, x1b, yb + hb), int(7 * s), fill=(30, 8, 20, 255))
@@ -1398,7 +1413,7 @@ class Composer:
                 yb = 150 * s if self.layout in ("duel", "quad") else (self.hud_bottom + 34) * s
                 out.append((W / 2 - 400 * s, yb - 6 * s, 800 * s, 108 * s))
         if self.shrink_f is not None and 0 <= i - self.shrink_f < 75:
-            out.append((W / 2 - 320 * s, H - 166 * s, 640 * s, 136 * s))
+            out.append((W / 2 - 320 * s, (204 if self.g38 else 172) * s, 640 * s, 136 * s))
         if self.tl.ko_f is not None and 2 <= i - self.tl.ko_f < 76:
             out.append((W / 2 - 400 * s, H * 0.45 - 140 * s, 800 * s, 250 * s))
         return out
@@ -1892,7 +1907,7 @@ class Composer:
         d = ImageDraw.Draw(lay)
         x0 = W * 0.07
         title = fd.get("title") or fd["name"]
-        sub = "蒙面高手" if fd.get("masked") else (fd.get("model") or fd["name"])
+        sub = "神秘模型" if fd["key"] == "mask_fish" else "蒙面高手" if fd.get("masked") else (fd.get("model") or fd["name"])
         res = "读秒判定胜" if tl.time_e is not None else ("K.O. 胜" if tl.final_ko is not None else "胜")
         if self.g38 and tl.time_e is not None:
             res = "读秒判定胜 · 264 : 261（+3）"

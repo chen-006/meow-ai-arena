@@ -14,9 +14,9 @@ PAL = dict(hair="#F07A22", hair_d="#D45B24", hair_hi="#FFAA5C", cream="#FAF3E8",
            gold="#C8923B", star="#A63F22", star_c="#8A311A", cream_d="#E6D8C2", ribbon="#8C2F1C", page="#F3E9D2")
 
 
-def build(team=None):
-    c = PAL
-    M = Model(KEY, hz=9)
+def build(team=None, *, key=KEY, palette=PAL, headband=None):
+    c = palette
+    M = Model(key, hz=9)
     VF.fighter(M)
     hz = M.hz
     B = M.part("body")
@@ -66,7 +66,11 @@ def build(team=None):
     for y in range(-2, 4):                                              # 头侧一圈细编发（+X 侧，星芒发夹下面）
         H.face(3, y, hz + 4, PX, c["hair_d"] if y % 2 else c["hair_hi"])
         H.face(3, y, hz + 5, PX, c["hair_hi"] if y % 2 else c["hair_d"])
-    sx, sz, yy = 1.9, hz + 5.0, (-3.24, -3.0)                           # Claude 放射星芒（头侧，只有一枚）：赤陶橙细芒
+    # 发夹放在最外层，5.6 佩戴抹额时随之向前挪。
+    sx, sz, yy = 1.9, hz + 5.0, (-3.24, -3.0)
+    if headband:
+        headband(H, hz)
+        sz, yy = hz + 4.7, (-3.54, -3.28)
     H.slab(sx - 0.38, sx + 0.38, yy[0], yy[1], sz - 0.38, sz + 0.38, c["star_c"])
     H.slab(sx - 1.15, sx + 1.15, yy[0], yy[1], sz - 0.15, sz + 0.15, c["star"])
     H.slab(sx - 0.15, sx + 0.15, yy[0], yy[1], sz - 1.15, sz + 1.15, c["star"])

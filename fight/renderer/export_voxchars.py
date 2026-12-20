@@ -20,7 +20,7 @@ from mathutils import Vector  # noqa: E402
 import voxchars  # noqa: E402
 import voxkit as VK  # noqa: E402
 
-KEYS = ["astra", "opus", "gemini", "gemini_s", "deepseek", "glm", "kimi", "qwen", "doubao", "minimax", "mistral", "mimo",
+KEYS = ["astra", "opus", "opus56", "mask_fish", "gemini", "helium", "gemini_s", "deepseek", "glm", "kimi", "qwen", "doubao", "minimax", "mistral", "mimo",
         "motif", "cohere", "k2", "sarvam"]
 HEAD_CHILD = ("hairback", "tailL", "tailR")
 BODY_CHILD = ("armA", "armB", "tail")

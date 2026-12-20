@@ -1,0 +1,55 @@
+/* 第 15 集期页、对局页和源码页共用样式。 */
+@import './tokens.css';
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column}
+:where(main.page) a{color:var(--link);text-decoration:none}
+:where(main.page) a:hover{text-decoration:underline}
+code,kbd,pre{font-family:var(--font-num)}
+code{background:var(--surface-2);padding:.08em .4em;border-radius:var(--r-sm);font-size:.88em}
+kbd{background:var(--surface);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:var(--r-sm);padding:0 .45em;font-size:.85em}
+img{max-width:100%}
+.muted{color:var(--muted)}
+.small{font-size:var(--fs-sm)}
+.wrap{width:100%;max-width:calc(var(--mw-max) + 2*var(--mw-pad));margin:0 auto;padding:0 var(--mw-pad)}
+main.page{flex:1}
+/* ---- 区块 ---- */
+/* 区块之间的留白：桌面上拉开一点（最多 64px），手机保持 48px 不变长 */
+section.block{padding-top:clamp(var(--sp-7),5vw,var(--sp-8))}
+.block-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-4);margin-bottom:var(--sp-5);flex-wrap:wrap}
+/* 小节标题：大一号、收紧字距，前面一道品牌色短竖条作为锚点；说明文字用次级正文色、行距放松 */
+.block-head h2{font-size:clamp(var(--fs-xl),1.1rem + .6vw,26px);font-weight:720;margin:0;line-height:1.25;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.block-head h2::before{content:'';width:4px;height:.82em;border-radius:2px;background:var(--mw-brand);flex:none}
+.block-head p{margin:.5em 0 0;color:color-mix(in srgb,var(--ink-2) 70%,var(--muted));font-size:var(--fs-sm);line-height:1.7;max-width:46em}
+/* ---- 成绩表（对齐 .mw-table） ---- */
+.table-wrap{overflow-x:auto;border-radius:var(--r-lg)}
+table.grid{border-collapse:collapse;width:100%;font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+table.grid th,table.grid td{padding:.65em 1em;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line)}
+/* 表头：比底色略沉一点、字距放开，下沿用深一级的线把表头和数据分开 */
+table.grid th{color:var(--muted);font-weight:600;font-size:var(--fs-xs);letter-spacing:.04em;background:color-mix(in srgb,var(--surface-2) 70%,var(--surface));position:sticky;top:0;border-bottom-color:var(--line-2);padding-top:.75em;padding-bottom:.75em}
+table.grid th.n{text-align:right}
+table.grid tr:last-child td{border-bottom:none}
+table.grid tbody td{transition:background-color var(--t-fast) var(--ease)}
+table.grid tbody tr:hover td{background:color-mix(in srgb,var(--mw-brand) 4%,var(--mw-hover))}
+table.grid td.n{text-align:right;font-family:var(--font-num);font-variant-numeric:tabular-nums}
+/* ---- 加载与出错 ---- */
+.state{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-3);text-align:center;padding:var(--sp-8) var(--sp-5);color:var(--muted)}
+.state .spinner{width:28px;height:28px;border-width:3px;color:var(--mw-brand)}
+.state.error{color:var(--ink-2)}
+.state.error b{color:var(--bad);font-size:var(--fs-lg)}
+/* ---- 看源码 ---- */
+.src-head{display:flex;gap:var(--sp-3);align-items:center;flex-wrap:wrap;padding:var(--sp-5) 0 var(--sp-3)}
+.src-head h1{font-size:var(--fs-2xl);font-weight:700;margin:0;line-height:1.25}
+.src-head .avatar,.src-head .avatar-mono{width:48px;height:48px;font-size:16px}
+.src-head .grow{flex:1;min-width:12em}
+pre.src{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--sp-3) 0;overflow:auto;font-size:13px;line-height:1.6;counter-reset:ln;tab-size:4;margin:0}
+pre.src span.l{display:block;padding:0 1em 0 0}
+pre.src span.l:hover{background:var(--mw-hover)}
+pre.src span.l::before{counter-increment:ln;content:counter(ln);display:inline-block;width:3.6em;padding-right:1em;margin-right:.6em;text-align:right;color:var(--muted);opacity:.7;user-select:none;border-right:1px solid var(--line)}
+pre.src .c{color:light-dark(#6f7268,#9b968a);font-style:italic}pre.src .s{color:light-dark(#3f6d1c,#9cc56b)}pre.src .k{color:light-dark(#7b3fbf,#c39be8)}pre.src .p{color:light-dark(#a2471b,#f0915f)}
+pre.md{white-space:pre-wrap;font-family:var(--font-ui);font-size:var(--fs-sm);line-height:1.9;background:var(--surface);border:1px solid var(--line);padding:var(--sp-5) var(--sp-6);border-radius:var(--r-lg);margin:0}
+@media (max-width:640px){
+  .block-head{margin-bottom:var(--sp-4)}
+  pre.md{padding:var(--sp-4)}
+}

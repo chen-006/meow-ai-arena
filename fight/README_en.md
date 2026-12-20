@@ -22,7 +22,8 @@ The rules and prompts given to the players call the game 《格斗对决》 (Fig
 | [`tournament/`](tournament/) | Scoring and reproduction scripts, maps kept secret during the contest |
 | [`replays/`](replays/) | Replays used in the video |
 | [`analysis/`](analysis/) | Analysis notes and cost table (AI-compiled, may contain errors) |
-| [`renderer/`](renderer/) | Voxel renderer that turns replays into video |
+| [`web-play/`](web-play/README.md) | Five browser pages, WebAssembly bindings and local build scripts |
+| [`renderer/`](renderer/README.md) | Video renderer, including the masked fighter, new outfits and the rainy courtyard |
 
 ## Reproduce the boards
 
@@ -69,6 +70,12 @@ python match.py duel template.cpp mid --games 40
 | `cohere` | Cohere Command A+ | OpenCode / thinking on (no levels) | 46.5 | 20 (-765) | 17 (-713) | the 15-minute version (last one that compiles) played |
 
 Scores are Bradley-Terry ratings (mean 0; 400 points is about 10:1). The two boards have different rosters, so do not compare scores across them.
+
+## Browser edition and video assets
+
+With Node.js 20+, Emscripten and Python with NumPy, run `npm ci`, `npm run build:all` and `npm run dev` in `fight/web-play/`. Open the [local episode page](http://127.0.0.1:4374/ep15/) to play against a bot, run bot matches, watch the 15 recorded matches or read the entries and notes. The build regenerates the maps, meshes, data and WebAssembly files from this repository.
+
+The [19 fighter models](../characters/fight/README.md) include the teal and gold headband for Opus 5.6, the violet Helium variant, the masked mystery fighter and silver-haired Astra. Use `--theme dojo:crownrain` on a Crown Courtyard replay in the Blender renderer. The ten-minute GPT entry stays anonymous by default. Set `FIGHT_UNMASK=1` to reveal it.
 
 ## Boss fights
 

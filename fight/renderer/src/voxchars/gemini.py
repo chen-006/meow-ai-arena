@@ -45,9 +45,9 @@ def gemini_head(M, c, long_hair=True):
     return H
 
 
-def build(team=None):
-    c = PAL
-    M = Model(KEY, hz=9)
+def build(team=None, *, key=KEY, palette=PAL):
+    c = palette
+    M = Model(key, hz=9)
     VF.fighter(M)
     hz = M.hz
     B = M.part("body")

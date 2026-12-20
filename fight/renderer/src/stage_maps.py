@@ -1397,7 +1397,7 @@ def map_crown6(c):
             hz = z + (yy - YF - 0.2) / 1.8 * 0.6
             vb.box(x0 + 0.2, x1 - 0.2, yy, yy + 0.3, z - 0.1, hz, tile * 0.85, top=tile)
         lx = (x0 + x1) / 2
-        palace_lantern(vb, vg, lx, z - T - 0.7, 0.95, 0.4, lights, "glan%.1f" % lx, e=40.0)
+        palace_lantern(vb, vg, lx, z - T - 0.7, 0.95, 0.4, lights, "glan%.1f" % lx, e=70.0 if P.get("palace_rain") else 40.0)
     # ---------------------------------------------------------------- 角楼（8.5 米顶）：站在两侧月台上，十字脊的意思用前后两道脊表现
     zlo = lo[0][2] if lo else 0.0
     for (x0, x1, z) in corner:
@@ -1409,7 +1409,7 @@ def map_crown6(c):
         bracket_band(vb, a, b, z - T - 0.9, z - T, ytw - 0.4, blue, green, gold, red)
         gold_roof(vp, vb, x0, x1, z, T, tile, ridge, end, dep=1.6, ridge_h=0.8, finial=(x0 + x1) / 2)
         lx = (x0 + x1) / 2
-        palace_lantern(vb, vg, lx + (1.6 if lx > 0 else -1.6), z - T, 0.95, 0.4, lights, "klan%.1f" % lx, e=40.0)
+        palace_lantern(vb, vg, lx + (1.6 if lx > 0 else -1.6), z - T, 0.95, 0.4, lights, "klan%.1f" % lx, e=70.0 if P.get("palace_rain") else 40.0)
     # ---------------------------------------------------------------- 两侧白石月台（2.5 米）：须弥座 + 栏板，台上铜鹤、铜鼎
     for (x0, x1, z) in lo:
         a, b = x0, x1
@@ -1464,7 +1464,10 @@ def build(stage, coll, rng, P, mats):
                hw=stage.get("width", 32.0) / 2.0, H=stage.get("height", 16.0))
     lights = fn(ctx) or []
     night = bool(P.get("rain") or P.get("moon") or P.get("lanterns"))
-    body = K.mat_px("M_mbody", texel=0.06, var=0.07, near=4.0, far=40.0, amount=0.25, rough=0.6, spec=0.3, metal=0.05,
+    palace_rain = P.get("palace_rain", False)
+    body = K.mat_px("M_mbody", texel=0.06, var=0.07, near=4.0, far=40.0, amount=0.25,
+                    rough=0.32 if palace_rain else 0.6, spec=0.46 if palace_rain else 0.3,
+                    metal=0.06 if palace_rain else 0.05, wet_rough=0.07 if palace_rain else 0.05,
                     dim=P.get("body_dim", 0.8 if night else 0.88), sat=P.get("body_sat", 0.92), dim_near=P.get("body_near", 1.5), dim_far=P.get("body_far", 8.0),
                     wet=P.get("wet", 0.0) * 0.4, wet_scale=0.5, wet_dark=P.get("wet_dark", 0.7))       # 第八轮：预设可压结构的饱和 / 亮度
     obs = []

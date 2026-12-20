@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Astra：薄荷绿的大波浪长发（比头宽出一圈）、头侧一只深绿大蝴蝶结；露肩白长裙、绿饰带。
+"""Astra：银白微绿的大波浪长发（比头宽出一圈）、头侧一只深绿大蝴蝶结；露肩白长裙、绿饰带。
 第 13 集格斗身材（voxfight）：设计不动，只换成格斗身材（长裙下摆到小腿、露肩、绿腰带）和格斗版表情。"""
 from voxkit import Model, head, team_scarf, FRONT
 import voxfight as VF
@@ -7,8 +7,8 @@ import voxfight as VF
 KEY = "astra"
 LABEL = "Astra"
 COLOR = "#12B886"
-NOTES = ("翡翠绿", ["薄荷绿大波浪长发", "头侧深绿大蝴蝶结", "露肩白长裙 · 绿边"])
-PAL = dict(hair="#48D8AA", hair_d="#1FAE86", hair_hi="#B6F6DE", bow="#0C8F68", white="#FFFFFF", trim="#12A87C",
+NOTES = ("翡翠绿", ["银白微绿大波浪长发", "头侧深绿大蝴蝶结", "露肩白长裙 · 绿边"])
+PAL = dict(hair="#D5DFDC", hair_d="#A3B4B0", hair_hi="#F6FBF9", bow="#0C8F68", white="#FFFFFF", trim="#12A87C",
            pale="#C9F2E1")
 
 

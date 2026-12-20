@@ -7,7 +7,7 @@ import importlib
 
 KEYS = ["astra", "sol", "fable", "opus", "gemini", "grok", "kimi", "deepseek", "doubao", "qwen", "mimo", "glm"]
 # 不在正赛 12 人名单里、但能用 --roster 点名上场 / 出预览的角色（11-17 加小 Gemini；要不要进 KEYS 由用户定）
-EXTRA = ["gemini_s", "sonnet", "haiku", "terra", "luna"]   # 11-30 第 13 集加新四位（Claude 家 Sonnet / Haiku，GPT 家 Terra / Luna）
+EXTRA = ["opus56", "helium", "gemini_s", "sonnet", "haiku", "terra", "luna"]   # 11-30 第 13 集加新四位（Claude 家 Sonnet / Haiku，GPT 家 Terra / Luna）
 EXTRA += ["minimax", "step", "mistral"]   # 12-15 第 13 集补三位（非美模混战：MiniMax 正式形象 v2；阶跃、Mistral 沿用第 7 集旧形象）
 EXTRA += ["motif", "cohere", "k2", "sarvam"]   # 12-15 第 13 集外模四位（非美模混战：韩 Motif、加 Cohere、阿联酋 K2、印 Sarvam，正式形象 v2）
 EXTRA += ["mask_wind", "mask_fish", "mask_rain"]   # 12-16 美化：蒙面高手（听风客 / 六帧游鱼 / 听雨楼主，揭面前用；见 _mask.py、jianghu13.py）

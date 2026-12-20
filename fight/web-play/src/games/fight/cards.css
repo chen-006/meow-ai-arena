@@ -1,0 +1,4 @@
+/* 回放小卡片：期页、回放页共用 */
+.fg-reps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fg-rep{display:grid;gap:6px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);text-decoration:none;align-content:start;transition:border-color .15s,transform .15s}.fg-rep:hover{border-color:#b8321e;transform:translateY(-2px);text-decoration:none;color:var(--ink)}.fg-rep.on{border-color:#b8321e;box-shadow:0 0 0 1px #b8321e}
+.fg-rep .fc{display:flex}.fg-rep .fc img{width:44px;height:44px;border-radius:10px;background:color-mix(in srgb,var(--c) 26%,#fff);margin-right:6px}.fg-rep b{font-size:16.5px}.fg-rep i{font-style:normal;font-size:14px;line-height:1.55;color:var(--ink-2)}.fg-rep small{font-size:13px;color:var(--muted)}

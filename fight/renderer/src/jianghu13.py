@@ -8,7 +8,7 @@ r"""比武大会包装（12-16 美化）：正式选手的程序名 → 体素�
 环境变量（都可以不设）：
   FIGHT_NAMES   model（默认）：信息栏 / 名牌写模型名（DeepSeek、Opus……），蒙面高手写名号；
                 title：所有人都写江湖名号（逐电、铁索横江……）
-  FIGHT_UNMASK  默认 1；1：揭面以后——GPT 三档换回真实造型 Astra（GPT-6.3），名字写"GPT-6.3 满血档"等
+  FIGHT_UNMASK  不设时只有 gptfish 匿名。1 全部露脸，0 全部蒙面。
   FIGHT_JIANGHU 1（默认）：开场每人一张名号卡（一对一也有亮相）；0：照第八轮原样
 """
 import os
@@ -18,11 +18,11 @@ import os
 PROFILES = {
     "deepseek": dict(key="deepseek", name="DeepSeek", title="逐电", weapon="一柄带锁链的雷光长枪——平时突进斩专戳破绽，攒满内力就锁死对手连捅五枪。",
                      intro="江湖路远，贫道「逐电」；不摆架势，只问一句——你的破绽，藏好了吗？"),
-    "opus": dict(key="opus", name="Opus", title="铁索横江", weapon="一条会算账的十米铁链：先算清你这0.2秒干了什么，再把你拽过来。",
+    "opus": dict(key="opus", name="Opus 5.5", title="铁索横江", weapon="一条会算账的十米铁链：先算清你这0.2秒干了什么，再把你拽过来。",
                  intro="江上无桥，我有一索。看你六步之前，算你六步之后——铁索横江，前来领教。"),
     "neon": dict(key="gemini", name="Neon", title="千机锁影", weapon="一条专破龟防的十米软索，配一双五帧无敌的穿墙影靴。",
                  intro="身未动，算已成；六帧之后，影落你背。特邀客卿【千机锁影】Gemini Neon 在此，诸位谁先来试试链子？"),
-    "helium": dict(key="gemini", name="Gemini Helium", title="锁魂六帧", weapon="一条六帧前便已出手的十米铁链：十米外你无处可藏。",
+    "helium": dict(key="helium", name="Helium", title="锁魂六帧", weapon="一条六帧前便已出手的十米铁链：十米外你无处可藏。",
                    intro="六帧前我已出手，十米外你无处可藏——把血条留台下，人过来吧。"),
     "glm": dict(key="glm", name="GLM", title="影裂", weapon="一柄先在脑中把下一秒砍完、再真正落下的突进长刀。",
                 intro="影裂登台。不比谁出拳快，比谁先把下一秒看完。"),
@@ -59,7 +59,7 @@ PROFILES = {
                       masked=True, real_key="astra", real_name="GPT-6.3 正常档"),
 }
 # 开源版补：后来补考的两位（只有显示名，没有名号）
-PROFILES["opus56"] = dict(key="opus", name="Opus 5.6", title="", weapon="", intro="")
+PROFILES["opus56"] = dict(key="opus56", name="Opus 5.6", title="Opus 5.6", weapon="", intro="")
 PROFILES["mistral5"] = dict(key="mistral", name="Mistral 5 Flash", title="", weapon="", intro="")
 ALIAS = {"gemini": "neon", "gemini-4-neon": "neon", "claude": "opus", "千问": "qwen", "gpt63_fish": "gptfish", "gpt63_full": "gptfull",
          "gpt63_normal": "gptnormal",
@@ -81,8 +81,9 @@ def profile(prog):
     return PROFILES.get(_id(prog))
 
 
-def unmasked():
-    return os.environ.get("FIGHT_UNMASK", "1") == "1"     # 开源版默认露脸；设 0 回到蒙面造型
+def unmasked(prog=None):
+    default = "0" if _id(prog) == "gptfish" else "1"
+    return os.environ.get("FIGHT_UNMASK", default) == "1"
 
 
 def names_mode():
@@ -98,15 +99,22 @@ def resolve(prog):
     pf = profile(prog)
     if pf is None:
         return None, None, None
-    if pf.get("masked") and unmasked():
-        return pf["real_key"], pf["real_name"], pf
+    if pf.get("masked") and unmasked(prog):
+        # 回放里的一小时和两小时守关者分别记作 front 和 boss。
+        labels = {"front": "GPT-6.3 · 一小时", "boss": "GPT-6.3 · 两小时", "gptnormal": "GPT-6.3"}
+        label = labels.get((prog or "").strip().lower(), pf["real_name"])
+        return pf["real_key"], label, dict(pf, name=label, real_name=label)
+    if pf["key"] == "mask_fish":
+        # 开场卡、血条、胜利页都读这份副本，不能从名号或兵器说明猜出选手。
+        anon = dict(key="mask_fish", name="神秘模型", title="神秘模型", weapon="", intro="", masked=True)
+        return anon["key"], anon["name"], anon
     name = pf["title"] if (names_mode() == "title" or pf.get("masked")) else pf["name"]
     return pf["key"], name, pf
 
 
 def is_masked(prog):
     pf = profile(prog)
-    return bool(pf and pf.get("masked") and not unmasked())
+    return bool(pf and pf.get("masked") and not unmasked(prog))
 
 
 def win_style(prog, skill):

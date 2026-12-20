@@ -88,20 +88,22 @@ def main():
     tmp = os.path.join(out, "_raw")
     os.makedirs(tmp, exist_ok=True)
     fr = sorted({f for _, f in want})
-    r = subprocess.run([BLENDER, "-b", "--factory-startup", "-t", "8", "-P", os.path.join(HERE, "render13.py"), "--", "--out", tmp,
+    r = subprocess.run([BLENDER, "-b", "--factory-startup", "-t", "8", "--python-exit-code", "3", "-P", os.path.join(HERE, "render13.py"), "--", "--out", tmp,
                         "--shots", ",".join(map(str, fr)), "--samples", o["samples"], "--pct", o["pct"], "--replay", replay],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
-        print((r.stdout or "")[-1500:], (r.stderr or "")[-1500:])
+        raise RuntimeError((r.stdout or "")[-1500:] + (r.stderr or "")[-1500:])
     if o["hud"] == "1":
-        subprocess.run([sys.executable, os.path.join(HERE, "compose13.py"), tmp, os.path.join(tmp, "c"), ",".join(map(str, fr))],
+        result = subprocess.run([sys.executable, os.path.join(HERE, "compose13.py"), tmp, os.path.join(tmp, "c"), ",".join(map(str, fr))],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if result.returncode:
+            raise RuntimeError(result.stderr[-1500:])
     for nm, f in want:
         src = os.path.join(tmp, "f%05d.png" % f)
         if os.path.exists(src):
             shutil.copy(src, os.path.join(out, nm + "_raw.png"))
         c = os.path.join(tmp, "c", "%05d.jpg" % f)
-        if os.path.exists(c):
+        if o["hud"] == "1" and os.path.exists(c):
             from PIL import Image
             Image.open(c).save(os.path.join(out, nm + ".png"))
         print("STILL %s 帧 %d → %s" % (nm, f, os.path.join(out, nm + ".png")))

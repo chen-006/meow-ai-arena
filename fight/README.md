@@ -22,7 +22,8 @@
 | [`tournament/`](tournament/) | 计分和复现脚本、赛时保密的场地 |
 | [`replays/`](replays/) | 视频里用到的回放 |
 | [`analysis/`](analysis/) | 分析稿和花费表（AI 整理，可能有错） |
-| [`renderer/`](renderer/) | 把回放做成画面的体素渲染器 |
+| [`web-play/`](web-play/README.md) | 第 15 集五个网页的源码、WASM 接口和本地构建脚本 |
+| [`renderer/`](renderer/README.md) | 成片渲染器、揭榜前的斗笠与问号头像、青金抹额、紫罗兰造型和王冠庭院雨夜 |
 
 ## 复现榜单
 
@@ -31,6 +32,12 @@ python tournament/score.py
 ```
 
 在 `fight/` 下运行，只要 Python 3.9+，不用编译、不用第三方包，约 1 分钟：重算两张个人榜（和成绩表逐项核对）和四场 BOSS 战的胜负。
+
+## 浏览器里玩
+
+按 [网页可玩版说明](web-play/README.md) 准备 Node.js、Emscripten 和 Python + NumPy，在 `fight/web-play/` 依次运行 `npm ci`、`npm run build:all`、`npm run dev`。打开 [本地期页](http://127.0.0.1:4374/ep15/) 即可自己打、让选手互打、回看片里的 15 局、读程序和手记。独立版只保留本集导航，构建产物不入库。
+
+[成片渲染器](renderer/README.md) 另附出片命令和 [19 套体素造型](../characters/fight/README.md)。Astra 使用银白微绿发色，Opus 5.6 系青金抹额，Helium 使用紫罗兰配色。揭榜前的十分钟版默认只显示「神秘模型」。
 
 ## 自己打
 
