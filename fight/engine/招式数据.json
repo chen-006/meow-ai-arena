@@ -2,7 +2,7 @@
  "format": "A13 招式数据 v1",
  "generated_by": "引擎\\导出招式数据.py",
  "engine": "fight-v2",
- "fight_hpp_sha1": "b74b7aaaa57331f8fed7440c070792d55ad7471a",
+ "fight_hpp_sha1": "43a12a3c2ee1ff77ea8becf4b2ae79e2272a7dbb",
  "units": {
   "length": "毫米（1000 = 1 米）",
   "time": "步（每秒 30 步）",
@@ -73,7 +73,13 @@
   "SPAWN_JIT": 500,
   "SHRINK_T": 600,
   "SHRINK_END": 1350,
-  "SHRINK_MIN": 3000
+  "SHRINK_MIN": 3000,
+  "API": 2,
+  "N": 2,
+  "BOSS": -1,
+  "BOSS_PCT": 100,
+  "GIVE_PCT": 0,
+  "FF": 0
  },
  "moves": {
   "L1": {

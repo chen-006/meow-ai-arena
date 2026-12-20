@@ -19,7 +19,7 @@
 
 ```text
 python renderer/src/still13.py replays/boss/第二次_二关_g20.txt 开场@60 大招@super:1 终局@final+12 --pct 50 --samples 8
-python renderer/src/make13.py replays/boss/第二次_二关_g20.txt -o g20.mp4 --pct 75
+python renderer/src/make13.py replays/boss/第二次_二关_g20.txt -o renderer/样片/g20.mp4 --pct 75
 ```
 
 静帧默认写到 `renderer/静帧/`，出片的中间帧在 `renderer/_work/`；中断后原样再跑会续渲。时刻写法见 `still13.py` 开头。

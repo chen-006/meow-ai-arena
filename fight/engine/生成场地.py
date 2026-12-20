@@ -228,12 +228,13 @@ if __name__ == '__main__':
                 (other / f'{name}.txt').unlink()
         data='\n'.join(txt)+'\n'
         if name=='crown6':
-            (d / 'crown6.txt').write_bytes(data.encode('utf-8'))
+            (d / 'crown6.txt').write_bytes(data.replace('\n', '\r\n').encode('utf-8'))
         else:
             (d / f'{name}.txt').write_text(data,encoding='utf-8')
         msg, n, top, leaps = check(name, cfg, rows)
         bad += bool(msg)
         print(f'{name:8s} {cfg["title"]} {W * CELL:g}×{H * CELL:g} 平台 {n} 块 最高 {top:g} 米 可跳缺口 {leaps} 处 ' + ('；'.join(msg) if msg else '检查通过'))
         items.append((name, cfg, rows))
-    preview(here.parent / 'tournament/hidden/总览_场地.png', items)
-    print('总览图', 'tournament/hidden/总览_场地.png', '；有问题的图', bad, '张')
+    (here.parent / 'rerun').mkdir(exist_ok=True)
+    preview(here.parent / 'rerun/总览_场地.png', items)
+    print('总览图', 'rerun/总览_场地.png', '；有问题的图', bad, '张')
