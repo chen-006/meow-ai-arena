@@ -1,7 +1,7 @@
 ﻿席位ID,模型名称,计费口径分类,有效用时_分,未缓存输入Tok,缓存命中Tok,缓存写入Tok,可见输出Tok,独立思考Tok,总输出含思考Tok,API折算或实扣费用_元,额外云算力_元,总计费用_元,采用单价_每百万Tok,官方价出处URL_2026-12-19
 gptfull,GPT-6.3 满血档（2h+TPU）,订阅使用，按公开 API 价折算,119.89,582085,237451163,0,128428,57466,185894,1264.28,24.66,1288.94,≤272K:$8/$0.4/$40; >272K:$16/$0.8/$60,https://developers.openai.com/api/docs/pricing
 gptnormal,GPT-6.3 正常档（60m）,订阅使用，按公开 API 价折算,59.7,352517,50927384,0,79196,28413,107609,258.54,0.0,258.54,≤272K:$8/$0.4/$40; >272K:$16/$0.8/$60,https://developers.openai.com/api/docs/pricing
-gptfish,GPT-6.3 炸鱼档（10m low）,订阅使用，按公开 API 价折算,10.02,67068,3384183,0,9220,760,9980,15.35,0.0,15.35,≤272K:$8/$0.4/$40; >272K:$16/$0.8/$60,https://developers.openai.com/api/docs/pricing
+gptfish,GPT-6.3 十分钟档（low）,订阅使用，按公开 API 价折算,10.02,67068,3384183,0,9220,760,9980,15.35,0.0,15.35,≤272K:$8/$0.4/$40; >272K:$16/$0.8/$60,https://developers.openai.com/api/docs/pricing
 opus56,Claude Opus 5.6（灰测）,按 Opus 5.5 公开价暂估,54.9,96,12465231,318212,115273,56541,171814,56.84,0.0,56.84,$4/$0.20/1h写$8/$20(暂估),https://platform.claude.com/docs/en/about-claude/pricing
 opus,Claude Opus 5.5,订阅使用，按公开 API 价折算,49.27,190,16844725,241322,55157,53194,108351,50.08,0.0,50.08,$4/$0.20/1h写$8/$20,https://platform.claude.com/docs/en/about-claude/pricing
 helium,Gemini Helium,订阅使用，按公开 API 价折算,52.46,607625,30279039,0,226944,84819,311763,37.02,0.0,37.02,"$1.50/$0.075/$7.50(1M无阶梯,写$0)",https://aistudio.google.com/docs/pricing

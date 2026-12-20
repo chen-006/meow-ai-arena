@@ -12,7 +12,7 @@
 
 ## 选手
 
-模型、工具、思考档和实际用时见 [README 的选手表](README.md#选手)。OpenAI 走 Codex，Claude 走 Claude Code，Gemini 走 Antigravity，DeepSeek 走 dsh，Kimi 走 Kimi Code，千问是手动操作的官方客户端，其余走 OpenCode。
+模型、工具、思考档和实际用时见 [README 的选手表](README.md#选手)。OpenAI 走 Codex，Claude 走 Claude Code，Gemini 走 Antigravity，DeepSeek 走 dsh，Kimi 走 Kimi Code，千问是手动操作的 Qoder，其余走 OpenCode。
 
 ## 特邀和补考的条件差别
 
@@ -23,7 +23,7 @@
 - **Gemini Helium**（12-18 发布当天补考）：Antigravity，`xhigh`，条件同正式选手，用时 52.5 分钟。
 - **Mistral 5 Flash**（12-18 补考）：条件同正式选手，用时 59.0 分钟。
 - **Claude Opus 5.6**（12-19）：灰度测试中偶然撞上的，经 Claude Code 使用（接口名仍显示旧版本号），`max`，条件同正式选手，用时 54.9 分钟。
-- **Sarvam** 用的是默认思考档。
+- **思考档**：各家都开到能开的最高档（Motif 和 Cohere 没有档位，只有思考开关），只有 **Sarvam** 用的是默认档，没有调到 `high`。
 
 ## 中断、补时、事故
 

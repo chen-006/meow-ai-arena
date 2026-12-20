@@ -56,15 +56,15 @@ python match.py duel template.cpp mid --games 40
 | `doubao` | Doubao Seed Evolving | OpenCode / max | 57.6 | 9 (+134) | 7 (+170) |  |
 | `glm` | GLM-5.4 | OpenCode / max | 47.2 | 10 (+73) | 8 (+99) |  |
 | `kimi` | Kimi K3.1 Pro | Kimi Code / max | 58.0 | 11 (+23) | 9 (+50) |  |
-| `qwen` | Qwen4 Max | official client (manual) / default | 53.5 | 12 (-1) | 10 (+30) |  |
-| `minimax` | MiniMax M4 | OpenCode / default | 48.3 | 13 (-9) | 11 (+23) |  |
-| `mistral` | Mistral Large 4 | OpenCode / default | 50.2 | 14 (-31) | 12 (-7) |  |
-| `mistral5` | Mistral 5 Flash | OpenCode / default | 59.0 | 15 (-297) | — | joined 12-18 |
-| `mimo` | MiMo v2.6 Pro | OpenCode / default | 46.3 | 16 (-361) | 13 (-321) |  |
-| `motif` | Motif 3 | OpenCode / default | 47.2 | 17 (-560) | 14 (-513) |  |
-| `k2` | K2-Horizon-375B | OpenCode / default | 16.1 | 18 (-583) | 15 (-542) | free quota ran out; the host added the missing entry line |
-| `sarvam` | Sarvam-105B | OpenCode / default | 46.0 | 19 (-606) | 16 (-557) | default thinking level |
-| `cohere` | Cohere Command A+ | OpenCode / default | 46.5 | 20 (-765) | 17 (-713) | the 15-minute version (last one that compiles) played |
+| `qwen` | Qwen4 Max | Qoder (operated by hand) / highest | 53.5 | 12 (-1) | 10 (+30) |  |
+| `minimax` | MiniMax M4 | OpenCode / max | 48.3 | 13 (-9) | 11 (+23) |  |
+| `mistral` | Mistral Large 4 | OpenCode / high | 50.2 | 14 (-31) | 12 (-7) |  |
+| `mistral5` | Mistral 5 Flash | OpenCode / max | 59.0 | 15 (-297) | — | joined 12-18 |
+| `mimo` | MiMo v2.6 Pro | OpenCode / high | 46.3 | 16 (-361) | 13 (-321) |  |
+| `motif` | Motif 3 | OpenCode / thinking on (no levels) | 47.2 | 17 (-560) | 14 (-513) |  |
+| `k2` | K2-Horizon-375B | OpenCode / high | 16.1 | 18 (-583) | 15 (-542) | free quota ran out; the host added the missing entry line |
+| `sarvam` | Sarvam-105B | OpenCode / default | 46.0 | 19 (-606) | 16 (-557) | not raised to its highest level (the API also offers high) |
+| `cohere` | Cohere Command A+ | OpenCode / thinking on (no levels) | 46.5 | 20 (-765) | 17 (-713) | the 15-minute version (last one that compiles) played |
 
 Scores are Bradley-Terry ratings (mean 0; 400 points is about 10:1). The two boards have different rosters, so do not compare scores across them.
 

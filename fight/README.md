@@ -59,15 +59,15 @@ python match.py duel ../bots/deepseek/player.cpp ../bots/opus/player.cpp --games
 | `doubao` | 豆包 Seed Evolving | OpenCode / max | 57.6 | 9（+134） | 7（+170） |  |
 | `glm` | GLM-5.4 | OpenCode / max | 47.2 | 10（+73） | 8（+99） |  |
 | `kimi` | Kimi K3.1 Pro | Kimi Code / max | 58.0 | 11（+23） | 9（+50） |  |
-| `qwen` | 千问 Qwen4 Max | 官方客户端（手动） / 默认 | 53.5 | 12（-1） | 10（+30） |  |
-| `minimax` | MiniMax M4 | OpenCode / 默认 | 48.3 | 13（-9） | 11（+23） |  |
-| `mistral` | Mistral Large 4 | OpenCode / 默认 | 50.2 | 14（-31） | 12（-7） |  |
-| `mistral5` | Mistral 5 Flash | OpenCode / 默认 | 59.0 | 15（-297） | — | 12-18 补考 |
-| `mimo` | MiMo v2.6 Pro | OpenCode / 默认 | 46.3 | 16（-361） | 13（-321） |  |
-| `motif` | Motif 3 | OpenCode / 默认 | 47.2 | 17（-560） | 14（-513） |  |
-| `k2` | K2-Horizon-375B | OpenCode / 默认 | 16.1 | 18（-583） | 15（-542） | 免费额度用完，没做完；缺的入口一行由主办方补 |
-| `sarvam` | Sarvam-105B | OpenCode / 默认 | 46.0 | 19（-606） | 16（-557） | 用的默认思考档 |
-| `cohere` | Cohere Command A+ | OpenCode / 默认 | 46.5 | 20（-765） | 17（-713） | 上场的是第 15 分钟能编译的版本 |
+| `qwen` | 千问 Qwen4 Max | Qoder（手动操作） / 最高档 | 53.5 | 12（-1） | 10（+30） |  |
+| `minimax` | MiniMax M4 | OpenCode / max | 48.3 | 13（-9） | 11（+23） |  |
+| `mistral` | Mistral Large 4 | OpenCode / high | 50.2 | 14（-31） | 12（-7） |  |
+| `mistral5` | Mistral 5 Flash | OpenCode / max | 59.0 | 15（-297） | — | 12-18 补考 |
+| `mimo` | MiMo v2.6 Pro | OpenCode / high | 46.3 | 16（-361） | 13（-321） |  |
+| `motif` | Motif 3 | OpenCode / 思考开启（无档位） | 47.2 | 17（-560） | 14（-513） |  |
+| `k2` | K2-Horizon-375B | OpenCode / high | 16.1 | 18（-583） | 15（-542） | 免费额度用完，没做完；缺的入口一行由主办方补 |
+| `sarvam` | Sarvam-105B | OpenCode / 默认 | 46.0 | 19（-606） | 16（-557） | 没有调到最高（接口还有 high） |
+| `cohere` | Cohere Command A+ | OpenCode / 思考开启（无档位） | 46.5 | 20（-765） | 17（-713） | 上场的是第 15 分钟能编译的版本 |
 
 分数是 Bradley-Terry 实力值（全体平均 0，差 400 分约 10 比 1）。两张榜的参赛名单不同，分数不能跨榜比。「海选17」是第一轮：14 位正式选手和 3 档 GPT；「总榜20」另外并入三位补考的新模型。GPT 三档的条件和别人不一样（见 CONDITIONS），两小时那档还有云端算力。
 

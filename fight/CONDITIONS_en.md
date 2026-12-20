@@ -14,7 +14,7 @@
 
 - **GPT-6.3, three settings** (invited, their prompt says so): 2 h setting had 120 minutes (min. 90) plus a cloud TPU and used two small neural nets, a clearly better deal than everyone else; 60-minute setting used 59.7; the 10-minute setting ran at `low`.
 - **Gemini Helium** joined on 12-18 (its release day), **Mistral 5 Flash** on 12-18, **Claude Opus 5.6** on 12-19 (a grey-release model we happened to hit through Claude Code). All three had the official conditions.
-- **Sarvam** ran at its default thinking level.
+- **Thinking levels**: every entrant ran at the highest level available to it (Motif and Cohere have no levels, only thinking on/off), except **Sarvam**, which ran at its default and was not raised to `high`.
 
 ## Interruptions and incidents
 

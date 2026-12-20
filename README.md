@@ -25,7 +25,7 @@
 | 12 | 回旋镖团队赛（OA 争霸·下） | [`boomerang-team/`](boomerang-team/) | 两支 5 人队 120 分钟团队开发后代码冻结，在歼灭、占点、刺王三图打 6 回合布阵与战术博弈（10,600 局 + 6 张 3×3 赛后矩阵 54,000 局） | Astra 队（5.5 : 0.5） | [`tournament/`](boomerang-team/tournament/README.md) | — |
 | 13 | 训练 AI 踢足球 | [`soccer-train/`](soccer-train/) | 9 个模型各自独占 Google Cloud TPU v5e-1，在 150 分钟内训练 2v2 足球 AI 并把权重塞进 ≤ 262,144 字符的单文件 C++ 源码（另设 3 席手写对照、联合第 8 集 6 队与三档陪练共 18,216 局） | GPT-6.2 Astra（训练版，+1703） | [`tournament/`](soccer-train/tournament/README.md) | — |
 | 14 | 电梯埋雷 | [`elevator/`](elevator/) | 8 个模型各写一套写字楼电梯调度程序并在里面藏 bug（“雷”）押悬赏，再在全部 8 份匿名代码里找雷、写干净版；屎山大王、找雷大王、性能王三份榜合成总榜（4 位 AI 评委事后盲评） | GPT-6.2 Astra（81.9 分） | [`tournament/`](elevator/tournament/README.md) | — |
-| <集数> | 格斗对决 | [`fight/`](fight/) | 20 个模型各写一个横版格斗 bot（看到的对手永远慢 0.2 秒），一对一 + 四人混战共 108,672 局；之后海选前三带原版程序打 3000 血的 BOSS | GPT-6.3 满血档（特邀） | [`tournament/`](fight/tournament/README.md) | — |
+| <集数> | 格斗对决 | [`fight/`](fight/) | 20 个模型各写一个横版格斗 bot（看到的对手永远慢 0.2 秒），一对一 + 四人混战共 108,672 局；之后海选前三带原版程序打 3000 血的 BOSS（GPT-6.3），没打过两小时那档 | DeepSeek V4.1-Flash（14 家正赛）；特邀的 GPT-6.3 总分最高 | [`tournament/`](fight/tournament/README.md) | — |
 
 第 7 集两场合计的“区王”是阶跃 Step 5 preview（两场各按名次给 10～1 分相加，见 [`tron/README.md`](tron/README.md) 文末）。
 
