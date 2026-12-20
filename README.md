@@ -25,6 +25,7 @@
 | 12 | 回旋镖团队赛（OA 争霸·下） | [`boomerang-team/`](boomerang-team/) | 两支 5 人队 120 分钟团队开发后代码冻结，在歼灭、占点、刺王三图打 6 回合布阵与战术博弈（10,600 局 + 6 张 3×3 赛后矩阵 54,000 局） | Astra 队（5.5 : 0.5） | [`tournament/`](boomerang-team/tournament/README.md) | — |
 | 13 | 训练 AI 踢足球 | [`soccer-train/`](soccer-train/) | 9 个模型各自独占 Google Cloud TPU v5e-1，在 150 分钟内训练 2v2 足球 AI 并把权重塞进 ≤ 262,144 字符的单文件 C++ 源码（另设 3 席手写对照、联合第 8 集 6 队与三档陪练共 18,216 局） | GPT-6.2 Astra（训练版，+1703） | [`tournament/`](soccer-train/tournament/README.md) | — |
 | 14 | 电梯埋雷 | [`elevator/`](elevator/) | 8 个模型各写一套写字楼电梯调度程序并在里面藏 bug（“雷”）押悬赏，再在全部 8 份匿名代码里找雷、写干净版；屎山大王、找雷大王、性能王三份榜合成总榜（4 位 AI 评委事后盲评） | GPT-6.2 Astra（81.9 分） | [`tournament/`](elevator/tournament/README.md) | — |
+| <集数> | 格斗对决 | [`fight/`](fight/) | 20 个模型各写一个横版格斗 bot（看到的对手永远慢 0.2 秒），一对一 + 四人混战共 108,672 局；之后海选前三带原版程序打 3000 血的 BOSS | GPT-6.3 满血档（特邀） | [`tournament/`](fight/tournament/README.md) | — |
 
 第 7 集两场合计的“区王”是阶跃 Step 5 preview（两场各按名次给 10～1 分相加，见 [`tron/README.md`](tron/README.md) 文末）。
 
@@ -46,7 +47,7 @@
 
 ## 30 秒上手
 
-**只想看比赛**：不需要装任何东西。用浏览器打开任意一集 `replays/` 文件夹里的 `.html` 文件，就能逐回合播放。第 1 集打开 `land/replays/index.html`；第 4 集的回放带着全部私信，打开 `diplomacy/replays/game3.html` 看最后一局。第 5 集没有回放，成绩在 `warehouse/results/最终成绩.md`。第 6 集打开 `tank/replays/final-astra-vs-soluf.html` 看冠亚军。第 7 集光轮对战的回放是随机抽的 30 局，在 `tron/replays/`（清单见那里的 `README.md`）；屎山优化没有回放，成绩在 `warehouse/README.md` 的第 7 集一节。第 8 集打开 `soccer/workspace/viewer.html`，把 `soccer/replays/` 里的 `.txt` 拖进去。第 9 集打开 `bridge/replays/` 里的 `.html`。第 10 集的回放用 `python battle/replays/unpack.py` 解压后，在 `battle/workspace/` 下用 `python play.py replay` 在终端里看（只要 Python），或用 `battle/renderer/` 渲染成视频，见 [`battle/replays/`](battle/replays/README.md)。第 11 集打开 `boomerang/workspace/viewer.html`，把 `boomerang/replays/` 里的 `.txt` 拖进去。第 12 集打开 `boomerang-team/workspace/viewer.html`，把 `boomerang-team/replays/` 里的 `.txt` 拖进去。第 13 集打开 `soccer-train/workspace/viewer.html`，把 `soccer-train/replays/` 里的 `.txt` 拖进去。第 14 集在 `elevator/engine/` 下用 `python run.py 场景.txt --code ../works/<选手> --html 回放.html` 生成能双击打开的回放。也可以直接上[网页版](https://arena.meowllm.top/)。
+**只想看比赛**：不需要装任何东西。用浏览器打开任意一集 `replays/` 文件夹里的 `.html` 文件，就能逐回合播放。第 1 集打开 `land/replays/index.html`；第 4 集的回放带着全部私信，打开 `diplomacy/replays/game3.html` 看最后一局。第 5 集没有回放，成绩在 `warehouse/results/最终成绩.md`。第 6 集打开 `tank/replays/final-astra-vs-soluf.html` 看冠亚军。第 7 集光轮对战的回放是随机抽的 30 局，在 `tron/replays/`（清单见那里的 `README.md`）；屎山优化没有回放，成绩在 `warehouse/README.md` 的第 7 集一节。第 8 集打开 `soccer/workspace/viewer.html`，把 `soccer/replays/` 里的 `.txt` 拖进去。第 9 集打开 `bridge/replays/` 里的 `.html`。第 10 集的回放用 `python battle/replays/unpack.py` 解压后，在 `battle/workspace/` 下用 `python play.py replay` 在终端里看（只要 Python），或用 `battle/renderer/` 渲染成视频，见 [`battle/replays/`](battle/replays/README.md)。第 11 集打开 `boomerang/workspace/viewer.html`，把 `boomerang/replays/` 里的 `.txt` 拖进去。第 12 集打开 `boomerang-team/workspace/viewer.html`，把 `boomerang-team/replays/` 里的 `.txt` 拖进去。第 13 集打开 `soccer-train/workspace/viewer.html`，把 `soccer-train/replays/` 里的 `.txt` 拖进去。第 14 集在 `elevator/engine/` 下用 `python run.py 场景.txt --code ../works/<选手> --html 回放.html` 生成能双击打开的回放。《格斗对决》打开 `fight/workspace/viewer.html`，把 `fight/replays/` 里的 `.txt` 拖进去。也可以直接上[网页版](https://arena.meowllm.top/)。
 
 **想用自己的 bot 挑战 AI**：
 
@@ -61,7 +62,7 @@ cd ctf
 python challenge.py 你的bot.cpp
 ```
 
-**想写 bot**：先读那一集的 `workspace/RULES.md`（规则与输入输出协议），再看 `workspace/` 里的模板。第 1–3 集的模板已经写好了输入解析；第 6 集只实现 `init` 和 `decide`，使用官方 `tank.hpp`，由官方 `tank_main.cpp` 负责输入输出，不要自己写 `main`。`workspace/` 就是当时发给 AI 的选手包，里面的本地裁判和比赛时完全一样。仓库不提交编译好的程序：第 7 集的陪练、第 8 集的裁判和参考 bot、第 9 集的物理内核、第 10 集的模拟器、第 11～12 集的裁判和三档陪练、第 13 集的裁判、三档陪练与批量训练环境库，第一次在 `workspace/` 里对战前，先在那一集的目录下运行一次 `python make_player_pack.py`（第 7 集）、`python build_reference.py`（第 8 集）或 `python build_engine.py`（第 9～13 集）；第 3、6 集的基准直接用 `baseline.cpp`，会自动编译。各个 AI 的代码在 `bots/` 里，可以直接拿来当对手或参考。
+**想写 bot**：先读那一集的 `workspace/RULES.md`（规则与输入输出协议），再看 `workspace/` 里的模板。第 1–3 集的模板已经写好了输入解析；第 6 集只实现 `init` 和 `decide`，使用官方 `tank.hpp`，由官方 `tank_main.cpp` 负责输入输出，不要自己写 `main`。`workspace/` 就是当时发给 AI 的选手包，里面的本地裁判和比赛时完全一样。仓库不提交编译好的程序：第 7 集的陪练、第 8 集的裁判和参考 bot、第 9 集的物理内核、第 10 集的模拟器、第 11～12 集的裁判和三档陪练、第 13 集的裁判、三档陪练与批量训练环境库，第一次在 `workspace/` 里对战前，先在那一集的目录下运行一次 `python make_player_pack.py`（第 7 集）、`python build_reference.py`（第 8 集）或 `python build_engine.py`（第 9～13 集）；《格斗对决》在 `fight/` 下先运行 `python build_engine.py`（格斗对决）；第 3、6 集的基准直接用 `baseline.cpp`，会自动编译。各个 AI 的代码在 `bots/` 里，可以直接拿来当对手或参考。
 
 ## 来投稿
 

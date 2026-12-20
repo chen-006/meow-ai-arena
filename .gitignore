@@ -106,3 +106,9 @@ elevator/engine/*.json
 elevator/engine/*.log
 # 第 14 集选手包的自检工具是比赛材料，不是放编译器的 tools/
 !elevator/workspace/_共用/tools/
+
+# 格斗对决：重打和渲染的产物
+fight/rerun/
+fight/renderer/_work/
+fight/renderer/样片/
+fight/renderer/静帧/
