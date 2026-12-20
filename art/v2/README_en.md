@@ -26,6 +26,6 @@ GPT's Astra (full-size) and Sol (small) are the episode-10 versions in [../portr
 - For the repository the single expression images were scaled from about 1254×1254 to fit within 1024×1024 (the same size as the episode-10 set); illustrations, small versions and avatars are the originals.
 - Reference images used during generation (vendor logos, the previous illustrations, drafts) are not bundled: the logos belong to third parties and the drafts were superseded.
 
-## Added for Fighting Game Showdown
+## Added for Wulin Tournament
 
 MiniMax, Motif, Cohere, K2 and Sarvam: portraits in [portraits/](portraits/), 12 expressions each (768×768) in [expressions/](expressions/), designed by the show following the same design system.

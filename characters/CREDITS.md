@@ -46,7 +46,7 @@ Two outfits ("plaid-shirt veteran", "suit newcomer") with expression sheets for 
 | `阶跃` | 节目组自行绘制的阶跃形象，第 7 集起使用；本集的格子衫和西装差分是在它的基础上改的 / the Step character, drawn by the show itself and used since episode 7; this episode's plaid-shirt and suit expression sheets are adapted from it |
 | `豆包` | 豆包的官方形象；豆包原形象的权利属于其权利人 / Doubao's official character; the rights to Doubao's original character belong to their respective owners |
 
-## 《格斗对决》的体素小人和立绘 / Fighting Game Showdown characters
+## 《武林大会》的体素小人和立绘 / Wulin Tournament characters
 
 署名同上。Credit as above. 体素小人在 [fight/](fight/README.md)。
 
