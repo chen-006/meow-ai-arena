@@ -1,0 +1,21 @@
+﻿席位ID,模型名称,计费口径分类,有效用时_分,未缓存输入Tok,缓存命中Tok,缓存写入Tok,可见输出Tok,独立思考Tok,总输出含思考Tok,API折算或实扣费用_元,额外云算力_元,总计费用_元,采用单价_每百万Tok,官方价出处URL_2026-12-19
+gptfull,GPT-6.3 满血档（2h+TPU）,订阅使用，按公开 API 价折算,119.89,582085,237451163,0,128428,57466,185894,1264.28,24.66,1288.94,≤272K:$8/$0.4/$40; >272K:$16/$0.8/$60,https://developers.openai.com/api/docs/pricing
+gptnormal,GPT-6.3 正常档（60m）,订阅使用，按公开 API 价折算,59.7,352517,50927384,0,79196,28413,107609,258.54,0.0,258.54,≤272K:$8/$0.4/$40; >272K:$16/$0.8/$60,https://developers.openai.com/api/docs/pricing
+gptfish,GPT-6.3 炸鱼档（10m low）,订阅使用，按公开 API 价折算,10.02,67068,3384183,0,9220,760,9980,15.35,0.0,15.35,≤272K:$8/$0.4/$40; >272K:$16/$0.8/$60,https://developers.openai.com/api/docs/pricing
+opus56,Claude Opus 5.6（灰测）,按 Opus 5.5 公开价暂估,54.9,96,12465231,318212,115273,56541,171814,56.84,0.0,56.84,$4/$0.20/1h写$8/$20(暂估),https://platform.claude.com/docs/en/about-claude/pricing
+opus,Claude Opus 5.5,订阅使用，按公开 API 价折算,49.27,190,16844725,241322,55157,53194,108351,50.08,0.0,50.08,$4/$0.20/1h写$8/$20,https://platform.claude.com/docs/en/about-claude/pricing
+helium,Gemini Helium,订阅使用，按公开 API 价折算,52.46,607625,30279039,0,226944,84819,311763,37.02,0.0,37.02,"$1.50/$0.075/$7.50(1M无阶梯,写$0)",https://aistudio.google.com/docs/pricing
+neon,Gemini 4 Neon（已退场）,订阅使用，按公开 API 价折算,51.73,470909,19892635,0,153933,81247,235180,53.14,0.0,53.14,"$3.00/$0.15/$15.00(1M无阶梯,写$0)",https://aistudio.google.com/docs/pricing
+deepseek,DeepSeek V4.1-Flash,按量价,46.09,166145,31796224,0,未拆分(估~5.7万),未拆分(估~13.5万),192076,1.57,0.0,1.57,闲时¥1/¥0.02/¥4(高峰2×),https://api-docs.deepseek.com/zh-cn/quick_start/pricing/
+doubao,豆包 Seed Evolving,按量价,57.64,402738,25959864,0,40041,53650,93691,6.51,0.0,6.51,¥3/¥0.15/¥15(1M无阶梯),https://docs.volcengine.com/docs/ark/model-pricing?lang=zh
+glm,GLM-5.4,订阅使用，按公开 API 价折算,47.17,206846,13256704,0,29408,44298,73706,30.23,0.0,30.23,¥8/¥2.00/¥28(1M无阶梯),https://docs.bigmodel.cn/cn/guide/start/pricing.md
+kimi,Kimi K3.1 Pro,缺用量记录，估算,58.03,"估~200,000","估~13,300,000",0,"估~28,800","估~55,000","估~83,800",25.59,0.0,25.59,¥13/¥1.30/¥68(5m写¥13不叠加),https://platform.kimi.com/docs/pricing/chat
+qwen,千问 Qwen4 Max（手动）,缺用量记录，估算,59.49,"估~207,000","估~23,100,000",0,"估~54,000","估~54,000","估~108,000",16.86,0.0,16.86,¥10/¥0.50(5%)/¥30(1M无阶梯),https://help.aliyun.com/zh/model-studio/model-pricing
+minimax,MiniMax M4,按量价,48.35,108064,23126144,0,58792,84116,142908,11.3,0.0,11.3,国际$0.80/$0.05/$3.10(国内¥5/¥0.3/¥20),https://platform.minimax.io/docs/pricing/overview.md
+mimo,MiMo v2.6 Pro,按量价,46.25,368079,19029376,0,42419,101051,143470,2.44,0.0,2.44,¥3/¥0.025/¥6(缓存写限时免费),https://mimo.mi.com/docs/zh-CN/price/pay-as-you-go.md
+mistral,Mistral Large 4,按量价,50.21,354204,24345600,0,40792,72846,113638,14.69,0.0,14.69,$0.70/$0.07/$2.10(官网与OR同价),https://docs.mistral.ai/models/mistral-large-4-0
+mistral5,Mistral 5 Flash,按量价,59.01,341775,50923008,0,51411,54429,105840,4.72,0.0,4.72,OR实付zdr:$0.105/$0.0125/$0.30(官网刊例2×),https://docs.mistral.ai/models/mistral-5-flash
+motif,Motif 3,按量价,47.18,496815,7541368,0,27740,116804,144544,5.2,0.0,5.2,OR[KT]:$0.30/$0.06/$1.20,https://openrouter.ai/api/v1/models/motif-technologies/motif-3/endpoints
+k2,K2-Horizon-375B,免费额度,16.13,743306,1062528,0,21459,54571,76030,0.0,0.0,0.0,"¥0(每日10M免费,无自助付费)",https://huggingface.co/IFM/K2-Horizon-375B-A23B
+sarvam,Sarvam-105B,按量价,46.04,625559,20073344,0,162474,85420,247894,1.27,0.0,1.27,₹10/₹0.25/₹25(不含GST),https://docs.sarvam.ai/api/getting-started/pricing.md
+cohere,Cohere Command A+,按量价,46.49,15317312,0,0,240279,128809,369088,34.53,0.0,34.53,OR一方:$0.30/$0.15/$1.50(官网刊例$2.5/$10),https://cohere.com/pricing
