@@ -19,6 +19,10 @@
 
 GPT 家的 Astra（大）、Sol（小）沿用第 10 集那一套，在 [../portraits/](../portraits/)（`GPT_大_Astra.png`、`GPT_小_Sol.png`）；豆包保持官方形象的写实风，不在这里。
 
+## 《格斗对决》新增
+
+MiniMax、Motif、Cohere、K2、Sarvam 五位：立绘在 [portraits/](portraits/)，表情差分 12 张在 [expressions/<角色>/](expressions/)（缩到 768×768，没有另切头像）。节目组按同一套形象体系设计。
+
 ## 怎么做的
 
 - 图是用 OpenAI 的图像模型经 Codex 内置的生图功能出的（不经接口，型号名没有返回）；先出若干张草稿挑一张，再出正式稿。提示词由节目组和 Gemini 一起写。
