@@ -81,10 +81,10 @@ struct Player {
 // kicks, so this bounded array uses an exact specialization of the v1
 // wall equations. We leave player contacts to the intercept estimator.
 struct Path {
-    V q[N + 1], v[N + 1];
+    V contact[N + 1], q[N + 1], v[N + 1];
     int end = 0, goal = 0;
     void make(V b, V w) {
-        q[0] = b;
+        contact[0] = q[0] = b;
         v[0] = w;
         goal = 0;
         end = N;
@@ -93,10 +93,11 @@ struct Path {
         for (int k = 1; k <= N; k++) {
             x += u;
             y += s;
+            contact[k] = {double(x), double(y)};
             if (y >= 3000 && y <= 5000 && (x < 0 || x > 12000)) {
                 end = k;
                 goal = x < 0 ? -1 : 1;
-                q[k] = {double(x), double(y)};
+                q[k] = contact[k];
                 v[k] = {};
                 break;
             }
@@ -183,9 +184,9 @@ struct Team {
     Arrival chase(int i, int cd) const {
         Arrival a;
         for (int k = 0; k <= flight.end; k++) {
-            V q = flight.q[k];
-            bool cross = flight.goal && k == flight.end;
-            double radius = cd > k || cross ? 449. : 499.;
+            bool bodyOnly = cd > k || (flight.goal && k == flight.end);
+            V q = bodyOnly ? flight.contact[k] : flight.q[k];
+            double radius = bodyOnly ? 449. : 499.;
             double slack = thrustRadius[k] + radius - distance(i, q, k);
             if (edge(q) > radius) {
                 continue;
@@ -294,10 +295,12 @@ struct Team {
                 Lane& l = lanes[count++];
                 l.len = min(H, tr.end);
                 for (int k = 1; k <= l.len; ++k) {
-                    V q = tr.q[k];
+                    bool bodyOnly = k == tr.end || k < p[i].cd;
+                    V q = bodyOnly ? tr.contact[k] : tr.q[k];
+                    double radius = bodyOnly ? 448. : 495.;
                     l.rel[k] = q - p[i].coast[k];
-                    l.radius[k] = thrustRadius[k - 1] + (k == tr.end || k < p[i].cd ? 448. : 495.);
-                    if (edge(q) > (k == tr.end ? 448. : 495.)) {
+                    l.radius[k] = thrustRadius[k - 1] + radius;
+                    if (edge(q) > radius) {
                         l.radius[k] = -1e5;
                     }
                 }
@@ -400,15 +403,15 @@ struct Team {
         for (int t = 1; t <= 25; t++) {
             x += u;
             y += v;
-            V q{double(x), double(y)};
-            farx = max(farx, q.x);
+            // Body contact is resolved after movement but before any wall correction.
+            V contact{double(x), double(y)};
+            farx = max(farx, contact.x);
             bool goal = (x < 0 || x > 12000) && y >= 3000 && y <= 5000;
-            double minEdge = edge(q);
             if (goal && x < 0) {
                 return;
             }
             for (int i = 0; i < 2; ++i) {
-                double d = distance(i, q, t);
+                double d = distance(i, contact, t);
                 if (t == 1 && d < 472) {
                     return;
                 }
@@ -419,20 +422,27 @@ struct Team {
                     return;
                 }
             }
+            // A kick on the next turn sees the wall-corrected position.
+            if (!goal) {
+                Path::bounce(x, y, u, v);
+            }
+            V q{double(x), double(y)};
+            double r = thrustRadius[t - 1] + coastFactor[t] * 14;
             for (int j = 2; j < 4; j++) {
-                double radius = (t >= p[j].cd && !goal) ? 500. : 450.;
-                double d = distance(j, q, t);
-                double r = thrustRadius[t - 1] + coastFactor[t] * 14;
-                double clear = max(minEdge, d - r) - radius;
-                room = min(room, clear);
-                if (clear < 0 && t < first) {
+                double body = max(edge(contact), distance(j, contact, t) - r) - 450.;
+                double foot = INF;
+                if (!goal && t >= p[j].cd) {
+                    foot = max(edge(q), distance(j, q, t) - r) - 500.;
+                }
+                room = min(room, min(body, foot));
+                if ((body < 0 || foot <= 0) && t < first) {
                     first = t;
-                    loss = q;
+                    loss = body < 0 ? contact : q;
                 }
             }
             if (goal) {
-                double s = room >= 0 ? 1300 + min(500., room) * .4 - 6 * t
-                                     : 410 + max(-390., room * 1.4) - 7 * t;
+                double s = first == N ? 1300 + min(500., room) * .4 - 6 * t
+                                      : 410 + max(-390., room * 1.4) - 7 * t;
                 if (room < -140) {
                     s -= max(0., (10500 - loss.x) * .025);
                 }
@@ -469,7 +479,6 @@ struct Team {
             if (ours < N && t >= ours + 4 && room < -120) {
                 break;
             }
-            Path::bounce(x, y, u, v);
             u = u * 97 / 100;
             v = v * 97 / 100;
             drop = q;
