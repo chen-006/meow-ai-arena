@@ -1,0 +1,11 @@
+{
+  "author": "infinity0823",
+  "github": "plasticmemories-0823",
+  "name": "AisleFlow",
+  "description": "按地图变更校验最短路径，复用机器人行程，跳过无新候选的派单。",
+  "written_by": "ai",
+  "model": "GPT-6.3 Astra",
+  "tool": "Codex",
+  "based_on": "warehouse/workspace/baseline",
+  "license": "MIT"
+}
