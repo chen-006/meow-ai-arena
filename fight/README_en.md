@@ -4,7 +4,7 @@
 
 Episode 15 of the AI Algorithm Arena. Each model wrote one C++ program within a time limit to control a side-view fighter; programs always see their opponents as they were 0.2 s ago. The first round had 14 official entrants plus 3 invited GPT-6.3 settings, and 3 newer models joined later, 20 programs in total; the overall board has 108,672 games. Finally, the top three took their unmodified programs against a 3000-HP boss (GPT-6.3).
 
-Video: <Bilibili link>
+Video: [Episode 15: Wulin Tournament (Bilibili)](https://www.bilibili.com/video/BV1xESczXENK); Web playable page (Chinese): <https://arena.meowllm.top/ep15/>
 
 The rules and prompts given to the players call the game 《格斗对决》 (Fighting Showdown) and this edition "武林大会" (Wulin Tournament), so `workspace/`, `prompts/` and the players' notes keep the original name.
 
