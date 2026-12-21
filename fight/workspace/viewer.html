@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>格斗对决 回放查看器</title>
+<style>
+  :root { --bg:#14161b; --panel:#1d2027; --fg:#e6e6e6; --dim:#8a8f98; --plat:#7a6a55; --acc:#4da3ff; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.5 system-ui, "Microsoft YaHei", sans-serif; }
+  header { padding:8px 12px; background:var(--panel); display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  header b { font-size:16px; }
+  button, select, input[type=file] { background:#2a2e37; color:var(--fg); border:1px solid #3a3f4a; border-radius:4px; padding:3px 8px; font:inherit; }
+  #wrap { display:flex; gap:10px; padding:10px; }
+  #cv { background:#0d0f13; border:1px solid #333; max-width:100%; }
+  #side { width:330px; flex:none; font-size:12px; }
+  #log { height:420px; overflow:auto; background:var(--panel); padding:6px; white-space:pre; font-family:Consolas, monospace; }
+  #info { background:var(--panel); padding:6px; margin-bottom:8px; white-space:pre; font-family:Consolas, monospace; }
+  #bar { padding:0 12px 8px; display:flex; gap:8px; align-items:center; }
+  #slider { flex:1; }
+  .hint { color:var(--dim); }
+  #drop { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:#000a; font-size:28px; }
+</style>
+</head>
+<body>
+<header>
+  <b>格斗对决 · 回放查看器</b>
+  <input type="file" id="file" accept=".txt">
+  <button id="play">▶ 播放</button>
+  <select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+  <label><input type="checkbox" id="boxes" checked> 判定框</label>
+  <label><input type="checkbox" id="names" checked> 状态名</label>
+  <span class="hint">空格 播放/暂停，← → 一步，Shift+← → 30 步。也可以把回放文件拖进来。</span>
+</header>
+<div id="bar"><span id="tlabel">第 0 步</span><input type="range" id="slider" min="0" max="0" value="0"></div>
+<div id="wrap">
+  <canvas id="cv" width="1280" height="720"></canvas>
+  <div id="side"><div id="info">还没打开回放</div><div id="log"></div></div>
+</div>
+<div id="drop">松开鼠标打开回放</div>
+<script>
+const ST = "idle guard l1 l2 l3 heavy upper airl airh slam land throw throwing thrown dash hit airhit down getup gstun break skill super locked pulled counter burst ko jumpsq".split(" ");
+const ST_CN = ["站立","防御","轻1","轻2","轻3","重","挑飞","空轻","空重","下砸","落地","投","摔人","被摔","冲刺","硬直","浮空","倒地","起身","防硬直","破防","技能","大招","被锁","被拉","反击","替身","KO","起跳"];
+const SK_CN = ["瞬身","气功波","架势反击","突进斩","锁链","地雷"];
+const MV = "L1 L2 L3 HEAVY UPPER AIRL AIRH SLAM THROW BLINK WAVE COUNTER RUSH CHAIN MINE XBLINK XWAVE XCOUNTER XRUSH XCHAIN XMINE".split(" ");
+const ATK = {2:0,3:1,4:2,5:3,6:4,7:5,8:6,9:7};   // 状态 → 招式行
+const COLORS = ["#4da3ff","#ff5d5d","#5ddc7a","#ffc94d","#c192ff","#62e6eb"];
+const PF = 29;  // 每人字段数（不含最后的 invul）
+let R = null, cur = 0, playing = false, acc = 0, last = 0;
+const cv = document.getElementById("cv"), cx = cv.getContext("2d");
+
+function parse(text) {
+  const r = {roles:[], labels:[], say:[], winnerTeam:null, cfg:{}, moves:[], plats:[], players:[], states:[], events:{}, field:[24000,12000], n:2, title:"", end:""};
+  for (const line of text.split(/\r?\n/)) {
+    if (!line) continue;
+    const c = line[0];
+    if (c === "S" && line[1] === " ") {
+      const g = line.split("|");
+      const t = +g[0].split(" ")[1];
+      const ps = [];
+      for (let i = 0; i < r.n; i++) {
+        const v=g[1+i].trim().split(/\s+/).map(Number);
+        if(v.length===28)v.splice(27,0,-1,-1);
+        ps.push(v);
+      }
+      const no = +g[1 + r.n];
+      const objs = [];
+      for (let k = 0; k < no; k++) objs.push(g[2 + r.n + k].trim().split(/\s+/).map(Number));
+      r.states.push({t, ps, objs});
+    } else if (c === "E" && line[1] === " ") {
+      const p = line.split(" ");
+      const t = +p[1];
+      (r.events[t] = r.events[t] || []).push(p.slice(2).join(" "));
+    } else if (line.startsWith("CFG ")) {
+      for (const kv of line.slice(4).split(" ")) { const [k, v] = kv.split("="); r.cfg[k] = +v; }
+    } else if (line.startsWith("MOVE ")) {
+      const p = line.split(" "); r.moves[+p[1]] = p.slice(3).map(Number);
+    } else if (line.startsWith("FIELD ")) { const p = line.split(" "); r.field = [+p[1], +p[2]]; }
+    else if (line.startsWith("PLAT ")) { const p = line.split(" "); r.plats.push([+p[2], +p[3], +p[4]]); }
+    else if (line.startsWith("PLAYERS ")) r.n = +line.split(" ")[1];
+    else if (line.startsWith("PLAYER ")) { const p = line.split(" "); r.players.push({name:p[2], skill:+p[3]}); }
+    else if (line.startsWith("X_ROLE ")) {
+      const [,i,team,max,start]=line.split(" ").map(Number); r.roles[i]={team,max,start};
+    } else if(line.startsWith("X_NAME ")) {
+      const [,i,...label]=line.split(" ");r.labels[+i]=label.join(" ");
+    } else if(line.startsWith("X_SAY ")) {
+      const [,t,seat,trigger,duration,...text]=line.split(" ");
+      r.say.push({t:+t,seat:+seat,trigger,duration:+duration,text:text.join(" ")});
+    } else if(line.startsWith("X_WIN "))r.winnerTeam=+line.split(" ")[1];
+    else if (line.startsWith("TITLE ")) r.title = line.slice(6);
+    else if (line.startsWith("END ")) r.end = line;
+    else if (line.startsWith("RESULT ")) r.end += "\n" + line;
+  }
+  if(r.cfg.MODE===2 && r.cfg.TEAM_N && !r.cfg.API) {
+    r.winnerTeam=+r.end.split(" ")[2];
+    for(let i=0;i<r.n;i++)r.roles[i]={max:r.states[0].ps[i][8],team:r.cfg.TEAM_MASK<0 ? +(i!==r.cfg.BOSS):((r.cfg.TEAM_MASK>>i)&1)};
+  }
+  return r;
+}
+
+function open(text, name) {
+  R = parse(text);
+  cur = 0;
+  const sl = document.getElementById("slider");
+  sl.max = R.states.length - 1; sl.value = 0;
+  const L = [];
+  for (const t of Object.keys(R.events).map(Number).sort((a, b) => a - b))
+    for (const e of R.events[t]) if (!/^(JUMP|JUMP2|LAND|DROP|DASH)\b/.test(e)) L.push(`${String(t).padStart(5)} ${e}`);
+  document.getElementById("log").textContent = L.join("\n");
+  document.title = "回放 " + (name || "");
+  draw();
+}
+
+function draw() {
+  if (!R) return;
+  const W = R.field[0], H = R.field[1];
+  const sc = Math.min((cv.width - 20) / W, (cv.height - 110) / H);
+  const ox = (cv.width - W * sc) / 2, oy = 100 + H * sc;
+  const X = x => ox + x * sc, Y = y => oy - y * sc;
+  cx.fillStyle = "#0d0f13"; cx.fillRect(0, 0, cv.width, cv.height);
+  cx.strokeStyle = "#555"; cx.strokeRect(X(0), Y(H), W * sc, H * sc);
+  cx.fillStyle = "#3b3326"; cx.fillRect(X(0), Y(0), W * sc, 6);
+  cx.fillStyle = "#7a6a55";
+  for (const [x0, x1, y] of R.plats) cx.fillRect(X(x0), Y(y), (x1 - x0) * sc, 6);
+  const S = R.states[cur];
+  const hw = R.cfg.HALF_W || 350, bh = R.cfg.BODY_H || 1800;
+  // 物件
+  for (const o of S.objs) {
+    const [kind, own, x, y, vx, vy, age, arg] = o;
+    const col = COLORS[own];
+    cx.fillStyle = col; cx.strokeStyle = col;
+    if (kind === 1) { const r = (R.moves[10] || [])[19] || 300; cx.globalAlpha = .8; cx.fillRect(X(x - r), Y(y + r), 2 * r * sc, 2 * r * sc); cx.globalAlpha = 1; }
+    else if (kind === 2) { const m = R.moves[16] || []; const pl = S.ps[own]; cx.globalAlpha = .45; const a = Math.min(x, arg), b = Math.max(x, arg); cx.fillRect(X(a), Y(pl[1] + m[15]), (b - a) * sc, (m[15] - m[14]) * sc); cx.globalAlpha = 1; }
+    else if (kind === 3) { cx.beginPath(); cx.arc(X(x), Y(y) - 4, arg ? 6 : 4, 0, 7); arg ? cx.fill() : cx.stroke(); }
+    else if (kind === 4) { const pl = S.ps[own]; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(X(pl[0]), Y(pl[1] + 1100)); cx.lineTo(X(x), Y(y)); cx.stroke(); cx.lineWidth = 1; }
+    else if (kind === 5 || kind === 6) { cx.globalAlpha = Math.max(0, 1 - age / 8); cx.beginPath(); cx.arc(X(x), Y(y + 700), 700 * sc, 0, 7); cx.fill(); cx.globalAlpha = 1; }
+  }
+  // 角色
+  for (let i = 0; i < R.n; i++) {
+    const v = S.ps[i]; if (!v) continue;
+    const [x, y, , , face, st, f, len, hp, en, gd] = v;
+    const invul = v[PF];
+    const col = COLORS[i];
+    const lying = st === 17 || st === 27;
+    cx.globalAlpha = invul ? 0.45 : 1;
+    cx.fillStyle = col;
+    if (lying) cx.fillRect(X(x - bh / 2), Y(y + 400), bh * sc, 400 * sc);
+    else cx.fillRect(X(x - hw), Y(y + bh), 2 * hw * sc, bh * sc);
+    cx.globalAlpha = 1;
+    // 朝向
+    cx.fillStyle = "#fff";
+    cx.beginPath(); const fx = X(x + face * hw), fy = Y(y + bh * 0.75);
+    cx.moveTo(fx, fy - 5); cx.lineTo(fx + face * 8, fy); cx.lineTo(fx, fy + 5); cx.fill();
+    if (st === 1 || st === 19) { cx.strokeStyle = "#fff"; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(X(x + face * (hw + 80)), Y(y + 300)); cx.lineTo(X(x + face * (hw + 80)), Y(y + bh)); cx.stroke(); cx.lineWidth = 1; }
+    // 判定框
+    const mk = ATK[st];
+    if (document.getElementById("boxes").checked && mk !== undefined && R.moves[mk]) {
+      const m = R.moves[mk]; const s = m[0], a = m[1];
+      const act = st === 9 ? f > s : (f > s && f <= s + a);
+      cx.strokeStyle = act ? "#ff3" : "#ff35"; cx.lineWidth = act ? 2 : 1;
+      const a0 = x + face * m[12], a1 = x + face * m[13];
+      cx.strokeRect(X(Math.min(a0, a1)), Y(y + m[15]), Math.abs(a1 - a0) * sc, (m[15] - m[14]) * sc);
+      cx.lineWidth = 1;
+    }
+    if (document.getElementById("names").checked) {
+      cx.fillStyle = "#ddd"; cx.font = "12px sans-serif"; cx.textAlign = "center";
+      cx.fillText(`${ST_CN[st] || st} ${f}/${len || "-"}`, X(x), Y(y + bh) - 6);
+    }
+    // HUD
+    const bx = 10 + i * (cv.width - 20) / R.n, bw = (cv.width - 20) / R.n - 16;
+    const pl = R.players[i] || {name:"?", skill:0};
+    cx.textAlign = "left"; cx.font = "13px sans-serif"; cx.fillStyle = col;
+    const tag=R.cfg.MODE===2 ? (R.cfg.BOSS===i ? "Boss " : R.roles[i]?.team+"队 ") : "";
+    cx.fillText(tag+i+" "+(R.labels[i]||pl.name)+"（"+SK_CN[pl.skill]+"）"+(st===27?" KO":""), bx, 18, bw);
+    const HP = R.roles[i]?.max || R.cfg.HP || 1000;
+    cx.fillStyle = "#333"; cx.fillRect(bx, 26, bw, 14); cx.fillStyle = "#e33"; cx.fillRect(bx, 26, bw * hp / HP, 14);
+    cx.fillStyle = "#fff"; cx.fillText(hp, bx + 4, 38);
+    const bar = R.cfg.EN_BAR || 1000;
+    for (let k = 0; k < 3; k++) { cx.fillStyle = "#333"; cx.fillRect(bx + k * (bw / 3), 44, bw / 3 - 4, 8); cx.fillStyle = "#4df"; cx.fillRect(bx + k * (bw / 3), 44, Math.max(0, Math.min(1, (en - k * bar) / bar)) * (bw / 3 - 4), 8); }
+    cx.fillStyle = "#333"; cx.fillRect(bx, 56, bw, 5); cx.fillStyle = "#fc4"; cx.fillRect(bx, 56, bw * gd / (R.cfg.GUARD_MAX || 1000), 5);
+    cx.fillStyle = "#999"; cx.font = "11px sans-serif"; cx.fillText(`冲刺CD ${v[11]}  技能CD ${v[12]}  ${v[14] === -2 ? "空中" : v[14] === -1 ? "地面" : "平台" + v[14]}`, bx, 74);
+  }
+  // 事件特效（这一步）
+  for (const e of R.events[S.t] || []) {
+    const p = e.split(" ");
+    if (p[0] === "HIT" || p[0] === "BLOCK" || p[0] === "THROW") {
+      const x = +p[p[0] === "THROW" ? 4 : 5], y = +p[p[0] === "THROW" ? 5 : 6];
+      cx.fillStyle = p[0] === "BLOCK" ? "#8cf" : "#fff"; cx.beginPath(); cx.arc(X(x), Y(y), 10, 0, 7); cx.fill();
+    }
+    if (p[0] === "SUPER") { cx.fillStyle = COLORS[+p[1]]; cx.font = "bold 28px sans-serif"; cx.textAlign = "center"; cx.fillText("大招！" + SK_CN[+p[2]], cv.width / 2, 96); }
+  }
+  // 按裁判的获选记录显示。终局多位胜者时，气泡按座号排列，避免叠在一起。
+  const live=R.say.filter(v=>v.t<=S.t && S.t<v.t+v.duration);
+  const wins=live.filter(v=>v.trigger==="WIN");
+  const bubbles=wins.length ? wins : live;
+  for(const v of bubbles){
+    const [x,y]=S.ps[v.seat], terminal=v.trigger==="WIN";
+    const lines=Array.from(v.text);
+    const bw=194,bh=lines.length>10?54:34;
+    const bx=terminal ? 10+(v.seat+.5)*(cv.width-20)/R.n-bw/2 : Math.min(cv.width-bw-5,Math.max(5,X(x)-bw/2));
+    const by=terminal?108:Math.max(110,Y(y+(R.cfg.BODY_H||1800))-bh-28);
+    cx.fillStyle="#f4f6fd"; cx.fillRect(bx,by,bw,bh);
+    cx.fillStyle=COLORS[v.seat]; cx.fillRect(bx,by,4,bh);
+    cx.textAlign="center";cx.font="16px sans-serif";cx.fillStyle="#192438";
+    for(let j=0;j<lines.length;j+=10)cx.fillText(lines.slice(j,j+10).join(""),bx+bw/2,by+22+2*j,bw-14);
+  }
+  document.getElementById("tlabel").textContent = `第 ${S.t} 步（${(S.t / 30).toFixed(2)} 秒）`;
+  if(cur===R.states.length-1 && R.winnerTeam!==null){
+    cx.fillStyle="#fff";cx.textAlign="center";cx.font="bold 20px sans-serif";
+    cx.fillText(R.winnerTeam<0?"平局":R.winnerTeam+" 队获胜",cv.width/2,96);
+  }
+  document.getElementById("slider").value = cur;
+  document.getElementById("info").textContent = `${R.title}  ${R.n} 人  ${R.states.length} 帧\n${R.end}`;
+}
+
+function loop(ts) {
+  if (playing && R) {
+    acc += (ts - last) / 1000 * 30 * +document.getElementById("speed").value;
+    while (acc >= 1) { acc -= 1; if (cur < R.states.length - 1) cur++; else playing = false; }
+    draw();
+  }
+  last = ts; requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+const playBtn = document.getElementById("play");
+function setPlay(v) { playing = v; playBtn.textContent = v ? "⏸ 暂停" : "▶ 播放"; }
+playBtn.onclick = () => setPlay(!playing);
+document.getElementById("slider").oninput = e => { cur = +e.target.value; draw(); };
+document.getElementById("boxes").onchange = draw; document.getElementById("names").onchange = draw;
+document.getElementById("file").onchange = e => { const f = e.target.files[0]; if (f) f.text().then(t => open(t, f.name)); };
+document.addEventListener("keydown", e => {
+  if (!R) return;
+  if (e.code === "Space") { setPlay(!playing); e.preventDefault(); }
+  if (e.code === "ArrowRight") { cur = Math.min(R.states.length - 1, cur + (e.shiftKey ? 30 : 1)); draw(); }
+  if (e.code === "ArrowLeft") { cur = Math.max(0, cur - (e.shiftKey ? 30 : 1)); draw(); }
+});
+const drop = document.getElementById("drop");
+document.addEventListener("dragover", e => { e.preventDefault(); drop.style.display = "flex"; });
+document.addEventListener("dragleave", e => { if (e.target === drop) drop.style.display = "none"; });
+document.addEventListener("drop", e => { e.preventDefault(); drop.style.display = "none"; const f = e.dataTransfer.files[0]; if (f) f.text().then(t => open(t, f.name)); });
+</script>
+</body>
+</html>

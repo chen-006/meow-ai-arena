@@ -106,8 +106,12 @@ python <仓库>/art/tools/preview.py                 出预览
 
 ## 第 11 集起的正式形象 v2
 
-第 11 集《回旋镖大作战》起，除 GPT 家的 Astra、Sol 和豆包外，十位角色换成了重新设计的"正式形象 v2"，立绘、小版、表情差分和提示词在 [v2/](v2/README.md)。这一层的第 10 集那一套保持原样。
+第 11 集《回旋镖大作战》起，除 GPT 家的经典版 Astra、Sol 和豆包外，十位常驻角色换成了重新设计的"正式形象 v2"，此后第 13、15 集新登场角色（Haiku、Sonnet、Luna、Terra、MiniMax、Motif、Cohere、K2、Sarvam、Mistral、Helium、Opus56）、GPT-6.3 新形象（Astra63）以及豆包的节目衍生表情差分也陆续收录在 [v2/](v2/README.md)。其中**豆包：原形象权利属于其权利人，本仓库仅含节目衍生差分**。这一层的第 10 集那一套保持原样。
 
 ## 第 14 集的两套服装
 
 第 14 集《电梯埋雷》里 8 位角色的"格子衫老员工""西装新人"两套立绘和表情差分在 [outfits/elevator/](outfits/elevator/README.md)。
+
+## 第 1～7 集的早期原创角色（含《区王争霸》）
+
+第 7 集《区王争霸》（龙猫、阶跃、混元、盘古、dots、Mercury；Mistral 立绘与 v2 差分见 `v2/`）及第 1、4、6 集里由节目组原创设计的角色（Muse、SolUF、V4Pro、神秘模型）透明立绘与说明在 [early/](early/README.md)。第 1～9 集 ZipZipPipe 的旧形象与小叶子XIYZ 原三视图均不收录。

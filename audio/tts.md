@@ -1,6 +1,6 @@
 # 配音：音色、提示词、参数
 
-节目里所有人声都是语音合成。这一页写第 10 集（纸上谈兵）实际用的设置，前几集基本相同，差别写在最后；第 11 集（OA 争霸·上）的音色、提示词和参数单独写在"第 11 集的设置"一节。
+节目里所有人声都是语音合成。这一页写第 10 集（纸上谈兵）实际用的设置，前几集基本相同，差别写在最后；第 11、14、15 集的音色、提示词和参数单独写在对应章节。
 
 ## 一句话版
 
@@ -213,6 +213,60 @@ energetic, fast-paced esports commentator, male, lively and punchy, <这一组�
 
 另加读音提示：`Claude is klawd.`、`Gemini is JEM-uh-nye.`、`DeepSeek is deep seek.`、`MiniMax is MIN-ee-max.`；"埋雷"的"埋"容易念成 mǎi，提示里写明读第二声。
 
+## 第 15 集（武林大会）的设置
+
+这一集沿用第 14 集的新配音流水线（旁白 1.0 倍、固定风格加短英文语气标签、禁放慢类词），并新增了**神秘模型 Praat `maskA` 遮声**与**角色心声链（`xinsheng A`）**两套后期处理。全片定稿 467 句（约 57 分钟，涵盖 25 场 S01～S25），**逐句语气表不收**（等于解说稿），只写配置与做法。
+
+### 旁白
+
+- 模型 `gemini-3.8-flash-tts`（Vertex AI，location `global`），音色 `Charon`，1.0 倍，每组配 3 版挑一版；提示词结构与禁用放慢类说法的规定同第 14 集（`# Style` + `# Transcript`）。
+- 后期：本地 Whisper 词级时间配合静音谷底切句（句头留 50 ms、句尾留 100 ms），句内超过 `0.35s` 的停顿压到 `0.30s`；长句（≥ 8 音节，戏剧留慢句除外）柔和统一至每秒 `5.1～6.0` 个音节（变速范围 `0.85～1.18`）；全片成品统一 48 kHz 单声道 PCM16、`-16.1 LUFS`（单场控制在 `-16.0 ~ -16.2 LUFS`）。
+
+### 角色音色（17 位 Breeze 角色 + 豆包）
+
+角色台词同样读模型自己写的原话（出场词、放话、心声、赛后采访等），Breeze TTS 2 统一 1.1 倍（不压句中停顿，句头 50 ms、句尾 120 ms，`-16 LUFS`）；豆包继续用火山引擎 `seed-tts-2.0`（1.1 倍）。
+
+| 角色 | 音色名 | 音色编号 | 说明 |
+|---|---|---|---|
+| GPT-6.3 | 清雅引路人 | `voc_jgkfvjryu84b` | 山顶大魔头；S11 揭榜后还原此原声 |
+| 神秘模型 | 清雅引路人（Praat `maskA` 遮声） | `voc_jgkfvjryu84b` | S03～S10 揭榜前共 7 句，见下方遮声链 |
+| DeepSeek | 大肥鱼（机灵版） | `voc_u3nxkd5578wc` | 沿用往期 |
+| Gemini Neon | 哈基米娘 | `voc_rh6e8hdbraz6` | 沿用往期 |
+| Helium | 灵动汐语 | `voc_tzneby749yja` | Gemini 家族新模型 |
+| Opus 5.5 | 香农小姐 | `voc_b86bfwct4cjn` | 沿用往期 |
+| Opus 5.6 | 敏之组长 | `voc_88a7brnfb4tb` | 本集新登场，与 Opus 5.5 区分声线 |
+| MiniMax | 冰下弦音 | `voc_5cemd59kz4cz` | 沿用第 14 集 |
+| Kimi | 墨香少女 | `voc_7jsxftc2rm3n` | 沿用往期 |
+| GLM | 灵犀助手 | `voc_qtzjr6fsztb5` | 沿用第 11 集 |
+| 千问 | 幽香调香师 | `voc_rzke52bs2ej8` | 集配置登记（沿用往期，正片未安排独立发声句） |
+| MiMo | 街头追风少女 | `voc_nzxhjaxm6h59` | 沿用第 11 集 |
+| Mistral | 知性主理人 | `voc_3a6wkq787gem` | 沿用第 7 集 |
+| Motif | 知绘小姐 | `voc_rc894j8q2auu` | 本集新增外模 |
+| K2 | 韧性逐风者 | `voc_a9qfvny3tuky` | 本集新增外模 |
+| Sarvam | 灵动旅人 | `voc_kgj4fsfnqmf4` | 本集新增外模 |
+| Cohere | 邻家暖心 | `voc_p36dbdewwvae` | 本集新增外模 |
+| 豆包 | 爽快思思（火山 `seed-tts-2.0`，`zh_female_shuangkuaisisi_uranus_bigtts`） | — | 沿用往期；1.1 倍 |
+
+### 神秘模型遮声（Praat `maskA`）与心声链（`xinsheng A`）
+
+- **神秘模型遮声（`maskA`）**：揭榜前（S03～S10 共 7 句）先用 `GPT-6.3` 的原音色合成，再经 Praat `Change gender`（PSOLA）做中低沉中性遮声以防提前暴露本音：目标基频 `132 Hz`、共振峰比例 `0.84`、语调起伏 `0.85`、时长比例 `1.0`；随后过 ffmpeg 音色与响度链：
+
+```text
+highpass=f=70,equalizer=f=650:t=q:w=1.4:g=2.5,equalizer=f=2800:t=q:w=1.2:g=2.0,lowpass=f=7800,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=90:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=11
+```
+
+  S11 揭榜亮明身份后，该角色改回 `GPT-6.3` 原声。
+- **心声链（`xinsheng A`）**：全片 11 句角色内心独白（思考日志节录）仍用同一角色原音色合成，先经 Praat 无声段定位对吸气/叹气声做余弦衰减去喘，再过贴耳低语链以区别于口头台词（干声为主、吐字清晰，尾部留 `0.35s` 自然淡出并按干声 RMS 对齐响度）：
+
+```text
+rubberband=pitch=0.915:formant=preserved,equalizer=f=200:t=q:w=1.0:g=3,equalizer=f=3500:t=q:w=1.2:g=-2,highpass=f=70,acompressor=threshold=-24dB:ratio=3:attack=5:release=80:makeup=3,aecho=0.9:0.45:38|85:0.28|0.14,lowpass=f=8500
+```
+
+### 第 15 集新增的读法与读音提示
+
+- 缩写与型号按口播拆读：`dsh` → `D S H`、`MBZUAI` → `M B Z U A I`、`Command A+` → `Command A Plus`、`GPT-6.3` → `GPT 六点三`、`Opus 5.6` → `Opus 五点六`、`xhigh` → `X high`（读音提示 `ex-high`）。
+- 新增专名读音提示：`Helium: HEE-lee-um`、`Mistral: mee-STRAHL`、`Motif: moh-TEEF`、`Sarvam: SAR-vum`、`Cohere: koh-HEER`、`Command: kuh-MAND`、`Horizon: huh-RY-zun`、`Evolving: ee-VOL-ving`、`Python: PIE-thon`、`arena: uh-REE-nuh`。
+
 ## 往期的差别
 
 - 旁白从第 3 集起一直是 Charon 加上面这段风格提示；第 6 集试过在提示词里加一点台湾口音，后来没再用。
@@ -220,4 +274,5 @@ energetic, fast-paced esports commentator, male, lively and punchy, <这一组�
 - 豆包第 8 集及以前用的是 Seed Audio 1.0 的同一个"爽快思思"音色，第 9 集起换成 seed-tts-2.0。
 - 第 11 集见上面"第 11 集的设置"：旁白改成整组念、提示只写英文，压停顿 + 1.05 倍。
 - 第 14 集见上面"第 14 集的设置"：旁白回到 1.0 倍，固定风格加短语气标签，禁用放慢类说法。
+- 第 15 集见上面"第 15 集的设置"：沿用第 14 集旁白流水线，新增 17 位角色音色登记、神秘模型 Praat `maskA` 遮声与 `xinsheng A` 心声链。
 - 英文版：旁白还是 Charon，角色改用 Gemini 的英文音色（中文音色念英文有口音）。

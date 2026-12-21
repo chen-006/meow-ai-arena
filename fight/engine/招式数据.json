@@ -1,0 +1,2981 @@
+{
+ "format": "A13 招式数据 v1",
+ "generated_by": "引擎\\导出招式数据.py",
+ "engine": "fight-v2",
+ "fight_hpp_sha1": "43a12a3c2ee1ff77ea8becf4b2ae79e2272a7dbb",
+ "units": {
+  "length": "毫米（1000 = 1 米）",
+  "time": "步（每秒 30 步）",
+  "frame": "招式内第几帧 f，从 1 起，和回放 S 行第 7 项 f 一致：第 t 步的 S 行里 f = 这一步要执行的帧",
+  "x": "判定框 x 从身体中线量、朝向为正（身前）；y 从脚底量、向上为正"
+ },
+ "body": {
+  "half_w": 350,
+  "body_h": 1800,
+  "hurtbox": {
+   "x0": -350,
+   "x1": 350,
+   "y0": 0,
+   "y1": 1800
+  },
+  "note": "受击框永远是这个竖直方块，不随动作变（蹲、躺、浮空都一样）；无敌看回放第 30 项 invul"
+ },
+ "timing": {
+  "note": "第 t 步的 S 行 f = s+1 时，这一步的近身判定生效 → 同一步写 HIT / BLOCK 事件（E t），被打的人第 t+1 步的 S 行进入 hit / airhit。从站立按下的招：按下那一步执行第 1 帧，但那一步的 S 行还是 idle（S 行是步开始时的状态），下一步 S 行 f = 2。",
+  "render": "画面第 t 帧画 S(t)：攻击方 f = s+1 那一帧摆出招最远的定格；顿帧冻结在这一帧；被打的人从 S(t+1) 开始摆受击。"
+ },
+ "cfg": {
+  "MODE": 0,
+  "STEPS": 1800,
+  "DELAY": 6,
+  "HP": 1000,
+  "HALF_W": 350,
+  "BODY_H": 1800,
+  "WALK_V": 200,
+  "BACK_V": 150,
+  "AIR_V": 190,
+  "AIR_ACC": 40,
+  "GRAV": 30,
+  "FALL_MAX": 600,
+  "JUMP_V": 440,
+  "JUMP2_V": 380,
+  "JUMP2_GAP": 4,
+  "JUMP_PRE": 3,
+  "JUMP_LAND": 3,
+  "DROP_T": 8,
+  "FRICTION": 30,
+  "LAND_T": 4,
+  "DASH_V": 420,
+  "DASH_T": 8,
+  "DASH_INV": 4,
+  "DASH_CD": 36,
+  "GUARD_MAX": 1000,
+  "GUARD_REGEN": 6,
+  "CHIP": 15,
+  "BREAK_T": 50,
+  "EN_BAR": 1000,
+  "EN_MAX": 3000,
+  "EN_TICK": 6,
+  "EN_HIT": 100,
+  "EN_HURT": 60,
+  "EN_BLOCK": 40,
+  "COMBO_MAX": 6,
+  "SCALE_STEP": 15,
+  "SCALE_MIN": 40,
+  "SUPER_MIN": 60,
+  "DOWN_T": 20,
+  "GETUP_T": 8,
+  "TPROT_T": 10,
+  "JUGGLE_G": 40,
+  "BURST_DIST": 2500,
+  "BURST_T": 6,
+  "BURST_INV": 14,
+  "SPAWN_JIT": 500,
+  "SHRINK_T": 600,
+  "SHRINK_END": 1350,
+  "SHRINK_MIN": 3000,
+  "API": 2,
+  "N": 2,
+  "BOSS": -1,
+  "BOSS_PCT": 100,
+  "GIVE_PCT": 0,
+  "FF": 0
+ },
+ "moves": {
+  "L1": {
+   "id": 0,
+   "name": "L1",
+   "cn": "轻 1",
+   "kind": "melee",
+   "state": 2,
+   "state_name": "l1",
+   "startup": 4,
+   "active": 2,
+   "recovery": 10,
+   "total": 16,
+   "recovery_on_hit": 10,
+   "recovery_on_block": 10,
+   "active_frames": [
+    5,
+    6
+   ],
+   "recovery_frames": [
+    7,
+    16
+   ],
+   "damage": 50,
+   "chip": 7,
+   "guard_damage": 120,
+   "hitstun": 14,
+   "air_hitstun": 16,
+   "blockstun": 6,
+   "knockback": {
+    "x": 60,
+    "y": 0
+   },
+   "knockdown": false,
+   "cooldown": 0,
+   "raw": {
+    "s": 4,
+    "a": 2,
+    "r": 10,
+    "rh": 0,
+    "rb": 0,
+    "dmg": 50,
+    "gd": 120,
+    "hs": 14,
+    "ahs": 16,
+    "bs": 6,
+    "kbx": 60,
+    "kby": 0,
+    "x0": 200,
+    "x1": 950,
+    "y0": 500,
+    "y1": 1600,
+    "kd": 0,
+    "cd": 0,
+    "v": 0,
+    "rng": 0,
+    "n": 0,
+    "gap": 0
+   },
+   "hitboxes": [
+    {
+     "x0": 200,
+     "x1": 950,
+     "y0": 500,
+     "y1": 1600,
+     "frames": [
+      5,
+      6
+     ]
+    }
+   ],
+   "blockable": true,
+   "air": false,
+   "cancel_into": [
+    "L2",
+    "HEAVY",
+    "UPPER",
+    "SKILL",
+    "SUPER"
+   ],
+   "probe": {
+    "hit": {
+     "contact_f": 5,
+     "contact": "HIT",
+     "free_self": 16,
+     "free_other": 19,
+     "invul_f": [],
+     "events": [
+      "HIT@5:t4"
+     ]
+    },
+    "block": {
+     "contact_f": 5,
+     "contact": "BLOCK",
+     "free_self": 16,
+     "free_other": 11,
+     "invul_f": [],
+     "events": [
+      "BLOCK@5:t4"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 16,
+     "free_other": -1,
+     "invul_f": [],
+     "events": []
+    }
+   },
+   "frame_adv_hit": 3,
+   "frame_adv_block": -5,
+   "invul_frames": []
+  },
+  "L2": {
+   "id": 1,
+   "name": "L2",
+   "cn": "轻 2",
+   "kind": "melee",
+   "state": 3,
+   "state_name": "l2",
+   "startup": 4,
+   "active": 2,
+   "recovery": 11,
+   "total": 17,
+   "recovery_on_hit": 11,
+   "recovery_on_block": 11,
+   "active_frames": [
+    5,
+    6
+   ],
+   "recovery_frames": [
+    7,
+    17
+   ],
+   "damage": 50,
+   "chip": 7,
+   "guard_damage": 120,
+   "hitstun": 15,
+   "air_hitstun": 16,
+   "blockstun": 6,
+   "knockback": {
+    "x": 60,
+    "y": 0
+   },
+   "knockdown": false,
+   "cooldown": 0,
+   "raw": {
+    "s": 4,
+    "a": 2,
+    "r": 11,
+    "rh": 0,
+    "rb": 0,
+    "dmg": 50,
+    "gd": 120,
+    "hs": 15,
+    "ahs": 16,
+    "bs": 6,
+    "kbx": 60,
+    "kby": 0,
+    "x0": 200,
+    "x1": 1000,
+    "y0": 500,
+    "y1": 1600,
+    "kd": 0,
+    "cd": 0,
+    "v": 0,
+    "rng": 0,
+    "n": 0,
+    "gap": 0
+   },
+   "hitboxes": [
+    {
+     "x0": 200,
+     "x1": 1000,
+     "y0": 500,
+     "y1": 1600,
+     "frames": [
+      5,
+      6
+     ]
+    }
+   ],
+   "blockable": true,
+   "air": false,
+   "cancel_into": [
+    "L3",
+    "HEAVY",
+    "UPPER",
+    "SKILL",
+    "SUPER"
+   ],
+   "probe": {
+    "hit": {
+     "contact_f": 5,
+     "contact": "HIT",
+     "free_self": 17,
+     "free_other": 20,
+     "invul_f": [],
+     "events": [
+      "HIT@5:t4"
+     ]
+    },
+    "block": {
+     "contact_f": 5,
+     "contact": "BLOCK",
+     "free_self": 17,
+     "free_other": 11,
+     "invul_f": [],
+     "events": [
+      "BLOCK@5:t4"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 17,
+     "free_other": -1,
+     "invul_f": [],
+     "events": []
+    }
+   },
+   "frame_adv_hit": 3,
+   "frame_adv_block": -6,
+   "invul_frames": []
+  },
+  "L3": {
+   "id": 2,
+   "name": "L3",
+   "cn": "轻 3",
+   "kind": "melee",
+   "state": 4,
+   "state_name": "l3",
+   "startup": 6,
+   "active": 3,
+   "recovery": 14,
+   "total": 23,
+   "recovery_on_hit": 14,
+   "recovery_on_block": 14,
+   "active_frames": [
+    7,
+    9
+   ],
+   "recovery_frames": [
+    10,
+    23
+   ],
+   "damage": 80,
+   "chip": 12,
+   "guard_damage": 200,
+   "hitstun": 20,
+   "air_hitstun": 30,
+   "blockstun": 10,
+   "knockback": {
+    "x": 300,
+    "y": 300
+   },
+   "knockdown": true,
+   "cooldown": 0,
+   "raw": {
+    "s": 6,
+    "a": 3,
+    "r": 14,
+    "rh": 0,
+    "rb": 0,
+    "dmg": 80,
+    "gd": 200,
+    "hs": 20,
+    "ahs": 30,
+    "bs": 10,
+    "kbx": 300,
+    "kby": 300,
+    "x0": 200,
+    "x1": 1100,
+    "y0": 300,
+    "y1": 1600,
+    "kd": 1,
+    "cd": 0,
+    "v": 0,
+    "rng": 0,
+    "n": 0,
+    "gap": 0
+   },
+   "hitboxes": [
+    {
+     "x0": 200,
+     "x1": 1100,
+     "y0": 300,
+     "y1": 1600,
+     "frames": [
+      7,
+      9
+     ]
+    }
+   ],
+   "blockable": true,
+   "air": false,
+   "cancel_into": [
+    "SKILL",
+    "SUPER"
+   ],
+   "probe": {
+    "hit": {
+     "contact_f": 7,
+     "contact": "HIT",
+     "free_self": 23,
+     "free_other": 49,
+     "invul_f": [],
+     "events": [
+      "HIT@7:t6",
+      "DOWN@21:t20"
+     ]
+    },
+    "block": {
+     "contact_f": 7,
+     "contact": "BLOCK",
+     "free_self": 23,
+     "free_other": 17,
+     "invul_f": [],
+     "events": [
+      "BLOCK@7:t6"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 23,
+     "free_other": -1,
+     "invul_f": [],
+     "events": []
+    }
+   },
+   "frame_adv_hit": 26,
+   "frame_adv_block": -6,
+   "invul_frames": []
+  },
+  "HEAVY": {
+   "id": 3,
+   "name": "HEAVY",
+   "cn": "重攻击",
+   "kind": "melee",
+   "state": 5,
+   "state_name": "heavy",
+   "startup": 10,
+   "active": 3,
+   "recovery": 18,
+   "total": 31,
+   "recovery_on_hit": 18,
+   "recovery_on_block": 18,
+   "active_frames": [
+    11,
+    13
+   ],
+   "recovery_frames": [
+    14,
+    31
+   ],
+   "damage": 130,
+   "chip": 19,
+   "guard_damage": 350,
+   "hitstun": 22,
+   "air_hitstun": 30,
+   "blockstun": 12,
+   "knockback": {
+    "x": 350,
+    "y": 250
+   },
+   "knockdown": true,
+   "cooldown": 0,
+   "raw": {
+    "s": 10,
+    "a": 3,
+    "r": 18,
+    "rh": 0,
+    "rb": 0,
+    "dmg": 130,
+    "gd": 350,
+    "hs": 22,
+    "ahs": 30,
+    "bs": 12,
+    "kbx": 350,
+    "kby": 250,
+    "x0": 200,
+    "x1": 1300,
+    "y0": 400,
+    "y1": 1700,
+    "kd": 1,
+    "cd": 0,
+    "v": 0,
+    "rng": 0,
+    "n": 0,
+    "gap": 0
+   },
+   "hitboxes": [
+    {
+     "x0": 200,
+     "x1": 1300,
+     "y0": 400,
+     "y1": 1700,
+     "frames": [
+      11,
+      13
+     ]
+    }
+   ],
+   "blockable": true,
+   "air": false,
+   "cancel_into": [
+    "SKILL",
+    "SUPER"
+   ],
+   "probe": {
+    "hit": {
+     "contact_f": 11,
+     "contact": "HIT",
+     "free_self": 31,
+     "free_other": 51,
+     "invul_f": [],
+     "events": [
+      "HIT@11:t10",
+      "DOWN@23:t22"
+     ]
+    },
+    "block": {
+     "contact_f": 11,
+     "contact": "BLOCK",
+     "free_self": 31,
+     "free_other": 23,
+     "invul_f": [],
+     "events": [
+      "BLOCK@11:t10"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 31,
+     "free_other": -1,
+     "invul_f": [],
+     "events": []
+    }
+   },
+   "frame_adv_hit": 20,
+   "frame_adv_block": -8,
+   "invul_frames": []
+  },
+  "UPPER": {
+   "id": 4,
+   "name": "UPPER",
+   "cn": "挑飞",
+   "kind": "melee",
+   "state": 6,
+   "state_name": "upper",
+   "startup": 6,
+   "active": 4,
+   "recovery": 20,
+   "total": 30,
+   "recovery_on_hit": 20,
+   "recovery_on_block": 20,
+   "active_frames": [
+    7,
+    10
+   ],
+   "recovery_frames": [
+    11,
+    30
+   ],
+   "damage": 90,
+   "chip": 13,
+   "guard_damage": 200,
+   "hitstun": 20,
+   "air_hitstun": 40,
+   "blockstun": 14,
+   "knockback": {
+    "x": 60,
+    "y": 620
+   },
+   "knockdown": true,
+   "cooldown": 0,
+   "raw": {
+    "s": 6,
+    "a": 4,
+    "r": 20,
+    "rh": 0,
+    "rb": 0,
+    "dmg": 90,
+    "gd": 200,
+    "hs": 20,
+    "ahs": 40,
+    "bs": 14,
+    "kbx": 60,
+    "kby": 620,
+    "x0": 100,
+    "x1": 1100,
+    "y0": 600,
+    "y1": 2900,
+    "kd": 1,
+    "cd": 0,
+    "v": 0,
+    "rng": 0,
+    "n": 0,
+    "gap": 0
+   },
+   "hitboxes": [
+    {
+     "x0": 100,
+     "x1": 1100,
+     "y0": 600,
+     "y1": 2900,
+     "frames": [
+      7,
+      10
+     ]
+    }
+   ],
+   "blockable": true,
+   "air": false,
+   "cancel_into": [
+    "SKILL",
+    "SUPER",
+    "JUMP"
+   ],
+   "anti_air_frames": [
+    1,
+    10
+   ],
+   "probe": {
+    "hit": {
+     "contact_f": 7,
+     "contact": "HIT",
+     "free_self": 30,
+     "free_other": 65,
+     "invul_f": [],
+     "events": [
+      "HIT@7:t6",
+      "DOWN@-1:t36"
+     ]
+    },
+    "block": {
+     "contact_f": 7,
+     "contact": "BLOCK",
+     "free_self": 30,
+     "free_other": 21,
+     "invul_f": [],
+     "events": [
+      "BLOCK@7:t6"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 30,
+     "free_other": -1,
+     "invul_f": [],
+     "events": []
+    }
+   },
+   "frame_adv_hit": 35,
+   "frame_adv_block": -9,
+   "invul_frames": []
+  },
+  "AIRL": {
+   "id": 5,
+   "name": "AIRL",
+   "cn": "空中轻",
+   "kind": "melee",
+   "state": 7,
+   "state_name": "airl",
+   "startup": 3,
+   "active": 4,
+   "recovery": 6,
+   "total": 13,
+   "recovery_on_hit": 6,
+   "recovery_on_block": 6,
+   "active_frames": [
+    4,
+    7
+   ],
+   "recovery_frames": [
+    8,
+    13
+   ],
+   "damage": 50,
+   "chip": 7,
+   "guard_damage": 120,
+   "hitstun": 14,
+   "air_hitstun": 16,
+   "blockstun": 10,
+   "knockback": {
+    "x": 80,
+    "y": 120
+   },
+   "knockdown": false,
+   "cooldown": 0,
+   "raw": {
+    "s": 3,
+    "a": 4,
+    "r": 6,
+    "rh": 0,
+    "rb": 0,
+    "dmg": 50,
+    "gd": 120,
+    "hs": 14,
+    "ahs": 16,
+    "bs": 10,
+    "kbx": 80,
+    "kby": 120,
+    "x0": 100,
+    "x1": 900,
+    "y0": -300,
+    "y1": 1400,
+    "kd": 0,
+    "cd": 0,
+    "v": 0,
+    "rng": 0,
+    "n": 0,
+    "gap": 0
+   },
+   "hitboxes": [
+    {
+     "x0": 100,
+     "x1": 900,
+     "y0": -300,
+     "y1": 1400,
+     "frames": [
+      4,
+      7
+     ]
+    }
+   ],
+   "blockable": true,
+   "air": true,
+   "landing_recovery": 4,
+   "cancel_into": [
+    "AIRH",
+    "SLAM",
+    "SKILL",
+    "SUPER"
+   ],
+   "probe": {
+    "hit": {
+     "contact_f": 4,
+     "contact": "HIT",
+     "free_self": 13,
+     "free_other": 18,
+     "invul_f": [],
+     "events": [
+      "HIT@4:t3"
+     ]
+    },
+    "block": {
+     "contact_f": 4,
+     "contact": "BLOCK",
+     "free_self": 13,
+     "free_other": 14,
+     "invul_f": [],
+     "events": [
+      "BLOCK@4:t3"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 13,
+     "free_other": -1,
+     "invul_f": [],
+     "events": []
+    }
+   },
+   "frame_adv_hit": 5,
+   "frame_adv_block": 1,
+   "invul_frames": []
+  },
+  "AIRH": {
+   "id": 6,
+   "name": "AIRH",
+   "cn": "空中重",
+   "kind": "melee",
+   "state": 8,
+   "state_name": "airh",
+   "startup": 7,
+   "active": 3,
+   "recovery": 12,
+   "total": 22,
+   "recovery_on_hit": 12,
+   "recovery_on_block": 12,
+   "active_frames": [
+    8,
+    10
+   ],
+   "recovery_frames": [
+    11,
+    22
+   ],
+   "damage": 100,
+   "chip": 15,
+   "guard_damage": 250,
+   "hitstun": 18,
+   "air_hitstun": 24,
+   "blockstun": 14,
+   "knockback": {
+    "x": 250,
+    "y": 150
+   },
+   "knockdown": false,
+   "cooldown": 0,
+   "raw": {
+    "s": 7,
+    "a": 3,
+    "r": 12,
+    "rh": 0,
+    "rb": 0,
+    "dmg": 100,
+    "gd": 250,
+    "hs": 18,
+    "ahs": 24,
+    "bs": 14,
+    "kbx": 250,
+    "kby": 150,
+    "x0": 100,
+    "x1": 1100,
+    "y0": -300,
+    "y1": 1500,
+    "kd": 0,
+    "cd": 0,
+    "v": 0,
+    "rng": 0,
+    "n": 0,
+    "gap": 0
+   },
+   "hitboxes": [
+    {
+     "x0": 100,
+     "x1": 1100,
+     "y0": -300,
+     "y1": 1500,
+     "frames": [
+      8,
+      10
+     ]
+    }
+   ],
+   "blockable": true,
+   "air": true,
+   "landing_recovery": 4,
+   "cancel_into": [
+    "SKILL",
+    "SUPER"
+   ],
+   "probe": {
+    "hit": {
+     "contact_f": 8,
+     "contact": "HIT",
+     "free_self": 13,
+     "free_other": 26,
+     "invul_f": [],
+     "events": [
+      "HIT@8:t7"
+     ]
+    },
+    "block": {
+     "contact_f": 8,
+     "contact": "BLOCK",
+     "free_self": 13,
+     "free_other": 22,
+     "invul_f": [],
+     "events": [
+      "BLOCK@8:t7"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 13,
+     "free_other": -1,
+     "invul_f": [],
+     "events": []
+    }
+   },
+   "frame_adv_hit": 13,
+   "frame_adv_block": 9,
+   "invul_frames": []
+  },
+  "SLAM": {
+   "id": 7,
+   "name": "SLAM",
+   "cn": "下砸",
+   "kind": "melee",
+   "state": 9,
+   "state_name": "slam",
+   "startup": 5,
+   "active": 99,
+   "recovery": 12,
+   "total": null,
+   "recovery_on_hit": 12,
+   "recovery_on_block": 12,
+   "active_frames": [
+    6,
+    null
+   ],
+   "recovery_frames": [],
+   "damage": 110,
+   "chip": 16,
+   "guard_damage": 300,
+   "hitstun": 20,
+   "air_hitstun": 30,
+   "blockstun": 16,
+   "knockback": {
+    "x": 200,
+    "y": 250
+   },
+   "knockdown": true,
+   "cooldown": 0,
+   "raw": {
+    "s": 5,
+    "a": 99,
+    "r": 12,
+    "rh": 0,
+    "rb": 0,
+    "dmg": 110,
+    "gd": 300,
+    "hs": 20,
+    "ahs": 30,
+    "bs": 16,
+    "kbx": 200,
+    "kby": 250,
+    "x0": -200,
+    "x1": 800,
+    "y0": -700,
+    "y1": 800,
+    "kd": 1,
+    "cd": 0,
+    "v": 700,
+    "rng": 0,
+    "n": 0,
+    "gap": 0
+   },
+   "landing_recovery": 12,
+   "fall_speed": 700,
+   "hitboxes": [
+    {
+     "x0": -200,
+     "x1": 800,
+     "y0": -700,
+     "y1": 800,
+     "frames": [
+      6,
+      null
+     ],
+     "until": "落地"
+    }
+   ],
+   "blockable": true,
+   "air": true,
+   "cancel_into": [],
+   "probe": {
+    "hit": {
+     "contact_f": 6,
+     "contact": "HIT",
+     "free_self": 20,
+     "free_other": 46,
+     "invul_f": [],
+     "events": [
+      "HIT@6:t5",
+      "SLAMLAND@8:t7",
+      "DOWN@-1:t17"
+     ]
+    },
+    "block": {
+     "contact_f": 6,
+     "contact": "BLOCK",
+     "free_self": 20,
+     "free_other": 22,
+     "invul_f": [],
+     "events": [
+      "BLOCK@6:t5",
+      "SLAMLAND@8:t7"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 20,
+     "free_other": -1,
+     "invul_f": [],
+     "events": [
+      "SLAMLAND@8:t7"
+     ]
+    }
+   },
+   "frame_adv_hit": 26,
+   "frame_adv_block": 2,
+   "invul_frames": []
+  },
+  "THROW": {
+   "id": 8,
+   "name": "THROW",
+   "cn": "投",
+   "kind": "throw",
+   "state": 11,
+   "state_name": "throw",
+   "startup": 4,
+   "active": 1,
+   "recovery": 18,
+   "total": 23,
+   "recovery_on_hit": 18,
+   "recovery_on_block": 18,
+   "active_frames": [
+    5,
+    5
+   ],
+   "recovery_frames": [
+    6,
+    23
+   ],
+   "damage": 150,
+   "chip": 22,
+   "guard_damage": 0,
+   "hitstun": 0,
+   "air_hitstun": 0,
+   "blockstun": 0,
+   "knockback": {
+    "x": 250,
+    "y": 300
+   },
+   "knockdown": true,
+   "cooldown": 0,
+   "raw": {
+    "s": 4,
+    "a": 1,
+    "r": 18,
+    "rh": 0,
+    "rb": 0,
+    "dmg": 150,
+    "gd": 0,
+    "hs": 0,
+    "ahs": 0,
+    "bs": 0,
+    "kbx": 250,
+    "kby": 300,
+    "x0": 0,
+    "x1": 1100,
+    "y0": 0,
+    "y1": 0,
+    "kd": 1,
+    "cd": 0,
+    "v": 1500,
+    "rng": 24,
+    "n": 0,
+    "gap": 0
+   },
+   "hitboxes": [
+    {
+     "x0": -1100,
+     "x1": 1100,
+     "y0": -300,
+     "y1": 300,
+     "frames": [
+      5,
+      5
+     ],
+     "ref": "center_distance",
+     "note": "不是和身体框相交：两人脚底中点水平距离 ≤ x1 且高差 ≤ 300；身前身后都算"
+    }
+   ],
+   "blockable": false,
+   "throw_anim": 24,
+   "throw_distance": 1500,
+   "throw_states": {
+    "thrower": "throwing",
+    "victim": "thrown",
+    "len": 24,
+    "note": "被摔的人前一半帧在身前 0.5 米、离地 0.3 米；后一半沿抛物线飞到 v 处（最高 1.2 米）"
+   },
+   "probe": {
+    "hit": {
+     "contact_f": 5,
+     "contact": "THROW",
+     "free_self": 29,
+     "free_other": 57,
+     "invul_f": [],
+     "events": [
+      "THROW@5:t4",
+      "DOWN@-1:t28"
+     ]
+    },
+    "block": {
+     "contact_f": 5,
+     "contact": "THROW",
+     "free_self": 29,
+     "free_other": 57,
+     "invul_f": [],
+     "events": [
+      "THROW@5:t4",
+      "DOWN@-1:t28"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 23,
+     "free_other": -1,
+     "invul_f": [],
+     "events": [
+      "WHIFF@5:t4"
+     ]
+    }
+   },
+   "frame_adv_hit": 28,
+   "invul_frames": []
+  },
+  "BLINK": {
+   "id": 9,
+   "name": "BLINK",
+   "cn": "瞬身",
+   "kind": "skill",
+   "state": 21,
+   "state_name": "skill",
+   "startup": 5,
+   "active": 1,
+   "recovery": 6,
+   "total": 12,
+   "recovery_on_hit": 6,
+   "recovery_on_block": 6,
+   "active_frames": [
+    6,
+    6
+   ],
+   "recovery_frames": [
+    7,
+    12
+   ],
+   "damage": 0,
+   "chip": 0,
+   "guard_damage": 0,
+   "hitstun": 0,
+   "air_hitstun": 0,
+   "blockstun": 0,
+   "knockback": {
+    "x": 0,
+    "y": 0
+   },
+   "knockdown": false,
+   "cooldown": 80,
+   "raw": {
+    "s": 5,
+    "a": 1,
+    "r": 6,
+    "rh": 0,
+    "rb": 0,
+    "dmg": 0,
+    "gd": 0,
+    "hs": 0,
+    "ahs": 0,
+    "bs": 0,
+    "kbx": 0,
+    "kby": 0,
+    "x0": 0,
+    "x1": 7000,
+    "y0": 0,
+    "y1": 0,
+    "kd": 0,
+    "cd": 80,
+    "v": 0,
+    "rng": 900,
+    "n": 0,
+    "gap": 0
+   },
+   "vanish_frames": [
+    1,
+    5
+   ],
+   "appear_frame": 6,
+   "behind_distance": 900,
+   "max_range": 7000,
+   "hitboxes": [],
+   "note": "起手 s 帧消失（无敌、不碰撞），第 s+1 帧出现在目标背后 rng 处（背后是墙就在他面前）；超出 x1（水平+竖直）就原地现身",
+   "probe": {
+    "hit": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 12,
+     "free_other": -1,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "events": [
+      "BLINK@6:t5"
+     ]
+    },
+    "block": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 12,
+     "free_other": -1,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "events": [
+      "BLINK@6:t5"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 12,
+     "free_other": -1,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "events": [
+      "BLINK@6:t5"
+     ]
+    }
+   },
+   "invul_frames": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "WAVE": {
+   "id": 10,
+   "name": "WAVE",
+   "cn": "气功波",
+   "kind": "projectile",
+   "state": 21,
+   "state_name": "skill",
+   "startup": 7,
+   "active": 1,
+   "recovery": 12,
+   "total": 20,
+   "recovery_on_hit": 12,
+   "recovery_on_block": 12,
+   "active_frames": [
+    8,
+    8
+   ],
+   "recovery_frames": [
+    9,
+    20
+   ],
+   "damage": 110,
+   "chip": 16,
+   "guard_damage": 250,
+   "hitstun": 18,
+   "air_hitstun": 20,
+   "blockstun": 12,
+   "knockback": {
+    "x": 120,
+    "y": 100
+   },
+   "knockdown": false,
+   "cooldown": 40,
+   "raw": {
+    "s": 7,
+    "a": 1,
+    "r": 12,
+    "rh": 0,
+    "rb": 0,
+    "dmg": 110,
+    "gd": 250,
+    "hs": 18,
+    "ahs": 20,
+    "bs": 12,
+    "kbx": 120,
+    "kby": 100,
+    "x0": 600,
+    "x1": 0,
+    "y0": 1000,
+    "y1": 0,
+    "kd": 0,
+    "cd": 40,
+    "v": 480,
+    "rng": 300,
+    "n": 0,
+    "gap": 0
+   },
+   "spawn_frame": 8,
+   "hitboxes": [],
+   "projectile": "wave",
+   "spawn": {
+    "x": 600,
+    "y": 1000
+   },
+   "speed": 480,
+   "half": 300,
+   "blockable": true,
+   "probe": {
+    "hit": {
+     "contact_f": 11,
+     "contact": "HIT",
+     "free_self": 20,
+     "free_other": 29,
+     "invul_f": [],
+     "events": [
+      "WAVE@8:t7",
+      "HIT@11:t10"
+     ]
+    },
+    "block": {
+     "contact_f": 11,
+     "contact": "BLOCK",
+     "free_self": 20,
+     "free_other": 23,
+     "invul_f": [],
+     "events": [
+      "WAVE@8:t7",
+      "BLOCK@11:t10"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "HIT",
+     "free_self": 20,
+     "free_other": 54,
+     "invul_f": [],
+     "events": [
+      "WAVE@8:t7",
+      "HIT@-1:t35"
+     ]
+    }
+   },
+   "frame_adv_block": 3,
+   "invul_frames": []
+  },
+  "COUNTER": {
+   "id": 11,
+   "name": "COUNTER",
+   "cn": "架势反击",
+   "kind": "stance",
+   "state": 21,
+   "state_name": "skill",
+   "startup": 2,
+   "active": 30,
+   "recovery": 14,
+   "total": 46,
+   "recovery_on_hit": 16,
+   "recovery_on_block": 14,
+   "active_frames": [
+    3,
+    32
+   ],
+   "recovery_frames": [
+    33,
+    46
+   ],
+   "damage": 180,
+   "chip": 27,
+   "guard_damage": 0,
+   "hitstun": 0,
+   "air_hitstun": 0,
+   "blockstun": 0,
+   "knockback": {
+    "x": 300,
+    "y": 450
+   },
+   "knockdown": true,
+   "cooldown": 40,
+   "raw": {
+    "s": 2,
+    "a": 30,
+    "r": 14,
+    "rh": 16,
+    "rb": 0,
+    "dmg": 180,
+    "gd": 0,
+    "hs": 0,
+    "ahs": 0,
+    "bs": 0,
+    "kbx": 300,
+    "kby": 450,
+    "x0": 0,
+    "x1": 0,
+    "y0": 0,
+    "y1": 0,
+    "kd": 1,
+    "cd": 40,
+    "v": 0,
+    "rng": 0,
+    "n": 0,
+    "gap": 0
+   },
+   "stance_frames": [
+    3,
+    32
+   ],
+   "counter_anim": 16,
+   "hitboxes": [],
+   "catches": "近身攻击、大招的刀；气功波弹回",
+   "note": "架势中被近身攻击打中 → 这一下无效、对方吃 dmg 并倒地，自己进入 counter 状态 rh 帧（无敌）",
+   "probe": {
+    "hit": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 46,
+     "free_other": -1,
+     "invul_f": [],
+     "events": []
+    },
+    "block": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 46,
+     "free_other": -1,
+     "invul_f": [],
+     "events": []
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 46,
+     "free_other": -1,
+     "invul_f": [],
+     "events": []
+    }
+   },
+   "invul_frames": []
+  },
+  "RUSH": {
+   "id": 12,
+   "name": "RUSH",
+   "cn": "突进斩",
+   "kind": "melee",
+   "state": 21,
+   "state_name": "skill",
+   "startup": 8,
+   "active": 10,
+   "recovery": 14,
+   "total": 32,
+   "recovery_on_hit": 10,
+   "recovery_on_block": 18,
+   "active_frames": [
+    9,
+    18
+   ],
+   "recovery_frames": [
+    19,
+    32
+   ],
+   "damage": 140,
+   "chip": 21,
+   "guard_damage": 300,
+   "hitstun": 22,
+   "air_hitstun": 30,
+   "blockstun": 16,
+   "knockback": {
+    "x": 350,
+    "y": 350
+   },
+   "knockdown": true,
+   "cooldown": 45,
+   "raw": {
+    "s": 8,
+    "a": 10,
+    "r": 14,
+    "rh": 10,
+    "rb": 18,
+    "dmg": 140,
+    "gd": 300,
+    "hs": 22,
+    "ahs": 30,
+    "bs": 16,
+    "kbx": 350,
+    "kby": 350,
+    "x0": 0,
+    "x1": 900,
+    "y0": 300,
+    "y1": 1700,
+    "kd": 1,
+    "cd": 45,
+    "v": 650,
+    "rng": 0,
+    "n": 0,
+    "gap": 0
+   },
+   "dash_frames": [
+    9,
+    18
+   ],
+   "dash_speed": 650,
+   "blockable": true,
+   "hitboxes": [
+    {
+     "x0": 0,
+     "x1": 900,
+     "y0": 300,
+     "y1": 1700,
+     "frames": [
+      9,
+      18
+     ],
+     "until": "碰到人（hit≠0）为止"
+    }
+   ],
+   "probe": {
+    "hit": {
+     "contact_f": 11,
+     "contact": "HIT",
+     "free_self": 21,
+     "free_other": 56,
+     "invul_f": [],
+     "events": [
+      "HIT@11:t10",
+      "DOWN@-1:t27"
+     ]
+    },
+    "block": {
+     "contact_f": 11,
+     "contact": "BLOCK",
+     "free_self": 29,
+     "free_other": 27,
+     "invul_f": [],
+     "events": [
+      "BLOCK@11:t10"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 32,
+     "free_other": -1,
+     "invul_f": [],
+     "events": []
+    }
+   },
+   "frame_adv_hit": 35,
+   "frame_adv_block": -2,
+   "invul_frames": []
+  },
+  "CHAIN": {
+   "id": 13,
+   "name": "CHAIN",
+   "cn": "锁链",
+   "kind": "projectile",
+   "state": 21,
+   "state_name": "skill",
+   "startup": 6,
+   "active": 12,
+   "recovery": 14,
+   "total": 32,
+   "recovery_on_hit": 2,
+   "recovery_on_block": 14,
+   "active_frames": [
+    7,
+    18
+   ],
+   "recovery_frames": [
+    19,
+    32
+   ],
+   "damage": 60,
+   "chip": 9,
+   "guard_damage": 0,
+   "hitstun": 18,
+   "air_hitstun": 12,
+   "blockstun": 0,
+   "knockback": {
+    "x": 0,
+    "y": 0
+   },
+   "knockdown": false,
+   "cooldown": 45,
+   "raw": {
+    "s": 6,
+    "a": 12,
+    "r": 14,
+    "rh": 2,
+    "rb": 0,
+    "dmg": 60,
+    "gd": 0,
+    "hs": 18,
+    "ahs": 12,
+    "bs": 0,
+    "kbx": 0,
+    "kby": 0,
+    "x0": 600,
+    "x1": 0,
+    "y0": 1100,
+    "y1": 0,
+    "kd": 0,
+    "cd": 45,
+    "v": 900,
+    "rng": 9000,
+    "n": 0,
+    "gap": 0
+   },
+   "spawn_frame": 7,
+   "projectile": "chain",
+   "spawn": {
+    "x": 600,
+    "y": 1100
+   },
+   "speed": 900,
+   "max_range": 9000,
+   "hitboxes": [],
+   "pull_recovery": 2,
+   "victim_hitstun_after_pull": 18,
+   "blockable": false,
+   "probe": {
+    "hit": {
+     "contact_f": 8,
+     "contact": "HIT",
+     "free_self": 12,
+     "free_other": 28,
+     "invul_f": [],
+     "events": [
+      "CHAIN@7:t6",
+      "CATCH@8:t7",
+      "HIT@8:t7"
+     ]
+    },
+    "block": {
+     "contact_f": 8,
+     "contact": "HIT",
+     "free_self": 12,
+     "free_other": 28,
+     "invul_f": [],
+     "events": [
+      "CHAIN@7:t6",
+      "CATCH@8:t7",
+      "HIT@8:t7"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 32,
+     "free_other": -1,
+     "invul_f": [],
+     "events": [
+      "CHAIN@7:t6",
+      "CHAINEND@16:t15"
+     ]
+    }
+   },
+   "invul_frames": []
+  },
+  "MINE": {
+   "id": 14,
+   "name": "MINE",
+   "cn": "地雷",
+   "kind": "projectile",
+   "state": 21,
+   "state_name": "skill",
+   "startup": 6,
+   "active": 1,
+   "recovery": 8,
+   "total": 15,
+   "recovery_on_hit": 8,
+   "recovery_on_block": 8,
+   "active_frames": [
+    7,
+    7
+   ],
+   "recovery_frames": [
+    8,
+    15
+   ],
+   "damage": 140,
+   "chip": 21,
+   "guard_damage": 0,
+   "hitstun": 20,
+   "air_hitstun": 40,
+   "blockstun": 0,
+   "knockback": {
+    "x": 100,
+    "y": 550
+   },
+   "knockdown": true,
+   "cooldown": 40,
+   "raw": {
+    "s": 6,
+    "a": 1,
+    "r": 8,
+    "rh": 0,
+    "rb": 0,
+    "dmg": 140,
+    "gd": 0,
+    "hs": 20,
+    "ahs": 40,
+    "bs": 0,
+    "kbx": 100,
+    "kby": 550,
+    "x0": 0,
+    "x1": 0,
+    "y0": 0,
+    "y1": 0,
+    "kd": 1,
+    "cd": 40,
+    "v": 30,
+    "rng": 500,
+    "n": 2,
+    "gap": 0
+   },
+   "spawn_frame": 7,
+   "projectile": "mine",
+   "spawn": {
+    "x": 400,
+    "y": 0
+   },
+   "arm_steps": 30,
+   "max_mines": 2,
+   "hitboxes": [],
+   "blockable": false,
+   "probe": {
+    "hit": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 15,
+     "free_other": -1,
+     "invul_f": [],
+     "events": [
+      "MINE@7:t6"
+     ]
+    },
+    "block": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 15,
+     "free_other": -1,
+     "invul_f": [],
+     "events": [
+      "MINE@7:t6"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 15,
+     "free_other": -1,
+     "invul_f": [],
+     "events": [
+      "MINE@7:t6"
+     ]
+    }
+   },
+   "invul_frames": []
+  },
+  "XBLINK": {
+   "id": 15,
+   "name": "XBLINK",
+   "cn": "瞬身·大招",
+   "kind": "super",
+   "state": 22,
+   "state_name": "super",
+   "startup": 10,
+   "active": 24,
+   "recovery": 12,
+   "total": 46,
+   "recovery_on_hit": 12,
+   "recovery_on_block": 12,
+   "active_frames": [
+    11,
+    34
+   ],
+   "recovery_frames": [
+    35,
+    46
+   ],
+   "damage": 55,
+   "chip": 8,
+   "guard_damage": 0,
+   "hitstun": 0,
+   "air_hitstun": 0,
+   "blockstun": 0,
+   "knockback": {
+    "x": 200,
+    "y": 450
+   },
+   "knockdown": true,
+   "cooldown": 0,
+   "raw": {
+    "s": 10,
+    "a": 24,
+    "r": 12,
+    "rh": 0,
+    "rb": 0,
+    "dmg": 55,
+    "gd": 0,
+    "hs": 0,
+    "ahs": 0,
+    "bs": 0,
+    "kbx": 200,
+    "kby": 450,
+    "x0": 0,
+    "x1": 0,
+    "y0": 0,
+    "y1": 0,
+    "kd": 1,
+    "cd": 0,
+    "v": 0,
+    "rng": 7000,
+    "n": 5,
+    "gap": 4
+   },
+   "lock_frame": 11,
+   "lock_range_x": 7000,
+   "strikes": 5,
+   "strike_gap": 4,
+   "strike_side_distance": 900,
+   "hitboxes": [
+    {
+     "x0": -7000,
+     "x1": 7000,
+     "y0": -100000,
+     "y1": 100000,
+     "frames": [
+      11,
+      11
+     ],
+     "ref": "center_distance",
+     "note": "第 s+1 帧目标水平距离 ≤ rng、不无敌就锁住（不看高度）；之后每 gap 帧闪到他一侧砍一刀，共 n 刀"
+    }
+   ],
+   "probe": {
+    "hit": {
+     "contact_f": 11,
+     "contact": "HIT",
+     "free_self": 39,
+     "free_other": 77,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+     ],
+     "events": [
+      "STRIKE@11:t10",
+      "HIT@11:t10",
+      "STRIKE@15:t14",
+      "HIT@15:t14",
+      "STRIKE@19:t18",
+      "HIT@19:t18",
+      "STRIKE@23:t22",
+      "HIT@23:t22",
+      "STRIKE@27:t26",
+      "HIT@27:t26",
+      "DOWN@-1:t48"
+     ]
+    },
+    "block": {
+     "contact_f": 11,
+     "contact": "HIT",
+     "free_self": 39,
+     "free_other": 77,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+     ],
+     "events": [
+      "STRIKE@11:t10",
+      "HIT@11:t10",
+      "STRIKE@15:t14",
+      "HIT@15:t14",
+      "STRIKE@19:t18",
+      "HIT@19:t18",
+      "STRIKE@23:t22",
+      "HIT@23:t22",
+      "STRIKE@27:t26",
+      "HIT@27:t26",
+      "DOWN@-1:t48"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 46,
+     "free_other": -1,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "events": []
+    }
+   },
+   "invul_frames": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "XWAVE": {
+   "id": 16,
+   "name": "XWAVE",
+   "cn": "气功波·大招",
+   "kind": "super",
+   "state": 22,
+   "state_name": "super",
+   "startup": 10,
+   "active": 18,
+   "recovery": 16,
+   "total": 44,
+   "recovery_on_hit": 16,
+   "recovery_on_block": 16,
+   "active_frames": [
+    11,
+    28
+   ],
+   "recovery_frames": [
+    29,
+    44
+   ],
+   "damage": 60,
+   "chip": 9,
+   "guard_damage": 0,
+   "hitstun": 6,
+   "air_hitstun": 10,
+   "blockstun": 0,
+   "knockback": {
+    "x": 40,
+    "y": 100
+   },
+   "knockdown": true,
+   "cooldown": 0,
+   "raw": {
+    "s": 10,
+    "a": 18,
+    "r": 16,
+    "rh": 0,
+    "rb": 0,
+    "dmg": 60,
+    "gd": 0,
+    "hs": 6,
+    "ahs": 10,
+    "bs": 0,
+    "kbx": 40,
+    "kby": 100,
+    "x0": 500,
+    "x1": 0,
+    "y0": 200,
+    "y1": 1700,
+    "kd": 1,
+    "cd": 0,
+    "v": 0,
+    "rng": 0,
+    "n": 6,
+    "gap": 3
+   },
+   "beam_frames": [
+    11,
+    28
+   ],
+   "tick_gap": 3,
+   "ticks": 6,
+   "projectile": "beam",
+   "hitboxes": [
+    {
+     "x0": 500,
+     "x1": null,
+     "y0": 200,
+     "y1": 1700,
+     "frames": [
+      11,
+      28
+     ],
+     "x1_to": "wall",
+     "ticks": "第 s+1 帧起每 gap 帧判定一次，共 n 次"
+    }
+   ],
+   "probe": {
+    "hit": {
+     "contact_f": 11,
+     "contact": "HIT",
+     "free_self": 44,
+     "free_other": 68,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "events": [
+      "BEAM@11:t10",
+      "HIT@11:t10",
+      "HIT@14:t13",
+      "HIT@17:t16",
+      "HIT@20:t19",
+      "HIT@23:t22",
+      "HIT@26:t25",
+      "FORCEDOWN@26:t25",
+      "BEAMEND@29:t28",
+      "DOWN@40:t39"
+     ]
+    },
+    "block": {
+     "contact_f": 11,
+     "contact": "HIT",
+     "free_self": 44,
+     "free_other": 68,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "events": [
+      "BEAM@11:t10",
+      "HIT@11:t10",
+      "HIT@14:t13",
+      "HIT@17:t16",
+      "HIT@20:t19",
+      "HIT@23:t22",
+      "HIT@26:t25",
+      "FORCEDOWN@26:t25",
+      "BEAMEND@29:t28",
+      "DOWN@40:t39"
+     ]
+    },
+    "whiff": {
+     "contact_f": 11,
+     "contact": "HIT",
+     "free_self": 44,
+     "free_other": 68,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "events": [
+      "BEAM@11:t10",
+      "HIT@11:t10",
+      "HIT@14:t13",
+      "HIT@17:t16",
+      "HIT@20:t19",
+      "HIT@23:t22",
+      "HIT@26:t25",
+      "FORCEDOWN@26:t25",
+      "BEAMEND@29:t28",
+      "DOWN@40:t39"
+     ]
+    }
+   },
+   "invul_frames": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  "XCOUNTER": {
+   "id": 17,
+   "name": "XCOUNTER",
+   "cn": "架势反击·大招",
+   "kind": "stance",
+   "state": 22,
+   "state_name": "super",
+   "startup": 2,
+   "active": 40,
+   "recovery": 16,
+   "total": 58,
+   "recovery_on_hit": 20,
+   "recovery_on_block": 16,
+   "active_frames": [
+    3,
+    42
+   ],
+   "recovery_frames": [
+    43,
+    58
+   ],
+   "damage": 380,
+   "chip": 57,
+   "guard_damage": 0,
+   "hitstun": 0,
+   "air_hitstun": 0,
+   "blockstun": 0,
+   "knockback": {
+    "x": 300,
+    "y": 500
+   },
+   "knockdown": true,
+   "cooldown": 0,
+   "raw": {
+    "s": 2,
+    "a": 40,
+    "r": 16,
+    "rh": 20,
+    "rb": 0,
+    "dmg": 380,
+    "gd": 0,
+    "hs": 0,
+    "ahs": 0,
+    "bs": 0,
+    "kbx": 300,
+    "kby": 500,
+    "x0": 0,
+    "x1": 0,
+    "y0": 0,
+    "y1": 0,
+    "kd": 1,
+    "cd": 0,
+    "v": 0,
+    "rng": 0,
+    "n": 0,
+    "gap": 0
+   },
+   "stance_frames": [
+    3,
+    42
+   ],
+   "counter_anim": 20,
+   "hitboxes": [],
+   "catches": "近身攻击、大招的刀、投技、锁链；气功波弹回",
+   "probe": {
+    "hit": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 58,
+     "free_other": -1,
+     "invul_f": [
+      1,
+      2
+     ],
+     "events": []
+    },
+    "block": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 58,
+     "free_other": -1,
+     "invul_f": [
+      1,
+      2
+     ],
+     "events": []
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 58,
+     "free_other": -1,
+     "invul_f": [
+      1,
+      2
+     ],
+     "events": []
+    }
+   },
+   "invul_frames": [
+    1,
+    2
+   ]
+  },
+  "XRUSH": {
+   "id": 18,
+   "name": "XRUSH",
+   "cn": "突进斩·大招",
+   "kind": "super",
+   "state": 22,
+   "state_name": "super",
+   "startup": 8,
+   "active": 12,
+   "recovery": 14,
+   "total": 34,
+   "recovery_on_hit": 14,
+   "recovery_on_block": 14,
+   "active_frames": [
+    9,
+    20
+   ],
+   "recovery_frames": [
+    21,
+    34
+   ],
+   "damage": 75,
+   "chip": 11,
+   "guard_damage": 0,
+   "hitstun": 0,
+   "air_hitstun": 0,
+   "blockstun": 0,
+   "knockback": {
+    "x": 250,
+    "y": 450
+   },
+   "knockdown": true,
+   "cooldown": 0,
+   "raw": {
+    "s": 8,
+    "a": 12,
+    "r": 14,
+    "rh": 0,
+    "rb": 0,
+    "dmg": 75,
+    "gd": 0,
+    "hs": 0,
+    "ahs": 0,
+    "bs": 0,
+    "kbx": 250,
+    "kby": 450,
+    "x0": 0,
+    "x1": 900,
+    "y0": 0,
+    "y1": 1800,
+    "kd": 1,
+    "cd": 0,
+    "v": 900,
+    "rng": 1200,
+    "n": 5,
+    "gap": 5
+   },
+   "dash_frames": [
+    9,
+    20
+   ],
+   "dash_speed": 900,
+   "strikes": 5,
+   "strike_gap": 5,
+   "pass_distance": 1200,
+   "hitboxes": [
+    {
+     "x0": 0,
+     "x1": 900,
+     "y0": 0,
+     "y1": 1800,
+     "frames": [
+      9,
+      20
+     ],
+     "until": "撞到目标就锁住"
+    }
+   ],
+   "probe": {
+    "hit": {
+     "contact_f": 11,
+     "contact": "HIT",
+     "free_self": 45,
+     "free_other": 81,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ],
+     "events": [
+      "STRIKE@11:t10",
+      "HIT@11:t10",
+      "STRIKE@16:t15",
+      "HIT@16:t15",
+      "STRIKE@21:t20",
+      "HIT@21:t20",
+      "STRIKE@26:t25",
+      "HIT@26:t25",
+      "STRIKE@31:t30",
+      "HIT@31:t30",
+      "DOWN@-1:t52"
+     ]
+    },
+    "block": {
+     "contact_f": 11,
+     "contact": "HIT",
+     "free_self": 45,
+     "free_other": 81,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ],
+     "events": [
+      "STRIKE@11:t10",
+      "HIT@11:t10",
+      "STRIKE@16:t15",
+      "HIT@16:t15",
+      "STRIKE@21:t20",
+      "HIT@21:t20",
+      "STRIKE@26:t25",
+      "HIT@26:t25",
+      "STRIKE@31:t30",
+      "HIT@31:t30",
+      "DOWN@-1:t52"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 34,
+     "free_other": -1,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "events": []
+    }
+   },
+   "invul_frames": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "XCHAIN": {
+   "id": 19,
+   "name": "XCHAIN",
+   "cn": "锁链·大招",
+   "kind": "super",
+   "state": 22,
+   "state_name": "super",
+   "startup": 8,
+   "active": 14,
+   "recovery": 16,
+   "total": 38,
+   "recovery_on_hit": 16,
+   "recovery_on_block": 16,
+   "active_frames": [
+    9,
+    22
+   ],
+   "recovery_frames": [
+    23,
+    38
+   ],
+   "damage": 75,
+   "chip": 11,
+   "guard_damage": 0,
+   "hitstun": 0,
+   "air_hitstun": 0,
+   "blockstun": 0,
+   "knockback": {
+    "x": 250,
+    "y": 450
+   },
+   "knockdown": true,
+   "cooldown": 0,
+   "raw": {
+    "s": 8,
+    "a": 14,
+    "r": 16,
+    "rh": 0,
+    "rb": 0,
+    "dmg": 75,
+    "gd": 0,
+    "hs": 0,
+    "ahs": 0,
+    "bs": 0,
+    "kbx": 250,
+    "kby": 450,
+    "x0": 600,
+    "x1": 0,
+    "y0": 1100,
+    "y1": 0,
+    "kd": 1,
+    "cd": 0,
+    "v": 1000,
+    "rng": 12000,
+    "n": 5,
+    "gap": 5
+   },
+   "spawn_frame": 9,
+   "projectile": "chain",
+   "spawn": {
+    "x": 600,
+    "y": 1100
+   },
+   "speed": 1000,
+   "max_range": 12000,
+   "strikes": 5,
+   "strike_gap": 5,
+   "hitboxes": [],
+   "probe": {
+    "hit": {
+     "contact_f": 10,
+     "contact": "HIT",
+     "free_self": 53,
+     "free_other": 87,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+     ],
+     "events": [
+      "CHAIN@9:t8",
+      "CATCH@10:t9",
+      "STRIKE@17:t16",
+      "HIT@17:t16",
+      "STRIKE@22:t21",
+      "HIT@22:t21",
+      "STRIKE@27:t26",
+      "HIT@27:t26",
+      "STRIKE@32:t31",
+      "HIT@32:t31",
+      "STRIKE@37:t36",
+      "HIT@37:t36",
+      "DOWN@-1:t58"
+     ]
+    },
+    "block": {
+     "contact_f": 10,
+     "contact": "HIT",
+     "free_self": 53,
+     "free_other": 87,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37
+     ],
+     "events": [
+      "CHAIN@9:t8",
+      "CATCH@10:t9",
+      "STRIKE@17:t16",
+      "HIT@17:t16",
+      "STRIKE@22:t21",
+      "HIT@22:t21",
+      "STRIKE@27:t26",
+      "HIT@27:t26",
+      "STRIKE@32:t31",
+      "HIT@32:t31",
+      "STRIKE@37:t36",
+      "HIT@37:t36",
+      "DOWN@-1:t58"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 38,
+     "free_other": -1,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "events": [
+      "CHAIN@9:t8",
+      "CHAINEND@20:t19"
+     ]
+    }
+   },
+   "invul_frames": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "XMINE": {
+   "id": 20,
+   "name": "XMINE",
+   "cn": "地雷·大招",
+   "kind": "super",
+   "state": 22,
+   "state_name": "super",
+   "startup": 10,
+   "active": 18,
+   "recovery": 16,
+   "total": 44,
+   "recovery_on_hit": 16,
+   "recovery_on_block": 16,
+   "active_frames": [
+    11,
+    28
+   ],
+   "recovery_frames": [
+    29,
+    44
+   ],
+   "damage": 80,
+   "chip": 12,
+   "guard_damage": 0,
+   "hitstun": 0,
+   "air_hitstun": 30,
+   "blockstun": 0,
+   "knockback": {
+    "x": 100,
+    "y": 600
+   },
+   "knockdown": true,
+   "cooldown": 0,
+   "raw": {
+    "s": 10,
+    "a": 18,
+    "r": 16,
+    "rh": 0,
+    "rb": 0,
+    "dmg": 80,
+    "gd": 0,
+    "hs": 0,
+    "ahs": 30,
+    "bs": 0,
+    "kbx": 100,
+    "kby": 600,
+    "x0": 1500,
+    "x1": 700,
+    "y0": 0,
+    "y1": 2200,
+    "kd": 1,
+    "cd": 0,
+    "v": 0,
+    "rng": 1500,
+    "n": 6,
+    "gap": 3
+   },
+   "erupt_first_frame": 11,
+   "erupt_count": 6,
+   "erupt_gap": 3,
+   "erupt_step": 1500,
+   "erupt_x0": 1500,
+   "projectile": "erupt",
+   "hitboxes": [],
+   "note": "第 s+1 帧引爆自己所有地雷（boom 物件），然后每 gap 帧往前一段地裂",
+   "probe": {
+    "hit": {
+     "contact_f": 14,
+     "contact": "HIT",
+     "free_self": 44,
+     "free_other": 71,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "events": [
+      "ERUPT@11:t10",
+      "ERUPT@14:t13",
+      "HIT@14:t13",
+      "ERUPT@17:t16",
+      "ERUPT@20:t19",
+      "ERUPT@23:t22",
+      "ERUPT@26:t25",
+      "DOWN@43:t42"
+     ]
+    },
+    "block": {
+     "contact_f": 14,
+     "contact": "HIT",
+     "free_self": 44,
+     "free_other": 71,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "events": [
+      "ERUPT@11:t10",
+      "ERUPT@14:t13",
+      "HIT@14:t13",
+      "ERUPT@17:t16",
+      "ERUPT@20:t19",
+      "ERUPT@23:t22",
+      "ERUPT@26:t25",
+      "DOWN@43:t42"
+     ]
+    },
+    "whiff": {
+     "contact_f": -1,
+     "contact": "NONE",
+     "free_self": 44,
+     "free_other": -1,
+     "invul_f": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "events": [
+      "ERUPT@11:t10",
+      "ERUPT@14:t13",
+      "ERUPT@17:t16",
+      "ERUPT@20:t19",
+      "ERUPT@23:t22",
+      "ERUPT@26:t25"
+     ]
+    }
+   },
+   "invul_frames": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ },
+ "states": {
+  "idle": {
+   "st": 0,
+   "note": "自由：地上站 / 走（aux = 左右输入），空中跳 / 落"
+  },
+  "guard": {
+   "st": 1,
+   "note": "按住防御；只挡正面"
+  },
+  "jumpsq": {
+   "st": 28,
+   "len": 3,
+   "note": "起跳下蹲，第 len 帧最后离地"
+  },
+  "land": {
+   "st": 10,
+   "len_jump": 3,
+   "len_air_attack": 4,
+   "len_slam": 12
+  },
+  "dash": {
+   "st": 14,
+   "len": 8,
+   "invul_frames": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "speed": 420,
+   "cooldown": 36,
+   "note": "前 DASH_INV 帧无敌且不和人碰撞"
+  },
+  "hit": {
+   "st": 15,
+   "len": "招式的 hs（被打的那招）",
+   "note": "地面受击硬直；轻招 14～15，重招 20～22"
+  },
+  "airhit": {
+   "st": 16,
+   "len": "招式的 ahs；kd=1 时落地前一直浮空",
+   "gravity": 40
+  },
+  "down": {
+   "st": 17,
+   "len": 20,
+   "invul": "全程"
+  },
+  "getup": {
+   "st": 18,
+   "len": 8,
+   "invul": "全程",
+   "throw_protect_after": 10
+  },
+  "gstun": {
+   "st": 19,
+   "len": "招式的 bs",
+   "note": "防住后的硬直（仍算在防）"
+  },
+  "break": {
+   "st": 20,
+   "len": 50,
+   "note": "破防：能被投、被打"
+  },
+  "throwing": {
+   "st": 12,
+   "len": 24,
+   "invul": "全程"
+  },
+  "thrown": {
+   "st": 13,
+   "len": 24,
+   "invul": "全程",
+   "then": "down"
+  },
+  "counter": {
+   "st": 25,
+   "len": "COUNTER.rh / XCOUNTER.rh（反弹气功波时是 rh/2）",
+   "invul": "全程"
+  },
+  "burst": {
+   "st": 26,
+   "len": 6,
+   "invul_steps": 14,
+   "distance": 2500
+  },
+  "locked": {
+   "st": 23,
+   "invul": "全程（锁住期间只吃锁他的人的大招）"
+  },
+  "pulled": {
+   "st": 24,
+   "note": "被锁链拉：sub 0 拉的途中、1 已拉到再硬直 CHAIN.hs"
+  },
+  "ko": {
+   "st": 27
+  }
+ },
+ "objects": {
+  "wave": {
+   "kind": 1,
+   "box": "中心 ± WAVE.rng 的方块",
+   "half": 300,
+   "speed": 480,
+   "spawn": "施放者身前 WAVE.x0、脚底以上 WAVE.y0",
+   "ref": "Game::objects O_WAVE"
+  },
+  "beam": {
+   "kind": 2,
+   "box": "x 从光束起点（施放者身前 XWAVE.x0）到墙；y = 施放者脚底 + XWAVE.y0 .. + XWAVE.y1",
+   "y0": 200,
+   "y1": 1700,
+   "ref": "Game::objects O_BEAM"
+  },
+  "mine": {
+   "kind": 3,
+   "trigger": {
+    "half_x": 500,
+    "y0": -100,
+    "y1": 500,
+    "ref_point": "被炸者脚底"
+   },
+   "arm_steps": 30,
+   "life_steps": 600,
+   "note": "生效后（arg=1）有对手脚底进入 |dx| ≤ half_x、y ∈ 地雷高度 + [y0, y1] 就爆炸，炸到范围内所有对手",
+   "ref": "Game::objects O_MINE"
+  },
+  "boom": {
+   "kind": 6,
+   "big_boom": {
+    "half_x": 1200,
+    "y0": -300,
+    "y1": 1500,
+    "ref_point": "被炸者脚底",
+    "frame": "age == 1"
+   },
+   "note": "普通引爆的判定在 mine 那一步；大招引爆（arg=1）在 age == 1 判定",
+   "ref": "Game::objects O_BOOM"
+  },
+  "chain": {
+   "kind": 4,
+   "head_box": {
+    "half_x": 300,
+    "y0": -600,
+    "y1": 600,
+    "ref": "链头中心"
+   },
+   "speed": 900,
+   "max_range": 9000,
+   "super_speed": 1000,
+   "super_range": 12000,
+   "note": "链头和身体框相交；抓碰到的人里离施放者最近的",
+   "ref": "Game::objects O_CHAIN"
+  },
+  "erupt": {
+   "kind": 5,
+   "box": {
+    "half_x": 700,
+    "y0": -200,
+    "y1": 2200,
+    "ref_point": "被炸者脚底"
+   },
+   "frame": "age == 1",
+   "ref": "Game::objects O_ERUPT"
+  }
+ },
+ "cancel_rule": "一招打中或被挡（hit ≠ 0）且 f > s 以后可以取消（Game::can_cancel）",
+ "errors": []
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+public/gen/
+scripts/data/ep15_src/
+__pycache__/
+*.wasm
+*.bin.br

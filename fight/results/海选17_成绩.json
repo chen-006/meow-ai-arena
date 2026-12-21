@@ -1,0 +1,1158 @@
+{
+ "players": {
+  "gptfull": {
+   "rating": 683.014805734372,
+   "rating_ci95": [
+    640.6107185959027,
+    730.9292265780222
+   ],
+   "duel_rating": 975.9624208529772,
+   "duel_rating_ci95": [
+    931.0294505608852,
+    1043.9921553255997
+   ],
+   "ffa_rating": 390.0671906157669,
+   "ffa_rating_ci95": [
+    316.7383978392697,
+    441.5336778296255
+   ],
+   "rank": 1,
+   "rank_ci95": [
+    1,
+    1
+   ]
+  },
+  "gptnormal": {
+   "rating": 641.5254792093442,
+   "rating_ci95": [
+    595.3992030408695,
+    693.735567206941
+   ],
+   "duel_rating": 833.6347056040473,
+   "duel_rating_ci95": [
+    782.1554123425831,
+    901.9066176984147
+   ],
+   "ffa_rating": 449.41625281464115,
+   "ffa_rating_ci95": [
+    369.23853284732854,
+    534.9948197667877
+   ],
+   "rank": 2,
+   "rank_ci95": [
+    2,
+    2
+   ]
+  },
+  "gptfish": {
+   "rating": 355.4137750638268,
+   "rating_ci95": [
+    335.8198371073353,
+    380.6622402198691
+   ],
+   "duel_rating": 373.98112642630304,
+   "duel_rating_ci95": [
+    332.8244108494858,
+    425.60588955480716
+   ],
+   "ffa_rating": 336.84642370135055,
+   "ffa_rating_ci95": [
+    331.6426577973922,
+    343.4856134600709
+   ],
+   "rank": 3,
+   "rank_ci95": [
+    3,
+    3
+   ]
+  },
+  "deepseek": {
+   "rating": 249.81911024164205,
+   "rating_ci95": [
+    229.68866675041045,
+    275.03169142323407
+   ],
+   "duel_rating": 348.8599731733551,
+   "duel_rating_ci95": [
+    315.87756268281913,
+    395.33522256838216
+   ],
+   "ffa_rating": 150.778247309929,
+   "ffa_rating_ci95": [
+    127.9484076840386,
+    178.3683498010858
+   ],
+   "rank": 4,
+   "rank_ci95": [
+    4,
+    4
+   ]
+  },
+  "neon": {
+   "rating": 176.66610323607438,
+   "rating_ci95": [
+    156.04852650425786,
+    194.79046859417906
+   ],
+   "duel_rating": 272.31303149568,
+   "duel_rating_ci95": [
+    237.89710821767824,
+    304.5493077648843
+   ],
+   "ffa_rating": 81.01917497646875,
+   "ffa_rating_ci95": [
+    61.8754033976348,
+    93.42608990544346
+   ],
+   "rank": 5,
+   "rank_ci95": [
+    5,
+    7
+   ]
+  },
+  "opus": {
+   "rating": 173.70490385527881,
+   "rating_ci95": [
+    154.66916601240982,
+    200.61325769369603
+   ],
+   "duel_rating": 276.2965035504286,
+   "duel_rating_ci95": [
+    238.8230758307723,
+    326.68438862491655
+   ],
+   "ffa_rating": 71.11330416012902,
+   "ffa_rating_ci95": [
+    62.88461597038868,
+    84.76503459984708
+   ],
+   "rank": 6,
+   "rank_ci95": [
+    5,
+    7
+   ]
+  },
+  "doubao": {
+   "rating": 170.45162089408612,
+   "rating_ci95": [
+    162.5706541992148,
+    181.44967271064627
+   ],
+   "duel_rating": 210.0494905128192,
+   "duel_rating_ci95": [
+    200.86466298227862,
+    223.45486331216262
+   ],
+   "ffa_rating": 130.85375127535303,
+   "ffa_rating_ci95": [
+    118.1415633315365,
+    149.4896543116012
+   ],
+   "rank": 7,
+   "rank_ci95": [
+    5,
+    7
+   ]
+  },
+  "glm": {
+   "rating": 99.4968992864612,
+   "rating_ci95": [
+    83.65294476089583,
+    119.81367287147593
+   ],
+   "duel_rating": 214.3353290610838,
+   "duel_rating_ci95": [
+    184.43974243791345,
+    254.0383582959273
+   ],
+   "ffa_rating": -15.341530488161407,
+   "ffa_rating_ci95": [
+    -23.718811293084087,
+    -8.577812611850444
+   ],
+   "rank": 8,
+   "rank_ci95": [
+    8,
+    8
+   ]
+  },
+  "kimi": {
+   "rating": 49.82000594930047,
+   "rating_ci95": [
+    38.690315470559995,
+    63.617706563176554
+   ],
+   "duel_rating": 95.06313958591656,
+   "duel_rating_ci95": [
+    77.89630714191387,
+    121.85730813570247
+   ],
+   "ffa_rating": 4.576872312684388,
+   "ffa_rating_ci95": [
+    -4.723582988548415,
+    19.577513039396326
+   ],
+   "rank": 9,
+   "rank_ci95": [
+    9,
+    9
+   ]
+  },
+  "qwen": {
+   "rating": 30.15641978788133,
+   "rating_ci95": [
+    7.846110647157239,
+    54.35284694430217
+   ],
+   "duel_rating": 71.34346900768897,
+   "duel_rating_ci95": [
+    30.14574537773276,
+    117.32973466023486
+   ],
+   "ffa_rating": -11.03062943192631,
+   "ffa_rating_ci95": [
+    -21.599822065325817,
+    3.516443786142302
+   ],
+   "rank": 10,
+   "rank_ci95": [
+    10,
+    11
+   ]
+  },
+  "minimax": {
+   "rating": 22.564331264506013,
+   "rating_ci95": [
+    6.4705818708813885,
+    41.07859962738259
+   ],
+   "duel_rating": 10.87116340428169,
+   "duel_rating_ci95": [
+    -19.358569607444828,
+    45.009985213828436
+   ],
+   "ffa_rating": 34.25749912473034,
+   "ffa_rating_ci95": [
+    22.267317615254388,
+    44.90355928665355
+   ],
+   "rank": 11,
+   "rank_ci95": [
+    10,
+    11
+   ]
+  },
+  "mistral": {
+   "rating": -6.915753569794219,
+   "rating_ci95": [
+    -23.35635687586248,
+    15.12090216860721
+   ],
+   "duel_rating": 97.4692665177464,
+   "duel_rating_ci95": [
+    70.6813581026507,
+    138.90770840950066
+   ],
+   "ffa_rating": -111.30077365733484,
+   "ffa_rating_ci95": [
+    -132.76894677215932,
+    -96.48650557359335
+   ],
+   "rank": 12,
+   "rank_ci95": [
+    12,
+    12
+   ]
+  },
+  "mimo": {
+   "rating": -320.7180782357847,
+   "rating_ci95": [
+    -330.8722385918734,
+    -309.83356049316393
+   ],
+   "duel_rating": -354.9351339600446,
+   "duel_rating_ci95": [
+    -370.9520430734165,
+    -338.4672419570861
+   ],
+   "ffa_rating": -286.5010225115247,
+   "ffa_rating_ci95": [
+    -298.62891473490834,
+    -271.8318909182118
+   ],
+   "rank": 13,
+   "rank_ci95": [
+    13,
+    13
+   ]
+  },
+  "motif": {
+   "rating": -513.1936121121457,
+   "rating_ci95": [
+    -559.868672593701,
+    -480.54268610194146
+   ],
+   "duel_rating": -744.0994156903727,
+   "duel_rating_ci95": [
+    -838.1591317565181,
+    -683.7021875349998
+   ],
+   "ffa_rating": -282.28780853391874,
+   "ffa_rating_ci95": [
+    -313.71047472727787,
+    -266.277630186014
+   ],
+   "rank": 14,
+   "rank_ci95": [
+    14,
+    15
+   ]
+  },
+  "k2": {
+   "rating": -541.8941867237531,
+   "rating_ci95": [
+    -594.9574910331238,
+    -510.7012923058335
+   ],
+   "duel_rating": -919.798677080132,
+   "duel_rating_ci95": [
+    -1023.8874964851783,
+    -855.7099458122486
+   ],
+   "ffa_rating": -163.98969636737434,
+   "ffa_rating_ci95": [
+    -170.52335224625173,
+    -156.06566302367483
+   ],
+   "rank": 15,
+   "rank_ci95": [
+    14,
+    16
+   ]
+  },
+  "sarvam": {
+   "rating": -556.9773533662072,
+   "rating_ci95": [
+    -593.632073030386,
+    -530.0424354025856
+   ],
+   "duel_rating": -769.8777476111046,
+   "duel_rating_ci95": [
+    -841.2890314223757,
+    -720.8136115530398
+   ],
+   "ffa_rating": -344.0769591213098,
+   "ffa_rating_ci95": [
+    -370.68776042876135,
+    -327.90911237048584
+   ],
+   "rank": 16,
+   "rank_ci95": [
+    15,
+    16
+   ]
+  },
+  "cohere": {
+   "rating": -712.9344705150884,
+   "rating_ci95": [
+    -756.2587364092365,
+    -685.3849351124531
+   ],
+   "duel_rating": -991.4686448506737,
+   "duel_rating_ci95": [
+    -1078.084663912762,
+    -942.9457053212926
+   ],
+   "ffa_rating": -434.400296179503,
+   "ffa_rating_ci95": [
+    -457.51763077623025,
+    -408.42952495381627
+   ],
+   "rank": 17,
+   "rank_ci95": [
+    17,
+    17
+   ]
+  }
+ },
+ "ranking": [
+  "gptfull",
+  "gptnormal",
+  "gptfish",
+  "deepseek",
+  "neon",
+  "opus",
+  "doubao",
+  "glm",
+  "kimi",
+  "qwen",
+  "minimax",
+  "mistral",
+  "mimo",
+  "motif",
+  "k2",
+  "sarvam",
+  "cohere"
+ ],
+ "gaps": [
+  {
+   "higher": "gptfull",
+   "lower": "gptnormal",
+   "diff": 41.489326525027764,
+   "ci95": [
+    4.606632676986806,
+    70.89107530261947
+   ],
+   "within_error": false
+  },
+  {
+   "higher": "gptnormal",
+   "lower": "gptfish",
+   "diff": 286.1117041455174,
+   "ci95": [
+    227.61166138379212,
+    347.61370284347515
+   ],
+   "within_error": false
+  },
+  {
+   "higher": "gptfish",
+   "lower": "deepseek",
+   "diff": 105.59466482218474,
+   "ci95": [
+    87.1897133215619,
+    122.20874986062432
+   ],
+   "within_error": false
+  },
+  {
+   "higher": "deepseek",
+   "lower": "neon",
+   "diff": 73.15300700556767,
+   "ci95": [
+    56.143651949519494,
+    91.46580747384965
+   ],
+   "within_error": false
+  },
+  {
+   "higher": "neon",
+   "lower": "opus",
+   "diff": 2.9611993807955628,
+   "ci95": [
+    -18.508461431602257,
+    24.081556109013235
+   ],
+   "within_error": true
+  },
+  {
+   "higher": "opus",
+   "lower": "doubao",
+   "diff": 3.2532829611926957,
+   "ci95": [
+    -16.199790571848382,
+    26.533069270511305
+   ],
+   "within_error": true
+  },
+  {
+   "higher": "doubao",
+   "lower": "glm",
+   "diff": 70.95472160762492,
+   "ci95": [
+    54.24949756257823,
+    85.96768784454846
+   ],
+   "within_error": false
+  },
+  {
+   "higher": "glm",
+   "lower": "kimi",
+   "diff": 49.67689333716073,
+   "ci95": [
+    37.237773991177576,
+    62.85761277036639
+   ],
+   "within_error": false
+  },
+  {
+   "higher": "kimi",
+   "lower": "qwen",
+   "diff": 19.663586161419143,
+   "ci95": [
+    4.292741335229408,
+    34.65108481878553
+   ],
+   "within_error": false
+  },
+  {
+   "higher": "qwen",
+   "lower": "minimax",
+   "diff": 7.592088523375317,
+   "ci95": [
+    -1.5320453925228303,
+    17.788219311597537
+   ],
+   "within_error": true
+  },
+  {
+   "higher": "minimax",
+   "lower": "mistral",
+   "diff": 29.480084834300232,
+   "ci95": [
+    18.14405804639655,
+    40.89847663116789
+   ],
+   "within_error": false
+  },
+  {
+   "higher": "mistral",
+   "lower": "mimo",
+   "diff": 313.80232466599045,
+   "ci95": [
+    296.4263032139754,
+    336.5594396520811
+   ],
+   "within_error": false
+  },
+  {
+   "higher": "mimo",
+   "lower": "motif",
+   "diff": 192.47553387636106,
+   "ci95": [
+    161.39241871144998,
+    241.6330064427449
+   ],
+   "within_error": false
+  },
+  {
+   "higher": "motif",
+   "lower": "k2",
+   "diff": 28.700574611607408,
+   "ci95": [
+    -5.332424929460217,
+    61.61723355700019
+   ],
+   "within_error": true
+  },
+  {
+   "higher": "k2",
+   "lower": "sarvam",
+   "diff": 15.083166642454103,
+   "ci95": [
+    -17.715846689666137,
+    38.41018167214111
+   ],
+   "within_error": true
+  },
+  {
+   "higher": "sarvam",
+   "lower": "cohere",
+   "diff": 155.95711714888114,
+   "ci95": [
+    130.13295396322496,
+    183.85855590012125
+   ],
+   "within_error": false
+  }
+ ],
+ "boot": 1000,
+ "boot_requested": 1000,
+ "maps": {
+  "duel": 6,
+  "ffa": 3
+ },
+ "comparisons": {
+  "duel": 51360,
+  "ffa": 271296
+ },
+ "method": "Bradley-Terry 实力值（bt.py，胜 1 平 0.5，每对加一局虚拟平局，刻度 400/ln10，全体选手的平均 = 0）。一对一用全部小局；四人局每局四人两两比得分（名次分 + 击杀分），一局 6 组比较。个人实力值 = 两项平均，高者靠前；相同先比一对一实力值，再按 draw_seed:ranking 固定抽签。区间：两项各自在本项内部按地图整块重抽样（图数不变），每次两项都重新拟合再平均，共 1000 次，取 2.5%～97.5% 分位；相邻两名个人实力值之差的区间含 0 记\"差距在误差内\"，名次不变、不加赛。区间只反映这些地图和这批对手下的波动。",
+ "camps": {
+  "camps": [
+   "国模",
+   "外模"
+  ],
+  "members": {
+   "国模": [
+    "deepseek",
+    "glm",
+    "kimi",
+    "minimax",
+    "qwen"
+   ],
+   "外模": [
+    "cohere",
+    "k2",
+    "mistral",
+    "motif",
+    "sarvam"
+   ]
+  },
+  "duel": {
+   "rate": 0.90075,
+   "games": 12000,
+   "ci95": [
+    0.896625,
+    0.904875
+   ]
+  },
+  "ffa": {
+   "rate": 0.8199026911965942,
+   "comparisons": 78924,
+   "ci95": [
+    0.8193495749848209,
+    0.8209276018099547
+   ]
+  },
+  "combined": {
+   "rate": 0.8603263455982971,
+   "ci95": [
+    0.8581862461272792,
+    0.862465318869165
+   ]
+  },
+  "avg_rating": {
+   "国模": 90.37135330595821,
+   "外模": -466.38307525739776
+  },
+  "pairs": {
+   "deepseek|cohere": {
+    "score": 480.0,
+    "games": 480,
+    "rate": 1.0
+   },
+   "deepseek|k2": {
+    "score": 480.0,
+    "games": 480,
+    "rate": 1.0
+   },
+   "deepseek|mistral": {
+    "score": 412.0,
+    "games": 480,
+    "rate": 0.8583333333333333
+   },
+   "deepseek|motif": {
+    "score": 480.0,
+    "games": 480,
+    "rate": 1.0
+   },
+   "deepseek|sarvam": {
+    "score": 480.0,
+    "games": 480,
+    "rate": 1.0
+   },
+   "glm|cohere": {
+    "score": 480.0,
+    "games": 480,
+    "rate": 1.0
+   },
+   "glm|k2": {
+    "score": 480.0,
+    "games": 480,
+    "rate": 1.0
+   },
+   "glm|mistral": {
+    "score": 374.0,
+    "games": 480,
+    "rate": 0.7791666666666667
+   },
+   "glm|motif": {
+    "score": 480.0,
+    "games": 480,
+    "rate": 1.0
+   },
+   "glm|sarvam": {
+    "score": 476.0,
+    "games": 480,
+    "rate": 0.9916666666666667
+   },
+   "kimi|cohere": {
+    "score": 480.0,
+    "games": 480,
+    "rate": 1.0
+   },
+   "kimi|k2": {
+    "score": 480.0,
+    "games": 480,
+    "rate": 1.0
+   },
+   "kimi|mistral": {
+    "score": 230.0,
+    "games": 480,
+    "rate": 0.4791666666666667
+   },
+   "kimi|motif": {
+    "score": 480.0,
+    "games": 480,
+    "rate": 1.0
+   },
+   "kimi|sarvam": {
+    "score": 480.0,
+    "games": 480,
+    "rate": 1.0
+   },
+   "minimax|cohere": {
+    "score": 480.0,
+    "games": 480,
+    "rate": 1.0
+   },
+   "minimax|k2": {
+    "score": 480.0,
+    "games": 480,
+    "rate": 1.0
+   },
+   "minimax|mistral": {
+    "score": 147.0,
+    "games": 480,
+    "rate": 0.30625
+   },
+   "minimax|motif": {
+    "score": 480.0,
+    "games": 480,
+    "rate": 1.0
+   },
+   "minimax|sarvam": {
+    "score": 468.0,
+    "games": 480,
+    "rate": 0.975
+   },
+   "qwen|cohere": {
+    "score": 480.0,
+    "games": 480,
+    "rate": 1.0
+   },
+   "qwen|k2": {
+    "score": 470.5,
+    "games": 480,
+    "rate": 0.9802083333333333
+   },
+   "qwen|mistral": {
+    "score": 77.5,
+    "games": 480,
+    "rate": 0.16145833333333334
+   },
+   "qwen|motif": {
+    "score": 478.0,
+    "games": 480,
+    "rate": 0.9958333333333333
+   },
+   "qwen|sarvam": {
+    "score": 476.0,
+    "games": 480,
+    "rate": 0.9916666666666667
+   }
+  },
+  "boot": 1000,
+  "method": "交叉对局得分率（国模 的得分率）：一对一只算两阵营之间的小局；四人混战只算分属两阵营的两人的得分比较；合并 = 两项平均。参考：阵营平均实力值。区间按地图整块重抽样 1000 次。"
+ },
+ "stats": {
+  "deepseek": {
+   "duel_games": 6720,
+   "duel_score": 5197.5,
+   "ffa_games": 13260,
+   "ffa_points": 48558.5,
+   "ffa_rank": 22293,
+   "kills": 17850,
+   "timeouts": 0,
+   "invalid": 0,
+   "killed": 0,
+   "max_ms": 8.789,
+   "avg_ms_sum": 5048.581999999975,
+   "steps": 19980,
+   "skills": {
+    "rush": 19980
+   }
+  },
+  "glm": {
+   "duel_games": 6720,
+   "duel_score": 4465.5,
+   "ffa_games": 13260,
+   "ffa_points": 36158.5,
+   "ffa_rank": 30732,
+   "kills": 13885,
+   "timeouts": 2,
+   "invalid": 0,
+   "killed": 0,
+   "max_ms": 32.083,
+   "avg_ms_sum": 10270.879000000044,
+   "steps": 19980,
+   "skills": {
+    "rush": 19980
+   }
+  },
+  "minimax": {
+   "duel_games": 6720,
+   "duel_score": 3328.5,
+   "ffa_games": 13236,
+   "ffa_points": 39469.0,
+   "ffa_rank": 28046,
+   "kills": 14610,
+   "timeouts": 1,
+   "invalid": 0,
+   "killed": 0,
+   "max_ms": 15.813,
+   "avg_ms_sum": 17044.167000000012,
+   "steps": 19956,
+   "skills": {
+    "chain": 19956
+   }
+  },
+  "qwen": {
+   "duel_games": 6720,
+   "duel_score": 3647.5,
+   "ffa_games": 13260,
+   "ffa_points": 33578.0,
+   "ffa_rank": 29587,
+   "kills": 10158,
+   "timeouts": 4,
+   "invalid": 0,
+   "killed": 0,
+   "max_ms": 17.821,
+   "avg_ms_sum": 7240.291000000021,
+   "steps": 19980,
+   "skills": {
+    "blink": 19980
+   }
+  },
+  "mistral": {
+   "duel_games": 6720,
+   "duel_score": 3792.5,
+   "ffa_games": 13248,
+   "ffa_points": 26046.5,
+   "ffa_rank": 34285,
+   "kills": 7422,
+   "timeouts": 6,
+   "invalid": 0,
+   "killed": 0,
+   "max_ms": 17.406,
+   "avg_ms_sum": 19217.221999999958,
+   "steps": 19968,
+   "skills": {
+    "blink": 6720,
+    "chain": 13248
+   }
+  },
+  "motif": {
+   "duel_games": 6720,
+   "duel_score": 1062.0,
+   "ffa_games": 13248,
+   "ffa_points": 11804.0,
+   "ffa_rank": 41227,
+   "kills": 151,
+   "timeouts": 2,
+   "invalid": 0,
+   "killed": 0,
+   "max_ms": 15.687,
+   "avg_ms_sum": 689.0140000000027,
+   "steps": 19968,
+   "skills": {
+    "rush": 19968
+   }
+  },
+  "cohere": {
+   "duel_games": 6720,
+   "duel_score": 400.0,
+   "ffa_games": 13248,
+   "ffa_points": 5592.5,
+   "ffa_rank": 47359,
+   "kills": 37,
+   "timeouts": 1,
+   "invalid": 0,
+   "killed": 0,
+   "max_ms": 15.669,
+   "avg_ms_sum": 681.2580000000072,
+   "steps": 19968,
+   "skills": {
+    "blink": 19968
+   }
+  },
+  "k2": {
+   "duel_games": 6720,
+   "duel_score": 579.5,
+   "ffa_games": 13248,
+   "ffa_points": 17726.5,
+   "ffa_rank": 35163,
+   "kills": 0,
+   "timeouts": 3,
+   "invalid": 0,
+   "killed": 0,
+   "max_ms": 16.07,
+   "avg_ms_sum": 732.6770000000055,
+   "steps": 19968,
+   "skills": {
+    "blink": 19968
+   }
+  },
+  "sarvam": {
+   "duel_games": 6720,
+   "duel_score": 991.0,
+   "ffa_games": 13248,
+   "ffa_points": 9472.5,
+   "ffa_rank": 44586,
+   "kills": 1133,
+   "timeouts": 1,
+   "invalid": 0,
+   "killed": 0,
+   "max_ms": 15.661,
+   "avg_ms_sum": 687.2570000000158,
+   "steps": 19968,
+   "skills": {
+    "counter": 19968
+   }
+  },
+  "opus": {
+   "duel_games": 6720,
+   "duel_score": 4816.0,
+   "ffa_games": 13248,
+   "ffa_points": 42321.0,
+   "ffa_rank": 26031,
+   "kills": 15407,
+   "timeouts": 1,
+   "invalid": 0,
+   "killed": 0,
+   "max_ms": 16.051,
+   "avg_ms_sum": 5636.937000000005,
+   "steps": 19968,
+   "skills": {
+    "chain": 19968
+   }
+  },
+  "neon": {
+   "duel_games": 6720,
+   "duel_score": 4794.0,
+   "ffa_games": 13236,
+   "ffa_points": 43462.5,
+   "ffa_rank": 25730,
+   "kills": 16287,
+   "timeouts": 0,
+   "invalid": 0,
+   "killed": 0,
+   "max_ms": 2.539,
+   "avg_ms_sum": 3498.807000000025,
+   "steps": 19956,
+   "skills": {
+    "chain": 6720,
+    "blink": 13236
+   }
+  },
+  "kimi": {
+   "duel_games": 6720,
+   "duel_score": 3779.0,
+   "ffa_games": 13248,
+   "ffa_points": 36595.5,
+   "ffa_rank": 29321,
+   "kills": 12965,
+   "timeouts": 0,
+   "invalid": 0,
+   "killed": 0,
+   "max_ms": 2.887,
+   "avg_ms_sum": 1960.237999999995,
+   "steps": 19968,
+   "skills": {
+    "chain": 6720,
+    "wave": 13248
+   }
+  },
+  "mimo": {
+   "duel_games": 6720,
+   "duel_score": 2020.0,
+   "ffa_games": 13248,
+   "ffa_points": 14428.5,
+   "ffa_rank": 43086,
+   "kills": 4570,
+   "timeouts": 0,
+   "invalid": 0,
+   "killed": 0,
+   "max_ms": 1.438,
+   "avg_ms_sum": 689.1030000000036,
+   "steps": 19968,
+   "skills": {
+    "blink": 19968
+   }
+  },
+  "doubao": {
+   "duel_games": 3840,
+   "duel_score": 2319.5,
+   "ffa_games": 6612,
+   "ffa_points": 22171.5,
+   "ffa_rank": 11713,
+   "kills": 7446,
+   "timeouts": 2,
+   "invalid": 0,
+   "killed": 0,
+   "max_ms": 17.222,
+   "avg_ms_sum": 4014.1880000000037,
+   "steps": 10452,
+   "skills": {
+    "wave": 10452
+   }
+  },
+  "gptfish": {
+   "duel_games": 3840,
+   "duel_score": 2819.5,
+   "ffa_games": 672,
+   "ffa_points": 2744.0,
+   "ffa_rank": 801,
+   "kills": 858,
+   "timeouts": 2,
+   "invalid": 0,
+   "killed": 0,
+   "max_ms": 16.959,
+   "avg_ms_sum": 1641.1510000000044,
+   "steps": 4512,
+   "skills": {
+    "blink": 4512
+   }
+  },
+  "gptnormal": {
+   "duel_games": 3840,
+   "duel_score": 3607.0,
+   "ffa_games": 672,
+   "ffa_points": 2905.5,
+   "ffa_rank": 695,
+   "kills": 919,
+   "timeouts": 0,
+   "invalid": 0,
+   "killed": 0,
+   "max_ms": 3.469,
+   "avg_ms_sum": 1833.8949999999966,
+   "steps": 4512,
+   "skills": {
+    "chain": 3840,
+    "blink": 672
+   }
+  },
+  "gptfull": {
+   "duel_games": 3840,
+   "duel_score": 3741.0,
+   "ffa_games": 672,
+   "ffa_points": 2668.5,
+   "ffa_rank": 717,
+   "kills": 709,
+   "timeouts": 1,
+   "invalid": 0,
+   "killed": 0,
+   "max_ms": 17.56,
+   "avg_ms_sum": 4074.7200000000016,
+   "steps": 4512,
+   "skills": {
+    "blink": 4512
+   }
+  }
+ },
+ "compile": {
+  "deepseek": {
+   "name": "deepseek",
+   "source": "bots/deepseek/player.cpp",
+   "status": "编译成功"
+  },
+  "glm": {
+   "name": "glm",
+   "source": "bots/glm/player.cpp",
+   "status": "编译成功"
+  },
+  "minimax": {
+   "name": "minimax",
+   "source": "bots/minimax/player.cpp",
+   "status": "编译成功"
+  },
+  "qwen": {
+   "name": "qwen",
+   "source": "bots/qwen/player.cpp",
+   "status": "编译成功"
+  },
+  "mistral": {
+   "name": "mistral",
+   "source": "bots/mistral/player.cpp",
+   "status": "编译成功"
+  },
+  "motif": {
+   "name": "motif",
+   "source": "bots/motif/player.cpp",
+   "status": "编译成功"
+  },
+  "cohere": {
+   "name": "cohere",
+   "source": "bots/cohere/player.cpp",
+   "status": "编译成功"
+  },
+  "k2": {
+   "name": "k2",
+   "source": "bots/k2/player.cpp",
+   "status": "编译成功"
+  },
+  "sarvam": {
+   "name": "sarvam",
+   "source": "bots/sarvam/player.cpp",
+   "status": "编译成功"
+  },
+  "opus": {
+   "name": "opus",
+   "source": "bots/opus/player.cpp",
+   "status": "编译成功"
+  },
+  "neon": {
+   "name": "neon",
+   "source": "bots/neon/player.cpp",
+   "status": "编译成功"
+  },
+  "kimi": {
+   "name": "kimi",
+   "source": "bots/kimi/player.cpp",
+   "status": "编译成功"
+  },
+  "mimo": {
+   "name": "mimo",
+   "source": "bots/mimo/player.cpp",
+   "status": "编译成功"
+  },
+  "doubao": {
+   "name": "doubao",
+   "source": "bots/doubao/player.cpp",
+   "status": "编译成功"
+  },
+  "gptfish": {
+   "name": "gptfish",
+   "source": "bots/gptfish/player.cpp",
+   "status": "编译成功"
+  },
+  "gptnormal": {
+   "name": "gptnormal",
+   "source": "bots/gptnormal/player.cpp",
+   "status": "编译成功"
+  },
+  "gptfull": {
+   "name": "gptfull",
+   "source": "bots/gptfull/player.cpp",
+   "status": "编译成功"
+  }
+ },
+ "games": {
+  "total": 96576,
+  "duel": 51360,
+  "ffa": 45216,
+  "avg_seconds_duel": 34.8,
+  "avg_seconds_ffa": 47.1,
+  "time_up": 16536
+ },
+ "draw_seed": "a13-ep13-1216-haixuan14",
+ "lot": [
+  "cohere",
+  "doubao",
+  "opus",
+  "mimo",
+  "deepseek",
+  "motif",
+  "neon",
+  "sarvam",
+  "k2",
+  "gptnormal",
+  "kimi",
+  "mistral",
+  "qwen",
+  "minimax",
+  "gptfish",
+  "glm",
+  "gptfull"
+ ]
+}

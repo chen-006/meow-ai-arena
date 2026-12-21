@@ -1,0 +1,102 @@
+{
+ "deepseek": {
+  "name": "deepseek",
+  "source": "bots/deepseek/player.cpp",
+  "status": "编译成功"
+ },
+ "glm": {
+  "name": "glm",
+  "source": "bots/glm/player.cpp",
+  "status": "编译成功"
+ },
+ "minimax": {
+  "name": "minimax",
+  "source": "bots/minimax/player.cpp",
+  "status": "编译成功"
+ },
+ "qwen": {
+  "name": "qwen",
+  "source": "bots/qwen/player.cpp",
+  "status": "编译成功"
+ },
+ "mistral": {
+  "name": "mistral",
+  "source": "bots/mistral/player.cpp",
+  "status": "编译成功"
+ },
+ "motif": {
+  "name": "motif",
+  "source": "bots/motif/player.cpp",
+  "status": "编译成功"
+ },
+ "cohere": {
+  "name": "cohere",
+  "source": "bots/cohere/player.cpp",
+  "status": "编译成功"
+ },
+ "k2": {
+  "name": "k2",
+  "source": "bots/k2/player.cpp",
+  "status": "编译成功"
+ },
+ "sarvam": {
+  "name": "sarvam",
+  "source": "bots/sarvam/player.cpp",
+  "status": "编译成功"
+ },
+ "opus": {
+  "name": "opus",
+  "source": "bots/opus/player.cpp",
+  "status": "编译成功"
+ },
+ "helium": {
+  "name": "helium",
+  "source": "bots/helium/player.cpp",
+  "status": "编译成功"
+ },
+ "kimi": {
+  "name": "kimi",
+  "source": "bots/kimi/player.cpp",
+  "status": "编译成功"
+ },
+ "mimo": {
+  "name": "mimo",
+  "source": "bots/mimo/player.cpp",
+  "status": "编译成功"
+ },
+ "doubao": {
+  "name": "doubao",
+  "source": "bots/doubao/player.cpp",
+  "status": "编译成功"
+ },
+ "gptfish": {
+  "name": "gptfish",
+  "source": "bots/gptfish/player.cpp",
+  "status": "编译成功"
+ },
+ "gptnormal": {
+  "name": "gptnormal",
+  "source": "bots/gptnormal/player.cpp",
+  "status": "编译成功"
+ },
+ "gptfull": {
+  "name": "gptfull",
+  "source": "bots/gptfull/player.cpp",
+  "status": "编译成功"
+ },
+ "opus56": {
+  "name": "opus56",
+  "source": "bots/opus56/player.cpp",
+  "status": "编译成功"
+ },
+ "neon": {
+  "name": "neon",
+  "source": "bots/neon/player.cpp",
+  "status": "编译成功"
+ },
+ "mistral5": {
+  "name": "mistral5",
+  "source": "bots/mistral5/player.cpp",
+  "status": "编译成功"
+ }
+}
