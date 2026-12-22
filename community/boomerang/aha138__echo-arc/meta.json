@@ -1,0 +1,11 @@
+{
+  "author": "aha138",
+  "github": "aha138",
+  "name": "回声弧",
+  "description": "用对战回放训练出镖预判，结合延迟观测决定侧移、格挡和追击时机。",
+  "written_by": "ai",
+  "model": "GPT-6",
+  "tool": "Codex",
+  "based_on": "boomerang/bots/gpt-6.2-astra/player.cpp",
+  "license": "MIT"
+}
