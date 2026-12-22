@@ -2225,15 +2225,16 @@
   "workspace/arena.cpp": {
    "source": "player_pack",
    "original_sha256": "a49da3f44c69ec602e3846291b6abc10cf92264d8eb1437b776b659f9b4125bc",
-   "sha256": "a49da3f44c69ec602e3846291b6abc10cf92264d8eb1437b776b659f9b4125bc",
-   "modified": false
+   "sha256": "e8af9e4f15e591217327fd15dae3aa7d2ee4d38f9febf5d14376a967b2f9308c",
+   "modified": true,
+   "note": "开源后修正（issue #103）：CpuTracker::cycles 读 Job 进程号列表时不再按 ProcessIdList[i] 越界下标读（GCC -O2 只读第 1 项、漏掉 conhost.exe，补差时把 15.625 ms 的计账跳变算进选手，随机出现假超时），改用同样布局、能放 256 个进程号的自定义结构；其余原样"
   },
   "workspace/arena.exe": {
    "source": "player_pack",
    "original_sha256": "98b40097079d77ea04b4717cde67787f07834099ca1eb8bdee9eeb7d305ddf35",
    "sha256": null,
    "modified": false,
-   "note": "可执行文件不入库，由 build_engine.py 从源码编译"
+   "note": "可执行文件不入库，由 build_engine.py 从源码编译；arena.cpp 开源后修过一处计时错误，编出的和比赛时不同"
   },
   "workspace/bots/mid.exe": {
    "source": "player_pack",
