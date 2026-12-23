@@ -1,0 +1,11 @@
+{
+  "author": "aha138",
+  "github": "aha138",
+  "name": "回声弧",
+  "description": "四人局预判对手冲刺途中出脚的位置，推演被踢后碰墙、减速和地板塌陷，避开最终会落坑的路线。单挑利用掩护召回，提前走到能格挡来镖的位置。",
+  "written_by": "ai",
+  "model": "GPT-6",
+  "tool": "Codex",
+  "based_on": "boomerang/bots/gpt-6.2-astra/player.cpp, community/boomerang/florencerain__maga/bot.cpp",
+  "license": "MIT"
+}
