@@ -873,10 +873,14 @@ struct Bot {
     bool almostDone() const {
         auto us=std::chrono::duration_cast<std::chrono::microseconds>(
             std::chrono::steady_clock::now()-start).count();
-        if(us>(shallow?1150:5600)) return true;
-        if(us<3300) return false;
+        // A descheduled thread does not consume the referee's CPU budget.
+        // Keep the opponent search compact and let a complete tactical
+        // pass finish unless a CPU deadline or the backup limit is near.
+        if(us<(shallow?1510:3600)) return false;
+        if(us>(shallow?4800:9200)) return true;
         const auto now=thread_cpu_100ns();
-        return cpuStart>=0 && now>=0 && now-cpuStart>44500;
+        if(cpuStart<0 || now<cpuStart) return us>(shallow?1680:5100);
+        return now-cpuStart>=(shallow?16600:51500);
     }
     const Map& mapAt(int u) const {
         int w=u<c.col_start?0:std::min<int>(int(maps.size())-1,1+(u-c.col_start)/c.col_every);
@@ -1288,6 +1292,7 @@ struct Bot {
         for(int j=0;j<count;++j) {
             int k=ids[j];
             project(o,k);
+            if(n==4) traceKicks(k);
             if(!shallow) infer(o,k);
             const Foe& e=foe[k];
             if(!e.alive || e.friendUnit) continue;
@@ -1426,10 +1431,10 @@ struct Bot {
                 double d=off.len();
                 if(d<impact+65 || d>c.slash_reach-15 || !clear(x,f.z,t+i-1)) continue;
                 if(sweep(b.f[i-1].z-x,off)<=sq(impact+45)) continue;
-                if((f.x-x).len()<(n==2?3500:2870)) continue;
+                if((f.x-x).len()<(n==2?3060:2720)) continue;
                 double deny=sat(((f.z-f.x).len()-2200)/3200);
                 double room=sat((std::min(d-impact,c.slash_reach-d))/190);
-                best=std::max(best,(n==2?(60+155*deny)*room/(1.+.46*(i-2)):(68+162*deny)*room/(1.+.54*(i-2))));
+                best=std::max(best,(n==2?(97+238*deny)*room/(1.+.46*(i-2)):(88+208*deny)*room/(1.+.54*(i-2))));
             }
             total+=b.w*best;
         }
@@ -1588,7 +1593,7 @@ struct Bot {
         }
         // Account for a pickup happening before the next observation.
         // The first throw after a catch is usually fired at very short range.
-        if(n==4 && e.visible && e.r<7800 && seen[k][(t-delay)%RING].weapon!=D_HAND) {
+        if((n==2 || n==4) && e.visible && e.r<7800 && seen[k][(t-delay)%RING].weapon!=D_HAND) {
             double weight=0; V fire{};
             for(int j=0;j<10;++j) {
                 double w=(j<3?.91:j<8?1.:.72);
@@ -1645,6 +1650,61 @@ struct Bot {
     // Test the enemy's earliest dash-cancel lane against locations they can
     // actually see. The danger is concentrated in the two ticks just before
     // contact, when committing to a stationary action is most expensive.
+    // Reconstruct a dash from the last position the attacker could see.
+    // A small block of landing forecasts is shared by every candidate.
+    struct KickLane { V x; int hit=0; double trust=0; };
+    KickLane lanes[MAXP][12];
+    int laneCount[MAXP]={};
+    void traceKicks(int k) {
+        int& size=laneCount[k]; size=0;
+        const Foe& e=foe[k];
+        if(n!=4 || shallow || !c.dash_slash || !e.alive || e.friendUnit ||
+           !e.visible || e.armed || e.r>6030 || e.r<1300 || delay!=4 || !c.dash_v) return;
+        const auto& p=tr[k].last;
+        if((p.st!=S_FREE && p.st!=S_RECALL && p.st!=S_THROWN) || p.cd>delay) return;
+        int wait=std::max<int>(p.cd,p.st==S_THROWN?p.timer:0);
+        for(int dt=wait;dt<=delay;dt+=2) {
+            const Player& past=history[std::max(0,t-2*delay+dt)%RING];
+            auto start=e.last+(e.now-e.last)*(dt*.25);
+            V sight=pos(past)+vel(past)*1.55-start;
+            if(sight.sq()<sq(1490.) || sight.sq()>sq(5400.)) continue;
+            V d=sight.unit(c.dash_v);
+            i64 x=start.X(),y=start.Y();
+            for(int l=1;l<=c.dash_t && l<=4;++l) {
+                i64 vx=d.X(),vy=d.Y();
+                int now=t+dt-delay+int(c.dash_pre)+l-1;
+                move_body(mapAt(now),c.body_r,x,y,vx,vy);
+                if(l==c.dash_t) break;
+                int hit=now-t+int(c.kick_pre)+1;
+                if(hit<1 || hit>H || size>=12) continue;
+                i64 a=x,b=y;
+                for(int j=1;j<=c.kick_pre;++j) {
+                    auto speed=ilen(vx,vy);
+                    if(speed<=c.acc) vx=vy=0;
+                    else cap_len(vx,vy,speed-c.acc);
+                    move_body(mapAt(now+j),c.body_r,a,b,vx,vy);
+                }
+                V end{double(a),double(b)};
+                if(!ground(end,t+hit-1) || (start+sight-end).sq()>sq(c.kick_reach+610.)) continue;
+                lanes[k][size++]={end,hit,1.-.065*dt};
+            }
+        }
+    }
+    double kickFall(const Route& r,int k) const {
+        double danger=0.;
+        for(int i=0;i<laneCount[k];++i) {
+            const auto& h=lanes[k][i];
+            V x=r.x[h.hit], off=x-h.x;
+            if(off.sq()>sq(c.kick_reach+230.) || off.sq()<1.) continue;
+            V stop=x+off.unit(shift);
+            int when=t+h.hit;
+            if(ground(stop,when+int(c.kick_stun)-1) || !clear(x,h.x,when-1)) continue;
+            double risk=h.trust*sat((c.kick_reach+230.-off.len())/845.);
+            if(risk<=danger) continue;
+            if(kickValue(h.x,x,when)>1000) danger=risk;
+        }
+        return danger;
+    }
     double laneRisk(const Route& r,int k) const {
         const Foe& e=foe[k];
         if(n!=2 || !e.alive || e.friendUnit || !e.visible || e.r>6200 || e.r<1200) return 0;
@@ -1686,6 +1746,14 @@ struct Bot {
                     hit+=b.w*(1.-0.046*i); break;
                 }
             }
+        }
+        if((n==2 || n==4) && !shallow && !foe[k].friendUnit && mine.st==D_BACK) {
+            // Keep the opponent in the path of the return while moving
+            // our catch point early enough to act before their next attack.
+            double gain=hit*562.;
+            if(r.pickup<=H && k==target) gain+=(H-r.pickup)*12.;
+            if(k==target && (r.weap[H]==D_GROUND || r.weap[H]==D_RISE) && r.pickup>H) gain-=245.;
+            return gain;
         }
         return hit*(foe[k].friendUnit?-1250.:345.);
     }
@@ -1760,6 +1828,61 @@ struct Bot {
                     val-=near*(120.+385*ready)*(swing>0?.74:1.);
             }
         }
+        // In a crowd, make the other players closer to one another
+        // than we are to them, so releasing the first dart is less tempting.
+        if(n==4 && !duel && !shallow && t<c.col_start+30) {
+            double protect=(foes==3?.82:.48)*sat((c.col_start+30.-t)/92.);
+            V x=r.x[7];
+            double a=0., b=0.;
+            for(int j=0;j<count;++j) {
+                const Foe& e=foe[ids[j]];
+                if(!e.alive) continue;
+                double d=(x-e.now).len();
+                double threat=sat((7800.-d)/4010.)*(clear(x,e.now,t+7)?1.:.29);
+                double ready=e.armed?1.:intent[e.k].valid?intent[e.k].armed[0]:e.ready;
+                threat*=.57+.43*ready;
+                if(threat>a) { b=a; a=threat; }
+                else b=std::max(b,threat);
+            }
+            bool safe=held && r.a.act!=A_THROW;
+            val-=protect*(a*(safe?182.:314.)+b*(safe?284.:414.));
+            if(safe && me.expose<=6 && terrain(x,t+7)==C_GRASS)
+                val+=protect*72.;
+        }
+        // Never treat a long melee lunge at a mobile rival as a sure
+        // kill. They can see the first dash frame before contact.
+        if(n==2 && target>=0 && held && r.a.act==A_DASH && swing>0 && !shallow) {
+            const auto& e=foe[target];
+            const auto& q=tr[target].last;
+            if(e.visible && (q.st==S_FREE || q.st==S_RECALL) && q.cd<=delay+1) {
+                double ready=intent[target].valid?intent[target].armed[0]:e.ready;
+                val-=158.+sat((swing-delay)/3.)*(139.+227.*ready);
+            }
+        }
+        // Find a place where a recall can finish. Use line of sight to
+        // each attacker's predicted flank, not just the nearest center.
+        if(n==2 && !shallow && getBack && r.pickup>9 && pickupDist>1500 && target>=0) {
+            int at=r.a.act==A_DASH?8:5;
+            V x=r.x[at];
+            double worst=0., exposed=0.;
+            for(int h=0;h<count;++h) {
+                const auto& e=foe[ids[h]];
+                if(!e.alive || e.friendUnit || !e.visible) continue;
+                V y=e.path[0].f[at].x;
+                double q=sat((7800.-(x-y).len())/3400.);
+                if(q==0) continue;
+                double arm=e.armed?1.:intent[e.k].valid?intent[e.k].armed[0]:e.ready;
+                V side=(x-y).unit(810.).side();
+                double line=(clear(y,x,t+at)? .55:0.)+(clear(y+side,x,t+at)? .225:0.)
+                           +(clear(y-side,x,t+at)? .225:0.);
+                worst=std::max(worst,q*(.37+.63*arm)*line);
+                exposed=std::max(exposed,sat((4950.-(x-y).len())/2420.));
+            }
+            double blocked=sat((20.-ttl(x,t+at))/15.);
+            double urgency=sat((pickupDist-1550.)/2000.);
+            val-=urgency*(296.*worst+85.*exposed+99.*blocked);
+            if(r.a.act==A_RECALL && worst<.22 && !blocked) val+=174.*urgency;
+        }
         if(me.st==S_RECALL && r.weap[1]!=D_RISE && r.weap[1]!=D_CALL && r.weap[1]!=D_HAND)
             val-=18;
         if(me.st==S_FREE && r.a.act==A_NONE) {
@@ -1771,6 +1894,10 @@ struct Bot {
             int k=ids[j];
             val+=distanceValue(r,k)+returnValue(r,k)-dangerZone(r,k)+intercept(r,k)-laneRisk(r,k);
             if(foe[k].liveMissile) danger+=missileRisk(r,k,swing,axis,H);
+            if(n==4 && laneCount[k]) {
+                double weight=held && r.a.act==A_NONE?.60:r.a.act==A_DASH?1.20:1.;
+                danger+=weight*kickFall(r,k)*(176.+253.*sat((t-c.col_start+25.)/113.));
+            }
             if(n==4) danger+=latentDanger(r,k);
         }
         val-=danger+(n==4?.74:1.)*pendingDanger(r);
@@ -1859,8 +1986,8 @@ struct Bot {
             }
             if(n==4 && held && dashTurn && target>=0 && tr[target].last.st==S_FREE &&
                me.timer>c.dash_post+1 && blocks<.25 && attack<1050) value-=375;
-            if(n==2) value+=attack+(held?442:0)*blocks-(held?266:237);
-            else value+=attack+(held?(duel?685:622):0)*blocks-(held?245:216);
+            if(n==2) value+=attack+(held?632:0)*blocks-(held?266:237);
+            else value+=attack+(held?(duel?753:694):0)*blocks-(held?245:216);
             if(!held && dashTurn && t>=c.col_start+30 && me.timer<c.dash_t+c.dash_post)
                 value+=.50*attack+sat(attack/325.)*(r.pickup<=at+c.kick_post+1?420.:155.);
             prefer(ans,r.a,value);
@@ -1887,6 +2014,19 @@ struct Bot {
             Route r=predict(a,dir);
             double val=grade(r);
             double reply=0.;
+            if(n==4 && !shallow && target>=0 && ttl(here,t)>10) {
+                const auto& e=foe[target];
+                const auto& p=tr[target].last;
+                if(!e.armed && e.visible && (p.st==S_FREE || p.st==S_RECALL || p.st==S_THROWN)) {
+                    double d=(r.x[6]-e.now).len();
+                    if(d<4800 && d<e.r && clear(r.x[6],e.now,t+5)) {
+                        double danger=sat((4500.-d)/2020.)*sat((e.r-d)/1470.);
+                        double rush=sat((delay+9.-p.cd)/6.);
+                        reply=danger*(148.+593.*rush);
+                        if(r.pickup<=6 && !held) reply*=.35;
+                    }
+                }
+            }
             if(n==4 && target>=0 && t>=c.col_start+30) {
                 const auto& e=foe[target];
                 const auto& p=tr[target].last;
@@ -1894,7 +2034,7 @@ struct Bot {
                 if(e.visible && (weapon==D_GROUND || weapon==D_RISE) && p.cd<=delay+1 &&
                    (p.st==S_FREE || p.st==S_RECALL)) {
                     double gap=(r.x[6]-e.last).len();
-                    reply=510*sat((gap-1250.)/500.)*sat((3000.-gap)/500.);
+                    reply+=315*sat((gap-1250.)/500.)*sat((3000.-gap)/500.);
                 }
             }
             prefer(ans,a,val-reply);
@@ -1936,7 +2076,7 @@ struct Bot {
                         v+=bonus*1.50+bestMass*(q.pickup<=at+c.kick_post+1?800.:405.);
                         v-=(locked?130.:295.)+65*std::abs(bestTime-c.dash_pre-2);
                     }
-                    prefer(ans,a,v-(held?reply:0.));
+                    prefer(ans,a,v-reply*(held?1.:.63));
                 }
             }
             if((u&1) && almostDone()) break;
@@ -2056,13 +2196,14 @@ struct Bot {
                         V dir=(here+vec*(len*.90+150)-release).unit();
                         double physical=shotQuality(r,dir,e.k);
                         if(physical<0.04 && !clear(release,here+vec*len,t+3)) continue;
-                        double weight=hint.shot[i]*.73+physical*.27;
+                        double weight=n==2?hint.shot[i]*.73+physical*.27:hint.shot[i]*.84+physical*.16;
                         if(weight>mass) { mass=weight; picked=dir; contact=physical; }
                     }
                     if(mass>0.09) {
                         best=picked;
                         double alpha=sat((5200-e.r)/1800);
-                        peak=peak*.41+contact*.24+.35*mass*(.25+.75*alpha);
+                        peak=n==2?peak*.41+contact*.24+.35*mass*(.25+.75*alpha):
+                                  peak*.34+contact*.20+.46*mass*(.32+.68*alpha);
                         if(e.r<4600 && !e.armed && now.state!=S_RECALL)
                             cost-=sat((mass-.3)/.42)*170.;
                     }
@@ -2085,7 +2226,42 @@ struct Bot {
                     cost+=freedom*(140.+675.*bait);
                     peak*=1.-.29*freedom*bait;
                 }
+                if(n==4 && !shallow && !e.armed && e.visible && e.r<4700 && !duel && !me.kills) {
+                    // Focus the window between a spent dash and a pickup.
+                    auto& q=tr[e.k].last;
+                    double waiting=sat((q.cd-delay-1.)/8.);
+                    double confidence=hint.valid?*std::max_element(hint.shot,hint.shot+25):peak;
+                    double conversion=sat((peak+.42*confidence-.30)/.27);
+                    double time=hint.valid?1.-hint.armed[0]:1.-e.ready;
+                    cost-=waiting*conversion*(176.+318.*time);
+                }
+                if(n==4 && !shallow && e.visible &&
+                    (now.state==S_STUN || now.state==S_SLASHED || now.state==S_KICKED || now.state==S_DASH)) {
+                    // End of stun, slash recovery or a dash is predictable.
+                    // Aim at the simulated track before the target can turn.
+                    V locked=best; double contact=shotQuality(r,locked,e.k);
+                    for(int h=3;h<=H;++h) {
+                        V u=(e.path[0].f[h].x-release).unit();
+                        double q=shotQuality(r,u,e.k);
+                        if(q>contact) {contact=q;locked=u;}
+                    }
+                    if(contact>.42) {
+                        best=locked; peak=std::max(peak,contact);
+                        cost-=sat((contact-.46)/.42)*(duel?166.:413.);
+                    }
+                }
                 if(peak<0.09) continue;
+                // When a miss will leave us disarmed at close quarters,
+                // ask for a second line of evidence before releasing.
+                if(n>2 && hint.valid && e.visible && now.state==S_FREE && e.r>2050) {
+                    double certainty=*std::max_element(hint.shot,hint.shot+25);
+                    double risk=sat((.51-certainty)/.31);
+                    double repay=hint.armed[0]*.66+hint.armed[1]*.34;
+                    double range=sat((e.r-2050.)/1200.);
+                    cost+=range*risk*(duel?198.:115.)*(.56+repay);
+                    if(!e.armed && !e.incoming && now.weapon==D_GROUND && t<c.col_start+20)
+                        cost+=range*(duel?114.:62.);
+                }
                 if(!e.armed && e.path[0].f[0].weapon==D_GROUND && e.r>3400 &&
                    t<c.col_start+30) cost+=100.*sat((e.r-3350.)/900.);
                 if(e.armed && e.r<3900 && t<c.col_start && peak>.41) cost-=158.;
@@ -2094,6 +2270,19 @@ struct Bot {
                     int h=ids[a];
                     if(h!=e.k && foe[h].alive && (foe[h].now-release).dot(best)>0)
                         bonus+=shotQuality(r,best,h)*(foe[h].friendUnit?-1.9:0.73);
+                }
+                // After the collapse a blocked throw often means fighting
+                // without a weapon for the entire remaining duel.
+                if(n==2 && !shallow && duel && t>=c.col_start-30 && peak<.94) {
+                    V end=release+best*c.range;
+                    i64 wx,wy;
+                    bool wall=seg_wall(mapAt(t+4),release.X(),release.Y(),end.X(),end.Y(),wx,wy);
+                    double late=sat((t-c.col_start+35.)/69.);
+                    double unsure=sat((.91-peak)/.53);
+                    double punish=wall?332.:88.;
+                    if(e.armed && e.r>3000) punish+=162.;
+                    if(e.visible && (now.state==S_FREE || now.state==S_RECALL))
+                        cost+=late*unsure*punish;
                 }
                 double score=base-cost+1540*(peak+bonus);
                 prefer(ans,order(v,A_THROW,best),score);
@@ -2142,6 +2331,29 @@ struct Bot {
             walk(u,{});
             if(i%6==0 && almostDone()) break;
         }
+        // Intercept a visible incoming dart on the edge of slash range.
+        // Brake before swinging. A slight offset also leaves room to
+        // move away if the dart veers off on its return leg.
+        if(n==2 && !shallow && held && mobile && c.block && c.slash_pre==2) {
+            for(int j=0;j<count && !almostDone();++j) {
+                const Foe& e=foe[ids[j]];
+                if(!e.incoming || !e.alive || e.r<2920) continue;
+                const auto& b=e.path[0];
+                for(int dt=2;dt<=5;++dt) {
+                    const auto& f=b.f[dt];
+                    if(!f.flying || f.weapon!=D_OUT) break;
+                    V w=f.z-here;
+                    if(w.sq()>sq(c.slash_reach+(dt-1)*c.run_v) || w.sq()<sq(impact)) continue;
+                    V ray=(f.z-b.f[dt-1].z).unit();
+                    for(double turn:{0.,.81,-.81}) {
+                        V goal=w+ray.turn(turn)*(impact*.54+c.slash_reach*.46);
+                        if(goal.len()<.1) continue;
+                        walk(goal.unit(),{},dt-1);
+                    }
+                    break;
+                }
+            }
+        }
         if(getBack && c.recall && mobile) {
             Action a=order({},A_RECALL);
             Route r=predict(a,{});
@@ -2157,6 +2369,23 @@ struct Bot {
                     double cover=clear(here,e.now,t)?1.:0.42;
                     score-=cover*440*sat((gate-e.r)/1650);
                 }
+            }
+            // Don't invest a second time in a channel we will have
+            // to abandon. Finishing the final few ticks is often safer.
+            if(n==2 && !shallow && me.st==S_RECALL && me.timer<=8 && target>=0) {
+                double danger=0.;
+                for(int z=0;z<count;++z) {
+                    const auto& e=foe[ids[z]];
+                    if(!e.alive || !e.visible || e.friendUnit) continue;
+                    V y=e.path[0].f[std::min<int>(H,me.timer)].x;
+                    double gap=(here-y).len();
+                    double open=clear(y,here,t+me.timer)?1.:.20;
+                    double ready=e.armed?1.:intent[e.k].valid?intent[e.k].armed[0]:e.ready;
+                    double dash=sat((delay+me.timer+3.-tr[e.k].last.cd)/4.);
+                    double reach=1800.+me.timer*215+std::max(ready*1810.,dash*1420.);
+                    danger=std::max(danger,open*sat((reach+900.-gap)/1920.));
+                }
+                score+=(1.-danger)*(10.-me.timer)*52.;
             }
             prefer(ans,a,score);
         }
