@@ -1,0 +1,11 @@
+{
+  "author": "owo9891",
+  "github": "owo9891",
+  "name": "NNUE 190 AVX2 R0（测试投稿）",
+  "description": "测试投稿：验证全局 AVX2 编译的 bot 能否通过社区自动评测，不代表最终模型；若评测失败请忽略。",
+  "written_by": "ai",
+  "model": "DeepSeek-V4.1-Flash",
+  "tool": "DeepSeek Harness",
+  "based_on": "community/tank/lite0812__nnue-vanguard/bot.cpp（MIT）",
+  "license": "MIT"
+}
