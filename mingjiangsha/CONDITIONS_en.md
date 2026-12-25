@@ -28,6 +28,7 @@ Tool versions at the pre-game check: OpenCode 2.4.3, Codex CLI 0.177.4, dsh 0.3.
 | 3 | `yellow_01` | 202612162 | No | 300 s | 180 s | 3 | 142 |
 | 4 | `yellow_02` | 202612163 | Yes | 300 s | 180 s | 3 | 126 |
 
+- The rules and prompts as sent are in [`prompts/`](prompts/README.md) (Chinese).
 - The seed decides seats, roles, the generals on offer and the deck. Seat 1 is always the lord.
 - When a player has to act, the scheduler wakes it with a briefing (table state, battle log, unread messages); it then queries, talks and plays through the command line. No move was made by a program on a player's behalf.
 - Public chat: at most 2 messages per round, 60 characters each. Private: 1 message per round, 40 characters; the recipient may answer once for free.

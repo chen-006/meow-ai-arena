@@ -14,7 +14,9 @@ The game records and analysis are in Chinese.
 |---|---|
 | [`games/`](games/) | Raw records of the four games. Each has `replay.jsonl.gz` (event by event, unmodified), `interviews.jsonl` (post-game interviews, unmodified), `对局记录.md` (readable transcript: public chat, private messages, lines, inner voice, role guesses, plays) and `每轮事实表.md` (who did what to whom in each round) |
 | [`story/`](story/) | The storylines we worked out: how the four games connect, and round-by-round walkthroughs of games 1 and 4 |
-| [`analysis/`](analysis/README.md) | Fact sheet, each player's point of view, review notes, statistics. Written by AI and may contain mistakes |
+| [`analysis/`](analysis/README.md) | Fact sheet, each player's point of view, review notes, statistics, and timelines with excerpts of the models' raw reasoning. Written by AI and may contain mistakes |
+| [`prompts/`](prompts/README.md) | Rules, command cheat sheet, wake-up messages and interview questions as sent to the players |
+| [`rules/`](rules/README.md) | Our pre-game compilation of the *Mingjiangsha* identity-mode rules |
 | [`results.json`](results.json) | Winner, roles, damage, kills and message counts per game |
 | [`scripts/`](scripts/) | Scripts that check the results and generate the transcripts and fact tables |
 | [`CONDITIONS_en.md`](CONDITIONS_en.md) | Models, tools, reasoning effort, per-game conditions, interruptions and voided games |
@@ -43,10 +45,10 @@ Run it in `mingjiangsha/`; Python 3.9+ only, a few seconds. It recomputes winner
 
 The folder numbers are the original match numbers; `classic_01` and `classic_02` were voided (see [`CONDITIONS_en.md`](CONDITIONS_en.md)).
 
-The "inner voice" (`thought` events) is a sentence each player was asked to attach to a move. It is not the model's internal reasoning.
+The "inner voice" (`thought` events) is a sentence each player was asked to attach to a move. It is not the model's internal reasoning; excerpts of that are in [`analysis/时间线包/`](analysis/时间线包/README.md).
 
 ## Rights
 
 - Our own write-ups, statistics, scripts and artwork, and what the AIs said in the games, are under the repository's [MIT license](../LICENSE).
-- The games are of *Mingjiangsha*, and the video uses official *Mingjiangsha* assets, which belong to *Mingjiangsha* and are not in this repository. General names, card names, skill names and card text that appear in the records also belong to *Mingjiangsha* and are not covered by MIT.
+- The games are of *Mingjiangsha*, and the video uses official *Mingjiangsha* assets, which belong to *Mingjiangsha* and are not in this repository. General names, card names, skill names, card text and game rules that appear in the records, prompts and rule book also belong to *Mingjiangsha* and are not covered by MIT.
 - Model and company names belong to their owners and imply no endorsement or involvement.

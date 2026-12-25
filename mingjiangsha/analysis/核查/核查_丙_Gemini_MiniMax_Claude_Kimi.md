@@ -212,7 +212,7 @@
 **决4-5 · 有出入**　原话不符、说法过头  
 **原稿**　L466「必吃」「笃定…必有杀」，英文截成两句，L470 写 board@652。  
 **核对**　④ seat4_0010 L1062–1064、1075、1101，likely 只表概率。#652 是选目标，三闪见 #650。  
-**建议**　她觉得吕布多半还有杀，怕再掉血才交牌。原文可截「The alternative presumably is taking 1 d……（原始思考或自述，后略）」
+**建议**　她觉得吕布多半还有杀，怕再掉血才交牌。原文可截「The alternative presumably is taking 1 damage. At 2/4, taking damage → 1/4, very risky. Better to give 2 cards.」
 
 **决4-6 · 有出入**　推理没标、结果过头  
 **原稿**　L483–486「一激动…」「白费两张杀」。  
