@@ -52,3 +52,8 @@ Two outfits ("plaid-shirt veteran", "suit newcomer") with expression sheets for 
 
 本集新增立绘和表情差分（[art/v2/](../art/v2/README.md)）：MiniMax、Motif、Cohere、K2、Sarvam，节目组按正式形象 v2 的体系新设计。
 New portraits and expression sets (MiniMax, Motif, Cohere, K2, Sarvam) were designed by the show following the v2 design system. Mistral keeps the design the show has used since episode 7; 豆包 / Doubao is its official character, whose rights belong to its owner.
+
+## 特别篇《名将杀》的武将造型 / Special: *Mingjiangsha* generals（[art/outfits/mingjiangsha/](../art/outfits/mingjiangsha/README.md)）
+
+署名同上。节目组在各角色原形象上换的武将造型，衣甲和兵器多参考《名将杀》官方武将原画重新绘制，原画权利归《名将杀》。豆包的原形象权利属于其权利人。
+Credit as above. The show redrew each character as a general; armor and weapons are mostly based on the official *Mingjiangsha* general art, whose rights belong to *Mingjiangsha*. Rights to the original Doubao character belong to its rights holder.
