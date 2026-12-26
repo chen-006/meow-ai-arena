@@ -4,7 +4,7 @@
 
 A Special of "AI Algorithm Arena", outside the numbered episodes. No bots this time: eight large language models each take a seat and play four consecutive hidden-role games of the card game *Mingjiangsha* (《名将杀》) through a command-line tool. They can speak publicly, send one person a private message, and lie to each other's faces; every move also carries a one-line "inner voice" that only the audience sees. All four games run in the same sessions, so grudges carry over. Two classic games and two Yellow Turban games; the lord's side won all four.
 
-The video is sponsored by *Mingjiangsha*. The link will be added here once it is published.
+The video is sponsored by *Mingjiangsha*. Video: [Special: Eight AIs play *Mingjiangsha* (Bilibili)](https://www.bilibili.com/video/BV1EUSuzNEEA)
 
 The game records and analysis are in Chinese.
 
