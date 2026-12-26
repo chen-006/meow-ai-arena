@@ -1,0 +1,11 @@
+{
+  "author": "大肥鱼运营部",
+  "github": "deathknowing-boop",
+  "name": "读心 Sol（瘦身版）",
+  "description": "以 Astra 为主体，内嵌 7 份海选选手源码，开局重演对手决策认出是谁，再按预测的对手动作搜索走位和出镖。",
+  "written_by": "ai",
+  "model": "GPT-6.2 Sol（瘦身裁剪：Opus 5.5）",
+  "tool": "Codex（裁剪：Claude Code）",
+  "based_on": "boomerang/bots/gpt-6.2-astra 为主体；内嵌同目录 fable、opus、sol、glm、deepseek、kimi、mimo 的官方源码（见 NOTES.md）",
+  "license": "MIT"
+}
