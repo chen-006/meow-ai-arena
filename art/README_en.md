@@ -112,6 +112,10 @@ From episode 11 (*Boomerang Brawl*) on, ten regular characters use the redesigne
 
 Two outfits ("plaid-shirt veteran" and "suit newcomer") with portraits and expression sheets for the 8 characters of episode 14 (*Elevator Minefield*) are in [outfits/elevator/](outfits/elevator/README.md) (documentation in Chinese).
 
+## Special: *Mingjiangsha* generals
+
+The 8 characters of the *Mingjiangsha* Special dressed as generals, with expressions, masked versions, opening and key scenes and props, are in [outfits/mingjiangsha/](outfits/mingjiangsha/README.md) (documentation in Chinese).
+
 ## Early original characters (episodes 1–7, including *District King*)
 
 Transparent portraits of the show's original characters from Episode 7 (*District King Championship*: LongCat, Step, Hunyuan, Pangu, Dots, Mercury; Mistral's portrait and v2 expressions are in `v2/`) and Episodes 1, 4 and 6 (Muse, SolUF, V4Pro, Mystery) are in [early/](early/README_en.md). ZipZipPipe's episode 1–9 artwork and 小叶子XIYZ's original turnaround sheets are not included.

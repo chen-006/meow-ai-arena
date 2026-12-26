@@ -1,6 +1,6 @@
 # 背景音乐和音效
 
-除第 14 集的一首 CC BY 4.0 曲子与第 15 集的 CC BY / CC0 及非商单古风/游戏原声外，其余全部来自 [Mixkit](https://mixkit.co)，按下载时的 Mixkit 免费许可使用（音乐是 Mixkit Stock Music Free License，音效是 Mixkit Sound Effects Free License）：可以免费用在视频里，包括商用，不要求署名；不允许把素材本身单独再分发或转卖。所以这里只有清单，没有文件。条款以 [mixkit.co/license](https://mixkit.co/license/) 的原文为准。
+除第 14 集的一首 CC BY 4.0 曲子、第 15 集的 CC BY / CC0 及非商单古风/游戏原声、《名将杀》特别篇的 CC BY / Pixabay 曲子和《名将杀》提供的歌外，其余全部来自 [Mixkit](https://mixkit.co)，按下载时的 Mixkit 免费许可使用（音乐是 Mixkit Stock Music Free License，音效是 Mixkit Sound Effects Free License）：可以免费用在视频里，包括商用，不要求署名；不允许把素材本身单独再分发或转卖。所以这里只有清单，没有文件。条款以 [mixkit.co/license](https://mixkit.co/license/) 的原文为准。
 
 节目照惯例在每集简介里写"曲名 — 作者，来自 Mixkit"。
 
@@ -171,6 +171,39 @@ Rise Of Legends by Alex-Productions | https://onsound.eu/ | Music promoted by ht
 
 - **音效**：全片与彩蛋样片音效 100% 为 Mixkit Sound Effects Free License（战鼓/重击 #549、#553、#558、#563、#2182、#2908、#2918，拳脚刀剑 #1476、#1485、#1506、#2047、#2141、#2143、#2153、#2155、#2158、#2163、#2789、#2793、#2798，雨雷风声水花 #1177、#1180、#1198、#1252、#1311、#2394、#2405、#3179，UI 与机关 #580、#784、#995、#1021、#1066、#1143、#1491、#1492、#1678、#1720、#1808、#1999、#2568、#2582、#2771、#2876、#2939、#2947、#2960、#3005 等）与 Freesound CC0 1.0（#199282、#364531、#695848、#738389、#795634 等），不打包文件。
 - **混音（第十版定稿）**：全片综合响度约 `-16 LUFS`（True Peak ≤ -1.4 dBTP）；讲解段人声处压低 `8–9 dB` 并叠加 `1.9 kHz` 人声凹槽 EQ，燃段与大画面按小节线卡点，含人声的曲目在旁白开口时切为伴奏轨、旁白停下后人声回来。
+
+## 特别篇（《名将杀》）
+
+这一集是商单，只用可商用的曲子：5 首 CC BY（必须署名）、8 首 Mixkit、2 首 Pixabay，另有《名将杀》提供的一首歌。都不放文件。用在哪按正式版的混音时间线整理。
+
+**CC BY，简介里的署名原文**：
+
+```text
+Powerful Trap Beat | Strong by Alex-Productions | https://onsound.eu/ Music promoted by https://www.chosic.com/free-music/all/ Creative Commons CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Dark Trap | DARKNESS by Alex-Productions | https://onsound.eu/ Music promoted by https://www.chosic.com/free-music/all/ Creative Commons CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+Phonk Execution by Alex-Productions | https://onsound.eu/ Music promoted by https://www.chosic.com/free-music/all/ Creative Commons CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+"Spy Glass" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/
+"Secrets of the Schoolyard" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/
+```
+
+| 曲名 | 作者 | 出处 | 许可 | 用在哪 |
+|---|---|---|---|---|
+| Need for speed | Arulo | Mixkit 369 | Mixkit | 片头、开头 |
+| Funkee Monkeee | Michael Ramir C. | Mixkit 1140 | Mixkit | 开头 |
+| Daylight Robbery | Michael Ramir C. | Mixkit 1136 | Mixkit | 开头 |
+| Funky Martian | Michael Ramir C. | Mixkit 1029 | Mixkit | 第一局、片尾 |
+| The Mafia | Michael Ramir C. | Mixkit 929 | Mixkit | 第一局 |
+| Powerful Trap Beat \| Strong | Alex-Productions | [chosic.com](https://www.chosic.com/download-audio/31959/) | CC BY 3.0 | 第一局 |
+| Midnight Funk | Michael Ramir C. | Mixkit 1147 | Mixkit | 第二局 |
+| Dark Trap \| DARKNESS | Alex-Productions | [chosic.com](https://www.chosic.com/download-audio/32066/) | CC BY 3.0 | 第二局 |
+| Spy Glass | Kevin MacLeod | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500058) | CC BY 4.0 | 第二局 |
+| Bob | Michael Ramir C. | Mixkit 824 | Mixkit | 中场 |
+| Secrets of the Schoolyard | Kevin MacLeod | [incompetech.com](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500013) | CC BY 4.0 | 中场 |
+| Dry Gin | Michael Ramir C. | Mixkit 868 | Mixkit | 第三局 |
+| Phonk Execution | Alex-Productions | [chosic.com](https://www.chosic.com/download-audio/59583/) | CC BY 3.0 | 第三局 |
+| Epic Hip-Hop | Rockot | [Pixabay](https://pixabay.com/music/trap-epic-hip-hop-174662/) | Pixabay | 第四局 |
+| Ticking Shadows - A Cello Study | AiCanvas | [Pixabay](https://pixabay.com/music/modern-classical-ticking-shadows-a-cello-study-436670/) | Pixabay | 第四局 |
+| 关羽之歌 | 廖昌永（演唱） | 《名将杀》提供 | 版权归《名将杀》 | 片头、第一局、第二局 |
 
 ## 音效
 

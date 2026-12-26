@@ -112,6 +112,10 @@ python <仓库>/art/tools/preview.py                 出预览
 
 第 14 集《电梯埋雷》里 8 位角色的"格子衫老员工""西装新人"两套立绘和表情差分在 [outfits/elevator/](outfits/elevator/README.md)。
 
+## 特别篇《名将杀》的武将造型
+
+《名将杀》特别篇里 8 位角色扮武将的立绘和表情、黄巾局的蒙面造型、片头和关键画面、道具在 [outfits/mingjiangsha/](outfits/mingjiangsha/README.md)。
+
 ## 第 1～7 集的早期原创角色（含《区王争霸》）
 
 第 7 集《区王争霸》（龙猫、阶跃、混元、盘古、dots、Mercury；Mistral 立绘与 v2 差分见 `v2/`）及第 1、4、6 集里由节目组原创设计的角色（Muse、SolUF、V4Pro、神秘模型）透明立绘与说明在 [early/](early/README.md)。第 1～9 集 ZipZipPipe 的旧形象与小叶子XIYZ 原三视图均不收录。
