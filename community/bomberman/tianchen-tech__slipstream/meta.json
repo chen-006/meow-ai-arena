@@ -1,0 +1,11 @@
+{
+  "author": "Tianchen-tech",
+  "github": "Tianchen-tech",
+  "name": "回潮 Slipstream",
+  "description": "单挑用双视角搜索预测应答，混战模拟多人争格与爆炸归属，在缩圈前争夺安全入口。",
+  "written_by": "ai",
+  "model": "GPT-6",
+  "tool": "Codex",
+  "based_on": "community/bomberman/leinamida__xingyue-v8/ (MIT)，其上游为 bomberman/bots/gpt-6-astra.cpp",
+  "license": "MIT"
+}
