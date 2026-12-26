@@ -118,6 +118,7 @@ All `play.py` commands are listed in [workspace/README.md](workspace/README.md) 
 |---|---|
 | [workspace/](workspace/README.md) | The contestant package as handed out (`README.md` and `play.py` add a "run `build_engine.py` first" hint): README, RULES, COMMANDER, local tools `play.py`, `build.py`, `clock.py`, five levels, three versus maps, sparring armies, examples, starter `submission/` |
 | [engine/](engine/README_en.md) | Simulator source (C++, on Jolt Physics), interface notes, replay format; built with `python build_engine.py` |
+| [prompts/](prompts/README.md) | Questions of the four post-match interview rounds (Chinese) |
 | [prompt_en.md](prompt_en.md) | The opening and resume messages (translation; original in [prompt.md](prompt.md)) |
 | [bots/](bots/README_en.md) | The nine hand-ins, unmodified: `level1.json`–`level5.json`, `duel.json`, `melee.json`, `commander.cpp`, `notes.md` |
 | [results/](results/README_en.md) | Overall, level and versus standings (.md and .json); `eval/` holds the contest's deployment checks, schedule, program health and all 945 per-battle results |

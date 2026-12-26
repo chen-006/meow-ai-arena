@@ -99,6 +99,7 @@ python -X utf8 承诺核对.py --match ../games/game3    # rerun promise checks,
 | Path | Contents |
 |---|---|
 | [workspace/](workspace/) | Contestant package: rules (template and exact per-game versions), operating instructions, client `game.py`, offline simulator `simulate.py`, map index and adjacency tables |
+| [prompts/赛后采访.md](prompts/赛后采访.md) | Post-match interview questions, verbatim (Chinese) |
 | [prompt_en.md](prompt_en.md) | Translation of opening messages, administrator notices and briefing format |
 | [referee/](referee/) | Referee and scheduler (game-3 version), tests and scripted players |
 | [games/](games/) | Full archives of all three games: private messages, orders, adjudications, draw votes, wake records and usage, scheduler logs, promise checks and boundary audits; see [games/README_en.md](games/README_en.md) |

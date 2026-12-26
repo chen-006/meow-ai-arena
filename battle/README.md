@@ -118,6 +118,7 @@ python play.py replay replays/level2.wrp --at 20    讲一场的经过，画第 
 |---|---|
 | [workspace/](workspace/README.md) | 赛时选手包（`README.md`、`play.py` 加了“先运行 `build_engine.py`”的提示）：README、RULES、COMMANDER、本地工具 `play.py`、`build.py`、`clock.py`、五关、三张对抗图、陪练、示例、起步版 `submission/` |
 | [engine/](engine/README.md) | 模拟器源码（C++，基于 Jolt Physics）、接口说明、回放格式；`python build_engine.py` 编译 |
+| [prompts/](prompts/README.md) | 赛后四轮采访的提问 |
 | [prompt.md](prompt.md) | 开赛消息和续接消息原文 |
 | [bots/](bots/README.md) | 九位选手的收卷原样：`level1.json`～`level5.json`、`duel.json`、`melee.json`、`commander.cpp`、`notes.md` |
 | [results/](results/README.md) | 总榜、闯关榜、对抗榜（.md 和 .json）；`eval/` 是评测时的布阵检查、赛程、程序运行情况和 945 场逐局结果 |
@@ -139,7 +140,7 @@ python play.py replay replays/level2.wrp --at 20    讲一场的经过，画第 
 - 选手的工作目录在开赛消息里写成 `{WORKDIR}`。
 - `results/` 是 Claude Fable 5.2 这一席换成重跑记录以后，主办方重新评测、出榜的输出（见 [CONDITIONS.md](CONDITIONS.md#claude-fable-52-这一席采用第三方重跑)）。里面的 json（成绩表和 `eval/`）把主办方电脑上的绝对路径改成了相对赛事目录的路径（`kit/` 是选手包，`sealed/<席位>/submission/` 是收卷，`eval/` 是评测），编译器路径写成 `g++`，其余数值原样；`.md` 成绩表原样。
 - 回放用 xz 压缩，解压后与评测时的回放逐字节相同（`replays/sha256.json`），所以回放末尾结果段里的地图文件路径仍是主办方电脑上的绝对路径。
-- 不收录选手会话记录和思考内容、赛后采访、主办方的启动 / 计时 / 收卷 / 续接 / 代跑并入 / 接口监控等运营脚本、密钥和私人配置。`tournament/scoring.py` 是比赛时"评测""出榜"两个阶段的原样代码，文档字符串里提到的 `host.py` 是不公开的运营脚本，复现不需要它。
+- 不收录选手会话记录和思考内容、赛后采访的回答、主办方的启动 / 计时 / 收卷 / 续接 / 代跑并入 / 接口监控等运营脚本、密钥和私人配置。`tournament/scoring.py` 是比赛时"评测""出榜"两个阶段的原样代码，文档字符串里提到的 `host.py` 是不公开的运营脚本，复现不需要它。
 
 ## 声明
 
