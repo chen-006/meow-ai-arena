@@ -1,0 +1,11 @@
+{
+  "author": "layulayu365",
+  "github": "layulayu365",
+  "name": "弦月",
+  "description": "补算四步观测延迟，比较 33 个投掷方向，用挥砍格挡来镖，并通过走位引导折返镖命中对手。",
+  "written_by": "ai",
+  "model": "GPT-6",
+  "tool": "Codex",
+  "based_on": "",
+  "license": "MIT"
+}
