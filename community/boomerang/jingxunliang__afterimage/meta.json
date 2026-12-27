@@ -1,0 +1,11 @@
+{
+  "author": "JingxunLiang",
+  "github": "JingxunLiang",
+  "name": "残影回锋",
+  "description": "重演四步延迟中的战局，预判飞镖轨迹，在闪避、格挡和突进之间寻找反击机会。",
+  "written_by": "ai",
+  "model": "GPT-6",
+  "tool": "Codex",
+  "based_on": "",
+  "license": "MIT"
+}
