@@ -52,9 +52,6 @@ double segment2(V a, V b) {
     if (u >= ab.norm2()) return double(b.norm2());
     return a.norm2() - u * u / ab.norm2();
 }
-bool wall(const Map& m, V a, V b) {
-    return wall_between(m, a.x, a.y, b.x, b.y);
-}
 Action act(V move, int kind = A_NONE, V dir = {}) {
     return {move.x, move.y, kind, dir.x, dir.y, 0};
 }
@@ -65,6 +62,25 @@ struct Terrain {
         Map map;
         std::vector<double> room;
         std::vector<unsigned char> clear;
+        // 整段包围盒没有墙时，无需逐个测试墙格。含边、含角以引擎判定为准。
+        std::vector<int> walls;
+        std::vector<V> grass;
+        bool mayHit(V a, V b, i64 pad = 0) const {
+            int x0 = max(0, cell_index(min(a.x, b.x) - pad - 1));
+            int y0 = max(0, cell_index(min(a.y, b.y) - pad - 1));
+            int x1 = min(map.nx, cell_index(max(a.x, b.x) + pad) + 1);
+            int y1 = min(map.ny, cell_index(max(a.y, b.y) + pad) + 1);
+            if (x0 >= x1 || y0 >= y1) return false;
+            int w = map.nx + 1;
+            return walls[y1 * w + x1] - walls[y1 * w + x0] != walls[y0 * w + x1] - walls[y0 * w + x0];
+        }
+        bool ray(V a, V b, i64& hx, i64& hy) const {
+            return mayHit(a, b) && seg_wall(map, a.x, a.y, b.x, b.y, hx, hy);
+        }
+        bool blocks(V a, V b) const {
+            i64 x, y;
+            return ray(a, b, x, y);
+        }
         // 这里的邻域覆盖慢速移动经过的所有格子，及碰墙判定需要的周围一圈。
         bool open(V p) const {
             int x = cell_index(p.x), y = cell_index(p.y);
@@ -98,6 +114,15 @@ struct Terrain {
             // 大小两个邻域分别衡量落脚余量和下一次横向闪避空间。
             ph.room.resize(m.nx * m.ny);
             ph.clear.assign(m.nx * m.ny, 1);
+            const int width = m.nx + 1;
+            ph.walls.assign(width * (m.ny + 1), 0);
+            for (int y = 0; y < m.ny; ++y)
+                for (int x = 0; x < m.nx; ++x) {
+                    if (ph.map.at(x, y) == C_GRASS) ph.grass.push_back({cell_center(x), cell_center(y)});
+                    int k = (y + 1) * width + x + 1;
+                    ph.walls[k] = (ph.map.at(x, y) == C_WALL) + ph.walls[k - 1] + ph.walls[k - width] -
+                                  ph.walls[k - width - 1];
+                }
             for (int x = 0; x < m.nx; ++x)
                 for (int y = 0; y < m.ny; ++y) {
                     double open = 0, all = 0;
@@ -115,9 +140,18 @@ struct Terrain {
             phase.push_back(std::move(ph));
         }
     }
-    const Phase& at(i64 t) const { return phase[std::upper_bound(fall.begin(), fall.end(), t) - fall.begin()]; }
+    const Phase& at(i64 t) const {
+        if (fall.empty() || t < fall.front()) return phase.front();
+        if (t >= fall.back()) return phase.back();
+        return phase[1 + (t - fall.front()) / c.col_every];
+    }
     int cell(V a, i64 t) const { return cell_of_point(c, phase.front().map, a.x, a.y, t); }
-    bool pit(V a, i64 t) const { return cell(a, t) == C_PIT; }
+    bool pit(V a, i64 t) const {
+        // 仅在格线上需要检查相邻的两个或四个格子。
+        if (a.x % CELL && a.y % CELL)
+            return cell_at_step(c, phase.front().map, cell_index(a.x), cell_index(a.y), t) == C_PIT;
+        return cell(a, t) == C_PIT;
+    }
     double room(V a, i64 t) const {
         const auto& ph = at(t);
         int x = cell_index(a.x), y = cell_index(a.y);
@@ -146,6 +180,12 @@ constexpr int Paths = 9;
 constexpr int Angles = 24;
 struct Body {
     V p, v;
+    void move(const Config& c, const Terrain::Phase& ph) {
+        if (!ph.mayHit(p, p + v, c.body_r))
+            p = p + v;
+        else
+            move_body(ph.map, c.body_r, p.x, p.y, v.x, v.y);
+    }
     void walk(V want, const Config& c, const Terrain::Phase& ph) {
         V dv = want - v;
         if (dv.norm2() > c.acc * c.acc) cap_len(dv.x, dv.y, c.acc);
@@ -153,11 +193,11 @@ struct Body {
         if (abs(v.x) <= CELL && abs(v.y) <= CELL && ph.open(p))
             p = p + v;
         else
-            move_body(ph.map, c.body_r, p.x, p.y, v.x, v.y);
+            move(c, ph);
     }
-    void rush(V direction, const Config& c, const Map& m, bool last) {
+    void rush(V direction, const Config& c, const Terrain::Phase& ph, bool last) {
         v = {rdiv(direction.x * c.dash_v, UNIT), rdiv(direction.y * c.dash_v, UNIT)};
-        move_body(m, c.body_r, p.x, p.y, v.x, v.y);
+        move(c, ph);
         if (last) {
             v.x = rdiv(v.x * c.run_v, max(1LL, c.dash_v));
             v.y = rdiv(v.y * c.run_v, max(1LL, c.dash_v));
@@ -250,7 +290,7 @@ struct Sample {
         vec(ego - me4, 1100);
         vec(me4 - me8, 1100);
         vec(board.center - pos(q), 4800);
-        const Map& m = board.at(t + 3).map;
+        const auto& ph = board.at(t + 3);
         for (int i = 0; i < 10; ++i) {
             double a = i * .6283185307179586;
             V step = u.turned(std::cos(a), std::sin(a)).scaled(420);
@@ -258,7 +298,7 @@ struct Sample {
             for (int k = 1; k <= 6; ++k) {
                 V p = pos(q) + step * k;
                 int terrain = board.cell(p, t + 3);
-                if (terrain == C_PIT || circle_hits_wall(m, board.c.body_r, p.x, p.y)) {
+                if (terrain == C_PIT || (!ph.open(p) && circle_hits_wall(ph.map, board.c.body_r, p.x, p.y))) {
                     space = (k - 1) / 6.;
                     break;
                 }
@@ -279,8 +319,21 @@ void observe(const Sample& sample, int sign, double* votes);
 struct Bot {
     Terrain board;
     Config c;
-    std::array<V, Angles> dirs;
-    std::array<Memory, MAX_DELAY + 1> history;
+    // 对固定方向只在开局做一次引擎的整数归一化。
+    struct Motion {
+        V input, full, slow, dash;
+        Motion() = default;
+        Motion(V move, const Config& cfg) : input(move) {
+            i64 fraction = min(UNIT, ilen(move.x, move.y));
+            i64 run = rdiv(cfg.run_v * fraction, UNIT);
+            scale_to(move.x, move.y, run, full.x, full.y);
+            scale_to(move.x, move.y, rdiv(cfg.run_v * cfg.throw_move * fraction, 100 * UNIT), slow.x, slow.y);
+            scale_to(move.x, move.y, UNIT, dash.x, dash.y);
+        }
+    };
+    std::array<Motion, Angles> dirs;
+    // 估计对手四步前的瞄准方向时，还要再向前取一次观测延迟。
+    std::array<Memory, 2 * MAX_DELAY + 1> history;
     std::array<Sight, MAXP> sight;
     struct Report {
         i64 t = -1;
@@ -295,21 +348,63 @@ struct Bot {
     bool held = false;
     double radius = 0;
     Target targets[MAXP];
+    i64 canShootSince[MAXP]{};
     int count = 0;
     int focus = -1;
-    V goal;
+    V goal, post;
     int spin = 1;
     i64 spinUntil = 0;
+
+    // 按出生位置分左右，从塌陷后能站的格子中为队友选分散的落脚点。
+    V teamPost(const GameInfo& gi) const {
+        V home{};
+        int members = 0;
+        for (int i = 0; i < n; ++i) {
+            if (gi.team[i] != gi.team[seat]) continue;
+            home = home + (V{gi.spx[i], gi.spy[i]} - board.center);
+            ++members;
+        }
+        V along = home.scaled(), across = along.perp();
+        auto side = [&](int i) { return V{gi.spx[i], gi.spy[i]}.dot(across); };
+        int row = 0;
+        for (int i = 0; i < n; ++i)
+            if (gi.team[i] == gi.team[seat] && (side(i) < side(seat) || (side(i) == side(seat) && i < seat))) ++row;
+        // 所有队友从同一份出生信息推导站位，尽量避免相邻队员挤到一起。
+        const auto& final = board.phase.back();
+        const auto& m = final.map;
+        V slots[MAXP];
+        for (int k = 0; k <= row; ++k) {
+            V desired = board.center + along.scaled(4 * c.body_r) +
+                        across.scaled((2 * k - members + 1) * (c.body_r + 100.));
+            double best = 1e20;
+            slots[k] = board.center;
+            for (int y = 0; y < m.ny; ++y) {
+                for (int x = 0; x < m.nx; ++x) {
+                    if (m.at(x, y) != C_FLOOR && m.at(x, y) != C_GRASS) continue;
+                    V p{cell_center(x), cell_center(y)};
+                    if (circle_hits_wall(m, c.body_r, p.x, p.y)) continue;
+                    double cost = (desired - p).len() - 900 * final.room[y * m.nx + x];
+                    for (int t = 0; t < k; ++t) cost += 7 * max(0., 2 * c.body_r + 430 - (slots[t] - p).len());
+                    if (cost < best) {
+                        slots[k] = p;
+                        best = cost;
+                    }
+                }
+            }
+        }
+        return slots[row];
+    }
 
     void init(const GameInfo& gi) {
         board.init(gi);
         c = gi.cfg;
         n = gi.n;
         seat = gi.seat;
+        post = c.mode == M_TEAM ? teamPost(gi) : board.center;
         radius = c.body_r + c.dart_r;
         for (int i = 0; i < Angles; ++i) {
             double a = 2 * 3.141592653589793 * i / Angles;
-            dirs[i] = {std::lround(UNIT * std::cos(a)), std::lround(UNIT * std::sin(a))};
+            dirs[i] = Motion({std::lround(UNIT * std::cos(a)), std::lround(UNIT * std::sin(a))}, c);
         }
         history.fill({});
         trail = {};
@@ -319,12 +414,12 @@ struct Bot {
     }
     const Memory& past(i64 t) const { return history[size_t(t % history.size())]; }
     Memory& past(i64 t) { return history[size_t(t % history.size())]; }
-    const Map& map(int ahead = 0) const { return board.at(now + ahead).map; }
 
     // 先在旧时间点放回当时的自己和镖，回放真实输入。这样已知的冲刺、
     // 出镖、折返、撞镖和击退都按 Game::step 处理，而不是统一按匀速外推。
     Game synchronize(const GameInfo& gi, const Obs& o) {
         Game g(gi, o);
+        for (int k = 0; k < n; ++k) canShootSince[k] = old;
         if (old == now || past(old).time != old) return g;
         g.t = old;
         for (i64 i = old; i < now; ++i) {
@@ -337,6 +432,7 @@ struct Bot {
             for (int k = 0; k < n; ++k)
                 if (k != seat) {
                     const auto& p = g.p[k];
+                    if (p.st != S_FREE || g.d[k].st != D_HAND) canShootSince[k] = i + 1;
                     if (!p.alive || p.unknown || p.st == S_RECALL) continue;
                     V v = vel(p);
                     if (p.st == S_FREE && board.pit(pos(p) + v, i)) {
@@ -358,20 +454,18 @@ struct Bot {
         Sight s = sight[id];
         V expect = s.place + s.velocity * min(3LL, max(0LL, old - s.step));
         V eye = past(old).time == old ? pos(past(old).player) : self;
-        const Map& m = board.at(old).map;
         V best = s.place;
         double cost = 1e30;
-        for (int y = 0; y < m.ny; ++y)
-            for (int x = 0; x < m.nx; ++x) {
-                if (m.at(x, y) != C_GRASS) continue;
-                V v{cell_center(x), cell_center(y)};
-                if ((v - eye).len() < c.see_r - CELL / 2) continue;
-                double f = (v - expect).len() + min(1., (old - s.step) * .04) * (v - eye).len() * .45;
-                if (f < cost) {
-                    cost = f;
-                    best = v;
-                }
+        double lost = min(1., (old - s.step) * .04);
+        for (V v : board.at(old).grass) {
+            double distance = (v - eye).len();
+            if (distance < c.see_r - CELL / 2) continue;
+            double f = (v - expect).len() + lost * distance * .45;
+            if (f < cost) {
+                cost = f;
+                best = v;
             }
+        }
         return best;
     }
 
@@ -411,14 +505,13 @@ struct Bot {
                 if (tick >= now) line.point[tick - now] = b.p;
                 if (tick == now + (j ? horizon : H)) break;
                 const auto& ph = board.at(tick);
-                const Map& m = ph.map;
                 Body prev = b;
                 bool air = false;
                 if (st == S_DASH && timer > c.dash_post && timer <= c.dash_t + c.dash_post) {
                     air = timer != c.dash_post + 1;
-                    b.rush({p.ax, p.ay}, c, m, !air);
+                    b.rush({p.ax, p.ay}, c, ph, !air);
                 } else if (st == S_STUN) {
-                    move_body(m, c.body_r, b.p.x, b.p.y, b.v.x, b.v.y);
+                    b.move(c, ph);
                     b.v = {rdiv(b.v.x * c.kick_keep, UNIT), rdiv(b.v.y * c.kick_keep, UNIT)};
                     air = timer > 1;
                 } else {
@@ -448,17 +541,26 @@ struct Bot {
                     b.v = {};
                 }
                 if (st != S_FREE && --timer <= 0) {
+                    // 观察到起手后，硬直期间仍然不能主动移动。
                     if (st == S_THROW) {
                         st = S_THROWN;
                         timer = c.throw_post;
-                    } else
+                    } else if (st == S_SLASH) {
+                        st = S_SLASHED;
+                        timer = c.slash_post;
+                    } else if (st == S_KICK) {
+                        st = S_KICKED;
+                        timer = c.kick_post;
+                    } else {
                         st = S_FREE;
+                    }
+                    if (timer <= 0) st = S_FREE;
                 }
             }
         }
     }
     // 镖的碰撞用相对线段，不只检查落点。撞墙保留撞点前的那段。
-    Flight fly(Dart d, const V* owner, int start = 0) const {
+    Flight fly(Dart d, const V* owner, int start = 0, bool alive = true) const {
         Flight f;
         if (d.st == D_RISE) {
             start += int(max(0LL, d.left - 1));
@@ -470,6 +572,7 @@ struct Bot {
         for (int i = start; i < H; ++i) {
             V a = pos(d), b;
             i64 length = dart_step_len(c, d);
+            bool reached = false;
             if (d.st == D_OUT) {
                 length = min(d.left, length);
                 b = a + V{rdiv(d.vx * length, UNIT), rdiv(d.vy * length, UNIT)};
@@ -478,10 +581,11 @@ struct Bot {
                 V step{};
                 i64 len = ilen(delta.x, delta.y);
                 if (len > length) step = {rdiv(delta.x * length, len), rdiv(delta.y * length, len)};
-                b = len <= length ? owner[i + 1] : a + step;
+                reached = length > 0 && len <= length;
+                b = reached ? owner[i + 1] : a + step;
             }
             i64 hx, hy;
-            bool stopped = !(d.st == D_CALL && c.recall_wall) && seg_wall(map(i), a.x, a.y, b.x, b.y, hx, hy);
+            bool stopped = !(d.st == D_CALL && c.recall_wall) && board.at(now + i).ray(a, b, hx, hy);
             if (stopped) b = {hx, hy};
             f.start[i] = a;
             f.end[i] = b;
@@ -496,7 +600,7 @@ struct Bot {
                     d.st = D_BACK;
                     d.age = 0;
                 }
-            } else if (segment2(a - owner[i], b - owner[i + 1]) <= sq(c.catch_r))
+            } else if (reached || (alive && segment2(a - owner[i], b - owner[i + 1]) <= sq(c.catch_r)))
                 break;
         }
         return f;
@@ -545,14 +649,19 @@ struct Bot {
                 t.previous[h] = pt.t == before ? pt.p : pos(seen);
             }
             if (!t.hidden) trail[k][old % 16] = {old, pos(seen)};
-            predict(t, seen, o.d[k]);
+            if (seen.alive) {
+                predict(t, seen, o.d[k]);
+            } else {
+                // 出局者的回程镖继续飞向出局点，不能让已出局的主人继续走。
+                for (V& point : t.path[0].point) point = pos(seen);
+            }
             t.origin = pos(t.player);
             t.motion = vel(t.player);
             t.path[0].point[0] = t.origin;
             t.distance = (self - t.origin).len();
             t.ready = t.player.st == S_FREE || t.player.st == S_RECALL ? 0 : int(t.player.timer);
             t.armed = t.dart.st == D_HAND;
-            t.blade = fly(t.dart, t.path[0].point);
+            t.blade = fly(t.dart, t.path[0].point, 0, t.player.alive);
             if (t.player.st == S_THROW && t.armed && t.player.timer < H) {
                 V a = t.path[0].point[t.player.timer];
                 Dart d{D_OUT, a.x, a.y, t.player.ax, t.player.ay, c.range};
@@ -572,7 +681,7 @@ struct Bot {
             spin = -spin;
             spinUntil = now + 9 + ((self.x * 7 + self.y * 3 + now * 11) % 9);
         }
-        goal = board.center;
+        goal = post;
         if (disc.st == D_GROUND && !board.pit(pos(disc), now + 5))
             goal = pos(disc);
         else if (focus >= 0 && held && !targets[focus].armed)
@@ -591,17 +700,13 @@ struct Bot {
     };
     // 推算实际起步、滑行、冲刺落地和收势。可以改向的未来跑步撞坑时
     // 提前减速，已锁定的动作则不可把中途取消当作安全出口。
-    Route run(Action a) const {
+    Route run(int kind, const Motion& move) const {
         Route r;
-        r.action = a;
+        r.action = kind == A_DASH ? act({}, kind, move.input) : act(move.input, kind);
+        const Action& a = r.action;
         r.p[0] = self;
         Body b{self, speed};
-        V dir{}, move{a.mx, a.my};
-        i64 runSpeed = rdiv(c.run_v * min(UNIT, ilen(move.x, move.y)), UNIT);
-        V full{}, half{};
-        scale_to(move.x, move.y, runSpeed, full.x, full.y);
-        scale_to(move.x, move.y, rdiv(runSpeed * c.throw_move, 100), half.x, half.y);
-        if (a.act == A_DASH) scale_to(a.ax, a.ay, UNIT, dir.x, dir.y);
+
         i64 rush = c.dash_pre + c.dash_t + c.dash_post;
         int slow = a.act == A_THROW    ? int(c.throw_pre + c.throw_post)
                    : me.st == S_THROW  ? int(me.timer + c.throw_post)
@@ -611,6 +716,8 @@ struct Bot {
         if (a.act == A_MELEE) r.lock = int(held ? c.slash_pre + c.slash_post : c.kick_pre + c.kick_post);
         if (a.act == A_RECALL) r.lock = int(me.st == S_RECALL ? me.timer : c.recall_pre);
         int horizon = min(H, max(Look, r.lock));
+        // 移动或近战会中止引导，镖立即落回地面，当步就能重新捡起。
+        bool ground = a.act != A_RECALL && (disc.st == D_GROUND || disc.st == D_RISE);
         bool brake = false;
         for (int i = 0; i < horizon; ++i) {
             const auto& ph = board.at(now + i);
@@ -618,9 +725,9 @@ struct Bot {
             Body prev = b;
             if (a.act == A_DASH && i >= c.dash_pre && i < c.dash_pre + c.dash_t) {
                 airborne = i + 1 != c.dash_pre + c.dash_t;
-                b.rush(dir, c, ph.map, !airborne);
+                b.rush(move.dash, c, ph, !airborne);
             } else {
-                b.walk((i < r.lock || brake) ? V{} : i < slow ? half : full, c, ph);
+                b.walk((i < r.lock || brake || kind == A_DASH) ? V{} : i < slow ? move.slow : move.full, c, ph);
             }
             if (!airborne && board.pit(b.p, now + i)) {
                 if (i == 0 || i < r.lock) {
@@ -637,12 +744,14 @@ struct Bot {
                         r.value = -1e6;
                         return r;
                     }
+                    // 退回上一步也会塌，尽早换方向或冲刺离开。
+                    if (i <= 5 && board.pit(prev.p, now + i)) r.value -= 1230. / i;
                     r.value -= 350. / i;
                     b = prev;
                 }
                 brake = true;
             }
-            if (disc.st == D_GROUND && a.act != A_RECALL && (b.p - pos(disc)).norm2() <= c.pick_r * c.pick_r)
+            if (ground && (b.p - pos(disc)).norm2() <= c.pick_r * c.pick_r)
                 r.pickup = min(r.pickup, i + 1);
             r.p[i + 1] = b.p;
         }
@@ -664,8 +773,9 @@ struct Bot {
         for (int j = 0; j < count; ++j) {
             const Target& e = targets[j];
             if (e.mate || !e.armed || !e.player.alive || e.distance > c.range + 800 || e.ready > 1) continue;
-            for (int launch = -int(c.delay); launch <= 1; ++launch) {
-                if (e.ready > 0 && launch < e.ready) continue;
+            // 只防备可能出手的时刻。刚结束硬直或刚接回镖时，不能倒推出更早的投掷。
+            int earliest = e.ready ? e.ready : int(canShootSince[e.id] - now);
+            for (int launch = earliest; launch <= 1; ++launch) {
                 i64 when = max(0LL, now + launch - c.delay);
                 const auto& h = past(when);
                 if (h.time != when) continue;
@@ -691,7 +801,7 @@ struct Bot {
                         ++d.age;
                         V q = p + V{rdiv(u.x * step, UNIT), rdiv(u.y * step, UNIT)};
                         i64 hx, hy;
-                        bool hit = seg_wall(board.at(now + i).map, p.x, p.y, q.x, q.y, hx, hy);
+                        bool hit = board.at(now + i).ray(p, q, hx, hy);
                         if (hit) q = {hx, hy};
                         if (i >= 0 && (q - self).len() < radius + 1700 + c.run_v * (i + 1)) {
                             double scale = 1 - sat((i - (launch + c.delay + 1)) * .31);
@@ -708,8 +818,10 @@ struct Bot {
         double risk = 0;
         for (int i = 0; i < laneCount; ++i) {
             const Lane& z = lane[i];
-            double miss = segment2(z.a - r.p[z.step], z.b - r.p[z.step + 1]);
-            risk += z.weight * sq(sat(1. - miss / sq(radius + 960)));
+            V a = z.a - r.p[z.step], b = z.b - r.p[z.step + 1];
+            double bound = sq(radius + 960);
+            double miss = segment2(a, b);
+            if (miss < bound) risk += z.weight * sq(sat(1. - miss / bound));
         }
         return risk;
     }
@@ -717,8 +829,10 @@ struct Bot {
         if (!held || !c.block || r.action.act != A_MELEE || i + 1 != c.slash_pre) return false;
         V aim{r.action.ax, r.action.ay};
         V u = f.start[i] - r.p[i + 1];
-        return u.len() <= c.slash_reach && aim.dot(u) * UNIT >= c.block_cos * aim.len() * u.len() &&
-               !wall(map(i), r.p[i + 1], f.start[i]);
+        V unit;
+        scale_to(aim.x, aim.y, UNIT, unit.x, unit.y);
+        return u.norm2() <= c.slash_reach * c.slash_reach && unit.dot(u) >= c.block_cos * ilen(u.x, u.y) &&
+               !board.at(now + i).blocks(r.p[i + 1], f.start[i]);
     }
     // 已经看见的来镖越近，伤害代价越大。短期内已经来不及改向
     // 的轨迹优先级高于争抢位置、捡镖、进攻等收益。
@@ -783,9 +897,9 @@ struct Bot {
             double drift = (r.p[5] - self).dot(lateral) * .001;
             score += .015 * abs(drift) + .006 * drift;
             score += .032 * abs((r.p[2] - self).dot(lateral) * .001) * sat((7100 - d0) / 2400.);
-            if (!ours && wall(map(5), r.p[5], e.path[0].point[5])) score += 15;
+            if (!ours && board.at(now + 5).blocks(r.p[5], e.path[0].point[5])) score += 15;
         }
-        if (!armed && ours && !wall(map(5), r.p[5], e.path[0].point[5])) score += 12;
+        if (!armed && ours && !board.at(now + 5).blocks(r.p[5], e.path[0].point[5])) score += 12;
         return score;
     }
     // 走位会改变回旋镖的归途。把敌人留在自己和镖之间，路上若有墙，
@@ -833,18 +947,27 @@ struct Bot {
         }
         return value;
     }
-    void evaluate(Route& r) const {
+    void evaluate(Route& r, double bestSoFar = -1e20) const {
         if (!r.valid) return;
         V q = r.p[6], end = r.p[Look];
         const int kind = int(r.action.act);
         double& v = r.value;
-        v -= 1.035 * exposed(r);
         v += returning(r);
         for (int j = 0; j < count; ++j) {
             v -= danger(r, targets[j]);
             v += spacing(r, j);
         }
         if (r.disarmedEnemy) v += 185;
+        // 团队赛按幸存人数判胜。末轮塌陷前让队员提前分散到能站稳的位置。
+        if (c.mode == M_TEAM && !board.fall.empty()) {
+            i64 last = board.fall.back();
+            double urgency = sat((now - last + 55.) / 35.);
+            if (urgency > 0) {
+                double advance = (self - post).len() - (r.p[4] - post).len();
+                double stable = board.room(r.p[4], last) + .5 * board.room(r.p[2], last);
+                v += urgency * (.42 * advance + 180 * stable);
+            }
+        }
         if (enemies > 1 && c.mode == M_FFA) {
             // 多人局尽量留在交战区边缘，避免从两名持镖对手中间穿过。
             int pairs = 0;
@@ -890,27 +1013,36 @@ struct Bot {
             if (!r.action.ax && !r.action.ay) v -= 1000;
         }
         if (disc.st == D_GROUND || disc.st == D_RISE) {
+            // 单挑时保持更大的召回安全距离。多人局优先尽快恢复格挡能力。
+            bool duel = c.mode == M_DUEL;
             double before = (pos(disc) - self).len();
             if (kind == A_RECALL) {
                 double safe = 1;
                 for (int j = 0; j < count; ++j) {
                     const auto& e = targets[j];
                     if (!e.player.alive || e.mate) continue;
-                    double nearRange = e.armed ? 6600. : 4550.;
-                    if (wall(map(), self, e.origin)) nearRange *= .66;
+                    double nearRange = duel ? (e.armed ? 6600. : 4550.) : (e.armed ? 6120. : 3280.);
+                    if (board.at(now).blocks(self, e.origin)) nearRange *= .66;
                     safe = min(safe, sat((e.distance - nearRange + 1400) / 2100.));
                 }
-                v += 243 * safe - 100 + min(80., before * .016);
+                v += duel ? 243 * safe - 100 + min(80., before * .016)
+                          : 235 * safe - 61 + min(103., before * .017);
                 if (before < 2650 && !board.pit(pos(disc), now + 6)) v -= 85;
-                if (me.st == S_RECALL) v += 50 + 5 * (c.recall_pre - me.timer);
-            } else if (disc.st == D_GROUND) {
-                if (r.pickup <= Look)
-                    v += 120 - 11 * r.pickup;
-                else
-                    v += .027 * (before - (end - pos(disc)).len());
+                if (me.st == S_RECALL) {
+                    i64 elapsed = c.recall_pre - me.timer;
+                    v += duel ? 50 + 5 * elapsed : 95 + 9 * elapsed;
+                }
+            } else if (r.pickup <= Look) {
+                // 越早重新持镖，越早能格挡和反击。
+                v += duel ? 120 - 11 * r.pickup : 250 - 21 * r.pickup;
+            } else {
+                double progress = before - (end - pos(disc)).len();
+                v += (duel || board.pit(pos(disc), now + Look) ? .027 : .055) * progress;
             }
         }
         if (kind == A_NONE) v += .000009 * (r.p[3] - self).dot(speed);
+        // 未知来镖只会扣分。已经落后的路线不必再逐条扫射线。
+        if (v > bestSoFar) v -= (c.mode == M_TEAM ? .63 : 1.035) * exposed(r);
     }
 
     // 瞄准起点是蓄势末尾的出镖位置。先合并正反两个视角的方向分数，
@@ -955,6 +1087,9 @@ struct Bot {
         threshold -= .21 * sat((3850. - dist) / 1300.);
         if (dist < 2250) threshold -= .11;
         if (e.hidden) threshold += .11;
+        if (c.mode == M_FFA && !e.hidden && e.armed && e.ready < 3) {
+            threshold -= .36 * sat((3510 - dist) / 1230.);
+        }
         if (e.dart.st == D_GROUND && (e.origin - pos(e.dart)).len() > 1600) threshold -= .025;
         if (enemies > 1 && c.mode == M_FFA) {
             threshold -= .045;
@@ -973,7 +1108,7 @@ struct Bot {
             double maxReach = c.range;
             V end = from + direction.scaled(min(double(c.range), dist + 2400));
             i64 hx, hy;
-            if (seg_wall(map(start), from.x, from.y, end.x, end.y, hx, hy)) {
+            if (board.at(now + start).ray(from, end, hx, hy)) {
                 maxReach = (V{hx, hy} - from).len();
                 value -= 215 * sat((dist - maxReach - 100) / 1950.);
                 if (value <= best.value || value < -5) continue;
@@ -1011,25 +1146,41 @@ struct Bot {
     double strike(const Route& r, V dir) const {
         int frame = int(held ? c.slash_pre : c.kick_pre);
         if (frame < 1 || frame > H) return -1e6;
-        double reach = held ? c.slash_reach : c.kick_reach;
-        double cosine = (held ? c.slash_cos : c.kick_cos) * .001;
+        i64 reach = held ? c.slash_reach : c.kick_reach;
+        i64 cosine = held ? c.slash_cos : c.kick_cos;
+        V unit;
+        scale_to(dir.x, dir.y, UNIT, unit.x, unit.y);
         V from = r.p[frame];
         double value = 0;
         for (int j = 0; j < count; ++j) {
             const Target& e = targets[j];
-            if (!e.player.alive || (!held && e.player.st == S_STUN) || (pos(e.seen) - self).norm2() > sq(7300))
+            if (!e.player.alive || (pos(e.seen) - self).norm2() > sq(7300)) continue;
+            // 目标持续站在范围外时，不要反复对着预测中的前冲位置挥空。
+            if (!e.mate && !e.hidden && old >= 8 && (e.origin - from).norm2() > reach * reach &&
+                (e.origin - e.previous[2]).norm2() < sq(80) && (e.origin - e.previous[1]).norm2() < sq(80) &&
+                e.motion.norm2() < sq(40))
                 continue;
+            if (!held) {
+                // 滑行结束后的第一步仍免踢。
+                if (e.player.st == S_STUN && frame <= e.player.timer + 1) continue;
+                if (e.player.st == S_FREE && e.player.timer && frame == 1) continue;
+            }
             double amount = 0;
             for (const auto& tr : e.path) {
                 V z = tr.point[frame] - from;
-                double len = z.len();
-                if (len > reach || (len > c.body_r && z.dot(dir) < cosine * len * dir.len())) continue;
-                if (wall(map(frame - 1), from, tr.point[frame])) continue;
-                double points = held ? 285. : 145.;
+                if (z.norm2() > reach * reach) continue;
+                i64 len = ilen(z.x, z.y);
+                if (len > c.body_r && z.dot(unit) < cosine * len) continue;
+                if (board.at(now + frame - 1).blocks(from, tr.point[frame])) continue;
+                // 四人战有击杀分，提高有把握的近战收益。
+                double points = c.mode == M_FFA ? (held ? 515. : 165.) : (held ? 285. : 145.);
                 if (!held) {
-                    Body victim{tr.point[frame], z.scaled(c.kick_v)};
+                    V knock;
+                    if (!scale_to(z.x, z.y, c.kick_v, knock.x, knock.y))
+                        scale_to(unit.x, unit.y, c.kick_v, knock.x, knock.y);
+                    Body victim{tr.point[frame], knock};
                     for (int k = 0; k < c.kick_stun; ++k) {
-                        move_body(map(frame + k), c.body_r, victim.p.x, victim.p.y, victim.v.x, victim.v.y);
+                        victim.move(c, board.at(now + frame + k));
                         victim.v = {rdiv(victim.v.x * c.kick_keep, UNIT), rdiv(victim.v.y * c.kick_keep, UNIT)};
                     }
                     if (board.pit(victim.p, now + frame + c.kick_stun - 1)) points += 145;
@@ -1054,20 +1205,23 @@ struct Bot {
             if (r.value > best.value) best = r;
         };
         if (!dashSwing) {
-            auto consider = [&](V dir, int kind) {
-                Route r = run(kind == A_DASH ? act({}, kind, dir) : act(dir, kind));
-                evaluate(r);
+            Motion towards((goal - self).scaled(), c);
+            auto consider = [&](const Motion& dir, int kind) {
+                // 引导时原地空指令等价于继续召回，只评估一次。
+                if (kind == A_NONE && me.st == S_RECALL && !dir.input.norm2()) return;
+                Route r = run(kind, dir);
+                evaluate(r, best.value);
                 offer(r);
             };
             consider({}, A_NONE);
-            consider((goal - self).scaled(), A_NONE);
-            for (V dir : dirs) consider(dir, A_NONE);
+            consider(towards, A_NONE);
+            for (const Motion& dir : dirs) consider(dir, A_NONE);
             // 高代价的冲刺只在被逼到边缘、需要抢镖、或走路已经不安全时展开。
             if (free && me.cd == 0 &&
                 (best.value < 42 || board.remaining(self, now) < 14 || disc.st == D_GROUND ||
                  disc.st == D_RISE || disc.st == D_BACK || disc.st == D_CALL)) {
-                for (V dir : dirs) consider(dir, A_DASH);
-                if ((goal - self).norm2() > 0) consider((goal - self).scaled(), A_DASH);
+                for (const Motion& dir : dirs) consider(dir, A_DASH);
+                if ((goal - self).norm2() > 0) consider(towards, A_DASH);
             }
             if (free && (disc.st == D_GROUND || disc.st == D_RISE) && c.recall) consider({}, A_RECALL);
         } else {
@@ -1075,7 +1229,7 @@ struct Bot {
             best.value = 0;
         }
         if (free || dashSwing) {
-            Route base = run(act({}, A_MELEE));
+            Route base = run(A_MELEE, {});
             if (base.valid) {
                 int index = int(held ? c.slash_pre : c.kick_pre) - 1;
                 auto hit = [&](V aim) {
@@ -1086,7 +1240,8 @@ struct Bot {
                     r.action.ay = aim.y;
                     evaluate(r);
                     double reward = strike(r, aim);
-                    if (!r.blocked && reward < (held ? 86 : 95)) return;
+                    double cutoff = held ? (c.mode == M_FFA ? 142. : 86.) : 95.;
+                    if (!r.blocked && reward < cutoff) return;
                     if (dashSwing) r.value = min(0., r.value);
                     r.value += reward - (r.blocked ? 0 : held ? 42 : 25);
                     offer(r);
@@ -1107,8 +1262,8 @@ struct Bot {
             Route throwMove;
             throwMove.value = -1e20;
             for (int i = 0; i < Angles; i += 2) {
-                Route r = run(act(dirs[i], A_THROW));
-                evaluate(r);
+                Route r = run(A_THROW, dirs[i]);
+                evaluate(r, throwMove.value);
                 if (r.value > throwMove.value) throwMove = r;
             }
             if (throwMove.valid && throwMove.value + 240 > best.value) {
