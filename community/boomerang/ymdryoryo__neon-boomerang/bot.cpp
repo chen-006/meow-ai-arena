@@ -145,6 +145,7 @@ struct Bot {
     std::vector<int> wall_near;
     i64 safe_cx = 9000, safe_cy = 6000;
     int max_fall_step = 9999;
+    int max_kick_pit_cells = 13;
 
     std::vector<std::shared_ptr<const Map>> wave_maps;
     std::vector<std::vector<int>> wave_wall_psum;
@@ -179,6 +180,7 @@ struct Bot {
         const Map& M = g.M();
         nx = M.nx; ny = M.ny;
         map_w = M.width(); map_h = M.height();
+        max_kick_pit_cells = max_slide_pit_cells(cf.kick_v + 1, (int)cf.kick_stun);
 
         wave_maps.clear();
         wave_maps.push_back(g.map);
@@ -468,11 +470,23 @@ struct Bot {
         return dart::wall_between(LM, x0, y0, x1, y1);
     }
 
+    // 严格保守的滑行曼哈顿格距上界（覆盖 45° 斜向位移 √2 倍、格内起止偏移 +2 格与推墙余量）
+    inline int max_slide_pit_cells(i64 v0, int steps) const {
+        if (steps <= 0 || v0 <= 0) return 3;
+        i64 v = v0;
+        i64 max_l1 = 2 * cf.body_r;
+        for (int s = 0; s < steps; ++s) {
+            max_l1 += (v * 1415 + 999) / 1000 + 4;
+            v = (v * cf.kick_keep + 999) / 1000;
+        }
+        return (int)(max_l1 / CELL) + 4;
+    }
+
     // 精确推演处于 S_STUN 滑行状态的角色在硬直末步是否坠坑（纯防守向消除 8/8 被踢落坑盲区，且零贪踢风险！）
     inline bool stun_ends_in_pit(const Player& P, i64 cur_t) const {
         if (P.st != S_STUN || P.timer <= 0) return false;
         const i64 end_t = cur_t + P.timer - 1;
-        if (pit_dist_at_mm(P.x, P.y, end_t) >= 9) return false;
+        if (pit_dist_at_mm(P.x, P.y, end_t) >= max_slide_pit_cells(ilen(P.vx, P.vy) + 1, (int)P.timer)) return false;
         i64 px = P.x, py = P.y, vx = P.vx, vy = P.vy;
         for (int s = 0; s < P.timer; ++s) {
             i64 mvx = vx, mvy = vy;
@@ -590,7 +604,7 @@ struct Bot {
     }
 
     bool kick_lands_in_pit(const Map& /*LM*/, i64 kx, i64 ky, i64 tx, i64 ty, i64 start_t, i64& end_x, i64& end_y) const {
-        if (pit_dist_at_mm(tx, ty, start_t + cf.kick_pre + cf.kick_stun - 1) >= 9) {
+        if (pit_dist_at_mm(tx, ty, start_t + cf.kick_pre + cf.kick_stun - 1) >= max_kick_pit_cells) {
             end_x = tx; end_y = ty;
             return false;
         }
@@ -1118,15 +1132,37 @@ struct Bot {
         nh = (int)imin(nh, max_w);
 
         const int steps = (int)(o.t - tt);
+        const i64 real_kills_delta = have_hist ? (o.me().kills - h_tt.obs.me().kills) : -1;
         double logw[7];
+        bool kill_bad[7] = {};
+        bool over_kill[7] = {};
+        bool any_kill_ok = false;
         int nout = 0;
 
-        for (int hi = 0; hi < nh; ++hi) {
-            if (hi > 1 && now_us() - t0_us > 4500) break;
-            int h = hyps[hi];
+        auto sync_team_mates = [&](Game& sim) {
+            if (mode == M_TEAM) {
+                for (int k = 0; k < n; ++k) {
+                    if (mate_ok[k] && sim.p[k].alive) {
+                        i64 mx = cell_center(mate_cx[k]), my = cell_center(mate_cy[k]);
+                        if (dist_mm(sim.p[k].x, sim.p[k].y, mx, my) > 700) {
+                            sim.p[k].x = mx; sim.p[k].y = my;
+                            sim.p[k].px = mx; sim.p[k].py = my;
+                        }
+                    }
+                }
+            }
+        };
+
+        auto run_hyp = [&](int h, bool reconcile_phantom_kills, Game& sim_out, double& err_out,
+                           bool& h_kill_bad, bool& h_over_kill) {
             Game sim = seed;
             double err = 0.0;
+            h_kill_bad = false;
+            h_over_kill = false;
+            i64 sim_kills_delta = 0;
             Action acts[MAXP];
+            Player pre_p[MAXP];
+            Dart pre_d[MAXP];
 
             for (int u = 0; u < steps; ++u) {
                 const i64 cur_t = tt + u;
@@ -1145,15 +1181,91 @@ struct Bot {
                         acts[k] = sim_opp_act(sim, k, 0, u, true, -1, dmv);
                     }
                 }
+                if (reconcile_phantom_kills) {
+                    for (int k = 0; k < n; ++k) {
+                        pre_p[k] = sim.p[k];
+                        pre_d[k] = sim.d[k];
+                    }
+                }
+                const i64 kills_before = sim.p[me].kills;
                 fast_step(sim, acts);
 
                 const HistFrame& hnext = hist[(cur_t + 1) % HBUF];
+                if (reconcile_phantom_kills) {
+                    // 现实零延迟 kills 已证伪己方推演击杀：在当步撤销假死，保留目标存活与连续位置/镖态
+                    const i64 cap_kills = (hnext.t == cur_t + 1) ? hnext.obs.me().kills : o.me().kills;
+                    if (sim.p[me].kills > cap_kills) {
+                        i64 excess = sim.p[me].kills - cap_kills;
+                        for (int k = 0; k < n && excess > 0; ++k) {
+                            if (k == me) continue;
+                            if (pre_p[k].alive && !sim.p[k].alive && sim.p[k].killer == me) {
+                                Player& Q = sim.p[k];
+                                Q.alive = 1;
+                                Q.dead_t = -1;
+                                Q.cause = K_NONE;
+                                Q.killer = -1;
+                                if (!standable(*gi, Q.x, Q.y, cur_t)) {
+                                    Q.x = pre_p[k].x;
+                                    Q.y = pre_p[k].y;
+                                }
+                                Q.px = Q.x;
+                                Q.py = Q.y;
+                                Q.cd = imax(0, pre_p[k].cd - 1);
+                                Q.ax = pre_p[k].ax;
+                                Q.ay = pre_p[k].ay;
+                                if (pre_p[k].st == S_STUN) {
+                                    if (pre_p[k].timer <= 1) {
+                                        Q.st = S_FREE; Q.timer = 1; Q.vx = Q.vy = 0;
+                                    } else {
+                                        Q.st = S_STUN; Q.timer = pre_p[k].timer - 1;
+                                        Q.vx = rdiv(pre_p[k].vx * cf.kick_keep, 1000);
+                                        Q.vy = rdiv(pre_p[k].vy * cf.kick_keep, 1000);
+                                    }
+                                } else if (pre_p[k].st == S_THROW && pre_p[k].timer <= 1) {
+                                    Q.st = S_THROWN; Q.timer = cf.throw_post; Q.vx = Q.vy = 0;
+                                } else if (pre_p[k].st == S_SLASH && pre_p[k].timer <= 1) {
+                                    Q.st = S_SLASHED; Q.timer = cf.slash_post; Q.vx = Q.vy = 0;
+                                } else if (pre_p[k].st == S_KICK && pre_p[k].timer <= 1) {
+                                    Q.st = S_KICKED; Q.timer = cf.kick_post; Q.vx = Q.vy = 0;
+                                } else if (pre_p[k].st != S_FREE && pre_p[k].timer <= 1) {
+                                    Q.st = S_FREE; Q.timer = 0; Q.vx = Q.vy = 0;
+                                } else {
+                                    Q.st = pre_p[k].st;
+                                    Q.timer = imax(0, pre_p[k].timer - 1);
+                                    Q.vx = pre_p[k].vx;
+                                    Q.vy = pre_p[k].vy;
+                                }
+                                if (sim.d[k].st == D_GONE && pre_d[k].st != D_GONE) {
+                                    sim.d[k] = pre_d[k];
+                                } else if (sim.d[k].st == D_GROUND && pre_d[k].st == D_RISE && Q.st == S_RECALL) {
+                                    sim.d[k] = pre_d[k];
+                                    sim.d[k].left = imax(0, pre_d[k].left - 1);
+                                }
+                                if (sim.d[k].st == D_HAND) {
+                                    sim.d[k].x = Q.x;
+                                    sim.d[k].y = Q.y;
+                                }
+                                --sim.p[me].kills;
+                                --excess;
+                                sim.over = false;
+                                sim.winner = -2;
+                            }
+                        }
+                    }
+                }
+                sim_kills_delta += (sim.p[me].kills - kills_before);
+
                 if (hnext.t == cur_t + 1) {
                     const Player& rm = hnext.obs.me();
                     const Player& sm = sim.p[me];
                     const Dart& rd = hnext.obs.my_dart();
                     const Dart& sd = sim.d[me];
                     if (sm.alive != rm.alive) err += 14.0;
+                    if (sm.kills != rm.kills) {
+                        err += 22.0 * (double)iabs(sm.kills - rm.kills);
+                        h_kill_bad = true;
+                        if (sm.kills > rm.kills) h_over_kill = true;
+                    }
                     if (sm.st != rm.st) err += 5.0;
                     i64 pos_d = dist_mm(sm.x, sm.y, rm.x, rm.y);
                     if (pos_d > 30) err += std::min(4.0, (double)pos_d / 110.0);
@@ -1165,7 +1277,19 @@ struct Bot {
                     sim.p[me].px = rm.x; sim.p[me].py = rm.y;
                     sim.d[me] = rd;
                     sim.over = false;
+                } else if (u == steps - 1) {
+                    const i64 rk = o.me().kills;
+                    if (sim.p[me].kills != rk) {
+                        err += 22.0 * (double)iabs(sim.p[me].kills - rk);
+                        h_kill_bad = true;
+                        if (sim.p[me].kills > rk) h_over_kill = true;
+                    }
                 }
+            }
+            if (real_kills_delta >= 0 && sim_kills_delta != real_kills_delta) {
+                if (!h_kill_bad) err += 22.0 * (double)iabs(sim_kills_delta - real_kills_delta);
+                h_kill_bad = true;
+                if (sim_kills_delta > real_kills_delta) h_over_kill = true;
             }
             sim.t = o.t;
             sim.p[me] = o.me();
@@ -1173,24 +1297,65 @@ struct Bot {
             sim.p[me].px = o.me().x; sim.p[me].py = o.me().y;
             sim.d[me] = o.my_dart();
             sim.over = false;
+            sync_team_mates(sim);
+            sim_out = std::move(sim);
+            err_out = err;
+        };
 
-            if (mode == M_TEAM) {
-                for (int k = 0; k < n; ++k) {
-                    if (mate_ok[k] && sim.p[k].alive) {
-                        i64 mx = cell_center(mate_cx[k]), my = cell_center(mate_cy[k]);
-                        if (dist_mm(sim.p[k].x, sim.p[k].y, mx, my) > 700) {
-                            sim.p[k].x = mx; sim.p[k].y = my;
-                            sim.p[k].px = mx; sim.p[k].py = my;
-                        }
-                    }
-                }
-            }
-
+        for (int hi = 0; hi < nh; ++hi) {
+            if (hi > 1 && now_us() - t0_us > 4500) break;
+            int h = hyps[hi];
+            double err = 0.0;
+            bool h_bad = false, h_over = false;
+            run_hyp(h, false, out[nout].g, err, h_bad, h_over);
             double pr = (h == 0) ? 0.30 : (h == 1 ? 0.16 : (h == 2 ? 0.12 : (h == 3 ? 0.11 : (h <= 5 ? 0.11 : 0.09))));
             logw[nout] = std::log(pr) - err;
-            out[nout].g = sim;
             out[nout].hyp_id = h;
+            kill_bad[nout] = h_bad;
+            over_kill[nout] = h_over;
+            if (!h_bad) any_kill_ok = true;
             ++nout;
+        }
+
+        // 若存在与零延迟实时 kills 一致的假设，直接剔除已被证伪的假死假设，避免假死世界污染 g0 与 Stage-1
+        if (any_kill_ok) {
+            int keep = 0;
+            for (int i = 0; i < nout; ++i) {
+                if (kill_bad[i]) continue;
+                if (keep != i) {
+                    out[keep] = std::move(out[i]);
+                    logw[keep] = logw[i];
+                }
+                ++keep;
+            }
+            nout = keep;
+        } else {
+            // 若所有假设均出现超额假死，按似然最优重跑并撤销假死（至多保留前 2 个不同假设以维持后续攻防警觉）
+            int best_i = 0;
+            for (int i = 1; i < nout; ++i) {
+                if (logw[i] > logw[best_i]) best_i = i;
+            }
+            if (over_kill[best_i]) {
+                int rec_hyps[2] = {out[best_i].hyp_id, -1};
+                int nrec = 1;
+                for (int i = 0; i < nout; ++i) {
+                    if (out[i].hyp_id == 1 && out[i].hyp_id != rec_hyps[0]) {
+                        rec_hyps[nrec++] = 1;
+                        break;
+                    }
+                }
+                nout = 0;
+                for (int ri = 0; ri < nrec; ++ri) {
+                    int h = rec_hyps[ri];
+                    double err = 0.0;
+                    bool h_bad = false, h_over = false;
+                    run_hyp(h, true, out[nout].g, err, h_bad, h_over);
+                    double pr = (h == 0) ? 0.30 : (h == 1 ? 0.16 : (h == 2 ? 0.12 : (h == 3 ? 0.11 : (h <= 5 ? 0.11 : 0.09))));
+                    logw[nout] = std::log(pr) - err;
+                    out[nout].hyp_id = h;
+                    ++nout;
+                }
+            }
         }
 
         double max_lw = logw[0];
@@ -1201,6 +1366,11 @@ struct Bot {
             sw += out[i].weight;
         }
         for (int i = 0; i < nout; ++i) out[i].weight /= std::max(1e-18, sw);
+
+        // 按后验权重降序稳定排列，确保 g0 = bels[0].g 永远是最可信且与实时 kills 一致的世界
+        std::stable_sort(out, out + nout, [](const BeliefWorld& a, const BeliefWorld& b) {
+            return a.weight > b.weight;
+        });
         return nout;
     }
 
