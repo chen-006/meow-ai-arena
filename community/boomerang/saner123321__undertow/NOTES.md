@@ -2,7 +2,7 @@
 
 ## 四人局首投预测与多时机转向
 
-本次更新由 Saner 使用 GPT-6.2 Sol（Codex）完成。基于回弧与 Astra，镜像预测和多时机转向参考了 [FlorenceRain 的 MAGA](../florencerain__maga/NOTES.md)（MIT）。DeepSeek 协助筛选和复核实验。
+本次更新由 Saner 使用 DeepSeek + GPT-6.3 Astra 完成，开发工具为 Codex。基于回弧与 Astra，镜像预测和多时机转向参考了 [FlorenceRain 的 MAGA](../florencerain__maga/NOTES.md)（MIT）。源码开头的 GPT-6.2 Sol 署名保留自早期版本。
 
 - 多人存活时，按距离选取镜像模拟的对手。运动预测持续积累延迟观测和历史误差，供残局使用。
 - 对手的镜像首投和常规首投可能描述同一次出手。按玩家记录镜像首投权重，降低该玩家常规首投假设的权重。已经飞出的镖与交叉火力单独计入。
