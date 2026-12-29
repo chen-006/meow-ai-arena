@@ -2,10 +2,10 @@
   "author": "Saner",
   "github": "Saner123321",
   "name": "Undertow（回流）",
-  "description": "基于回弧与 Astra 的路线搜索，加入延迟拾镖再投、混战撞镖时序与交叉火力站位。",
+  "description": "四人局结合对手镜像模拟和运动预测，减少对同一次投掷的重复估计，复用路线前缀搜索多个转向时机。",
   "written_by": "ai",
   "model": "GPT-6.2 Sol",
   "tool": "Codex",
-  "based_on": "community/boomerang/naihe0__return-arc（MIT，原搜索源自 GPT-6.2 Astra）",
+  "based_on": "community/boomerang/naihe0__return-arc（MIT，源自 GPT-6.2 Astra）；参考 FlorenceRain 的 florencerain__maga（MIT）镜像与多转向搜索",
   "license": "MIT"
 }

@@ -193,6 +193,30 @@ struct Reflection {
     int release=-1, swing=-1;
     Vec throwAim, swingAim;
 };
+constexpr float domainMirrorHidden[16][19] = {
+    {4.84711379e-02f, -1.13404825e-01f, -1.54420480e-01f, 1.72685698e-01f, -1.10545851e-01f, 5.95291816e-02f, 2.54354626e-01f, 4.37459558e-01f, 1.73638374e-01f, 5.84985502e-02f, -1.51019692e-01f, 4.17815968e-02f, -2.95634586e-02f, -3.86880875e-01f, -5.57599545e-01f, 7.06150979e-02f, 3.60714793e-01f, 3.46942216e-01f, 3.39707971e-01f},
+    {-1.92838550e-01f, -4.79844734e-02f, 4.28480029e-01f, 2.51169920e-01f, -9.51109827e-02f, -1.97722223e-02f, -1.88550174e-01f, 6.61771297e-02f, -1.64773658e-01f, 9.34193805e-02f, -2.51945078e-01f, -2.17394292e-01f, -5.50973639e-02f, -5.74755549e-01f, -3.67188632e-01f, 1.10634640e-01f, 2.28116944e-01f, 2.98722208e-01f, 7.81021118e-01f},
+    {1.07828192e-01f, 1.16106361e-01f, -1.66902125e-01f, 1.05782315e-01f, -7.61835501e-02f, 3.79306674e-01f, 6.61925673e-02f, 3.44733119e-01f, -1.86033100e-01f, -4.93594259e-02f, 1.79103747e-01f, -2.00650975e-01f, 9.42827575e-03f, -4.11882997e-03f, -3.79170358e-01f, 1.99077129e-01f, 2.30001602e-02f, -6.93136901e-02f, -1.15707777e-01f},
+    {-2.38156810e-01f, -3.63967419e-01f, 1.59742624e-01f, 6.81699365e-02f, -3.07597190e-01f, 1.55459613e-01f, 1.42294988e-02f, 1.01696864e-01f, 1.47180423e-01f, 2.40498573e-01f, -2.09984079e-01f, 4.69294004e-02f, 1.59075074e-02f, -1.63825363e-01f, -6.89988509e-02f, 1.92913204e-01f, 3.92311901e-01f, 1.74117208e-01f, 8.57024908e-01f},
+    {1.80846110e-01f, 4.66017686e-02f, -5.29665574e-02f, -2.58147240e-01f, -1.73160300e-01f, -8.95127207e-02f, 2.85660267e-01f, 8.11582953e-02f, 2.50340551e-01f, 1.42025679e-01f, -1.81308538e-02f, -8.44489634e-02f, 1.39752388e-01f, -3.54329586e-01f, -3.42018306e-02f, 2.04425424e-01f, 3.54252160e-01f, 2.37117976e-01f, 6.03336036e-01f},
+    {-1.02843396e-01f, -6.73559606e-02f, 1.24982733e-04f, 5.90960495e-02f, -2.79809177e-01f, 1.83332115e-01f, 8.07005093e-02f, 1.12139836e-01f, 3.05682808e-01f, 2.50638604e-01f, 4.09273133e-02f, -1.43535942e-01f, -5.74774947e-03f, -4.62665677e-01f, -1.42807797e-01f, 2.72479445e-01f, 4.05021697e-01f, 2.89588749e-01f, 8.94768298e-01f},
+    {1.94314852e-01f, -3.55690792e-02f, 2.88126022e-01f, 2.17123494e-01f, 3.43651712e-01f, 4.48429137e-01f, 4.13835645e-01f, 3.72406036e-01f, 1.61055103e-01f, -3.23310681e-02f, 4.99898702e-01f, -8.75337608e-03f, 1.65735826e-01f, 4.40459728e-01f, 9.70051661e-02f, 1.27379388e-01f, -1.81131974e-01f, 8.52441713e-02f, -4.28540111e-01f},
+    {1.52272284e-01f, 1.58084869e-01f, 3.13121617e-01f, 1.29647687e-01f, -2.09919378e-01f, -1.61415059e-03f, -3.54125559e-01f, -6.72016293e-02f, -1.49819851e-01f, -9.89903603e-03f, -3.95030342e-03f, 1.98289320e-01f, -1.65010899e-01f, -3.77380878e-01f, -3.61406595e-01f, 1.80975050e-02f, 2.96385109e-01f, 3.17549646e-01f, 9.70396280e-01f},
+    {-8.62396136e-02f, -2.33191088e-01f, -1.45669565e-01f, 6.63469657e-02f, -2.22509533e-01f, 9.17358324e-02f, 3.26920509e-01f, 4.15114611e-01f, 2.19705507e-01f, 1.60697594e-01f, -6.00429066e-02f, 2.82629896e-02f, 8.97205397e-02f, -2.40067437e-01f, -4.81810153e-01f, 6.36920184e-02f, 5.04497766e-01f, 2.67430753e-01f, 6.25277281e-01f},
+    {-2.85495967e-02f, -4.40823317e-01f, -6.02276810e-02f, -6.10985123e-02f, -2.98075736e-01f, 2.34352827e-01f, 9.32077840e-02f, 2.96270758e-01f, 2.73451895e-01f, 1.10649839e-01f, -4.29879129e-02f, -5.06725758e-02f, 1.05681950e-02f, -4.39744532e-01f, -3.29704911e-01f, 1.70429379e-01f, 5.83981395e-01f, 1.86709002e-01f, 5.45530498e-01f},
+    {-3.50112258e-03f, -1.67585239e-02f, 2.72491217e-01f, -1.97470114e-02f, -2.42869690e-01f, 6.33371174e-02f, 1.67626098e-01f, 6.75488636e-02f, -2.54738312e-02f, 2.01726049e-01f, -1.38944805e-01f, 1.14019059e-01f, 2.02831998e-02f, -3.16540003e-01f, -9.02758464e-02f, 4.31634188e-02f, 6.14136279e-01f, 1.63512036e-01f, 1.05635095e+00f},
+    {-2.03309014e-01f, -1.00328557e-01f, 3.61551833e-03f, 4.16797139e-02f, -9.65154618e-02f, 3.68512161e-02f, 3.03872794e-01f, -9.17834044e-02f, 2.81334370e-01f, 2.49491885e-01f, 3.25122885e-02f, 1.39342979e-01f, -5.04138619e-02f, -1.77138925e-01f, -2.31730819e-01f, 2.33300731e-01f, 1.79328024e-01f, 2.69164354e-01f, 7.38828003e-01f},
+    {9.09142122e-02f, 2.90471554e-01f, -3.92336287e-02f, 1.09264106e-01f, 2.06534177e-01f, -5.90402007e-01f, -2.86964685e-01f, 6.18779421e-01f, 6.44592047e-02f, -5.85930003e-03f, -2.49071196e-01f, 5.47874644e-02f, 1.81507207e-02f, -6.99827433e-01f, -7.23744631e-01f, -1.05468901e-02f, 3.39776099e-01f, 1.10269174e-01f, 5.76703787e-01f},
+    {-3.13209653e-01f, -3.15725207e-01f, 1.41955107e-01f, 2.90228665e-01f, -9.14096683e-02f, -3.12698096e-01f, -1.25505269e-01f, 1.22307830e-01f, -1.39117286e-01f, 9.34467167e-02f, 6.85405806e-02f, -9.91290286e-02f, -3.73459697e-01f, -5.38457274e-01f, -3.41001868e-01f, -7.27765635e-02f, 4.07281637e-01f, 1.39233172e-01f, 8.65921378e-01f},
+    {2.83843726e-01f, 3.15192640e-02f, 1.04512915e-01f, 7.43695721e-02f, 2.08185583e-01f, 2.49778464e-01f, 2.28797525e-01f, 3.01942885e-01f, 1.72995478e-01f, 2.84272462e-01f, 3.33081990e-01f, 3.76810759e-01f, -8.29867348e-02f, 3.07142705e-01f, 3.28779757e-01f, 2.91859269e-01f, -2.35585168e-01f, 7.86570683e-02f, -4.21100795e-01f},
+    {1.52216822e-01f, -1.09789088e-01f, -1.35454848e-01f, -2.11944818e-01f, -1.59202605e-01f, 4.72525619e-02f, 2.28447050e-01f, -6.29598200e-02f, 2.78446406e-01f, 1.48604929e-01f, 3.10360845e-02f, -2.43346944e-01f, -1.20353833e-01f, -3.51859808e-01f, -2.61536464e-02f, 1.11134104e-01f, 5.12092173e-01f, 2.31848463e-01f, 9.51723278e-01f}
+};
+constexpr float domainMirrorHiddenBias[16] = {-1.28072321e-01f, -9.04591307e-02f, -5.19015044e-02f, -1.50743544e-01f, -1.43886596e-01f, -2.51536965e-01f, 2.89441407e-01f, 2.06054188e-02f, -1.82341576e-01f, 6.59608692e-02f, -2.71197092e-02f, -1.29850686e-01f, -3.94428931e-02f, 6.22016229e-02f, 4.65207666e-01f, -8.13083947e-02f};
+constexpr float domainMirrorOutput[1][16] = {
+    {3.53781462e-01f, 3.02238345e-01f, -5.63315749e-02f, 1.97188139e-01f, 3.03277552e-01f, 3.53267789e-01f, -2.77758807e-01f, 4.96685535e-01f, 5.02824664e-01f, 3.86432886e-01f, 5.91022730e-01f, 1.51711717e-01f, 5.98838449e-01f, 5.50401986e-01f, -2.20597848e-01f, 7.67336726e-01f}
+};
+constexpr float domainMirrorOutputBias[1] = {-2.04259567e-02f};
+
 struct TacticalPolicy {
     bool observer=false, searched=false;
     Route lastRoute;
@@ -212,6 +236,7 @@ struct TacticalPolicy {
     array<Vec,MAXP> parryPoint{};
     array<Fog,MAXP> fog{};
     vector<Threat> threats;
+    array<double,MAXP> reflectedShotMass{};
     vector<Rush> rushes;
     int now=0, lag=0, seat=0, n=0, enemies=0, focus=-1;
     Vec here, home, previousMove;
@@ -1072,6 +1097,7 @@ struct TacticalPolicy {
             double dist=(prediction(q,0).point()-prediction(k,0).point()).len();
             if(dist<e.dist-700) interest=std::min(interest,0.48);
         }
+        interest*=1.-reflectedShotMass[k];
         const int shots[4]={start,start+2,start+5,start+9};
         const array<double,6> prior={0.19,0.12,0.14,0.15,0.12,0.28};
         array<double,6> weights{};
@@ -1201,6 +1227,15 @@ struct TacticalPolicy {
             }
         }
     }
+
+    double localSegmentSq(Vec a,Vec b,double radius) const {
+        // A segment that lies completely outside one slab cannot intersect the circle.
+        // Keep the original exact computation for all possible contacts.
+        if(n==4 && ((a.x>radius && b.x>radius) || (a.x<-radius && b.x<-radius) ||
+                    (a.y>radius && b.y>radius) || (a.y<-radius && b.y<-radius)))
+            return std::numeric_limits<double>::infinity();
+        return segmentSq(a,b);
+    }
     double testAim(int k,Vec origin,Vec aim,double cutoff) const {
         const Person& e=people[k];
         double sum=0;
@@ -1211,7 +1246,7 @@ struct TacticalPolicy {
             double natural=0,early=0,parry=0;
             array<double,4> evasive{};
             auto contact=[&](Vec a,Vec b) {
-                double d2=segmentSq(a,b);
+                double d2=localSegmentSq(a,b,dartRadius+180);
                 if(d2>(dartRadius+180)*(dartRadius+180)) return 0.;
                 return sat((dartRadius+180-std::sqrt(d2))/340);
             };
@@ -1307,7 +1342,31 @@ struct TacticalPolicy {
         }
         return result;
     }
+
+    struct PurePosition {
+        Vec point;
+        unsigned epoch=0;
+        int offset=0;
+        bool picked=false;
+        double value=0.;
+    };
+    mutable array<PurePosition,2048> purePositions{};
+
     double positionValue(Vec q,int dt,bool picked=false) const {
+        bool kickDependent=false;
+        if(!routeEpoch || observer || c->mode!=M_FFA || n!=4)
+            return uncachedPositionValue(q,dt,picked,kickDependent);
+        const unsigned x=unsigned(ir(q.x)),y=unsigned(ir(q.y));
+        const unsigned hash=x*198491317u^y*6542989u^unsigned(dt*2+picked)*1299709u;
+        PurePosition& cached=purePositions[(hash^(hash>>12))&(purePositions.size()-1)];
+        if(cached.epoch==routeEpoch && cached.point.x==q.x && cached.point.y==q.y &&
+           cached.offset==dt && cached.picked==picked)
+            return cached.value;
+        const double value=uncachedPositionValue(q,dt,picked,kickDependent);
+        if(!kickDependent) cached={q,routeEpoch,dt,picked,value};
+        return value;
+    }
+    double uncachedPositionValue(Vec q,int dt,bool picked,bool& kickDependent) const {
         const Terrain& z=land(now+dt);
         double room=z.sample(z.room,q)/1000;
         double center=z.sample(z.core,q)/1000;
@@ -1338,6 +1397,8 @@ struct TacticalPolicy {
                 v+=2.3*open*guard*sat((enemyWalk+0.6-myWalk)/2.2);
             }
             if(people[k].ready>dt-1 && dist<5.15) {
+                kickDependent=true;
+                // Keep all ordered kick-cache accesses and their existing limit.
                 Vec dir=q-en;
                 double danger=pitBehind(q,dir,now+dt);
                 double nearKick=sat((5.15-dist)/2.9);
@@ -1399,7 +1460,44 @@ struct TacticalPolicy {
         int meleeHit=-1;
         bool meleeArmed=false;
     };
+
+    struct PathCheckpoint {
+        Body body;
+        double terrainCost=0.;
+        int pickup=99;
+        bool hand=false;
+    };
+    struct StraightPath {
+        Vec move,aim;
+        int action=-1;
+        unsigned epoch=0;
+        Path path;
+        array<PathCheckpoint,HORIZON+1> checkpoint{};
+    };
+    mutable array<StraightPath,256> straightPaths{};
+    unsigned routeEpoch=0;
+
     Path routePath(const Route& r) const {
+        if(!routeEpoch || observer || c->mode!=M_FFA || n!=4 || r.follow>=0 ||
+           (r.action!=A_NONE && r.action!=A_THROW) || r.turn>=HORIZON)
+            return simulateRoute(r);
+        const unsigned x=unsigned(ir(r.move.x*1000.)),y=unsigned(ir(r.move.y*1000.));
+        const unsigned a=unsigned(ir(r.aim.x*1000.)),b=unsigned(ir(r.aim.y*1000.));
+        const unsigned hash=x*198491317u^y*6542989u^a*357239u^b*1299709u^unsigned(r.action)*7393u;
+        StraightPath& cached=straightPaths[(hash^(hash>>12))&(straightPaths.size()-1)];
+        if(cached.epoch!=routeEpoch || cached.action!=r.action ||
+           cached.move.x!=r.move.x || cached.move.y!=r.move.y ||
+           cached.aim.x!=r.aim.x || cached.aim.y!=r.aim.y) {
+            cached.epoch=routeEpoch;
+            cached.move=r.move; cached.aim=r.aim; cached.action=r.action;
+            Route straight=r;
+            straight.turn=-1;
+            cached.path=simulateRoute(straight,&cached);
+        }
+        if(r.turn<0) return cached.path;
+        return simulateRoute(r,nullptr,&cached);
+    }
+    Path simulateRoute(const Route& r,StraightPath* save=nullptr,const StraightPath* prefix=nullptr) const {
         Path path;
         Body b(obs->me());
         bool hand=obs->my_dart().st==D_HAND;
@@ -1411,7 +1509,18 @@ struct TacticalPolicy {
         }
         Vec move=r.move;
         path.p[0]=here; path.st[0]=b.st;
-        for(int j=0;j<HORIZON;++j) {
+        int first=0;
+        if(prefix) {
+            first=r.turn;
+            path=prefix->path;
+            const auto& initial=prefix->checkpoint[first];
+            b=initial.body;
+            hand=initial.hand;
+            path.terrainCost=initial.terrainCost;
+            path.pickup=initial.pickup;
+        }
+        if(save) save->checkpoint[0]={b,path.terrainCost,path.pickup,hand};
+        for(int j=first;j<HORIZON;++j) {
             if(r.turn==j) move=r.after;
             if(r.follow==j) {
                 begin(b,A_MELEE,{1,0},hand);
@@ -1436,6 +1545,7 @@ struct TacticalPolicy {
                 path.pickup=j;
                 hand=true; // Pickup resolves after this tick's action and movement.
             }
+            if(save) save->checkpoint[j+1]={b,path.terrainCost,path.pickup,hand};
         }
         return path;
     }
@@ -1575,7 +1685,7 @@ struct TacticalPolicy {
                         double hitProb=0;
                         for(int m: {0,1,2,3,4}) {
                             const Model& model=people[k].model[m];
-                            double d2=segmentSq(own[j].a-model.b[j].point(),own[j].b-model.b[j+1].point());
+                            double d2=localSegmentSq(own[j].a-model.b[j].point(),own[j].b-model.b[j+1].point(),dartRadius+320);
                             if(d2<(dartRadius+320)*(dartRadius+320))
                                 hitProb+=model.w*sat((dartRadius+320-std::sqrt(d2))/460);
                         }
@@ -1621,7 +1731,7 @@ struct TacticalPolicy {
                     for(int j=0;j<HORIZON;++j) {
                         double chance=0;
                         if(own[j].on) {
-                            double d2=segmentSq(own[j].a-m.b[j].point(),own[j].b-m.b[j+1].point());
+                            double d2=localSegmentSq(own[j].a-m.b[j].point(),own[j].b-m.b[j+1].point(),dartRadius+110);
                             if(d2<(dartRadius+110)*(dartRadius+110)) {
                                 double react=(j<=c->delay || m.b[j].st==S_STUN)?0.92:0.55;
                                 chance=flightMass[j]*react*sat((dartRadius+110-std::sqrt(d2))/270);
@@ -1689,8 +1799,8 @@ struct TacticalPolicy {
                         for(int k=0;k<n;++k) if(k!=h.owner) interception*=1.-clashMass[k][j];
                 }
                 const auto exposure=[&](Vec to) {
-                const double d2=segmentSq(line.a-path.p[j],to-path.p[j+1]);
                 double pad=h.known?(h.returning?620:300):430;
+                const double d2=localSegmentSq(line.a-path.p[j],to-path.p[j+1],dartRadius+pad);
                 if(d2<(dartRadius+pad)*(dartRadius+pad)) {
                     double d=std::sqrt(d2);
                     double risk;
@@ -1779,7 +1889,7 @@ struct TacticalPolicy {
                     if(r.action==A_THROW && j>=c->throw_pre+1) {
                         bool connected=false;
                         for(int i=int(c->throw_pre);i<j;++i) if(own[i].on &&
-                            segmentSq(own[i].a-model.b[i].point(),own[i].b-model.b[i+1].point())<dartRadius*dartRadius) { connected=true; break; }
+                            localSegmentSq(own[i].a-model.b[i].point(),own[i].b-model.b[i+1].point(),dartRadius)<dartRadius*dartRadius) { connected=true; break; }
                         if(connected) danger*=0.22;
                     }
                     danger*=1-0.90*defeated[k][j-1];
@@ -1798,12 +1908,136 @@ struct TacticalPolicy {
         if(r.turn>=0) value-=0.14;
         return value;
     }
+
+    struct MirrorEvidence {
+        int time=-1;
+        Vec reflected{};
+        array<Vec,MODES> point{};
+        array<double,MODES> weight{};
+        double dispersion=0.,between=0.;
+    };
+    struct MirrorCalibration {
+        array<array<MirrorEvidence,HIST>,2> history{};
+        int lastObservation=-1;
+        double linear=0.,quadratic=0.;
+        int samples=0;
+    };
+    array<MirrorCalibration,MAXP> mirrorCalibration{};
+
+    void updateMirrorCalibration() {
+        const int observed=now-lag;
+        if(observed<0) return;
+        for(int k=0;k<n;++k) {
+            if(k==seat || !people[k].active) continue;
+            auto& adaptive=mirrorCalibration[k];
+            if(observed<=adaptive.lastObservation) continue;
+            adaptive.lastObservation=observed;
+            if(!obs->p[k].vis || !obs->p[k].alive) continue;
+            const Vec actual=pos(obs->p[k]);
+            for(int h=0;h<2;++h) {
+                const int issued=observed-4*(h+1);
+                if(issued<0) continue;
+                const MirrorEvidence& prediction=adaptive.history[h][issued%HIST];
+                if(prediction.time!=issued) continue;
+                double baseError=0.;
+                for(int m=0;m<activeModels();++m) if(m!=10)
+                    baseError+=prediction.weight[m]*(prediction.point[m]-actual).len()/1000.;
+                const double mirrorError=(prediction.reflected-actual).len()/1000.;
+                const double linear=mirrorError-baseError+prediction.dispersion-prediction.between;
+                const double quadratic=std::max(0.,prediction.between-.5*prediction.dispersion);
+                // Proper score coefficients, evaluated only once the matching public state arrives.
+                adaptive.linear+=0.035*(std::clamp(linear,-2.,2.)-adaptive.linear);
+                adaptive.quadratic+=0.035*(std::min(2.,quadratic)-adaptive.quadratic);
+                ++adaptive.samples;
+            }
+        }
+    }
+
+    void rememberMirror(int k,const Reflection& guess) {
+        const Person& rival=people[k];
+        double total=0.;
+        for(int m=0;m<activeModels();++m) if(m!=10) total+=rival.model[m].w;
+        if(total<1e-8) return;
+        auto& adaptive=mirrorCalibration[k];
+        for(int h=0;h<2;++h) {
+            const int horizon=4*(h+1);
+            MirrorEvidence& prediction=adaptive.history[h][now%HIST];
+            prediction.time=now;
+            prediction.reflected=guess.path[horizon].point();
+            prediction.dispersion=prediction.between=0.;
+            for(int m=0;m<activeModels();++m) if(m!=10) {
+                prediction.point[m]=rival.model[m].b[horizon].point();
+                prediction.weight[m]=rival.model[m].w/total;
+                prediction.between+=prediction.weight[m]*(prediction.point[m]-prediction.reflected).len()/1000.;
+            }
+            for(int m=0;m<activeModels();++m) if(m!=10)
+                for(int j=0;j<m;++j) if(j!=10)
+                    prediction.dispersion+=2.*prediction.weight[m]*prediction.weight[j]*
+                        (prediction.point[m]-prediction.point[j]).len()/1000.;
+        }
+    }
+
+    double adaptedMirrorShare(int k,double prior) const {
+        const auto& adaptive=mirrorCalibration[k];
+        // The penalty keeps early or sparse observations near the shared prior.
+        return std::clamp((0.40*prior-adaptive.linear)/(0.40+2.*adaptive.quadratic),0.04,0.45);
+    }
+
+    array<float,18> mirrorFeatures(int k,const Reflection& guess) const {
+        const Person& rival=people[k];
+        const Player& past=rival.observed;
+        Vec mean4{},mean8{};
+        double total=0.;
+        for(int m=0;m<activeModels();++m) if(m!=10) {
+            const Model& model=rival.model[m];
+            total+=model.w;
+            mean4=mean4+model.b[4].point()*model.w;
+            mean8=mean8+model.b[8].point()*model.w;
+        }
+        total=std::max(1e-8,total);
+        mean4=mean4*(1./total);
+        mean8=mean8*(1./total);
+        double spread=0.;
+        for(int m=0;m<activeModels();++m) if(m!=10)
+            spread+=rival.model[m].w*(rival.model[m].b[4].point()-mean4).len()/total;
+        const double run=std::max<i64>(1,c->run_v);
+        const double shot=guess.release>=0 && guess.release<HORIZON;
+        const double strike=guess.swing>=0 && guess.swing<HORIZON;
+        return {float(std::min(2.,rival.dist/7000.)),float(rival.occupied),
+            float(rival.hand),float(obs->my_dart().st==D_HAND),float(past.st==S_FREE),
+            float(past.st==S_DASH || past.st==S_STUN),float(past.cd/std::max(1.,double(c->dash_cd))),
+            float(std::min(3.,vel(past).len()/run)),float(std::clamp((now-c->col_start)/180.,-2.,2.)),
+            float(enemies/3.),float(rival.confidence),float(shot),float(strike),
+            float((guess.path[4].point()-guess.path[0].point()).len()/1500.),
+            float((guess.path[8].point()-guess.path[0].point()).len()/3000.),
+            float((guess.path[4].point()-mean4).len()/1500.),
+            float((guess.path[8].point()-mean8).len()/3000.),float(spread/1000.)};
+    }
+
+    double domainMirrorShare(int k,const Reflection& guess,double adaptive) const {
+        const auto x=mirrorFeatures(k,guess);
+        float output=domainMirrorOutputBias[0];
+        for(int i=0;i<16;++i) {
+            float hidden=domainMirrorHiddenBias[i]+domainMirrorHidden[i][18]*float(adaptive);
+            for(int j=0;j<18;++j) hidden+=domainMirrorHidden[i][j]*x[j];
+            output+=domainMirrorOutput[0][i]*std::max(0.f,hidden);
+        }
+        return 0.45/(1.+std::exp(-double(output)));
+    }
+
     void incorporateReflection() {
+        const bool calibrate=c->mode==M_FFA && n==4 && !observer && enemies>1;
+        if(calibrate) updateMirrorCalibration();
         for(int k=0;k<n;++k) {
             const Reflection& guess=mirror[k];
             Person& e=people[k];
             if(!guess.active || !e.active || !e.enemy) continue;
             double share=0.52*guess.confidence;
+            if(calibrate) {
+                share=domainMirrorShare(k,guess,adaptedMirrorShare(k,share));
+                rememberMirror(k,guess);
+            }
+            const double threatTrust=calibrate?std::clamp(share/0.52,0.08,0.65):guess.confidence;
             // Allocate one of the prior branches to the action sequence predicted by self play.
             Model& model=e.model[10];
             double sum=1.-model.w;
@@ -1813,7 +2047,7 @@ struct TacticalPolicy {
             model.w=share;
             if(guess.swing>=0 && guess.swing<HORIZON) {
                 int t=guess.swing;
-                rushes.push_back({guess.path[t+1].point(),guess.swingAim,{},1.45*guess.confidence,k,t});
+                rushes.push_back({guess.path[t+1].point(),guess.swingAim,{},1.45*threatTrust,k,t});
             }
             if(obs->d[k].st!=D_HAND || obs->p[k].st==S_THROW) continue;
             Dart d=guess.dart;
@@ -1821,7 +2055,7 @@ struct TacticalPolicy {
             if(!dart_flying(d.st) && (release<0 || release>=HORIZON)) continue;
             Threat h; h.owner=k; h.known=false; h.signal=std::max(1,release+int(c->delay)-int(c->throw_pre)+1);
             if(d.st==D_HAND) h.release=release-1;
-            h.weight=0.95*guess.confidence;
+            h.weight=0.95*threatTrust;
             for(int t=0;t<HORIZON;++t) {
                 if(t==release && d.st==D_HAND) {
                     Vec point=guess.path[t].point();
@@ -1830,11 +2064,14 @@ struct TacticalPolicy {
                 }
                 if(dart_flying(d.st)) h.s[t]=fly(d,guess.path[t+1].point(),guess.path[t].point(),now+t);
             }
+            if(calibrate && std::any_of(h.s.begin(),h.s.end(),[](const Line& line){return line.on;}))
+                reflectedShotMass[k]=std::clamp(h.weight,0.,0.7);
             threats.push_back(h);
         }
     }
     Action decide(const Obs& o,const TurnClock& clock,int limitUs) {
         searched=false;
+        ++routeEpoch;
         lastRoute=Route();
         wallSlides=0; obs=&o; now=int(o.t); lag=std::min(now,int(c->delay)); seat=o.seat;
         here=pos(o.me()); history[now%HIST].me=o.me(); history[now%HIST].dart=o.my_dart();
@@ -1849,7 +2086,7 @@ struct TacticalPolicy {
         trackPeople();
         contactObservation();
         if(n==2 && !observer) observeParry();
-        threats.clear(); rushes.clear();
+        threats.clear(); rushes.clear(); reflectedShotMass.fill(0.);
         if(!observer) incorporateReflection();
         for(int k=0;k<n;++k) if(k!=seat) {
             if(clock.spent(limitUs)) return carry();
@@ -1998,8 +2235,17 @@ struct TacticalPolicy {
         }
         if(!budgetSpent && canMove && n<=4 && nearest<9400) {
             auto shortlist=beam;
-            for(const Route& r:shortlist) if(r.value>-1e15 && r.value>best.value-18) {
-                for(int u=0;u<32;u+=4) consider(r.move,r.action,r.aim,-1,-1,4,compass[u]);
+            if(c->mode==M_FFA && n==4 && enemies>1) {
+                // Give the other shortlisted first moves a chance before expanding horizons.
+                // Multiple turn horizons inspired by FlorenceRain's MAGA (MIT).
+                for(int turn:{4,2,7}) for(const Route& r:shortlist)
+                    if(r.value>-1e15 && r.value>best.value-18) {
+                        for(int u=0;u<32;u+=4)
+                            consider(r.move,r.action,r.aim,-1,-1,turn,compass[u]);
+                    }
+            } else {
+                for(const Route& r:shortlist) if(r.value>-1e15 && r.value>best.value-18)
+                    for(int u=0;u<32;u+=4) consider(r.move,r.action,r.aim,-1,-1,4,compass[u]);
             }
         }
         if(free && c->recall && (o.my_dart().st==D_GROUND || o.my_dart().st==D_RISE)) {
@@ -2092,6 +2338,10 @@ struct Bot {
         old.t=r;
         old.p[seat]=own[r%HIST].me;
         old.d[seat]=own[r%HIST].dart;
+        int remainingEnemies=0;
+        for(int k=0;k<n;++k) if(k!=seat && old.p[k].alive && !is_mate(*info,k))
+            ++remainingEnemies;
+        const bool ffa=info->cfg.mode==M_FFA && n==4 && remainingEnemies>1;
         if(r!=previousTime) {
             assess(old,r);
             previous=old;
@@ -2114,7 +2364,7 @@ struct Bot {
             player.mirror[k].active=false;
             if(k==seat || !now.p[k].alive || !old.p[k].vis || !old.p[k].alive || is_mate(*info,k)) continue;
             double distance=(pos(now.p[k])-pos(o.me())).len();
-            double priority=10000.-distance+1200.*accuracy[k];
+            double priority=10000.-distance+(ffa?0.:1200.*accuracy[k]);
             if(priority>best) { best=priority; target=k; }
         }
         for(int k=0;k<n;++k) {
@@ -2141,7 +2391,8 @@ struct Bot {
             cmd=policy.decide(view,clock,modelLimit);
             if(!policy.searched) continue;
             tested[t%HIST][k]=true;
-            double trust=sat((accuracy[k]-0.37)/0.50)*sat(samples[k]/10.);
+            // All live opponents use the same prior in FFA.
+            double trust=ffa?0.45:sat((accuracy[k]-0.37)/0.50)*sat(samples[k]/10.);
             if(trust<0.15) continue;
             auto& guess=player.mirror[k];
             guess.active=true; guess.confidence=trust;
