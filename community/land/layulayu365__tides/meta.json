@@ -1,0 +1,11 @@
+{
+  "author": "layulayu365",
+  "github": "layulayu365",
+  "name": "潮汐",
+  "description": "用逐行泛洪估算圈地收益，比较回家与被切线的时间，必要时主动回出生点拦截对手。",
+  "written_by": "ai",
+  "model": "GPT-6",
+  "tool": "Codex",
+  "based_on": "",
+  "license": "MIT"
+}
