@@ -40,7 +40,7 @@
 四、本地自测
 1. 在仓库根目录运行 `python community/check.py community/<集>/<目录>`（没有 `python` 就用 `python3`）。Tank 使用原生正式模式（首回合 2000 CPU 毫秒，之后 50 CPU 毫秒），16 个对手各 20 局，共 320 局；`--full` 为各 80 局，共 1280 局。它固定终场赛对手的实力值，只拟合投稿者分数，不是重新拟合小比赛。Tron 需要 Windows + g++，默认正式模式 82 局（52 局 1v1、24 局 4 人、6 局 12 人），`--full` 为 328 局；沿用强对手榜固定参照，按 50/30/20 加权，豆包 = 0，强档陪练参与拟合但不占名次。足球、回旋镖也需要 Windows + g++：足球默认 120 局（15 个对手 × 4 个种子 × 换边），回旋镖默认 416 局（一对一 312、四人局 104），`--full` 都是 4 倍，都固定官方选手的参照分、只拟合投稿者。Tank / Tron 支持必须已合并到目标分支，因为 PR 评测运行的是目标分支的可信脚本。bot 类用时取决于程序；仓储调度第一次要先跑基线，大约 5 到 10 分钟。
 2. 没有通过就不要提交。把没通过的原因告诉我。结构或 meta.json 的问题你直接改；代码本身的问题（编译不过、超时、仓储调度的输出和基线不一致）先告诉我，由我决定是修还是放弃。不要为了通过去改评测脚本或官方文件。
-3. 电脑上没有 g++ 或 Python 时，告诉我缺什么、怎么装（仓库根目录 README 有说明）。Tron 还需要 Windows。`--skip-eval` 仍会编译，不会绕过这些要求；缺少环境就如实写明“未做本地编译和评测”，不要把它记作通过或用快速模式替代。
+3. 电脑上没有 g++ 或 Python 时，告诉我缺什么、怎么装（仓库根目录 README 有说明）。Tron、足球和回旋镖的本地编译及评测都需要 Windows + g++。`--skip-eval` 仍会编译，不会绕过这些要求；缺少环境就如实写明“未做本地编译和评测”，不要把它记作通过或用快速模式替代。
 
 五、开 PR 之前先给我看
 开 PR 是公开的操作。在 commit、push、开 PR 之前，把下面的内容发给我，等我明确同意：
@@ -78,7 +78,7 @@
 - 仓储调度（warehouse）：任务书是 `warehouse/prompt.md` 里第 1 轮的那一段，选手包是 `warehouse/workspace/`，先读其中的 `TASK.md`。成品是改写后的 `warehouse/workspace/src/`，对任何合法输入，输出都要和 `baseline/` 逐字节相同。
 
 写的时候：
-- 按任务书里的规则来：C++20、按各集规定使用依赖（Tank / Tron 使用官方 `tank.hpp` / `tron.hpp`；Tron 社区评测在 Windows，其余集在 Linux，依赖仍以各集规则为准）、单个文件（仓储调度是 `src/` 下的若干文件）、不读写文件、不联网、遵守每回合的时间限制。用选手包里自带的本地裁判或 `tools/bench.py` 反复测试。
+- 按各集任务书和 `community/README.md` 的规则来：使用规定的编译命令、依赖和时间限制（足球、回旋镖用 C++17，首步 1000 CPU 毫秒、之后 10 CPU 毫秒；Tank / Tron 用 C++20、首回合 2000 CPU 毫秒、之后 50 CPU 毫秒）。Tron、足球和回旋镖需 Windows + g++，其他集的社区评测在 Linux。单个文件（仓储调度是 `src/` 下的若干文件），不读写文件、不联网；按各集规则使用官方头文件。用选手包里自带的本地裁判或 `tools/bench.py` 反复测试。
 - 节目里的模型有时间限制（多数是 60 分钟，仓储调度是 30 分钟，坦克大战是每半场 30 分钟），也不能看别的选手的代码。你不受这两条约束，可以参考仓库里官方选手的代码（`<集>/bots/`、`warehouse/submissions/`）。参考了哪一份，就在 meta.json 的 based_on 里写明。
 - 开发过程中的改动只落在选手包的 `submission/`（仓储调度是 `workspace/src/`）里，这些都只是你的工作副本。投稿时把成品复制到 `community/<集>/<目录>/`，然后用 `git checkout -- <集>/workspace` 把选手包恢复原样，保证最后的 PR 里只有 community 下的那一个文件夹。
 - 写完先用这一集的 `python <集>/challenge.py <你的bot.cpp>` 看看它在官方选手里排第几（仓储调度用 `python tools/bench.py --baseline`），把结果告诉我，问我是继续改还是就这样投。
@@ -116,7 +116,7 @@ Please help me submit an entry to the GitHub repository chen-006/meow-ai-arena (
 4. Test locally
 4.1 From the repository root, run `python community/check.py community/<episode>/<folder>` (use `python3` if there is no `python`). Tank uses native formal mode (2000 CPU ms for the first turn, 50 CPU ms thereafter), playing 20 games against each of 16 opponents, 320 total; `--full` uses 80 each, 1,280 total. Opponent final-tournament ratings stay fixed; only the entrant rating is fitted, rather than refitting a mini-tournament. Tron requires Windows and g++; it runs 82 formal-mode games (52 1v1, 24 four-player, six twelve-player), or 328 with `--full`. It keeps the strong-opponent reference ratings fixed and weights the three modes 50/30/20, with Doubao = 0; the strong sparring bot is included among the fixed opponents but is not ranked. Soccer and Boomerang also require Windows and g++: Soccer runs 120 games (15 opponents x 4 seeds x both sides), Boomerang 416 (312 one-on-one, 104 four-player), `--full` four times as many; both keep the official ratings fixed and fit only the entrant. Tank / Tron support must already be merged into the target branch because PR evaluation runs that branch's trusted scripts. Bot evaluation time depends on the programs; the warehouse needs to run the slow baseline first, about 5 to 10 minutes the first time.
 4.2 If it does not pass, do not submit. Tell me why it failed. Fix structure and meta.json problems yourself; for problems in the code itself (compile errors, timeouts, warehouse output differing from the baseline), tell me first and let me decide whether to fix it or give up. Never edit the evaluation scripts or official files to make it pass.
-4.3 If g++ or Python is missing, tell me what is missing and how to install it (see the root README). Tron also requires Windows. `--skip-eval` still compiles and cannot bypass these requirements. If the environment is unavailable, state "no local compilation or evaluation was run"; do not claim a pass or substitute fast mode.
+4.3 If g++ or Python is missing, tell me what is missing and how to install it (see the root README). Tron, Soccer and Boomerang require Windows and g++ for local compilation and evaluation. `--skip-eval` still compiles and cannot bypass these requirements. If the environment is unavailable, state "no local compilation or evaluation was run"; do not claim a pass or substitute fast mode.
 
 5. Show me before opening the pull request
 Opening a pull request is a public action. Before you commit, push or open it, send me the following and wait for my explicit approval:
@@ -155,7 +155,7 @@ Fork and clone the repository first (see "1. Learn the rules" below), then work 
 These files are in Chinese.
 
 While writing:
-- Follow the rules in the task statement: C++20, only dependencies allowed by the episode (Tank / Tron use the official `tank.hpp` / `tron.hpp`; Tron CI runs on Windows, the other episodes on Linux, and each episode's dependency restrictions still apply), a single file (several files under `src/` for the warehouse), no file or network access, and the per-turn time limits. Test repeatedly with the local referee in the package, or with `tools/bench.py`.
+- Follow each episode's task statement and `community/README_en.md`: use the specified compiler command, dependencies and time limits (Soccer and Boomerang use C++17, 1000 CPU ms for the first step and 10 CPU ms thereafter; Tank and Tron use C++20, 2000 CPU ms for the first turn and 50 CPU ms thereafter). Tron, Soccer and Boomerang require Windows and g++; community CI for the other episodes runs on Linux. Submit a single file (several files under `src/` for the warehouse), use only the allowed official headers and standard library, and do not access files or the network. Test repeatedly with the local referee in the package, or with `tools/bench.py`.
 - The models on the show had a time limit (60 minutes in most episodes, 30 for the warehouse, 30 per half for Tank) and could not see other contestants' code. Neither restriction applies to you: you may study the official entries in the repository (`<episode>/bots/`, `warehouse/submissions/`). If you build on one of them, name it in based_on in meta.json.
 - Keep your work-in-progress changes inside the package's `submission/` folder (`workspace/src/` for the warehouse); these are only working copies. When submitting, copy the finished code to `community/<episode>/<folder>/`, then restore the package with `git checkout -- <episode>/workspace`, so that the final pull request contains nothing but that one folder under community.
 - When you are done, run `python <episode>/challenge.py <your bot.cpp>` to see where it ranks among the official bots (for the warehouse, `python tools/bench.py --baseline`), tell me the result, and ask whether to keep improving or submit as is.
