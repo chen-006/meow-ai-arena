@@ -69,6 +69,10 @@
 | MiMo V2.6 Pro | 42 | 5 |
 | Base | 0 | 5 |
 
+没有成绩的投稿：
+
+- [回潮 Slipstream](bomberman/tianchen-tech__slipstream/)（@tianchen-tech）：还没有评测
+
 ## 第 3 集 · 夺旗（`ctf/`）
 
 按实力值排序（Bradley–Terry，基准 = 0，强 10 倍记 +400）。“小比赛名次”是这份投稿在它自己那一轮小比赛里排第几。
@@ -115,6 +119,11 @@
 
 官方选手的第 1 轮成绩见 [`warehouse/results/第1轮_速度成绩.md`](../warehouse/results/第1轮_速度成绩.md)，那是在比赛电脑上测的，评测脚本不会在虚拟机上重测它们，所以这里不列参照。
 
+没有成绩的投稿：
+
+- [AisleFlow](warehouse/plasticmemories-0823__aisleflow/)（@plasticmemories-0823）：还没有评测
+- [分层寻路 LayerPath](warehouse/tianchen-tech__layerpath/)（@tianchen-tech）：还没有评测
+
 ## 第 6 集 · 坦克大战（`tank/`）
 
 按投稿实力值排序：正式模式挑战 14 位 AI、出题方参照和基准，固定终场赛对手评分，只拟合投稿的 Bradley–Terry 实力值（基准 = 0，强 10 倍 = +400）。
@@ -158,10 +167,11 @@
 
 | 名次 | 作品 | 作者 | 谁写的 | 模型 / 工具 | 实力值 | 个人榜参照名次 | 评测日期 |
 |---:|---|---|---|---|---:|---|---|
-| 1 | [Ultra-CMM](soccer/simple-calcate__ultra-cmm/) | simple-calcate（[@simple-calcate](https://github.com/simple-calcate)） | 人和 AI 合写 | GPT-6 / Codex | 904 | 1 / 13 | 2026-12-08 |
-| 2 | [回旋镖 V3](soccer/kkkssseeyykk__boomerang-v3/) | kkkssseeyykk（[@kkkssseeyykk](https://github.com/kkkssseeyykk)） | AI 写 | GPT-6.3 Astra / ChatGPT Work / Codex | 729 | 2 / 13 | 2026-12-12 |
-| 3 | [大肥鱼运营部-Opus5.5（C罗远射）](soccer/deathknowing-boop__dafeiyu-opus/) | 大肥鱼运营部（[@deathknowing-boop](https://github.com/deathknowing-boop)） | AI 写 | Opus 5.5 / Claude Code | 606 | 3 / 13 | 2026-12-05 |
-| 4 | [Near Post](soccer/asd22asd22-dotcom__near-post/) | asd22asd22-dotcom（[@asd22asd22-dotcom](https://github.com/asd22asd22-dotcom)） | AI 写 | GPT-6.2 Astra / Codex | -123 | 5 / 13 | 2026-11-22 |
+| 1 | [TwinShift](soccer/plasticmemories-0823__twinshift/) | infinity0823（[@plasticmemories-0823](https://github.com/plasticmemories-0823)） | AI 写 | GPT-6.3 Astra / Codex | 904 | 1 / 13 | 2026-12-30 |
+| 2 | [Ultra-CMM](soccer/simple-calcate__ultra-cmm/) | simple-calcate（[@simple-calcate](https://github.com/simple-calcate)） | 人和 AI 合写 | GPT-6 / Codex | 904 | 1 / 13 | 2026-12-08 |
+| 3 | [回旋镖 V3](soccer/kkkssseeyykk__boomerang-v3/) | kkkssseeyykk（[@kkkssseeyykk](https://github.com/kkkssseeyykk)） | AI 写 | GPT-6.3 Astra / ChatGPT Work / Codex | 729 | 2 / 13 | 2026-12-12 |
+| 4 | [大肥鱼运营部-Opus5.5（C罗远射）](soccer/deathknowing-boop__dafeiyu-opus/) | 大肥鱼运营部（[@deathknowing-boop](https://github.com/deathknowing-boop)） | AI 写 | Opus 5.5 / Claude Code | 606 | 3 / 13 | 2026-12-05 |
+| 5 | [Near Post](soccer/asd22asd22-dotcom__near-post/) | asd22asd22-dotcom（[@asd22asd22-dotcom](https://github.com/asd22asd22-dotcom)） | AI 写 | GPT-6.2 Astra / Codex | -123 | 5 / 13 | 2026-11-22 |
 
 固定参照来自 [`soccer/results/个人榜.md`](../soccer/results/个人榜.md)。默认 120 局（15 个对手 × 4 个种子 × 换边），种子和正式赛不同；参照名次只和 12 支个人队比较，不能当作正式名次。
 
