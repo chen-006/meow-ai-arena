@@ -1,0 +1,11 @@
+{
+  "author": "Flandresdog",
+  "github": "Flandresdog",
+  "name": "Grok 4.7 Regret",
+  "description": "联合目标分配、桶队列距离场与 600 轮 Regret Matching+ 博弈矩阵，顶层双边续演。",
+  "written_by": "ai",
+  "model": "Grok 4.7",
+  "tool": "Grok Build",
+  "based_on": "",
+  "license": "MIT"
+}
