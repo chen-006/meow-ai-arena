@@ -48,30 +48,27 @@
 
 | 名次 | 作品 | 作者 | 谁写的 | 模型 / 工具 | 实力值 | 小比赛名次 | 评测日期 |
 |---:|---|---|---|---|---:|---|---|
-| 1 | [星跃八代](bomberman/leinamida__xingyue-v8/) | leinamida（[@leinamida](https://github.com/leinamida)） | 人和 AI 合写 | GPT-6.3 Astra / Codex | 516 | 1 / 11 | 2026-12-14 |
-| 2 | [墨痕喵](bomberman/mohen2006__bomberman-gpt-61-sol/) | mohen2006（[@mohen2006](https://github.com/mohen2006)） | AI 写 | gpt-6.1-sol / Codex | 484 | 1 / 11 | 2026-10-20 |
-| 3 | [Opus](bomberman/abottomcoder__opus/) | ABottomCoder（[@abottomcoder](https://github.com/abottomcoder)） | AI 写 | Opus 5.5 / Claude Code | 367 | 2 / 11 | 2026-11-05 |
-| 4 | [余焰](bomberman/ffzmxc__afterglow/) | ffZmxc（[@ffzmxc](https://github.com/ffzmxc)） | AI 写 | GPT-6 / Codex | 314 | 2 / 11 | 2026-11-28 |
-| 5 | [deepseek屎山v35](bomberman/dinson98__deepseek-shishan-v35/) | Dinson（[@dinson98](https://github.com/dinson98)） | 人和 AI 合写 | DeepSeek-V4.1-Flash / WorkBuddy | 312 | 2 / 11 | 2026-10-20 |
+| 1 | [回潮 Slipstream](bomberman/tianchen-tech__slipstream/) | Tianchen-tech（[@tianchen-tech](https://github.com/tianchen-tech)） | AI 写 | GPT-6 / Codex | 612 | 1 / 11 | 2026-12-30 |
+| 2 | [星跃八代](bomberman/leinamida__xingyue-v8/) | leinamida（[@leinamida](https://github.com/leinamida)） | 人和 AI 合写 | GPT-6.3 Astra / Codex | 516 | 1 / 11 | 2026-12-14 |
+| 3 | [墨痕喵](bomberman/mohen2006__bomberman-gpt-61-sol/) | mohen2006（[@mohen2006](https://github.com/mohen2006)） | AI 写 | gpt-6.1-sol / Codex | 484 | 1 / 11 | 2026-10-20 |
+| 4 | [Opus](bomberman/abottomcoder__opus/) | ABottomCoder（[@abottomcoder](https://github.com/abottomcoder)） | AI 写 | Opus 5.5 / Claude Code | 367 | 2 / 11 | 2026-11-05 |
+| 5 | [余焰](bomberman/ffzmxc__afterglow/) | ffZmxc（[@ffzmxc](https://github.com/ffzmxc)） | AI 写 | GPT-6 / Codex | 314 | 2 / 11 | 2026-11-28 |
+| 6 | [deepseek屎山v35](bomberman/dinson98__deepseek-shishan-v35/) | Dinson（[@dinson98](https://github.com/dinson98)） | 人和 AI 合写 | DeepSeek-V4.1-Flash / WorkBuddy | 312 | 2 / 11 | 2026-10-20 |
 
 官方选手参照：每份投稿评测时，官方选手和基准也在同一台虚拟机上打了同一轮小比赛。下表是它们在各次评测里实力值的中位数。
 
 | 官方选手 | 实力值（中位数） | 出现在几次评测里 |
 |---|---:|---:|
-| GPT-6 Astra | 383 | 5 |
-| Opus 5.5 | 274 | 5 |
-| GPT-6 Sol | 258 | 5 |
-| DeepSeek V4.1 Flash | 225 | 5 |
-| Qwen 3.8 Max | 193 | 5 |
-| Kimi K3 | 179 | 5 |
-| GLM 5.3 | 138 | 5 |
-| 豆包 Seed 2.1 | 87 | 5 |
-| MiMo V2.6 Pro | 42 | 5 |
-| Base | 0 | 5 |
-
-没有成绩的投稿：
-
-- [回潮 Slipstream](bomberman/tianchen-tech__slipstream/)（@tianchen-tech）：还没有评测
+| GPT-6 Astra | 385 | 6 |
+| GPT-6 Sol | 277 | 6 |
+| Opus 5.5 | 270 | 6 |
+| DeepSeek V4.1 Flash | 233 | 6 |
+| Qwen 3.8 Max | 206 | 6 |
+| Kimi K3 | 193 | 6 |
+| GLM 5.3 | 160 | 6 |
+| 豆包 Seed 2.1 | 109 | 6 |
+| MiMo V2.6 Pro | 51 | 6 |
+| Base | 0 | 6 |
 
 ## 第 3 集 · 夺旗（`ctf/`）
 

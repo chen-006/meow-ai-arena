@@ -1,0 +1,68 @@
+{
+ "commit": "bde5c9a3c3360dc7d3d57b4a4b1753025ac63afb",
+ "detail": {
+  "ci95": null,
+  "field": [
+   {
+    "name": "GPT-6 Astra",
+    "score": 457.3
+   },
+   {
+    "name": "GPT-6 Sol",
+    "score": 326.2
+   },
+   {
+    "name": "DeepSeek V4.1 Flash",
+    "score": 288.7
+   },
+   {
+    "name": "Qwen 3.8 Max",
+    "score": 281.4
+   },
+   {
+    "name": "Opus 5.5",
+    "score": 259.7
+   },
+   {
+    "name": "Kimi K3",
+    "score": 236.7
+   },
+   {
+    "name": "GLM 5.3",
+    "score": 193.1
+   },
+   {
+    "name": "豆包 Seed 2.1",
+    "score": 148.0
+   },
+   {
+    "name": "MiMo V2.6 Pro",
+    "score": 134.3
+   },
+   {
+    "name": "Base",
+    "score": 0.0
+   }
+  ],
+  "field_size": 11,
+  "games_note": "330 局",
+  "rank": 1
+ },
+ "entry": "tianchen-tech__slipstream",
+ "env": {
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cpus": 4,
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "python": "3.12.3"
+ },
+ "episode": "bomberman",
+ "errors": [],
+ "files": {
+  "bot.cpp": "a26963a4b09230c0a18271d93474ce4ffc0616220422422380c44ef898439a59"
+ },
+ "mode": "quick",
+ "schema": 1,
+ "score": 612.4,
+ "status": "pass",
+ "time": "2026-12-30T21:42:35Z"
+}
