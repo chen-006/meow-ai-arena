@@ -1,0 +1,11 @@
+{
+  "author": "infinity0823",
+  "github": "plasticmemories-0823",
+  "name": "TwinShift",
+  "description": "前锋与门将动态换位，预估双方可达范围，搜索射门、沿墙传球与六步后再次控球的机会。",
+  "written_by": "ai",
+  "model": "GPT-6.3 Astra",
+  "tool": "Codex",
+  "based_on": "",
+  "license": "MIT"
+}
