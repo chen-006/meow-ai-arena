@@ -1,0 +1,11 @@
+{
+  "author": "WollyCAT",
+  "github": "wollycat",
+  "name": "Vanguard CTF",
+  "description": "四层协同夺旗架构：精确首步模拟、全局三人联合派单、方向感知护旗寻路与双人零和矩阵/多人局部推演。",
+  "written_by": "ai",
+  "model": "Neon (Extra High)",
+  "tool": "Antigravity",
+  "based_on": "",
+  "license": "MIT"
+}
