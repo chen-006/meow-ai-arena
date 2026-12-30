@@ -13,33 +13,34 @@
 | 1 | [巡界](land/naihe0__frontier-loop/) | Naihe0（[@naihe0](https://github.com/naihe0)） | AI 写 | GPT-6.2 Astra / Codex | 435 | 1 / 13 | 2026-11-27 |
 | 2 | [归城](land/yick-1__guicheng/) | Yick（[@yick-1](https://github.com/yick-1)） | AI 写 | GPT-6.2 Astra / codex | 425 | 1 / 13 | 2026-11-27 |
 | 3 | [原点圈地](land/owo9891__origin-loop/) | OWO9891（[@owo9891](https://github.com/owo9891)） | AI 写 | deepseek-flash / Proma | 404 | 1 / 13 | 2026-10-24 |
-| 4 | [追獵](land/2018pces30619-cloud__hunter/) | coldzera（[@2018pces30619-cloud](https://github.com/2018pces30619-cloud)） | AI 写 | GPT-6 Astra / Codex | 371 | 1 / 13 | 2026-11-08 |
-| 5 | [墨痕喵](land/mohen2006__land-gpt-61-sol/) | mohen2006（[@mohen2006](https://github.com/mohen2006)） | AI 写 | gpt-6.1-sol / Codex | 337 | 1 / 13 | 2026-10-17 |
-| 6 | [边界清扫](land/vers123__frontier-sweep/) | vers123（[@vers123](https://github.com/vers123)） | AI 写 | deepseek-flash / DeepSeek Harness | 327 | 2 / 13 | 2026-12-12 |
-| 7 | [位阵圈地](land/zou172866__bit-fortress/) | zou172866（[@zou172866](https://github.com/zou172866)） | AI 写 | Gemini 4 Neon / Antigravity | 323 | 1 / 13 | 2026-12-14 |
-| 8 | [皇家圈地](land/owo9891__royal-loop/) | OWO9891（[@owo9891](https://github.com/owo9891)） | AI 写 | deepseek-flash / DeepSeek Harness | 319 | 2 / 13 | 2026-10-22 |
-| 9 | [环路猎手](land/mohen2006__loop-hunter/) | mohen2006（[@mohen2006](https://github.com/mohen2006)） | AI 写 | Step-5-Preview / WorkBuddy | 307 | 3 / 13 | 2026-10-25 |
-| 10 | [大方框](land/light-yuncai__big-loop/) | Light-YunCai（[@light-yuncai](https://github.com/light-yuncai)） | AI 写 | deepseek-flash / DeepSeek Harness | 156 | 6 / 13 | 2026-10-25 |
-| 11 | [ring-weaver](land/laisy25__ring-weaver/) | laisy25（[@laisy25](https://github.com/laisy25)） | AI 写 | DeepSeek-V4.1-Flash / WorkBuddy | 58 | 7 / 13 | 2026-11-10 |
-| 12 | [Margin Loop](land/chiiiiiiing__margin-loop/) | LatticeFinch（[@chiiiiiiing](https://github.com/chiiiiiiing)） | AI 写 | GPT-6 / Codex | 14 | 8 / 13 | 2026-11-23 |
-| 13 | [洪泛圈地](land/spicae__flood-claim/) | spicae（[@spicae](https://github.com/spicae)） | AI 写 | deepseek-V4-pro / WorkBuddy | -38 | 10 / 13 | 2026-10-20 |
+| 4 | [潮汐](land/layulayu365__tides/) | layulayu365（[@layulayu365](https://github.com/layulayu365)） | AI 写 | GPT-6 / Codex | 402 | 1 / 13 | 2026-12-30 |
+| 5 | [追獵](land/2018pces30619-cloud__hunter/) | coldzera（[@2018pces30619-cloud](https://github.com/2018pces30619-cloud)） | AI 写 | GPT-6 Astra / Codex | 371 | 1 / 13 | 2026-11-08 |
+| 6 | [墨痕喵](land/mohen2006__land-gpt-61-sol/) | mohen2006（[@mohen2006](https://github.com/mohen2006)） | AI 写 | gpt-6.1-sol / Codex | 337 | 1 / 13 | 2026-10-17 |
+| 7 | [边界清扫](land/vers123__frontier-sweep/) | vers123（[@vers123](https://github.com/vers123)） | AI 写 | deepseek-flash / DeepSeek Harness | 327 | 2 / 13 | 2026-12-12 |
+| 8 | [位阵圈地](land/zou172866__bit-fortress/) | zou172866（[@zou172866](https://github.com/zou172866)） | AI 写 | Gemini 4 Neon / Antigravity | 323 | 1 / 13 | 2026-12-14 |
+| 9 | [皇家圈地](land/owo9891__royal-loop/) | OWO9891（[@owo9891](https://github.com/owo9891)） | AI 写 | deepseek-flash / DeepSeek Harness | 319 | 2 / 13 | 2026-10-22 |
+| 10 | [环路猎手](land/mohen2006__loop-hunter/) | mohen2006（[@mohen2006](https://github.com/mohen2006)） | AI 写 | Step-5-Preview / WorkBuddy | 307 | 3 / 13 | 2026-10-25 |
+| 11 | [大方框](land/light-yuncai__big-loop/) | Light-YunCai（[@light-yuncai](https://github.com/light-yuncai)） | AI 写 | deepseek-flash / DeepSeek Harness | 156 | 6 / 13 | 2026-10-25 |
+| 12 | [ring-weaver](land/laisy25__ring-weaver/) | laisy25（[@laisy25](https://github.com/laisy25)） | AI 写 | DeepSeek-V4.1-Flash / WorkBuddy | 58 | 7 / 13 | 2026-11-10 |
+| 13 | [Margin Loop](land/chiiiiiiing__margin-loop/) | LatticeFinch（[@chiiiiiiing](https://github.com/chiiiiiiing)） | AI 写 | GPT-6 / Codex | 14 | 8 / 13 | 2026-11-23 |
+| 14 | [洪泛圈地](land/spicae__flood-claim/) | spicae（[@spicae](https://github.com/spicae)） | AI 写 | deepseek-V4-pro / WorkBuddy | -38 | 10 / 13 | 2026-10-20 |
 
 官方选手参照：每份投稿评测时，官方选手和基准也在同一台虚拟机上打了同一轮小比赛。下表是它们在各次评测里实力值的中位数。
 
 | 官方选手 | 实力值（中位数） | 出现在几次评测里 |
 |---|---:|---:|
-| sonnet-5@claude-code | 330 | 13 |
-| gpt-6-astra@codex | 271 | 13 |
-| anchor-sparring | 267 | 13 |
-| opus-5.5@claude-code | 262 | 13 |
-| gpt-6-sol@codex | 184 | 13 |
-| mimo-2.6-pro@zcode | 155 | 13 |
-| kimi-k3@workbuddy | 32 | 13 |
-| anchor-greedy | 0 | 13 |
-| glm-5.3@workbuddy | -19 | 13 |
-| mystery-model@zcode | -105 | 13 |
-| deepseek-4.1f@workbuddy | -118 | 13 |
-| anchor-random | -329 | 13 |
+| sonnet-5@claude-code | 330 | 14 |
+| gpt-6-astra@codex | 275 | 14 |
+| anchor-sparring | 268 | 14 |
+| opus-5.5@claude-code | 264 | 14 |
+| gpt-6-sol@codex | 186 | 14 |
+| mimo-2.6-pro@zcode | 159 | 14 |
+| kimi-k3@workbuddy | 31 | 14 |
+| anchor-greedy | 0 | 14 |
+| glm-5.3@workbuddy | -25 | 14 |
+| mystery-model@zcode | -116 | 14 |
+| deepseek-4.1f@workbuddy | -119 | 14 |
+| anchor-random | -331 | 14 |
 
 ## 第 2 集 · 炸弹人（`bomberman/`）
 
