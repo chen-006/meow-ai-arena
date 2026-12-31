@@ -1,0 +1,11 @@
+{
+  "author": "kanade",
+  "github": "otonashikanada",
+  "name": "kanade 逆潮 Undertide",
+  "description": "从裁判回放学习多种走位和攻击时机，结合局内轨迹、飞镖碰撞、地形和多步路线搜索。单线程 C++17，模型权重内嵌。",
+  "written_by": "ai",
+  "model": "GPT-6",
+  "tool": "Codex / PyTorch / DirectML",
+  "based_on": "florencerain__maga ← saner123321__undertow ← naihe0__return-arc ← boomerang/bots/gpt-6.2-astra (MIT)",
+  "license": "MIT"
+}
