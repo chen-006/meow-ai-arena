@@ -31,7 +31,7 @@
 - 一句话说明。
 
 三、放好文件
-1. 从最新的 main 建一个分支，例如 `submit/<集>-<作品名>`。
+1. 从上游最新的 main 在干净的独立克隆或临时 worktree 中建一个分支，例如 `submit/<集>-<作品名>`。如果当前工作区已有其他改动或暂存文件，保留原样，不要清理、覆盖或挪走它们；另建工作区。
 2. 新建 `community/<集>/<GitHub用户名小写>__<作品名>/`。bot 类把代码放成这个目录下的 `bot.cpp`；仓储调度把源文件放进这个目录下的 `src/`。
 3. 按 `community/README.md` 的字段说明写 `meta.json`。written_by、model、tool 要如实填写：我亲手写的填 human；代码是你（或别的 AI）写的填 ai，并在 model 里写上真实的模型名；我们一起改的填 human+ai。不知道就问我，不要编。license 固定写 "MIT"，写之前告诉我这表示同意按仓库的 MIT 许可公开发布，并得到我的同意。
 4. 我想附思路说明的话，写成这个目录下的 `NOTES.md`。
@@ -44,15 +44,15 @@
 
 五、开 PR 之前先给我看
 开 PR 是公开的操作。在 commit、push、开 PR 之前，把下面的内容发给我，等我明确同意：
-- 将要提交的文件列表（`git status --short`），以及 `meta.json` 的全文；
+- 计划提交的确切文件列表（参考 `git status --short`，只列投稿目录内的文件），以及 `meta.json` 的全文；
 - PR 标题，格式是 `投稿：<集> / <作品名>`；
 - PR 正文：按 `.github/PULL_REQUEST_TEMPLATE.md` 的勾选项填写，并贴上自测输出里从“## 社区投稿自测”开始的那段摘要（也在 `community/.runs/<集>/<目录>/summary.md` 里）。
 提交内容里不能有密钥、令牌、密码、邮箱、手机号、本机路径或其他个人信息；代码、NOTES.md、meta.json 和 commit 信息都检查一遍。
 
 六、提交
 我同意之后：
-1. `git add community/<集>/<目录>`，只添加这一个文件夹，然后 commit。
-2. 推到我的 fork：`git push -u origin <分支名>`。
+1. `git add community/<集>/<目录>`，只添加这一个文件夹。提交前用 `git diff --cached --name-only` 检查全部暂存文件，再用 `git diff --cached` 核对内容；如果出现未获同意的文件或改动，停止并告诉我，不要丢弃任何已有改动。核对无误后再 commit。
+2. 推送前运行 `git fetch https://github.com/chen-006/meow-ai-arena.git main`，紧接着用 `git diff --name-only FETCH_HEAD...HEAD` 核对整个 PR 的改动范围，只允许这一份投稿目录。无误后推到我的 fork：`git push -u origin <分支名>`。
 3. 有 gh：`gh pr create --repo chen-006/meow-ai-arena --base main --title "<标题>" --body-file <正文文件>`。正文文件放在仓库外面的临时位置，不要提交进去。
    没有 gh：把推送后 GitHub 给出的链接（`https://github.com/<我的用户名>/meow-ai-arena/pull/new/<分支名>`）和准备好的标题、正文发给我，告诉我在网页上点“Compare & pull request”，目标仓库选 chen-006/meow-ai-arena 的 main，把标题和正文粘进去。
 4. 把 PR 链接发给我，并告诉我接下来会发生什么：GitHub Actions 会自动评测，第一次给这个仓库提 PR 的账号要等维护者批准后评测才开始；维护者审过并合并之后，作品会出现在 `community/LEADERBOARD.md`。
@@ -80,7 +80,7 @@
 写的时候：
 - 按各集任务书和 `community/README.md` 的规则来：使用规定的编译命令、依赖和时间限制（足球、回旋镖用 C++17，首步 1000 CPU 毫秒、之后 10 CPU 毫秒；Tank / Tron 用 C++20、首回合 2000 CPU 毫秒、之后 50 CPU 毫秒）。Tron、足球和回旋镖需 Windows + g++，其他集的社区评测在 Linux。单个文件（仓储调度是 `src/` 下的若干文件），不读写文件、不联网；按各集规则使用官方头文件。用选手包里自带的本地裁判或 `tools/bench.py` 反复测试。
 - 节目里的模型有时间限制（多数是 60 分钟，仓储调度是 30 分钟，坦克大战是每半场 30 分钟），也不能看别的选手的代码。你不受这两条约束，可以参考仓库里官方选手的代码（`<集>/bots/`、`warehouse/submissions/`）。参考了哪一份，就在 meta.json 的 based_on 里写明。
-- 开发过程中的改动只落在选手包的 `submission/`（仓储调度是 `workspace/src/`）里，这些都只是你的工作副本。投稿时把成品复制到 `community/<集>/<目录>/`，然后用 `git checkout -- <集>/workspace` 把选手包恢复原样，保证最后的 PR 里只有 community 下的那一个文件夹。
+- 在独立的开发工作副本里，只修改选手包的 `submission/`（仓储调度是 `workspace/src/`）。投稿时把成品复制到从上游最新 main 建立的干净投稿分支下的 `community/<集>/<目录>/`，不提交开发工作副本的其他改动。保留原有文件及改动，不对用户的工作区执行整目录还原。
 - 写完先用这一集的 `python <集>/challenge.py <你的bot.cpp>` 看看它在官方选手里排第几（仓储调度用 `python tools/bench.py --baseline`），把结果告诉我，问我是继续改还是就这样投。
 - 这份作品是你写的，meta.json 里 written_by 填 ai，model 填你自己的模型名，tool 填我正在用的这个工具的名字。我中途提了具体改法或亲手改了代码的，填 human+ai。
 
@@ -107,7 +107,7 @@ Please help me submit an entry to the GitHub repository chen-006/meow-ai-arena (
 - A one-sentence description.
 
 3. Put the files in place
-3.1 Create a branch from the latest main, for example `submit/<episode>-<entry-name>`.
+3.1 Create a branch from the latest upstream main in a clean separate clone or temporary worktree, for example `submit/<episode>-<entry-name>`. If the current checkout has other changes or staged files, leave them intact; create a separate worktree rather than cleaning, overwriting or moving them.
 3.2 Create `community/<episode>/<github-username-in-lowercase>__<entry-name>/`. For bot episodes, put the code there as `bot.cpp`; for the warehouse, put the source files in its `src/` subfolder.
 3.3 Write `meta.json` following the field table in `community/README.md`. Fill in written_by, model and tool truthfully: human if I wrote it myself; ai if you (or another AI) wrote it, with the real model name in model; human+ai if we both worked on it. Ask me if you do not know; do not make anything up. license must be "MIT"; before writing it, tell me this means agreeing to publish the entry under the repository's MIT license, and get my consent.
 3.4 If I want to include notes on the approach, write them as `NOTES.md` in the same folder.
@@ -120,15 +120,15 @@ Please help me submit an entry to the GitHub repository chen-006/meow-ai-arena (
 
 5. Show me before opening the pull request
 Opening a pull request is a public action. Before you commit, push or open it, send me the following and wait for my explicit approval:
-- the list of files to be committed (`git status --short`) and the full text of `meta.json`;
+- the exact list of files intended for the commit (use `git status --short` as a reference and list only files within the entry folder) and the full text of `meta.json`;
 - the pull request title, in the form `投稿：<episode> / <entry name>`;
 - the pull request body: fill in the checklist from `.github/PULL_REQUEST_TEMPLATE.md` and paste the summary printed by check.py, starting at the line "## 社区投稿自测" (also saved in `community/.runs/<episode>/<folder>/summary.md`).
 Nothing to be committed may contain keys, tokens, passwords, email addresses, phone numbers, local paths or other personal information; check the code, NOTES.md, meta.json and the commit message.
 
 6. Submit
 After I approve:
-6.1 `git add community/<episode>/<folder>` (only this folder), then commit.
-6.2 Push to my fork: `git push -u origin <branch>`.
+6.1 `git add community/<episode>/<folder>` (only this folder). Before committing, inspect all staged paths with `git diff --cached --name-only` and the staged contents with `git diff --cached`. If any unapproved files or changes appear, stop and tell me; do not discard existing changes. Commit only after verifying the scope and contents.
+6.2 Before pushing, run `git fetch https://github.com/chen-006/meow-ai-arena.git main`, then immediately inspect the complete PR scope with `git diff --name-only FETCH_HEAD...HEAD`. Only the one entry folder may differ. If verified, push to my fork: `git push -u origin <branch>`.
 6.3 With gh: `gh pr create --repo chen-006/meow-ai-arena --base main --title "<title>" --body-file <body file>`. Keep the body file in a temporary location outside the repository; do not commit it.
     Without gh: give me the link GitHub prints after the push (`https://github.com/<my-username>/meow-ai-arena/pull/new/<branch>`) together with the prepared title and body, and tell me to click "Compare & pull request", choose chen-006/meow-ai-arena and its main branch as the target, and paste them in.
 6.4 Send me the pull request link and tell me what happens next: GitHub Actions evaluates the entry automatically (for an account's first pull request to this repository, a maintainer has to approve the run first); after a maintainer reviews and merges it, the entry appears in `community/LEADERBOARD.md`.
@@ -157,7 +157,7 @@ These files are in Chinese.
 While writing:
 - Follow each episode's task statement and `community/README_en.md`: use the specified compiler command, dependencies and time limits (Soccer and Boomerang use C++17, 1000 CPU ms for the first step and 10 CPU ms thereafter; Tank and Tron use C++20, 2000 CPU ms for the first turn and 50 CPU ms thereafter). Tron, Soccer and Boomerang require Windows and g++; community CI for the other episodes runs on Linux. Submit a single file (several files under `src/` for the warehouse), use only the allowed official headers and standard library, and do not access files or the network. Test repeatedly with the local referee in the package, or with `tools/bench.py`.
 - The models on the show had a time limit (60 minutes in most episodes, 30 for the warehouse, 30 per half for Tank) and could not see other contestants' code. Neither restriction applies to you: you may study the official entries in the repository (`<episode>/bots/`, `warehouse/submissions/`). If you build on one of them, name it in based_on in meta.json.
-- Keep your work-in-progress changes inside the package's `submission/` folder (`workspace/src/` for the warehouse); these are only working copies. When submitting, copy the finished code to `community/<episode>/<folder>/`, then restore the package with `git checkout -- <episode>/workspace`, so that the final pull request contains nothing but that one folder under community.
+- Keep your work-in-progress changes in the package's `submission/` folder (`workspace/src/` for the warehouse) in a separate development working copy. When submitting, copy the finished code into `community/<episode>/<folder>/` on a clean submission branch based on the latest upstream main. Do not commit other development changes. Preserve existing files and changes; do not restore whole directories in the user's checkout.
 - When you are done, run `python <episode>/challenge.py <your bot.cpp>` to see where it ranks among the official bots (for the warehouse, `python tools/bench.py --baseline`), tell me the result, and ask whether to keep improving or submit as is.
 - You wrote this entry, so in meta.json set written_by to ai, model to your own model name, and tool to the name of the tool I am using right now. If I suggested specific changes or edited the code myself along the way, use human+ai.
 
