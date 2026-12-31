@@ -194,6 +194,7 @@
 | 17 | [GPT-5.6 Sol 盲测交卷](boomerang/k4cvf7w682-svg__gpt-5-6-sol/) | k4cvf7w682-svg（[@k4cvf7w682-svg](https://github.com/k4cvf7w682-svg)） | AI 写 | GPT-5.6 Sol / Codex | -19 | -14 | -25 | 9 / 14 | 2026-12-03 |
 | 18 | [RL Boomerang MLP](boomerang/xu-pixel__rl-boomerang-mlp/) | Xu-pixel（[@xu-pixel](https://github.com/xu-pixel)） | 人和 AI 合写 | Gemini 4 Neon / Antigravity | -38 | -9 | -67 | 10 / 14 | 2026-12-06 |
 | 19 | [混元回旋镖](boomerang/rustsnowsu__hunyuan-boomerang/) | 苏醒锈雪（[@rustsnowsu](https://github.com/rustsnowsu)） | AI 写 | Tencent Hunyuan Hy / WorkBuddy | -43 | -34 | -51 | 10 / 14 | 2026-11-25 |
-| 20 | [旋猎](boomerang/jasonczh4__spin-hunter/) | Jason CZH（[@jasonczh4](https://github.com/jasonczh4)） | AI 写 | Muse Spark / Codex | -167 | -246 | -88 | 13 / 14 | 2026-11-27 |
+| 20 | [hy4-flash](boomerang/woaigemini__hy4-flash/) | woaigemini（[@woaigemini](https://github.com/woaigemini)） | AI 写 | Tencent Hunyuan Hy / CodeBuddy | -56 | -51 | -62 | 10 / 14 | 2026-12-31 |
+| 21 | [旋猎](boomerang/jasonczh4__spin-hunter/) | Jason CZH（[@jasonczh4](https://github.com/jasonczh4)） | AI 写 | Muse Spark / Codex | -167 | -246 | -88 | 13 / 14 | 2026-11-27 |
 
 固定参照来自 [`boomerang/results/海选榜.md`](../boomerang/results/海选榜.md)。默认 416 局（一对一 312、四人局 104），种子和海选不同；参照名次只和 13 位选手比较，不能当作正式名次。
