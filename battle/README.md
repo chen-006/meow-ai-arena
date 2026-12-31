@@ -134,7 +134,7 @@ python play.py replay replays/level2.wrp --at 20    讲一场的经过，画第 
 ## 和比赛时的差别
 
 - 选手包（`workspace/`）和选手作品（`bots/`）逐字节原样，哈希见 [source_manifest.json](source_manifest.json)。`workspace/build.py` 里找编译器的备选路径是主办方电脑上的位置，原样保留；在别的电脑上设环境变量 `CXX` 或把 g++ 放进 PATH 即可（`score.py`、`build_engine.py` 也会找仓库的 `tools/w64devkit/`）。
-- 比赛时选手包带着编译好的 `war.exe`。仓库不提交 exe，改为提供源码和 `build_engine.py`：用 w64devkit 的 GCC 16.2.0 和 Jolt Physics 提交 `6a985659a781` 编译，得到的 exe 与比赛时**逐字节相同**（SHA-256 `f703bab3…`）。其他编译器不保证字节相同，可以用 `tournament/score.py --rerun` 核对结果。
+- 比赛时选手包带着编译好的 `war.exe`。仓库不提交 exe，改为提供源码和 `build_engine.py`。开源时使用 w64devkit 的 GCC 16.2.0 和 Jolt Physics 提交 `6a985659a781` 的构建已经核对为与比赛时逐字节相同。请以脚本打印的 SHA-256 与比赛原件 `f703bab3e9ea7175f1adce18bb38be8692bd9e8ae94fc62951597dc8097fbbc0` 的核对结果为准。其他本地构建仍可自测；哈希不同不能证明行为不同，也不保证比赛结果相同，可以用 `tournament/score.py --rerun` 核对。带 C++ 指挥程序的社区投稿按网站说明由主办方用比赛二进制重新评测。
 - 开源版对选手包做了两处附加改动，只为提示“先运行 `build_engine.py`”：`workspace/README.md` 开头加了一段开源版说明；`workspace/play.py` 找不到 `war.exe` 时的报错（原来只有“找不到 war.exe”）加了一句先运行 `build_engine.py`。模拟和计分不变。比赛时的原样：哈希是 `source_manifest.json` 里这两个文件的 `original_sha256`，原文见本仓库提交 `4218610` 里的同名文件（`git show 4218610:battle/workspace/play.py`）。
 - 引擎源码改了三行，都不影响编译结果：`host.hpp` 开头两行注释里提到节目另一集内部文件的说法删掉了；`CMakeLists.txt` 里 Jolt Physics 的默认路径从主办方电脑上的位置改成 `engine/third_party/JoltPhysics`。
 - 选手的工作目录在开赛消息里写成 `{WORKDIR}`。
