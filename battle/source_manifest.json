@@ -127,9 +127,9 @@
   "workspace/README.md": {
    "source": "player_pack",
    "original_sha256": "5d4cc7061ee8bcc90a96a7481001368d01488c878dc6def52b955f714ea408d6",
-   "sha256": "4c95e657d5b0b496a6372f0c352287684fa37825072f2a102e32ffe45384bc47",
+   "sha256": "0773991046a59069056a42453fc4492f4afc3b8ccc6d42173082705e55c1d635",
    "modified": true,
-   "note": "开源版改动：开头加一段开源版说明（先在上一层运行 build_engine.py 编出 war.exe）；其余原样"
+   "note": "开源版改动：开头加一段开源版说明（先运行 build_engine.py；核对比赛二进制的 SHA-256，本地构建与正式评测区分）；其余比赛时原文逐字节保留"
   },
   "workspace/RULES.md": {
    "source": "player_pack",
