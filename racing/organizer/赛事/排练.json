@@ -1,0 +1,64 @@
+{
+ "说明": "排练：八个假选手，不调用任何模型，几分钟把七步全走一遍，用来检查脚本",
+ "root": "C:/racing_run/排练",
+ "minutes": 1,
+ "minutes2": 1,
+ "least": 0,
+ "players": [
+  {
+   "code": "aa",
+   "tool": "fake",
+   "model": "假aa"
+  },
+  {
+   "code": "bb",
+   "tool": "fake",
+   "model": "假bb"
+  },
+  {
+   "code": "ccc",
+   "tool": "fake",
+   "model": "假ccc"
+  },
+  {
+   "code": "dd",
+   "tool": "fake",
+   "model": "假dd"
+  },
+  {
+   "code": "ee",
+   "tool": "fake",
+   "model": "假ee"
+  },
+  {
+   "code": "ff",
+   "tool": "fake",
+   "model": "假ff"
+  },
+  {
+   "code": "ggg",
+   "tool": "fake",
+   "model": "假ggg"
+  },
+  {
+   "code": "hh",
+   "tool": "fake",
+   "model": "假hh"
+  }
+ ],
+ "pick_from": 4,
+ "least2": 0,
+ "mid": "戊",
+ "maps2": "对抗_阶段二.txt",
+ "sizes": {
+  "duel": 2,
+  "ffa": 12,
+  "split": 8,
+  "games": 4,
+  "mid": 2,
+  "boss": 0,
+  "solo_games": 2,
+  "solo_boss": 0
+ },
+ "rounds": 7
+}

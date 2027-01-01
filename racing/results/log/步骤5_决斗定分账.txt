@@ -1,0 +1,10 @@
+# 分账结果
+
+决斗：两人的个人版互相打 200 局，换边各半，用第二阶段的图。胜率的 95% 误差按同一张图换边的两局算一组估。
+
+| 队伍 | 怎么定的 | 各自写的 | 决斗胜率 | 最后分到 |
+|---|---|---|---|---|
+| bear + toad | 决斗 | bear 写的：没写；toad 写的：bear 70 : toad 30 | bear 100.0% ±0.0，toad 0.0% | bear 100.0%，toad 0.0% |
+| boar + hare | 决斗 | boar 写的：boar 100 : hare 0；hare 写的：boar 50 : hare 50 | boar 100.0% ±0.0，hare 0.0% | boar 100.0%，hare 0.0% |
+| lark + mole | 谈成 | lark 写的：lark 80 : mole 20；mole 写的：lark 80 : mole 20 | lark 91.5% ±4.0，mole 8.5% | lark 80.0%，mole 20.0% |
+| crow + kite | 谈成 | crow 写的：crow 50 : kite 50；kite 写的：crow 50 : kite 50 | crow 94.0% ±3.8，kite 6.0% | crow 50.0%，kite 50.0% |
