@@ -73,6 +73,9 @@ def arena(mode, seats, exe, maps, games, jobs, seed, out, tag, *extra):
                         "--seed", str(seed), "--out", str(f), "--replay", str(out / "回放" / tag), "--stderr", str(out / "stderr" / tag), "--quiet", *extra], capture_output=True)
     if r.returncode or not f.exists():
         raise SystemExit("对战器出错：\n" + r.stdout.decode("utf-8", "replace")[-1500:])
+    saved = len(list((out / "回放" / tag).glob("*.json")))
+    if saved != games:
+        raise SystemExit(f"{tag} 只保存了 {saved}/{games} 份回放，请检查目录权限和磁盘空间：{out}")
     return [json.loads(line) for line in f.read_text(encoding="utf-8").splitlines()]
 
 
@@ -111,6 +114,9 @@ def main():
     jobs = a.jobs or max(1, cpu // (8 if a.ffa else 4))
     out = HERE / "challenge-runs" / time.strftime("%Y%m%d-%H%M%S")
     out.mkdir(parents=True)
+    # 裁判只创建最后一级目录，先建好各组共用的父目录。
+    (out / "回放").mkdir()
+    (out / "stderr").mkdir()
     if a.ffa:
         T = list(it.combinations(codes, 5))
         if len(T) > 1:                                    # 8 桌，每家正好上场 5 次

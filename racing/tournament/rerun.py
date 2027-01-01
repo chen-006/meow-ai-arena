@@ -84,6 +84,8 @@ def main():
     exe = {n: program(n, a.what, swap) for t in tags for n in G[t][0]["seats"]}
     out = RACING / "rerun" / time.strftime("%Y%m%d-%H%M%S")
     out.mkdir(parents=True)
+    # 裁判只创建最后一级目录，先建好各组共用的父目录。
+    (out / "回放").mkdir()
     lo, _, hi = (a.cores or "").partition("-")
     pool = list(range(int(lo), int(hi or lo) + 1)) if a.cores else list(range(a.programs))
     size, cv, t0 = len(pool), threading.Condition(), time.time()
@@ -110,6 +112,9 @@ def main():
                 cv.notify_all()
         if r.returncode:
             raise SystemExit("对战器出错：" + r.stdout.decode("utf-8", "replace")[-800:])
+        saved = len(list((out / "回放" / t).glob("*.json")))
+        if saved != len(R):
+            raise SystemExit(f"{t} 只保存了 {saved}/{len(R)} 份回放，请检查目录权限和磁盘空间：{out}")
         new = sorted(map(json.loads, (out / f"{t}.jsonl").read_text(encoding="utf-8").splitlines()), key=lambda r: r["game"])
         same = sum(x["seats"] == y["seats"] and x["map"] == y["map"] for x, y in zip(new, R))
         S = [co.Counter(), co.Counter()]
