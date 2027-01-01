@@ -45,6 +45,7 @@
 五、开 PR 之前先给我看
 开 PR 是公开的操作。在 commit、push、开 PR 之前，把下面的内容发给我，等我明确同意：
 - 计划提交的确切文件列表（参考 `git status --short`，只列投稿目录内的文件），以及 `meta.json` 的全文；
+- 确切的推送目标（我的 GitHub fork 的 `owner/repo` 和分支名）与 PR 目标 `chen-006/meow-ai-arena:main`；不要展示含认证信息的远程 URL；
 - PR 标题，格式是 `投稿：<集> / <作品名>`；
 - PR 正文：按 `.github/PULL_REQUEST_TEMPLATE.md` 的勾选项填写，并贴上自测输出里从“## 社区投稿自测”开始的那段摘要（也在 `community/.runs/<集>/<目录>/summary.md` 里）。
 提交内容里不能有密钥、令牌、密码、邮箱、手机号、本机路径或其他个人信息；代码、NOTES.md、meta.json 和 commit 信息都检查一遍。
@@ -52,9 +53,9 @@
 六、提交
 我同意之后：
 1. `git add community/<集>/<目录>`，只添加这一个文件夹。提交前用 `git diff --cached --name-only` 检查全部暂存文件，再用 `git diff --cached` 核对内容；如果出现未获同意的文件或改动，停止并告诉我，不要丢弃任何已有改动。核对无误后再 commit。
-2. 推送前运行 `git fetch https://github.com/chen-006/meow-ai-arena.git main`，紧接着用 `git diff --name-only FETCH_HEAD...HEAD` 核对整个 PR 的改动范围，只允许这一份投稿目录。无误后推到我的 fork：`git push -u origin <分支名>`。
-3. 有 gh：`gh pr create --repo chen-006/meow-ai-arena --base main --title "<标题>" --body-file <正文文件>`。正文文件放在仓库外面的临时位置，不要提交进去。
-   没有 gh：把推送后 GitHub 给出的链接（`https://github.com/<我的用户名>/meow-ai-arena/pull/new/<分支名>`）和准备好的标题、正文发给我，告诉我在网页上点“Compare & pull request”，目标仓库选 chen-006/meow-ai-arena 的 main，把标题和正文粘进去。
+2. 推送前运行 `git fetch https://github.com/chen-006/meow-ai-arena.git main`，紧接着用 `git diff --name-only FETCH_HEAD...HEAD` 核对整个 PR 的改动范围，只允许这一份投稿目录。再用 `git branch --show-current` 确认当前分支，`git remote get-url --push --all origin` 确认唯一实际推送地址就是刚才获同意的 GitHub fork（HTTPS 或 SSH 地址均可，不能只看 fetch 地址）。如果地址缺失、不匹配或有多个，停止推送；不要擅自修改可能被其他 worktree 共用的远程配置，可使用已确认 fork 的独立克隆重新准备。全部核对无误后推到已同意的分支：`git push --no-follow-tags -u origin <分支名>:refs/heads/<分支名>`，不强制推送。
+3. 有 gh 且支持选定的个人 fork：`gh pr create --repo chen-006/meow-ai-arena --base main --head "<fork 所有者>:<分支名>" --title "<标题>" --body-file <正文文件>`，使用上一步获同意的来源分支。正文文件放在仓库外面的临时位置，不要提交进去。
+   没有 gh 或 CLI 不支持选定的 fork：把获同意的 fork 上该分支的 PR 链接和准备好的标题、正文发给我，告诉我在网页上点“Compare & pull request”，核对来源仓库和分支、目标仓库 chen-006/meow-ai-arena 的 main，再把标题和正文粘进去。
 4. 把 PR 链接发给我，并告诉我接下来会发生什么：GitHub Actions 会自动评测，第一次给这个仓库提 PR 的账号要等维护者批准后评测才开始；维护者审过并合并之后，作品会出现在 `community/LEADERBOARD.md`。
 
 其他要求：不要替我做上面没有提到的公开操作（发 Issue、评论、给别的仓库提 PR）；社区榜的成绩和节目里的正式成绩不是一个口径，不要在 PR 里拿两者直接比较。
@@ -121,6 +122,7 @@ Please help me submit an entry to the GitHub repository chen-006/meow-ai-arena (
 5. Show me before opening the pull request
 Opening a pull request is a public action. Before you commit, push or open it, send me the following and wait for my explicit approval:
 - the exact list of files intended for the commit (use `git status --short` as a reference and list only files within the entry folder) and the full text of `meta.json`;
+- the exact push destination (my GitHub fork's `owner/repo` and branch name) and PR target `chen-006/meow-ai-arena:main`; do not display remote URLs containing credentials;
 - the pull request title, in the form `投稿：<episode> / <entry name>`;
 - the pull request body: fill in the checklist from `.github/PULL_REQUEST_TEMPLATE.md` and paste the summary printed by check.py, starting at the line "## 社区投稿自测" (also saved in `community/.runs/<episode>/<folder>/summary.md`).
 Nothing to be committed may contain keys, tokens, passwords, email addresses, phone numbers, local paths or other personal information; check the code, NOTES.md, meta.json and the commit message.
@@ -128,9 +130,9 @@ Nothing to be committed may contain keys, tokens, passwords, email addresses, ph
 6. Submit
 After I approve:
 6.1 `git add community/<episode>/<folder>` (only this folder). Before committing, inspect all staged paths with `git diff --cached --name-only` and the staged contents with `git diff --cached`. If any unapproved files or changes appear, stop and tell me; do not discard existing changes. Commit only after verifying the scope and contents.
-6.2 Before pushing, run `git fetch https://github.com/chen-006/meow-ai-arena.git main`, then immediately inspect the complete PR scope with `git diff --name-only FETCH_HEAD...HEAD`. Only the one entry folder may differ. If verified, push to my fork: `git push -u origin <branch>`.
-6.3 With gh: `gh pr create --repo chen-006/meow-ai-arena --base main --title "<title>" --body-file <body file>`. Keep the body file in a temporary location outside the repository; do not commit it.
-    Without gh: give me the link GitHub prints after the push (`https://github.com/<my-username>/meow-ai-arena/pull/new/<branch>`) together with the prepared title and body, and tell me to click "Compare & pull request", choose chen-006/meow-ai-arena and its main branch as the target, and paste them in.
+6.2 Before pushing, run `git fetch https://github.com/chen-006/meow-ai-arena.git main`, then immediately inspect the complete PR scope with `git diff --name-only FETCH_HEAD...HEAD`. Only the one entry folder may differ. Confirm the current branch with `git branch --show-current` and use `git remote get-url --push --all origin` to verify that the sole actual push destination is the approved GitHub fork (HTTPS or SSH; checking only the fetch URL is not enough). If the destination is missing, different or multiple, stop. Do not change remote configuration that other worktrees may share; use a separate clone of the confirmed fork to prepare the submission if needed. Once verified, push to the approved branch: `git push --no-follow-tags -u origin <branch>:refs/heads/<branch>`, without force-pushing.
+6.3 With gh, if the selected personal fork is supported: `gh pr create --repo chen-006/meow-ai-arena --base main --head "<fork owner>:<branch>" --title "<title>" --body-file <body file>`, using the approved source branch. Keep the body file in a temporary location outside the repository; do not commit it.
+    Without gh, or if the CLI does not support the selected fork: give me the pull request link for that branch on the approved fork together with the prepared title and body, and tell me to click "Compare & pull request", verify the source repository and branch and the target chen-006/meow-ai-arena main, then paste them in.
 6.4 Send me the pull request link and tell me what happens next: GitHub Actions evaluates the entry automatically (for an account's first pull request to this repository, a maintainer has to approve the run first); after a maintainer reviews and merges it, the entry appears in `community/LEADERBOARD.md`.
 
 Also: do not take any other public action on my behalf (issues, comments, pull requests to other repositories). Community leaderboard numbers are not measured the same way as the official results from the show; do not compare them directly in the pull request.
