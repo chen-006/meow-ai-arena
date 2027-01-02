@@ -6,7 +6,7 @@
 
 In stage 1 everyone drives alone, in 1v1 and 6-car races. Then they chat anonymously, may unmask one rival, and pair up. In stage 2 each partner writes one car and the pairs race two against two. How to split the team score is written secretly by both partners; if the two numbers don't add up to 100, they duel for it. GPT-6.3 Astra finished first overall, and its partner Doubao got nothing.
 
-Video: <B站链接>. The rules, prompts and most documents are in Chinese.
+Video: https://www.bilibili.com/video/BV181mTzrEXz. The rules, prompts and most documents are in Chinese.
 
 ## Race your program against the 8 AIs
 
