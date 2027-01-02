@@ -54,6 +54,9 @@ const ICO = {
 };
 const MODE_NAME: Record<number, string> = { 0: '1v1 单挑', 1: '4 人混战', 2: '4v4 团队乱斗', 3: '5v5 歼灭', 4: '5v5 占点', 5: '5v5 刺王' };
 const MAP_OF_MODE: Record<number, string> = { 3: 'caldera', 4: 'piers', 5: 'keeps' };
+// 普通双堡对局默认采用 R5 双方守堡的布阵；R6 前置布阵由正式赛预设选用。
+const defaultRoundPlan = (mode: GameMode): RoundPlan | undefined => mode < 3 ? undefined
+  : { r: mode === 3 ? 2 : mode === 4 ? 4 : 5, astraPlan: '正式', fablePlan: '正式' };
 const TEAM_A = ['astra-t', 'sol-t', 'hydrogen-t', 'grok-t', 'kimi-t'];
 const TEAM_F = ['fable-t', 'opus-t', 'carbon-t', 'glm-t', 'deepseek-t'];
 /** 三档官方陪练（新手先拿它们热身） */
@@ -283,7 +286,7 @@ export async function startBoomerangArena(initialMode: 'play' | 'watch' | 'repla
     const match: BoomerangMatch = new BoomerangMatch(eng, {
       mode: o.mode, mapId: o.map, mapText, seed: o.seed, seats: o.seats, spawns: form.spawns, kings: form.kings, plans: form.plans,
       budgetScale: 2, speed: hasHuman ? 1 : (o.speed ?? watchSpeed), intro: INTRO, human: hasHuman ? human : undefined,
-      onStatus: setStatus,
+      onStatus: (msg) => { if (S.match === match) setStatus(msg); },
       beforeStart: async (P) => {
         P.players.forEach((p, k) => { p.botId = o.seats[k]?.bot; p.charKey = o.seats[k]?.charKey || p.charKey; });
         human.teamOf = (k) => P.players[k]?.team ?? k;
@@ -305,16 +308,17 @@ export async function startBoomerangArena(initialMode: 'play' | 'watch' | 'repla
         renderBar();
       },
       onEnd: (P) => {
+        if (S.match !== match) return;
         (window as any).__ep11LastMatch = { done: true, mode: P.mode, map: P.mapName, steps: P.end?.steps ?? P.frames.length - 1, winner: P.end?.winner ?? -1, digest: P.end?.digest ?? '', stats: match.stats };
         match.shareCode().then((c) => { if (S.match === match || S.P === P) S.shareCode = c; }).catch(() => {});
         o.onEnd?.(P, match);
-        if (!view || use2d) onLiveFinished();
+        if (!view || use2d) onLiveFinished(P);
       },
     });
     S = { kind: 'live', P: match.replay, seats: o.seats, match, humanIdx: hi, mode: o.mode, map: o.map, seed: o.seed, onEnd: o.onEnd, restart: o.restart, title: o.title };
     (window as any).__ep11Match = match;
     renderBar();
-    match.run().catch((e) => setStatus('对局出错：' + (e?.message || e)));
+    match.run().catch((e) => { if (S.match === match) setStatus('对局出错：' + (e?.message || e)); });
   }
 
   // ---- 回放
@@ -332,11 +336,11 @@ export async function startBoomerangArena(initialMode: 'play' | 'watch' | 'repla
     renderBar();
   }
 
-  function onLiveFinished() {
-    if (S.kind !== 'live' || !S.P) return;
+  function onLiveFinished(P: ParsedReplay) {
+    if (S.kind !== 'live' || S.P !== P || !P.end) return;
     human.setEnabled(false);
     touchEl.hidden = true; reticle.hidden = true; stageEl.classList.remove('aiming');
-    const P = S.P, me = S.humanIdx;
+    const me = S.humanIdx;
     if (me >= 0) {
       const won = didWin(P, me);
       sfx.play(won === 1 ? 'win' : 'lose');
@@ -720,7 +724,7 @@ export async function startBoomerangArena(initialMode: 'play' | 'watch' | 'repla
     }
     const seats = [...TEAM_A, ...TEAM_F].map((id) => botSeat(id));
     seats[play.side === 0 ? 4 : 9] = humanSeat(play.me);
-    return { seats, roundPlan: { r: play.mode === 3 ? 2 : play.mode === 4 ? 4 : 6, astraPlan: '正式', fablePlan: '正式' } };
+    return { seats, roundPlan: defaultRoundPlan(play.mode) };
   };
   const persist = () => savePref({ ep: play.ep, mode: play.mode, map: play.map, tier: play.tier, opp: play.opp, side: play.side, me: play.me, delay: play.delay, guard: human.edgeGuard });
 
@@ -942,6 +946,7 @@ export async function startBoomerangArena(initialMode: 'play' | 'watch' | 'repla
   // ---------------------------------------------------------------- 程序互打
   const W0 = { mode: (args.mode ? +args.mode : 0) as GameMode, map: args.map || 'stonecircle', bots: args.bots ? args.bots.split(',') : [] as string[], seed: args.seed ? +args.seed : 20261116 };
   const watch = W0;
+  let watchPreset: BotMatchPreset | undefined;
   const SQUAD_CANYON = (SQUAD_PRESETS.find((p) => p.id === 'squad-canyon') || SQUAD_PRESETS[0]).bots;
   const needOf = (m: number) => (m === 0 ? 2 : m === 1 ? 4 : m === 2 ? 8 : 10);
   const defBots = (m: number) => (m === 0 ? ['astra-t', 'fable-t'] : m === 1 ? ['astra', 'fable', 'opus', 'carbon'] : m === 2 ? SQUAD_CANYON.slice() : [...TEAM_A, ...TEAM_F]);
@@ -974,15 +979,16 @@ export async function startBoomerangArena(initialMode: 'play' | 'watch' | 'repla
         <h3>${m >= 3 ? '5v5 正式阵容与赛后实验' : m === 2 ? '4v4 阵容' : '常用对决'}</h3>
         <div class="bm-presets">${presets.map((p) => `<button type="button" class="bm-preset" data-preset="${p.id}"><span class="pt">${esc(p.label)}<i>${esc(p.badge)}</i></span><span class="pd">${esc(p.desc)}</span></button>`).join('')}</div>
       </div>`;
-    const re = () => { renderWatch(); watchPreview(); };
+    const re = () => { watchPreset = undefined; renderWatch(); watchPreview(); };
     sideEl.querySelectorAll<HTMLButtonElement>('[data-wmode]').forEach((b) => b.onclick = () => { watch.mode = +b.dataset.wmode! as GameMode; watch.bots = defBots(watch.mode); re(); });
     sideEl.querySelectorAll<HTMLButtonElement>('[data-wmap]').forEach((b) => b.onclick = () => { watch.map = b.dataset.wmap!; re(); });
     sideEl.querySelectorAll<HTMLButtonElement>('[data-wmap12]').forEach((b) => b.onclick = () => { watch.map = b.dataset.wmap12!; watch.mode = (+Object.entries(MAP_OF_MODE).find(([, v]) => v === watch.map)![0]) as GameMode; re(); });
-    sideEl.querySelectorAll<HTMLSelectElement>('[data-wseat]').forEach((s) => s.onchange = () => { watch.bots[+s.dataset.wseat!] = s.value; watchPreview(); });
-    sideEl.querySelector<HTMLButtonElement>('#w-start')!.onclick = () => runWatch();
+    sideEl.querySelectorAll<HTMLSelectElement>('[data-wseat]').forEach((s) => s.onchange = () => { watchPreset = undefined; watch.bots[+s.dataset.wseat!] = s.value; watchPreview(); });
+    sideEl.querySelector<HTMLButtonElement>('#w-start')!.onclick = () => runWatch(watchPreset);
     sideEl.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) => b.onclick = () => {
       const p = [...DUEL_PRESETS, ...SQUAD_PRESETS, ...TEAM_PRESETS].find((x) => x.id === b.dataset.preset);
       if (!p) return;
+      watchPreset = p;
       watch.mode = p.mode; watch.map = p.map; watch.bots = p.bots.slice();
       renderWatch(); runWatch(p);
     });
@@ -990,14 +996,14 @@ export async function startBoomerangArena(initialMode: 'play' | 'watch' | 'repla
   async function watchPreview() {
     if (tab !== 'watch') return;
     fixWatch();
-    const seats = watch.bots.map((id) => botSeat(id));
-    await preview(watch.mode, watch.map, seats, watch.mode >= 3 ? { r: watch.mode === 3 ? 2 : watch.mode === 4 ? 4 : 6, astraPlan: '正式', fablePlan: '正式' } : undefined);
+    const seats = watch.bots.map((id, i) => botSeat(id, watchPreset?.names?.[i]));
+    await preview(watch.mode, watch.map, seats, watchPreset?.roundPlan ?? defaultRoundPlan(watch.mode));
     renderBar();
   }
   function runWatch(p?: BotMatchPreset, pace?: number) {
     const m = p ? p.mode : watch.mode, mp = p ? p.map : watch.map, bs = p ? p.bots : watch.bots;
     const seats = bs.map((id, i) => botSeat(id, p?.names?.[i]));
-    const rp = p?.roundPlan || (m >= 3 ? { r: m === 3 ? 2 : m === 4 ? 4 : 6, astraPlan: '正式', fablePlan: '正式' } : undefined);
+    const rp = p?.roundPlan ?? defaultRoundPlan(m);
     const go = () => { const seed = watch.seed++; startLive({ mode: m, map: mp, seed, seats, roundPlan: rp, speed: pace ?? watchSpeed, title: p ? p.label : `${MODE_NAME[m]} · ${mapMeta(mp).name}`, restart: go }); };
     go();
   }
@@ -1059,7 +1065,7 @@ export async function startBoomerangArena(initialMode: 'play' | 'watch' | 'repla
     const m = mapMeta(args.thumb!);
     const mode = (m.modes[0] ?? 0) as GameMode;
     const bots = mode >= 3 ? [...TEAM_A, ...TEAM_F] : mode === 2 ? SQUAD_CANYON : ['astra', 'fable', 'opus', 'carbon'].slice(0, needOf(mode));
-    await preview(mode, m.id, bots.map((id) => botSeat(id)), mode >= 3 ? { r: mode === 3 ? 2 : mode === 4 ? 4 : 6, astraPlan: '正式', fablePlan: '正式' } : undefined);
+    await preview(mode, m.id, bots.map((id) => botSeat(id)), defaultRoundPlan(mode));
     (window as any).__thumbReady = true;
     return;
   }
@@ -1078,7 +1084,7 @@ export async function startBoomerangArena(initialMode: 'play' | 'watch' | 'repla
   } else if (args.preset) {
     const p = [...DUEL_PRESETS, ...SQUAD_PRESETS, ...TEAM_PRESETS].find((x) => x.id === args.preset);
     tab = 'watch';
-    if (p) { watch.mode = p.mode; watch.map = p.map; watch.bots = p.bots.slice(); }
+    if (p) { watchPreset = p; watch.mode = p.mode; watch.map = p.map; watch.bots = p.bots.slice(); }
     renderSide(true);
     if (p && args.go === '1') runWatch(p, args.pace != null ? (+args.pace ? 50 / +args.pace : 0) : undefined);
     else watchPreview();
