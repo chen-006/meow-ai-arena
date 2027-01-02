@@ -1,0 +1,27 @@
+{
+ "说明": "元每百万 tokens：新输入、缓存命中、输出（思考算输出），高峰价。cap 是一席整场估算花费的上限，到了就停这一席。豆包的缓存价没有公开数，按输入价五分之一估",
+ "deepseek-official/deepseek-flash": {
+  "in": 2,
+  "cache": 0.04,
+  "out": 8,
+  "cap": 36
+ },
+ "moonshot-official/kimi-k3.2-flash": {
+  "in": 2,
+  "cache": 0.04,
+  "out": 8,
+  "cap": 30
+ },
+ "volcengine-api/doubao-seed-evolving": {
+  "in": 3,
+  "cache": 0.6,
+  "out": 15,
+  "cap": 120
+ },
+ "minimax-official/MiniMax-M4": {
+  "in": 5,
+  "cache": 0.3,
+  "out": 20,
+  "cap": 60
+ }
+}

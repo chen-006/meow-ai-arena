@@ -45,3 +45,7 @@ battle\renderer\出片.cmd battle\replays\L4_gemini_carbon.wrp -o L4.mp4 --lord 
 ## 第 11 集的体素小人
 
 第 11 集《回旋镖大作战》用的是另一套更小的体素小人（13 位，含导出脚本 `export_voxchars.py`），在 [boomerang/](boomerang/README.md)。
+
+## 赛车那一集的体素小人
+
+8 位驾驶员，比往期的细一倍，在 [racing/](racing/README.md)。

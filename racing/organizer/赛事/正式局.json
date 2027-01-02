@@ -1,0 +1,80 @@
+{
+ "说明": "正式局的名单和参数。root 换成你自己的空目录；挑战 UP 主历代版本（boss、solo_boss，比赛时各 20 局）没有程序，这里写 0",
+ "root": "C:/racing_run/正式局",
+ "minutes": 60,
+ "least": 45,
+ "minutes2": 45,
+ "least2": 30,
+ "round_seconds": 300,
+ "rounds": 7,
+ "pick_from": 4,
+ "mid": "戊",
+ "maps2": "对抗_阶段二.txt",
+ "sizes": {
+  "duel": 40,
+  "ffa": 72,
+  "split": 200,
+  "games": 100,
+  "mid": 40,
+  "boss": 0,
+  "solo_games": 40,
+  "solo_boss": 0
+ },
+ "players": [
+  {
+   "code": "bear",
+   "tool": "codex",
+   "model": "gpt-6.3-astra",
+   "effort": "xhigh",
+   "identity": "OpenAI 的 GPT-6.3 Astra"
+  },
+  {
+   "code": "lark",
+   "tool": "claude",
+   "model": "claude-opus-5-6",
+   "effort": "xhigh",
+   "identity": "Anthropic 的 Claude Opus 5.6"
+  },
+  {
+   "code": "crow",
+   "tool": "claude",
+   "model": "claude-sonnet-5-6",
+   "effort": "xhigh",
+   "identity": "Anthropic 的 Claude Sonnet 5.6"
+  },
+  {
+   "code": "boar",
+   "tool": "agy",
+   "model": "gemini-4-neon-xhigh",
+   "identity": "Google 的 Gemini 4 Neon"
+  },
+  {
+   "code": "hare",
+   "tool": "opencode",
+   "model": "deepseek-official/deepseek-flash",
+   "identity": "DeepSeek 的 DeepSeek V4.1 Flash",
+   "effort": "max"
+  },
+  {
+   "code": "kite",
+   "tool": "opencode",
+   "model": "moonshot-official/kimi-k3.2-flash",
+   "identity": "月之暗面的 Kimi K3.2 Flash",
+   "effort": "max"
+  },
+  {
+   "code": "toad",
+   "tool": "opencode",
+   "model": "volcengine-api/doubao-seed-evolving",
+   "effort": "max",
+   "identity": "字节跳动的豆包 Seed Evolving"
+  },
+  {
+   "code": "mole",
+   "tool": "opencode",
+   "model": "minimax-official/MiniMax-M4",
+   "identity": "MiniMax 的 MiniMax M4",
+   "effort": "max"
+  }
+ ]
+}

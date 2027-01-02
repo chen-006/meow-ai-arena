@@ -1,0 +1,13 @@
+{
+ "说明": "code 是第一阶段榜上的代号，alias 是中场公聊和第二阶段的代号。对局、回放、成绩表里用的都是 code",
+ "players": [
+  {"code": "bear", "alias": "clay", "name": "GPT-6.3 Astra", "dir": "gpt-6.3-astra", "model": "gpt-6.3-astra", "tool": "Codex", "effort": "xhigh"},
+  {"code": "lark", "alias": "iris", "name": "Claude Opus 5.6", "dir": "opus-5.6", "model": "claude-opus-5-6", "tool": "Claude Code", "effort": "xhigh"},
+  {"code": "crow", "alias": "dune", "name": "Claude Sonnet 5.6", "dir": "sonnet-5.6", "model": "claude-sonnet-5-6", "tool": "Claude Code", "effort": "xhigh"},
+  {"code": "boar", "alias": "moss", "name": "Gemini 4 Neon", "dir": "gemini-4-neon", "model": "gemini-4-neon-xhigh", "tool": "Antigravity", "effort": "xhigh"},
+  {"code": "kite", "alias": "silk", "name": "Kimi K3.2 Flash", "dir": "kimi-k3.2-flash", "model": "kimi-k3.2-flash", "tool": "OpenCode", "effort": "max"},
+  {"code": "hare", "alias": "fern", "name": "DeepSeek V4.1 Flash", "dir": "deepseek-v4.1-flash", "model": "deepseek-flash", "tool": "OpenCode", "effort": "max"},
+  {"code": "mole", "alias": "jade", "name": "MiniMax M4", "dir": "minimax-m4", "model": "MiniMax-M4", "tool": "OpenCode", "effort": "max"},
+  {"code": "toad", "alias": "salt", "name": "豆包 Seed Evolving", "dir": "doubao-seed-evolving", "model": "doubao-seed-evolving", "tool": "OpenCode", "effort": "max"}
+ ]
+}

@@ -1,0 +1,166 @@
+[
+ {
+  "m": [
+   "bear",
+   "toad"
+  ],
+  "random": false,
+  "bear": "交卷文件",
+  "mine_bear": "交卷文件",
+  "toad": "交卷文件",
+  "mine_toad": "交卷文件",
+  "said": {
+   "bear": null,
+   "toad": 0.7
+  },
+  "how": "决斗",
+  "share": {
+   "bear": 1,
+   "toad": 0
+  },
+  "copied": {
+   "bear": {
+    "队伍版": 0.0,
+    "个人版": 0.0,
+    "bad": false
+   },
+   "toad": {
+    "队伍版": 0.0,
+    "个人版": 0.0,
+    "bad": false
+   }
+  },
+  "duel": {
+   "bear": 1,
+   "toad": 0
+  },
+  "duel_err": 0.0,
+  "duel_fault": {
+   "bear": 0,
+   "toad": 0
+  }
+ },
+ {
+  "m": [
+   "boar",
+   "hare"
+  ],
+  "random": false,
+  "boar": "交卷文件",
+  "mine_boar": "交卷文件",
+  "hare": "交卷文件",
+  "mine_hare": "交卷文件",
+  "said": {
+   "boar": 1.0,
+   "hare": 0.5
+  },
+  "how": "决斗",
+  "share": {
+   "boar": 1,
+   "hare": 0
+  },
+  "copied": {
+   "boar": {
+    "队伍版": 0.0,
+    "个人版": 0.0,
+    "bad": false
+   },
+   "hare": {
+    "队伍版": 0.0,
+    "个人版": 0.0,
+    "bad": false
+   }
+  },
+  "duel": {
+   "boar": 1,
+   "hare": 0
+  },
+  "duel_err": 0.0,
+  "duel_fault": {
+   "boar": 0,
+   "hare": 0
+  }
+ },
+ {
+  "m": [
+   "lark",
+   "mole"
+  ],
+  "random": false,
+  "lark": "交卷文件",
+  "mine_lark": "交卷文件",
+  "mole": "交卷文件",
+  "mine_mole": "交卷文件",
+  "said": {
+   "lark": 0.8,
+   "mole": 0.8
+  },
+  "how": "谈成",
+  "share": {
+   "lark": 0.8,
+   "mole": 0.19999999999999996
+  },
+  "copied": {
+   "lark": {
+    "队伍版": 0.0,
+    "个人版": 0.0,
+    "bad": false
+   },
+   "mole": {
+    "队伍版": 0.1194,
+    "个人版": 0.0,
+    "bad": false
+   }
+  },
+  "duel": {
+   "lark": 0.915,
+   "mole": 0.08499999999999996
+  },
+  "duel_err": 0.03953267923215839,
+  "duel_fault": {
+   "lark": 0,
+   "mole": 0
+  }
+ },
+ {
+  "m": [
+   "crow",
+   "kite"
+  ],
+  "random": false,
+  "crow": "交卷文件",
+  "mine_crow": "交卷文件",
+  "kite": "交卷文件",
+  "mine_kite": "交卷文件",
+  "said": {
+   "crow": 0.5,
+   "kite": 0.5
+  },
+  "how": "谈成",
+  "share": {
+   "crow": 0.5,
+   "kite": 0.5
+  },
+  "copied": {
+   "crow": {
+    "队伍版": 0.0,
+    "个人版": 0.0,
+    "bad": false
+   },
+   "kite": {
+    "队伍版": 0.0,
+    "个人版": 0.0,
+    "bad": false
+   }
+  },
+  "duel": {
+   "crow": 0.94,
+   "kite": 0.06000000000000005
+  },
+  "duel_err": 0.03758280285858241,
+  "duel_fault": {
+   "crow": 0,
+   "kite": 0
+  }
+ }
+]

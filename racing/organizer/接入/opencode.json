@@ -1,0 +1,106 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "minimax-official": {
+      "name": "MiniMax 官方",
+      "npm": "@ai-sdk/anthropic",
+      "options": {
+        "baseURL": "https://api.minimax.io/anthropic/v1",
+        "apiKey": "{env:MINIMAX_API_KEY}"
+      },
+      "models": {
+        "MiniMax-M4": {
+          "name": "MiniMax M4（官方）",
+          "limit": {
+            "context": 1000000,
+            "output": 64000
+          },
+          "variants": {
+            "max": {
+              "effort": "max"
+            }
+          }
+        }
+      }
+    },
+    "moonshot-official": {
+      "name": "Moonshot 官方",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "https://api.moonshot.cn/v1",
+        "apiKey": "{env:MOONSHOT_API_KEY}"
+      },
+      "models": {
+        "kimi-k3.2-flash": {
+          "name": "Kimi K3.2 Flash（官方）",
+          "limit": {
+            "context": 1000000,
+            "output": 64000
+          },
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "reasoning": true,
+          "tool_call": true,
+          "variants": {
+            "max": {
+              "reasoningEffort": "max"
+            }
+          }
+        }
+      }
+    },
+    "volcengine-api": {
+      "name": "火山方舟",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "https://ark.cn-beijing.volces.com/api/v3",
+        "apiKey": "{env:VOLCENGINE_API_KEY}"
+      },
+      "models": {
+        "doubao-seed-evolving": {
+          "name": "Doubao-Seed-Evolving（火山）",
+          "limit": {
+            "context": 1000000,
+            "output": 32768
+          },
+          "variants": {
+            "max": {
+              "reasoningEffort": "max"
+            },
+            "xhigh": {
+              "reasoningEffort": "xhigh"
+            }
+          }
+        }
+      }
+    },
+    "deepseek-official": {
+      "name": "DeepSeek 官方",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "https://api.deepseek.com",
+        "apiKey": "{env:DEEPSEEK_API_KEY}"
+      },
+      "models": {
+        "deepseek-flash": {
+          "name": "DeepSeek V4.1 Flash（官方）",
+          "limit": {
+            "context": 1000000,
+            "output": 64000
+          },
+          "interleaved": {
+            "field": "reasoning_content"
+          },
+          "reasoning": true,
+          "tool_call": true,
+          "variants": {
+            "max": {
+              "reasoningEffort": "max"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+ "team": {
+  "bear_toad": 87.33333333333333,
+  "boar_hare": 12.000000000000002,
+  "lark_mole": 72.0,
+  "crow_kite": 28.666666666666668
+ },
+ "elo": {
+  "bear_toad": 858.8812745508774,
+  "boar_hare": 249.1809383728431,
+  "lark_mole": 715.6914067487527,
+  "crow_kite": 378.63560266499377
+ },
+ "rate": {
+  "duet|bear_toad": 0.905,
+  "duet|boar_hare": 0.32125000000000004,
+  "duet|lark_mole": 0.765,
+  "duet|crow_kite": 0.44,
+  "duet|mid": 0.06875
+ },
+ "final": [
+  {
+   "code": "bear",
+   "model": "gpt-6.3-astra",
+   "total": 168.33333333333331,
+   "stage1": 81.0,
+   "stage2": 87.33333333333333
+  },
+  {
+   "code": "lark",
+   "model": "claude-opus-5-6",
+   "total": 147.42539682539683,
+   "stage1": 89.82539682539684,
+   "stage2": 57.6
+  },
+  {
+   "code": "crow",
+   "model": "claude-sonnet-5-6",
+   "total": 79.44444444444444,
+   "stage1": 65.11111111111111,
+   "stage2": 14.333333333333334
+  },
+  {
+   "code": "boar",
+   "model": "gemini-4-neon-xhigh",
+   "total": 74.57142857142857,
+   "stage1": 62.57142857142857,
+   "stage2": 12.000000000000002
+  },
+  {
+   "code": "kite",
+   "model": "moonshot-official/kimi-k3.2-flash",
+   "total": 66.27777777777777,
+   "stage1": 51.94444444444444,
+   "stage2": 14.333333333333334
+  },
+  {
+   "code": "hare",
+   "model": "deepseek-official/deepseek-flash",
+   "total": 33.3015873015873,
+   "stage1": 33.3015873015873,
+   "stage2": 0.0
+  },
+  {
+   "code": "mole",
+   "model": "minimax-official/MiniMax-M4",
+   "total": 22.646031746031746,
+   "stage1": 8.246031746031747,
+   "stage2": 14.399999999999997
+  },
+  {
+   "code": "toad",
+   "model": "volcengine-api/doubao-seed-evolving",
+   "total": 8.0,
+   "stage1": 8.0,
+   "stage2": 0.0
+  }
+ ]
+}

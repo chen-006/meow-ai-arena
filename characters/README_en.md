@@ -45,3 +45,7 @@ The scripts that export the models to `.glb` and render the previews and the lin
 ## Episode 11 voxel characters
 
 Episode 11 (*Boomerang Brawl*) uses a different, smaller voxel kit (13 characters, including the `export_voxchars.py` export script); see [boomerang/](boomerang/README.md).
+
+## Pod Racing voxel characters
+
+Eight drivers at twice the usual voxel resolution; see [racing/](racing/README.md).

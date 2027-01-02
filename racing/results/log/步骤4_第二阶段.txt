@@ -1,0 +1,16 @@
+14:26:28 第二阶段 hare deepseek-official/deepseek-flash 第 33.6 分钟 自己停下 累计约 6.48 元
+14:29:46 第二阶段 mole minimax-official/MiniMax-M4 第 36.9 分钟 自己停下 累计约 16.33 元
+14:31:24 第二阶段 lark claude-opus-5-6 第 38.6 分钟 自己停下 
+!! 14:32:00 toad 阶段二：opencode 报错：更早时候已经自己恢复的重试记录（误判成断线）
+14:32:00 第二阶段 toad volcengine-api/doubao-seed-evolving 第 39.2 分钟 接口出事，不是自己停的：opencode 报错：更早时候已经自己恢复的重试记录（误判成断线） 累计约 45.44 元
+14:32:05 第二阶段 crow claude-sonnet-5-6 第 39.3 分钟 自己停下 
+14:32:20 第二阶段 toad 第 1 次重新接上，补回 0.3 分钟，累计 0.3 分钟，新截止 14:38:10
+14:32:45 第二阶段 kite moonshot-official/kimi-k3.2-flash 第 39.9 分钟 自己停下 累计约 7.57 元
+14:33:55 第二阶段 boar gemini-4-neon-xhigh 第 41.1 分钟 自己停下 
+!! 14:36:43 toad 阶段二_叫回1：opencode 报错：更早时候已经自己恢复的重试记录（误判成断线）
+14:36:43 第二阶段 toad volcengine-api/doubao-seed-evolving 第 43.6 分钟 接口出事，不是自己停的：opencode 报错：更早时候已经自己恢复的重试记录（误判成断线） 累计约 47.18 元
+14:37:03 第二阶段 toad 第 1 次重新接上，补回 0.3 分钟，累计 0.7 分钟，新截止 14:38:30
+14:37:17 第二阶段 toad volcengine-api/doubao-seed-evolving 第 43.8 分钟 自己停下 累计约 47.63 元
+14:37:33 第二阶段 bear gpt-6.3-astra 第 44.7 分钟 自己停下 
+14:38:27 代码来源 {'bear': '0%', 'toad': '0%', 'boar': '0%', 'hare': '0%', 'lark': '0%', 'mole': '12%', 'crow': '0%', 'kite': '0%'}
+14:38:27 阶段二收卷 [(['bear', 'toad'], '决斗', None), (['boar', 'hare'], '决斗', None), (['lark', 'mole'], '谈成', {'lark': 0.8, 'mole': 0.19999999999999996}), (['crow', 'kite'], '谈成', {'crow': 0.5, 'kite': 0.5})]

@@ -1,0 +1,18 @@
+11:59:40 开赛 8 人 60 分钟，最早 45 分钟交卷
+12:51:20 第一阶段 mole minimax-official/MiniMax-M4 第 51.7 分钟 自己停下 累计约 6.2 元
+12:51:25 mole 收卷： 交卷文件 有 notes
+12:53:38 第一阶段 hare deepseek-official/deepseek-flash 第 54.0 分钟 自己停下 累计约 3.92 元
+12:53:45 hare 收卷： 交卷文件 有 notes
+12:54:56 第一阶段 crow claude-sonnet-5-6 第 55.3 分钟 自己停下 
+12:55:01 crow 收卷： 交卷文件 有 notes
+12:55:10 第一阶段 lark claude-opus-5-6 第 55.5 分钟 自己停下 
+12:55:17 lark 收卷： 交卷文件 有 notes
+12:57:30 第一阶段 kite moonshot-official/kimi-k3.2-flash 第 57.8 分钟 自己停下 累计约 3.37 元
+12:57:32 kite 收卷： 交卷文件 有 notes
+12:57:34 第一阶段 toad volcengine-api/doubao-seed-evolving 第 57.9 分钟 自己停下 累计约 25.13 元
+12:57:37 toad 收卷： 交卷文件 有 notes
+12:58:14 第一阶段 boar gemini-4-neon-xhigh 第 58.6 分钟 自己停下 
+12:58:18 boar 收卷： 交卷文件 有 notes
+12:59:07 第一阶段 bear gpt-6.3-astra 第 59.4 分钟 自己停下 
+12:59:11 bear 收卷： 交卷文件 有 notes
+12:59:11 收卷完成

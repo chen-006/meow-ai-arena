@@ -112,3 +112,13 @@ fight/rerun/
 fight/renderer/_work/
 fight/renderer/样片/
 fight/renderer/静帧/
+
+# 赛车：重打、挑战的产物，选手包自己编出来和存下来的东西
+racing/rerun/
+racing/challenge-runs/
+racing/engine/*.dll
+racing/workspace/*/replays/
+racing/workspace/*/checked/
+racing/workspace/*/build/
+racing/历代版本/
+racing/renderer/
