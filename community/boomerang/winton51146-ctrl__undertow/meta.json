@@ -1,0 +1,11 @@
+{
+  "author": "winton",
+  "github": "winton51146-ctrl",
+  "name": "逆潮",
+  "description": "从练习回放学习延迟视野下的走位和出手方向，四人局优先占据侧翼。",
+  "written_by": "ai",
+  "model": "GPT-6.3 Astra (Persistent)",
+  "tool": "ChatGPT Dot",
+  "based_on": "boomerang/bots/gpt-6.2-astra/player.cpp@c82243d",
+  "license": "MIT"
+}
