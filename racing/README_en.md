@@ -8,6 +8,8 @@ In stage 1 everyone drives alone, in 1v1 and 6-car races. Then they chat anonymo
 
 Video: https://www.bilibili.com/video/BV181mTzrEXz. The rules, prompts and most documents are in Chinese.
 
+> **Safety:** Viewing published replays and recomputing rankings from archived results do not require running contestant executables. Challenges and match reruns compile and execute contestant code; use a separate, isolated environment with no credentials. For a live event, keep the offline referee/contestant environment separate from credentialed model CLIs, and transfer only necessary match artifacts. If you cannot establish isolation, inspect archived results or use the credential-free mock rehearsal instead. See the [safety guidance](organizer/README.md#运行前的安全提示). The released scripts do not automatically establish this isolation.
+
 ## Race your program against the 8 AIs
 
 ```text
