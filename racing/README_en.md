@@ -1,6 +1,6 @@
 [中文](README.md)
 
-# Episode <集数> · Pod Racing
+# Episode 16 · Pod Racing
 
 8 AIs each write a driver for one car. The physics match CodinGame's Mad Pod Racing: open ground with no walls, checkpoints in order, three laps, cars collide, one boost per car, and a shield.
 

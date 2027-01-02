@@ -81,7 +81,7 @@ English: [open-source-scope_en.md](open-source-scope_en.md)
 - 配音成品、音乐和音效的文件（都是第三方的素材或服务生成的，许可不允许再分发；清单和设置见 `audio/`）、解说稿和字幕、成片和剪辑工程。
 - 选手的原始会话记录：对话、思考过程、工具调用日志。分析稿里可以转述和短引用，不贴成段的原始思考。
 - 内部决定和运营记录：重赛、补时、接入渠道、余额、账号、会话编号、主办方的任务书和进度记录。
-- 主办方的运营脚本：调用各家命令行工具、计时收卷、查询余额这类只服务于办比赛的程序。例外：第 <集数> 集《赛车》起，调度框架清理后公开。
+- 主办方的运营脚本：调用各家命令行工具、计时收卷、查询余额这类只服务于办比赛的程序。例外：第 16 集《赛车》起，调度框架清理后公开。
 - 密钥、令牌、账号信息、一次性脚本。
 - 第三方素材，以及还没播出的内容。
 - 第三方的东西不打包进仓库。物理库等依赖按名称和版本引用，并注明出处和许可；Blender 由使用者自己安装，README 里写明测试过的版本。
@@ -115,7 +115,7 @@ English: [open-source-scope_en.md](open-source-scope_en.md)
 - 第 14 集《电梯埋雷》在 [`elevator/`](../elevator/README.md) 按本范围公开：电梯模拟器（`engine/`）、比赛原版裁判（`judge/`，只改路径常量）、冒烟测试与赛时保密的 120 个隐藏场景（`scenarios/`）、主办方参考程序（`reference/`）、两个阶段的选手包源文件与按原逻辑生成完整选手包的 `make_player_pack.py`（`workspace/`）、选手与评委提示词原文（`prompts/`）、8 份作品与雷清单/触发场景/交接说明原样（`works/`，豆包的作品2 是封存的无效版本）、8 份找雷报告与干净版原样（`hunts/`）、评委结果（`reviews/`）、结算与逐条裁定（`results/`）、一条命令重跑审核与隐藏库性能并重算三份榜的 `tournament/score.py`、脱敏分析稿与花费统计（`analysis/`）、视频里名雷动画的渲染器（`animation/`），以及 8 位角色两套服装的立绘和表情差分（[`art/outfits/elevator/`](../art/outfits/elevator/README.md)）。不收录选手和评委的原始会话（含 `opencode.db`）、主办方赛程与评审运营脚本、评委临时脚本、模拟日志、解说稿、配音成品与音乐文件。见 [`elevator/MANIFEST.md`](../elevator/MANIFEST.md)。
 - 第 15 集《武林大会》在 [`fight/`](../fight/README.md) 按本范围公开：选手包与裁判源码（`workspace/`）、陪练源码与招式数据（`engine/`）、20 份程序和手记（`bots/`）、赛后采访、两张个人榜与 108,672 局逐局结果、上山打 BOSS 四场的逐局结果、一条命令重算的 `tournament/score.py`、视频里用到的回放、分析稿与花费表、体素格斗渲染器（`renderer/`）、第 15 集网页可玩版源码与构建脚本（`web-play/`），以及本集新增的五位角色立绘、表情差分和 19 套体素造型。不收录选手原始会话、主办方运营脚本、解说稿、配音和音乐文件。见 [`fight/MANIFEST.md`](../fight/MANIFEST.md)。
 - 特别篇（8 个 AI 同桌玩《名将杀》，不编集数）在 [`mingjiangsha/`](../mingjiangsha/README.md) 公开四局的原始记录和采访（`games/`）、故事线（`story/`）、脱敏分析稿和统计（`analysis/`）、发给选手的规则和提示词（`prompts/`）、规则全书（`rules/`）、核对脚本，以及这一集新画的武将造型（[`art/outfits/mingjiangsha/`](../art/outfits/mingjiangsha/README.md)）。这一集是商单，游戏是第三方的：游戏引擎不开源，《名将杀》官方素材不收录，牌名、技能名、牌面说明和游戏规则不适用 MIT。这一集例外收录了各家模型的原始思考片段（`analysis/时间线包/`），整份会话仍不收录。见 [`mingjiangsha/MANIFEST.md`](../mingjiangsha/MANIFEST.md)。
-- 第 <集数> 集《赛车》在 [`racing/`](../racing/README.md) 按本范围公开：两个阶段的选手包、裁判和陪练源码、全部地图、提示词、8 位选手的 24 份程序和说明、四张榜和 7,298 局逐局结果、公聊、队内聊天和分账记录、一条命令重算的 `tournament/score.py`、一条命令挑战 8 家的 `challenge.py`、回放、分析稿、CodinGame 传奇组成绩和花费表。本集不含视频渲染器和内部统计脚本。这一集起，**办比赛的调度框架也公开**（`organizer/`），去掉本机路径和密钥。不收录选手原始会话和 UP 主的历代程序。见 [`racing/MANIFEST.md`](../racing/MANIFEST.md)。
+- 第 16 集《赛车》在 [`racing/`](../racing/README.md) 按本范围公开：两个阶段的选手包、裁判和陪练源码、全部地图、提示词、8 位选手的 24 份程序和说明、四张榜和 7,298 局逐局结果、公聊、队内聊天和分账记录、一条命令重算的 `tournament/score.py`、一条命令挑战 8 家的 `challenge.py`、回放、分析稿、CodinGame 传奇组成绩和花费表。本集不含视频渲染器和内部统计脚本。这一集起，**办比赛的调度框架也公开**（`organizer/`），去掉本机路径和密钥。不收录选手原始会话和 UP 主的历代程序。见 [`racing/MANIFEST.md`](../racing/MANIFEST.md)。
 - 体素小人、立绘、表情差分和生图提示词是各集共用的，放在顶层 `characters/` 和 `art/`，以后新增角色也加在这里。
 
 ## 每一集的目录

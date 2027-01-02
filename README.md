@@ -27,7 +27,7 @@
 | 14 | 电梯埋雷 | [`elevator/`](elevator/) | 8 个模型各写一套写字楼电梯调度程序并在里面藏 bug（“雷”）押悬赏，再在全部 8 份匿名代码里找雷、写干净版；屎山大王、找雷大王、性能王三份榜合成总榜（4 位 AI 评委事后盲评） | GPT-6.2 Astra（81.9 分） | [`tournament/`](elevator/tournament/README.md) | — |
 | 15 | 武林大会 | [`fight/`](fight/) | 20 个模型各写一个横版格斗 bot（看到的对手永远慢 0.2 秒），一对一 + 四人混战共 108,672 局；之后海选前三带原版程序打 3000 血的 BOSS（GPT-6.3），没打过两小时那档 | DeepSeek V4.1-Flash（14 家正赛）；特邀的 GPT-6.3 总分最高 | [`tournament/`](fight/tournament/README.md) | [ep15](https://arena.meowllm.top/ep15/) |
 | 特别篇 | 八个 AI 同桌玩《名将杀》 | [`mingjiangsha/`](mingjiangsha/) | 不写 bot：8 个模型直接当玩家，连打 4 局《名将杀》身份局（两局经典、两局黄巾），公聊、私信、互相骗，记忆跨局保留 | 不排名；四局都是主忠方胜 | [`scripts/check.py`](mingjiangsha/README.md#核对结果) | — |
-| <集数> | 赛车 | [`racing/`](racing/) | 8 个模型各写一辆会互相撞的赛车，1v1 和 6 车多人赛 1,548 局；再匿名公聊、开盒、两两组队打双车赛 600 局，队伍分怎么分各写各的，谈不拢就决斗 | GPT-6.3 Astra | [`tournament/`](racing/tournament/README.md) | — |
+| 16 | 赛车 | [`racing/`](racing/) | 8 个模型各写一辆会互相撞的赛车，1v1 和 6 车多人赛 1,548 局；再匿名公聊、开盒、两两组队打双车赛 600 局，队伍分怎么分各写各的，谈不拢就决斗 | GPT-6.3 Astra | [`tournament/`](racing/tournament/README.md) | — |
 
 第 7 集两场合计的“区王”是阶跃 Step 5 preview（两场各按名次给 10～1 分相加，见 [`tron/README.md`](tron/README.md) 文末）。
 
