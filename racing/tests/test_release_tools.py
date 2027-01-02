@@ -142,6 +142,80 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(mod.merge(backup), expected)
 
 
+    def test_stage_two_checked_snapshot_for_solo_and_duo(self):
+        for mine, car, fault in ((True, 0, ""), (False, 0, ""), (False, 1, ""), (True, 0, "timeout"), (False, 1, "timeout")):
+            with self.subTest(mine=mine, car=car, fault=fault), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                mod = load(ROOT / "workspace/阶段二/build.py", "stage2_snapshot_builder")
+                mod.H = root
+                src = root / "player.cpp"
+                src.write_bytes(b'#include "driver.hpp"\r\nint main(){return value;}\r\n')
+                header = root / "driver.hpp"
+                header.write_bytes("const int value = 3; // 中文\r\n".encode())
+                expected = mod.merge(src)
+                compiler = root / "compiler.exe"
+                compiler.touch()
+                backup = root / ("checked/my_solo.cpp" if mine else "duo/checked.cpp")
+                backup.parent.mkdir()
+                backup.write_bytes(b"previous checked source\n")
+                diagnostics = []
+                def fake_compile(args, **kw):
+                    self.assertEqual(Path(args[-3]).read_bytes(), expected.encode())
+                    Path(args[-1]).write_bytes(b"fake-exe")
+                    return types.SimpleNamespace(returncode=0, stderr=b"")
+                def fresh(d):
+                    d.mkdir(parents=True, exist_ok=True)
+                    return d
+                def arena(seats, *opt):
+                    self.assertEqual(seats[1], "weak")
+                    parts = seats[0].split("=", 1)[1].split("+")
+                    self.assertEqual(len(parts), 1 if mine else 2)
+                    if not mine:
+                        self.assertEqual(parts[1-car], "partner")
+                    self.assertTrue(Path(parts[0 if mine else car]).exists())
+                    self.assertEqual(opt[opt.index("--games") + 1], 4)
+                    # Source changes while the actual compiled version is checked.
+                    header.unlink()
+                    src.write_bytes(b"INVALID AFTER COMPILE\n")
+                    out = Path(opt[opt.index("--out") + 1])
+                    out.write_text(json.dumps({"seats": ["us"], "fault": [fault]}) + "\n", encoding="utf-8")
+                ns = dict(H=root, DUO=root/"duo", MATE=root/"mate", ME={"car":car}, build=mod.build,
+                          merge=mod.merge, lines=mod.lines, pathlib=pathlib, argparse=argparse,
+                          json=json, sys=sys, time=time, ready=lambda: None, fresh=fresh,
+                          arena=arena, same=lambda src, checked_source=None: diagnostics.append(checked_source),
+                          __doc__="")
+                main = extract(ROOT / "workspace/阶段二/match.py", "main", ns)
+                argv = ["match.py", "check", str(src)] + (["--mine"] if mine else [])
+                with patch.object(sys, "argv", argv), patch.dict(os.environ, {"CXX": str(compiler)}), patch.object(mod.shutil, "which", return_value=str(compiler)), patch.object(mod.subprocess, "run", side_effect=fake_compile):
+                    if fault:
+                        with self.assertRaises(SystemExit):
+                            main()
+                    else:
+                        main()
+                self.assertEqual(backup.read_bytes(), b"previous checked source\n" if fault else expected.encode())
+                self.assertEqual(diagnostics, [] if fault else [expected])
+                if not fault:
+                    self.assertEqual(mod.merge(backup), expected)
+                self.assertFalse((backup.parent / (backup.stem + ".tmp~")).exists())
+
+
+    def test_stage_two_similarity_uses_checked_snapshot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            mod = load(ROOT / "workspace/阶段二/build.py", "similarity_builder")
+            mod.H = root
+            src = root / "player.cpp"
+            src.write_text("INVALID AFTER COMPILE\n", encoding="utf-8")
+            mate = root / "mate"
+            mate.mkdir()
+            checked_source = "int main(){return 12345;}\n"
+            (mate / "checked.cpp").write_text(checked_source, encoding="utf-8")
+            ns = dict(H=root, MATE=mate, merge=mod.merge, lines=mod.lines)
+            same = extract(ROOT / "workspace/阶段二/match.py", "same", ns)
+            with patch("builtins.print") as output:
+                same(src, checked_source)
+            self.assertIn("100%", output.call_args.args[0])
+
     def test_organizer_uses_same_compiler_and_backup(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
