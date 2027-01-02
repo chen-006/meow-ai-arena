@@ -266,7 +266,9 @@ def play_stage(p, prompt, cwd, clockfile, logs, tag, minutes, least, root, stage
     """一席从开工到收人：到点停；没满 least 分钟就停下的，叫回来接着干（最多 4 次）。返回分钟数。
     接口中断的时间原样补回：从断掉那一刻算到重新接上，截止时刻往后推同样长，并用 extend(新截止时刻) 通知别处"""
     t0 = time.time(); end = t0 + minutes * 60; lost = 0; k = n = 0; down = None      # down：这次中断从什么时候开始
-    def clock(): push(clockfile, json.dumps(dict(stage=stage, start=t0 + lost, deadline=end, submit=submit, **({'earliest': t0 + lost + least * 60} if least else {}))))
+    def clock():
+        if extend: extend(end)   # 首次开工和补时都先同步分账截止，再发布时钟
+        push(clockfile, json.dumps(dict(stage=stage, start=t0 + lost, deadline=end, submit=submit, **({'earliest': t0 + lost + least * 60} if least else {}))))
     clock()
     while True:
         t1 = time.time(); _, s, cut = run(p, prompt, cwd, logs, tag + (f'_叫回{k}' if k else ''), max(5, end - t1), cont=(cont or k > 0) and bool(p.get('session'))); used = (time.time() - t0 - lost) / 60; t = p.get('trouble') or ''
@@ -280,7 +282,6 @@ def play_stage(p, prompt, cwd, clockfile, logs, tag, minutes, least, root, stage
         if down is None or s > 120: down = time.time(); tries = 0            # 接上以后又干了一阵才断的，算新的一次中断；刚接上就断，还算同一次
         if time.time() - down > OUTAGE: log(root, stage, p['code'], '接口断了一个小时还没恢复，先收人'); return used
         tries += 1; time.sleep(min(20 * tries, 120)); gap = time.time() - (down if tries == 1 else last); last = time.time(); lost += gap; end += gap; clock(); k += 1
-        if extend: extend(end)
         log(root, stage, p['code'], f'第 {tries} 次重新接上，补回 {gap/60:.1f} 分钟，累计 {lost/60:.1f} 分钟，新截止 {time.strftime("%H:%M:%S", time.localtime(end))}')
         if p.get('session'): prompt = text('叫回_接口中断', USED=f'{used:.0f}', LOST=f'{(last - down)/60:.1f}')      # 连会话都没建起来的，原话重发
 def rewrite_notes(p, d, logs, tag, what, session_cwd):
@@ -298,11 +299,11 @@ def collect(d, main, backup, template, out):
         try: t = merge(f)
         except (SystemExit, UnicodeError, OSError): continue
         if size(t) > LIMIT: continue
-        out.write_text(t, encoding='utf-8', newline='\n'); e = out.with_suffix('.exe')
+        out.write_bytes(t.encode('utf-8')); e = out.with_suffix('.exe')
         if build(out, e): e.unlink(missing_ok=True); return name
     raise SystemExit(f'{d} 连起步程序都编译不了')
 def build(src, exe):
-    r = sp.run(['g++', '-std=gnu++17', '-w', '-static', '-Wa,-muse-unaligned-vector-move', str(src), '-o', str(exe)], capture_output=True, creationflags=NOWIN); return r.returncode == 0
+    r = sp.run([build_engine.compiler(), '-std=gnu++17', '-w', '-static', '-Wa,-muse-unaligned-vector-move', str(src), '-o', str(exe)], capture_output=True, creationflags=NOWIN); return r.returncode == 0
 def arena(*a): 
     r = sp.run([str(ARENA), *map(str, a), '--quiet'], capture_output=True, creationflags=NOWIN); s = r.stdout.decode('utf-8', 'replace')
     if r.returncode: raise SystemExit('对战器出错：' + s)
