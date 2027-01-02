@@ -47,7 +47,9 @@ def main():
             c, mode, tag, who, n, seed = j; k = c*max(1, min(2, len(pool)//c))
             with cv:
                 cv.wait_for(lambda: len(pool) >= k); mine = [pool.pop(0) for _ in range(k)]
-            try: arena(mode, *[f'{x}={B/(x+".exe")}' for x in who], '--maps', P/('tournament/maps/对抗_比赛.txt' if mode == 'duel' else 'tournament/maps/多人_比赛.txt'), '--games', n, '--jobs', k//c, '--seed', seed, '--out', O/(tag+'.tmp'), '--replay', O/'回放_'/tag, *(['--cores', ','.join(map(str, mine))] if a.cores else []), *(['--mirror'] if mode == 'ffa' else []))
+            try:
+                (O/(tag+'.tmp')).unlink(missing_ok=True)  # referee appends; restarting must not keep old games
+                arena(mode, *[f'{x}={B/(x+".exe")}' for x in who], '--maps', P/('tournament/maps/对抗_比赛.txt' if mode == 'duel' else 'tournament/maps/多人_比赛.txt'), '--games', n, '--jobs', k//c, '--seed', seed, '--out', O/(tag+'.tmp'), '--replay', O/'回放_'/tag, *(['--cores', ','.join(map(str, mine))] if a.cores else []), *(['--mirror'] if mode == 'ffa' else []))
             finally:
                 with cv: pool.extend(mine); cv.notify_all()
         (O/'回放_').mkdir(exist_ok=True)
