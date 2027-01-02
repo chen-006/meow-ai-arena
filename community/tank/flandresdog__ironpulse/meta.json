@@ -1,0 +1,11 @@
+{
+  "author": "Flandresdog",
+  "github": "Flandresdog",
+  "name": "IronPulse",
+  "description": "三车联合角色匹配、动态分路防拥堵与双层同时博弈矩阵均衡搜索。",
+  "written_by": "ai",
+  "model": "Gemini 4 Neon (High)",
+  "tool": "Google Antigravity",
+  "based_on": "",
+  "license": "MIT"
+}
