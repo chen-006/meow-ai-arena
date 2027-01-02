@@ -54,11 +54,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, usage=argparse.SUPPRESS); p.add_argument("cmd", choices=["check", "duel", "ffa", "lap", "play"]); p.add_argument("progs", nargs="+"); p.add_argument("--games", type=int); p.add_argument("--seed", type=int, default=1); p.add_argument("--jobs", type=int); p.add_argument("-n", type=int); p.add_argument("--fill", default="mid"); p.add_argument("--replay", action="store_true"); p.add_argument("--maps"); p.add_argument("--out"); p.add_argument("--quiet", action="store_true", help="只看统计"); a = p.parse_args(); R = H / "replays" / a.cmd
     if a.cmd == "check":
         if len(a.progs) != 1: raise SystemExit("check 只要一个程序")
-        src = pathlib.Path(a.progs[0]); d = fresh(R); o = d / "r.jsonl"; e = build(src); you = f"you={e}"
+        src = pathlib.Path(a.progs[0]); d = fresh(R); o = d / "r.jsonl"; e, checked_source = build(src, return_source=True); you = f"you={e}"
         arena("duel", [you, "weak"], "--games", 4, "--seed", a.seed, "--maps", H / "maps/duel.txt", "--out", o, "--replay", d, "--stderr", d / "stderr"); arena("ffa", [you, "you2=" + str(e), "weak", "weak", "weak", "weak"], "--games", 4, "--seed", a.seed, "--maps", H / "maps/ffa.txt", "--out", o, "--replay", d / "ffa", "--stderr", d / "stderr")
         bad = [f for l in o.read_text(encoding="utf-8").splitlines() for r in [json.loads(l)] for n, f in zip(r["seats"], r["fault"]) if f and n.startswith("you")]
         if bad: raise SystemExit("\n检查没通过，有犯规：" + "；".join(sorted(set(bad))))
-        if src.suffix == ".cpp": (H / "checked").mkdir(exist_ok=True); shutil.copy(src, H / "checked/player.cpp.tmp"); (H / "checked/player.cpp.tmp").replace(H / "checked/player.cpp"); print(f"\n检查通过，没有犯规。这一版已存到 checked\\player.cpp（{time.strftime('%H:%M:%S')}）")
+        if src.suffix == ".cpp": (H / "checked").mkdir(exist_ok=True); (H / "checked/player.cpp.tmp").write_bytes(checked_source.encode("utf-8")); (H / "checked/player.cpp.tmp").replace(H / "checked/player.cpp"); print(f"\n检查通过，没有犯规。这一版已存到 checked\\player.cpp（{time.strftime('%H:%M:%S')}）")
         return
     if a.cmd == "play": mode = "duel" if len(a.progs) == 2 else "ffa"; d = R / time.strftime("%H%M%S"); d.mkdir(parents=True, exist_ok=True); arena(mode, a.progs, "--games", 1, "--seed", a.seed, "--maps", a.maps or H / f"maps/{mode}.txt", "--replay", d, "--stderr", d / "stderr"); print("回放：", *[str(f.relative_to(H)) for f in d.glob("*.json")]); return
     if a.cmd == "lap":

@@ -33,7 +33,10 @@ OUTPUTS = [out for _, out, _ in JOBS] + [S2 / "arena.exe", ENG / "arena.exe"]
 
 def compiler():
     """找 g++：环境变量 CXX、PATH、仓库的 tools/w64devkit、C:/w64devkit。找到后放进 PATH，选手包里的 build.py 也就能用"""
-    cxx = os.environ.get("CXX") or shutil.which("g++")
+    requested = os.environ.get("CXX")
+    cxx = shutil.which(requested or "g++")
+    if requested and not cxx:
+        raise SystemExit(f"找不到 CXX 指定的编译器：{requested}")
     for guess in (HERE.parent / "tools/w64devkit/bin/g++.exe", Path("C:/w64devkit/bin/g++.exe")):
         if not cxx and guess.is_file():
             cxx = str(guess)
@@ -41,6 +44,8 @@ def compiler():
     if not cxx:
         raise SystemExit("没找到 g++。Windows 推荐 w64devkit（免安装）：https://github.com/skeeto/w64devkit/releases ，"
                          "解压后把 w64devkit 文件夹放进仓库的 tools/ 再跑一次。")
+    cxx = os.path.abspath(cxx)
+    os.environ["CXX"] = cxx       # 同进程的 bot 构建及其子进程使用同一编译器
     return cxx
 
 
