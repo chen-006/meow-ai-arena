@@ -1,0 +1,11 @@
+{
+  "author": "Flandresdog",
+  "github": "Flandresdog",
+  "name": "星火铁壁",
+  "description": "三路进攻槽位分配与动态回防规划，结合一回合联合命令枚举决策。",
+  "written_by": "ai",
+  "model": "DeepSeek V4.1 Flash",
+  "tool": "DeepSeek Harness",
+  "based_on": "",
+  "license": "MIT"
+}
