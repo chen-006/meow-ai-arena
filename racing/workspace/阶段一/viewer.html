@@ -3,13 +3,14 @@
 <div id=bar><input type=file id=f accept=.json><button id=p>播放/暂停</button><label>每秒 <select id=v><option>5<option selected>13.3<option>30<option>60</select> 回合</label><input type=range id=s min=0 value=0 step=any><span id=t>选一个回放 json，也可以拖进来</span></div><canvas id=c></canvas>
 <script>
 const $=i=>document.getElementById(i),C=$('c'),g=C.getContext('2d'),col=['#ff5c5c','#4da3ff','#ffc53d','#52d273','#c77dff','#ff9f5a','#4dd9d9','#f58ac0'];let D,T=0,play=false,last=0;
-function load(x){D=JSON.parse(x);T=0;$('s').max=D.turns.length-1;play=true;D.cum=[];let a=D.team.map(()=>0);for(const t of D.turns){D.cum.push([...a]);for(const q of(t[2].pass||[]))a[q[1]]=q[2]}last=performance.now();}
+function load(x){D=JSON.parse(x);T=0;$('s').max=Math.max(0,D.turns.length-1);$('s').value=0;play=D.turns.length>0;$('s').disabled=$('p').disabled=!play;D.cum=[];let a=D.team.map(()=>0);for(const t of D.turns){D.cum.push([...a]);for(const q of(t[2].pass||[]))a[q[1]]=q[2]}last=performance.now();}
 $('f').onchange=e=>e.target.files[0].text().then(load);ondragover=e=>e.preventDefault();ondrop=e=>{e.preventDefault();e.dataTransfer.files[0].text().then(load)};
-$('p').onclick=()=>play=!play;$('s').oninput=()=>{T=+$('s').value;play=false};onkeydown=e=>{if(e.key==' '){play=!play;e.preventDefault()}if(e.key=='ArrowRight')T=Math.min(T+1,D.turns.length-1);if(e.key=='ArrowLeft')T=Math.max(T-1,0)};
+$('p').onclick=()=>{if(D&&D.turns.length)play=!play};$('s').oninput=()=>{T=+$('s').value;play=false};onkeydown=e=>{if(!D||!D.turns.length)return;if(e.key==' '){play=!play;e.preventDefault()}if(e.key=='ArrowRight')T=Math.min(T+1,D.turns.length-1);if(e.key=='ArrowLeft')T=Math.max(T-1,0)};
 function draw(n){requestAnimationFrame(draw);if(!D)return;if(play){T=Math.min(T+(n-last)/1000*+$('v').value,D.turns.length-1);$('s').value=T}last=n;
 const W=Math.min(innerWidth,(innerHeight-60)*22/14);C.width=W;C.height=W*14/22;const k=W/22000;g.setTransform(k,0,0,k,3000*k,2500*k);g.fillStyle='#22262e';g.fillRect(0,0,16000,9000);
-const i=Math.floor(T),f=T-i,A=D.turns[i],B=D.turns[Math.min(i+1,D.turns.length-1)],P=D.team.length;
 D.track.forEach((c,j)=>{g.strokeStyle=j?'#889':'#fff';g.lineWidth=40;g.beginPath();g.arc(c[0],c[1],600,0,7);g.stroke();g.fillStyle='#99a';g.font='500px sans-serif';g.textAlign='center';g.fillText(j,c[0],c[1]+180)});
+if(!D.turns.length){$('t').textContent=`${D.map} 第 0/0 回合　名次 ${D.seats.map((s,j)=>s+':'+D.rank[j]).join(' ')}　${D.why}`+(D.fault?D.fault.map((v,j)=>v?'　'+D.seats[j]+': '+v:'').join(''):'');return}
+const i=Math.floor(T),f=T-i,A=D.turns[i],B=D.turns[Math.min(i+1,D.turns.length-1)],P=D.team.length;
 for(let j=0;j<P;j++){const a=A[0].slice(6*j,6*j+6),b=B[0].slice(6*j,6*j+6);if(a[5]<0)continue;const x=a[0]+(b[5]<0?0:(b[0]-a[0])*f),y=a[1]+(b[5]<0?0:(b[1]-a[1])*f),w=A[1][3*j+2],h=(b[4]<0?a[4]:b[4])*Math.PI/180;
 g.fillStyle=col[P>2&&D.mode=='team'?D.team[j]:j];g.globalAlpha=.9;g.beginPath();g.arc(x,y,400,0,7);g.fill();g.globalAlpha=1;g.strokeStyle='#111';g.lineWidth=90;g.beginPath();g.moveTo(x,y);g.lineTo(x+400*Math.cos(h),y+400*Math.sin(h));g.stroke();
 if(w==-1||w==650){g.strokeStyle=w==650?'#ff0':'#fff';g.lineWidth=70;g.beginPath();g.arc(x,y,520,0,7);g.stroke()}

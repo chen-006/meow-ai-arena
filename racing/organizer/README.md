@@ -40,4 +40,6 @@ python -X utf8 整场.py 赛事/排练.json
 
 开源工具修复：编译入口统一使用 `CXX`（未设置时查找 g++），选手编译缓存区分编译器；保留 UTF-8/LF 的源码写入方式并兼容 Python 3.9 的文件接口。更换工具链后请先重新运行 `python racing/build_engine.py`，再执行挑战或重打。第一阶段 `check` 通过后保留实际编译的完整合并源码；第二阶段开始及补时时同步每席分账截止时间和显示时钟。这些改动仅影响将来的构建及办赛流程，不修改已公开选手代码、回放、逐局结果、成绩表或评分算法。真实比赛未重打。
 
-回归测试（不启动选手、裁判或模型）：在仓库根目录运行 `python -m unittest discover -s racing/tests -v`。
+第一阶段联赛从中断步骤重跑时，每组临时结果先清空，避免旧对局重复计入。两阶段回放器支持载入零回合犯规回放，显示名次及犯规说明，不假造车辆位置。只修改工具行为，不重算既有赛果。
+
+回归测试（不启动选手、裁判或模型）：在仓库根目录运行 `python -m unittest discover -s racing/tests -v`。回放器的模拟 DOM 回归需 Node.js：`node racing/tests/test_replay_viewer.js`。
