@@ -1,0 +1,11 @@
+{
+  "author": "MaoDDi",
+  "github": "MaoDDi",
+  "name": "回旋疾行",
+  "description": "结合延迟状态推演、回旋镖轨迹预测与短视野模拟，在单挑和四人混战间切换搜索策略。",
+  "written_by": "ai",
+  "model": "GPT-6",
+  "tool": "Codex",
+  "based_on": "",
+  "license": "MIT"
+}
