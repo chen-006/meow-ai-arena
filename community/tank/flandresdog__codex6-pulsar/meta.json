@@ -1,0 +1,11 @@
+{
+  "author": "Flandresdog",
+  "github": "Flandresdog",
+  "name": "Pulsar",
+  "description": "联合三车角色规划与带置换表的四层嵌套同时零和博弈树，含吃星后势场切换与通道僵持破解。",
+  "written_by": "ai",
+  "model": "GPT-6.3 Astra",
+  "tool": "Codex",
+  "based_on": "",
+  "license": "MIT"
+}
