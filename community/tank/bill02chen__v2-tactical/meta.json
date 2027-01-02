@@ -1,0 +1,11 @@
+{
+  "author": "Bill02Chen",
+  "github": "bill02chen",
+  "name": "V2 Tactical（战术搜索）",
+  "description": "独立单文件 v2 bot：战术搜索 + 9 个官方对手模型/策略的内嵌在线预测；官方 challenge 正式 1280 局实力值 +927.2，相当于 14 位 AI 中第 1 / 15 名。",
+  "written_by": "human+ai",
+  "model": "DeepSeek V4.1 Flash + Gemini 4 Neon",
+  "tool": "DeepSeek Harness + Google Antigravity",
+  "based_on": "官方 tank.hpp + 8 份官方 bot 源码与 sparring 策略改造副本（均 MIT）作为对手预测原型；来源见 NOTES.md",
+  "license": "MIT"
+}
