@@ -71,6 +71,7 @@
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
+#include <cstddef>
 #include <cstdio>
 #include <cstdlib>
 #include <deque>
@@ -285,7 +286,8 @@ double now_ms() {
 // -------------------------------------------------------------------- 进程树 CPU 计量
 
 // 一名选手的 Job 内全部进程的 CPU 周期数之和。每次读数时把 Job 里新出现的进程打开并记住句柄
-// （进程退出后句柄仍能读到它用过的周期数）。默认活动进程上限为 1，Job 里只会有选手主进程。
+// （进程退出后句柄仍能读到它用过的周期数）。默认活动进程上限为 1，Job 里是选手主进程和系统给它配的
+// 控制台进程 conhost.exe（不受这个上限限制）。
 struct CpuTracker {
     std::mutex mu;
     HANDLE job = nullptr;  // 唯一的 Job 句柄，收尾时即使读线程仍在也能关闭
@@ -315,15 +317,21 @@ struct CpuTracker {
     double cycles() {
         std::lock_guard<std::mutex> lk(mu);
         if (job) {
-            struct {
-                JOBOBJECT_BASIC_PROCESS_ID_LIST h;
-                ULONG_PTR more[255];
+            // 按 JOBOBJECT_BASIC_PROCESS_ID_LIST 的布局自己声明，进程号留 256 项。系统结构里 ProcessIdList
+            // 声明的长度是 1，在它后面接一段数组、再按 ProcessIdList[i] 读第 2 项起是越界（未定义行为）：
+            // GCC -O2 据此把下面的循环只做 i = 0 一次，漏掉 Job 里的第二个进程（conhost.exe）
+            struct PidList {
+                DWORD NumberOfAssignedProcesses;
+                DWORD NumberOfProcessIdsInList;
+                ULONG_PTR ProcessIdList[256];
             } buf{};
-            buf.h.NumberOfAssignedProcesses = 256;
+            static_assert(offsetof(PidList, ProcessIdList) == offsetof(JOBOBJECT_BASIC_PROCESS_ID_LIST, ProcessIdList),
+                          "PidList 的布局要和 JOBOBJECT_BASIC_PROCESS_ID_LIST 一致");
+            buf.NumberOfAssignedProcesses = 256;
             if (QueryInformationJobObject(job, JobObjectBasicProcessIdList, &buf, sizeof buf, nullptr) ||
                 GetLastError() == ERROR_MORE_DATA) {
-                for (ULONG i = 0; i < buf.h.NumberOfProcessIdsInList && i < 256; ++i) {
-                    const DWORD pid = DWORD(buf.h.ProcessIdList[i]);
+                for (ULONG i = 0; i < buf.NumberOfProcessIdsInList && i < 256; ++i) {
+                    const DWORD pid = DWORD(buf.ProcessIdList[i]);
                     bool known = false;
                     for (auto& p : procs)
                         if (p.first == pid) known = true;
