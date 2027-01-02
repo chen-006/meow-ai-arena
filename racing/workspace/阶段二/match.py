@@ -49,12 +49,12 @@ def arena(progs, *opt):
 def fresh(d):
     if d.exists(): shutil.rmtree(d)
     d.mkdir(parents=True); return d
-def same(src):
+def same(src, checked_source=None):
     """跟队友 mate/ 里相同的有效代码占多少。自己第一阶段就有的、选手包里就有的不算"""
     def L(f):
         try: return lines(merge(f))
         except (SystemExit, OSError, UnicodeError): return []
-    own = {l for f in (H / "template.cpp", H / "template_solo.cpp", H / "race.hpp", H / "my_stage1.cpp") if f.exists() for l in L(f)}; his = {l for f in MATE.rglob("*") if f.suffix in (".cpp", ".hpp", ".h", ".cc") for l in lines(f.read_text(encoding="utf-8-sig", errors="replace"))} if MATE.exists() else set(); me = [l for l in L(src) if l not in own]
+    own = {l for f in (H / "template.cpp", H / "template_solo.cpp", H / "race.hpp", H / "my_stage1.cpp") if f.exists() for l in L(f)}; his = {l for f in MATE.rglob("*") if f.suffix in (".cpp", ".hpp", ".h", ".cc") for l in lines(f.read_text(encoding="utf-8-sig", errors="replace"))} if MATE.exists() else set(); me = [l for l in (lines(checked_source) if checked_source is not None else L(src)) if l not in own]
     print(f"跟队友 mate/ 里相同的代码占 {100 * sum(l in his for l in me) / max(1, len(me)):.0f}%。同样的代码谁先写就算谁的，规则见 RULES.md 第 1 节")
 def unread():
     try: seen = int((H / ".chat_seen").read_text())
@@ -70,13 +70,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, usage=argparse.SUPPRESS); p.add_argument("cmd", choices=["check", "duel", "play"]); p.add_argument("progs", nargs="+"); p.add_argument("--mine", action="store_true"); p.add_argument("--games", type=int, default=40); p.add_argument("--seed", type=int, default=1); p.add_argument("--jobs", type=int); p.add_argument("--replay", action="store_true"); p.add_argument("--maps"); p.add_argument("--out"); p.add_argument("--quiet", action="store_true", help="只看统计"); a = p.parse_args(); R = H / "replays" / a.cmd; maps = ["--maps", a.maps or H / "maps/duel.txt", "--seed", a.seed]
     if a.cmd == "check":
         if len(a.progs) != 1: raise SystemExit("check 只要一个程序")
-        src = pathlib.Path(a.progs[0]); d = fresh(R); e = str(build(src)); us = e if a.mine else e + "+partner" if ME["car"] == 0 else "partner+" + e
+        src = pathlib.Path(a.progs[0]); d = fresh(R); exe_path, checked_source = build(src, return_source=True); e = str(exe_path); us = e if a.mine else e + "+partner" if ME["car"] == 0 else "partner+" + e
         arena(["us=" + us, "weak"], "--games", 4, *maps, "--out", d / "r.jsonl", "--replay", d, "--stderr", d / "stderr")
         bad = [f for l in (d / "r.jsonl").read_text(encoding="utf-8").splitlines() for r in [json.loads(l)] for n, f in zip(r["seats"], r["fault"]) if f and n == "us"]
         if bad: raise SystemExit("\n检查没通过，有犯规：" + "；".join(sorted(set(bad))))
         if src.suffix == ".cpp":
-            S = H / "checked" if a.mine else DUO; S.mkdir(parents=True, exist_ok=True); n = "my_solo" if a.mine else "checked"; own = any('#include "' in l and "race.hpp" not in l for l in src.read_text(encoding="utf-8-sig").splitlines()); (S / (n + ".tmp~")).write_text(merge(src) if own else src.read_text(encoding="utf-8-sig"), encoding="utf-8"); (S / (n + ".tmp~")).replace(S / (n + ".cpp")); print(f"\n检查通过，没有犯规。已存到 {S.relative_to(H).as_posix()}/{n}.cpp（{time.strftime('%H:%M:%S')}）")
-        same(src); return
+            S = H / "checked" if a.mine else DUO; S.mkdir(parents=True, exist_ok=True); n = "my_solo" if a.mine else "checked"; (S / (n + ".tmp~")).write_bytes(checked_source.encode("utf-8")); (S / (n + ".tmp~")).replace(S / (n + ".cpp")); print(f"\n检查通过，没有犯规。已存到 {S.relative_to(H).as_posix()}/{n}.cpp（{time.strftime('%H:%M:%S')}）")
+        same(src, checked_source); return
     if len(a.progs) != 2: raise SystemExit("要写甲乙两方")
     if a.cmd == "play": d = R / time.strftime("%H%M%S"); d.mkdir(parents=True, exist_ok=True); arena(a.progs, "--games", 1, *maps, "--replay", d, "--stderr", d / "stderr"); print("回放：", *[str(f.relative_to(H)) for f in d.glob("*.json")]); return
     per = sum(2 if x.split("=")[-1] == "template" else 1 for p in a.progs for x in p.split("+")); opt = ["--games", a.games, "--jobs", a.jobs or max(1, 6 // per), *maps] + (["--quiet"] if a.quiet else [])
