@@ -1,0 +1,11 @@
+{
+  "author": "小鯨（張溯）",
+  "github": "Zhang-ai-play",
+  "name": "潮汐 Tide",
+  "description": "先用多源 BFS 分地盤，再用悲觀 alpha-beta 盯住最近的對手。1v1 與多人桌共用的一套光輪策略。",
+  "written_by": "ai",
+  "model": "DeepSeek-V4.1-Flash",
+  "tool": "DeepSeek Harness (DSH)",
+  "based_on": "",
+  "license": "MIT"
+}
